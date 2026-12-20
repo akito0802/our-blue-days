@@ -1,5 +1,5 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.32.0
+学園恋愛・人生シミュレーション / v0.32.1
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
@@ -9,6 +9,9 @@
 - GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save。
 - 公開予定 URL: https://akito0802.github.io/our-blue-days/
 - ビルド不要、外部ライブラリ・有料API・ゲーム内生成AIなし。
+
+## v0.32.1 大人の立ち絵の調整
+- 20歳の[栞](https://akito0802.github.io/our-blue-days/?v=0.32.1#adult/shiori)、玲奈、陽菜、結衣、[莉央](https://akito0802.github.io/our-blue-days/?v=0.32.1#adult/rio)、[彩葉](https://akito0802.github.io/our-blue-days/?v=0.32.1#adult/iroha)の体格と衣服のシルエットを調整。各9コマを更新。高校時の絵と公式プロフィールの数値は変更なし。
 
 ## v0.32.0 20歳のキャラクター
 - [20歳の図鑑を開く](https://akito0802.github.io/our-blue-days/?v=0.32.0#adult/amane)。大人の私服を15人に1着ずつ追加。表情5種と仕草6種を、1人につき9コマの透過WebPで表現。一部の絵は表情と仕草で共用する。
