@@ -1,5 +1,5 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.29.0
+学園恋愛・人生シミュレーション / v0.30.0
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
@@ -9,6 +9,30 @@
 - GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save。
 - 公開予定 URL: https://akito0802.github.io/our-blue-days/
 - ビルド不要、外部ライブラリ・有料API・ゲーム内生成AIなし。
+
+## v0.30.0 また明日
+- [新しい仕草を見る](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/amane/5)。各人物に3種類ずつ追加し、合計15人×6種類になった。図鑑では上段が前回の仕草、下段が今回の仕草。ボタンを押すと再生し、名前の下に対応する会話の選択肢を表示する。表情ボタンで立ち絵に戻れる。
+- 高校期の冬制服で手ぶらのときに、話を聞いたり前の会話を振り返ったりして良い反応があると、対応する仕草が出る。澪は思い出話ですでに「内緒の合図」があるため、5番目は「自分のことを話す」に割り当てた。
+- 別れ際にも専用の動きを再生する。「そっとしておく」などの会話では再生しない。怒り・心配・悲しみ・疲労時はその表情を優先する。端末またはゲーム設定で動きを減らしているときは自動再生せず、図鑑に完成ポーズを表示する。
+- 追加の画像は assets/characters/moments/ の1人1ファイルで、3列×2段に収録。選んだ仕草に応じて画像を読み込む。旧セーブや以前の図鑑リンクも継続して使える。
+
+| 人物 | ④ 話を聞く | ⑤ 思い出話（澪は自分の話） | ⑥ 別れ際 |
+| --- | --- | --- | --- |
+| 藤井海音 | [耳を澄ます](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/amane/4) | [エアギター](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/amane/5) | [振り返り](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/amane/6) |
+| 園田恋曲 | [そっと頷く](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/koko/4) | [手でハート](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/koko/5) | [振り向きピース](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/koko/6) |
+| 高原和音 | [肩をすくめる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/kazune/4) | [ひらめく](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/kazune/5) | [伸びをする](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/kazune/6) |
+| 桜庭美咲 | [袖をつまむ](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/misaki/4) | [笑いをこらえる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/misaki/5) | [指切りの約束](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/misaki/6) |
+| 一ノ瀬玲奈 | [胸に手を](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/rena/4) | [考えを巡らす](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/rena/5) | [振り向き会釈](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/rena/6) |
+| 白石栞 | [口元に手を](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/shiori/4) | [文字をなぞる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/shiori/5) | [名残惜しげ](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/shiori/6) |
+| 朝比奈陽菜 | [肩を伸ばす](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/hina/4) | [走るまね](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/hina/5) | [敬礼で見送り](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/hina/6) |
+| 水瀬紗月 | [襟を正す](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/satsuki/4) | [指折り数える](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/satsuki/5) | [時刻を確かめる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/satsuki/6) |
+| 夏川莉央 | [頬に手を](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/rio/4) | [指ハート](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/rio/5) | [ウインク敬礼](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/rio/6) |
+| 西園寺琴葉 | [リボンを整える](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/kotoha/4) | [目を閉じる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/kotoha/5) | [優雅な手振り](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/kotoha/6) |
+| 小日向結衣 | [前のめり](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/yui/4) | [びっくり](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/yui/5) | [両手でピース](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/yui/6) |
+| 月城澪 | [打ち明ける](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/mio/4) | [首を傾げる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/mio/5) | [小さく手振り](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/mio/6) |
+| 七瀬彩葉 | [空に描く](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/iroha/4) | [遠くを見る](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/iroha/5) | [振り向きピース](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/iroha/6) |
+| 橘真白 | [袖をまくる](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/mashiro/4) | [手を温める](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/mashiro/5) | [両手で見送り](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/mashiro/6) |
+| 星宮雫 | [髪を指で梳く](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/shizuku/4) | [星を包む](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/shizuku/5) | [空を仰ぐ](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/shizuku/6) |
 
 ## v0.29.0 会話の仕草
 - [海音の仕草を再生](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/amane/1)。図鑑の表情の下にある▶から再生できる。同じボタンでもう一度再生し、表情を選ぶと通常の表示に戻る。左右の移動で他の人物の仕草も見比べられる。
