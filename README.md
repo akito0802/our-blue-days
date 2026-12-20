@@ -1,5 +1,5 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.30.0
+学園恋愛・人生シミュレーション / v0.31.0
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
@@ -9,6 +9,30 @@
 - GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save。
 - 公開予定 URL: https://akito0802.github.io/our-blue-days/
 - ビルド不要、外部ライブラリ・有料API・ゲーム内生成AIなし。
+
+## v0.31.0 夏制服と私服
+- [夏制服を見る](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/amane)・[私服を見る](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/amane)。キャラクター図鑑の上部で冬制服、夏制服、私服を切り替える。人物・表情・仕草・拡大表示を保ったまま比較できる。下の一覧から各人物の全身を開ける。
+- 高校期の校内・登下校は6〜9月が夏制服、それ以外は冬制服。街歩きなどの私服シーンには人物ごとに1着ずつ用意。体育着・部屋着・仕事着などの専用衣装や卒業後は従来の表示を使用する。プロフィールの「私服」は新しい立ち絵で、季節名の付いた衣装も従来どおり個別に試せる。
+- 夏制服と私服は手ぶら。各衣装で5つの表情と6つの仕草が選べる。通常の姿からポーズに切り替え、一部の絵を表情と仕草で共用する。荷物付きの立ち絵と着脱機能は冬制服で利用可能。
+- assets/characters/summer/ と casual/ に各15枚の透過WebPを収録。1枚に3列×3段。図鑑リンクの末尾に /1 〜 /6 を付けると仕草を再生する。既存の図鑑リンクとセーブデータは引き続き利用できる。
+
+| 人物 | 夏制服 | 私服 |
+| --- | --- | --- |
+| 藤井海音 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/amane) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/amane) |
+| 園田恋曲 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/koko) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/koko) |
+| 高原和音 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/kazune) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/kazune) |
+| 桜庭美咲 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/misaki) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/misaki) |
+| 一ノ瀬玲奈 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/rena) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/rena) |
+| 白石栞 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/shiori) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/shiori) |
+| 朝比奈陽菜 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/hina) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/hina) |
+| 水瀬紗月 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/satsuki) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/satsuki) |
+| 夏川莉央 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/rio) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/rio) |
+| 西園寺琴葉 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/kotoha) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/kotoha) |
+| 小日向結衣 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/yui) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/yui) |
+| 月城澪 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/mio) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/mio) |
+| 七瀬彩葉 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/iroha) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/iroha) |
+| 橘真白 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/mashiro) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/mashiro) |
+| 星宮雫 | [夏制服](https://akito0802.github.io/our-blue-days/?v=0.31.0#summer/shizuku) | [私服](https://akito0802.github.io/our-blue-days/?v=0.31.0#casual/shizuku) |
 
 ## v0.30.0 また明日
 - [新しい仕草を見る](https://akito0802.github.io/our-blue-days/?v=0.30.0#gestures/amane/5)。各人物に3種類ずつ追加し、合計15人×6種類になった。図鑑では上段が前回の仕草、下段が今回の仕草。ボタンを押すと再生し、名前の下に対応する会話の選択肢を表示する。表情ボタンで立ち絵に戻れる。
