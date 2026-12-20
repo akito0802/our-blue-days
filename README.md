@@ -1,5 +1,5 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.28.0
+学園恋愛・人生シミュレーション / v0.29.0
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
@@ -9,6 +9,30 @@
 - GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save。
 - 公開予定 URL: https://akito0802.github.io/our-blue-days/
 - ビルド不要、外部ライブラリ・有料API・ゲーム内生成AIなし。
+
+## v0.29.0 会話の仕草
+- [海音の仕草を再生](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/amane/1)。図鑑の表情の下にある▶から再生できる。同じボタンでもう一度再生し、表情を選ぶと通常の表示に戻る。左右の移動で他の人物の仕草も見比べられる。
+- 15人に各3種類、計45種類。各仕草は2コマの専用イラストを使う。高校期の冬制服で手ぶらの立ち絵が表示され、対応する会話で良い反応があったときに一度再生する。怒り・心配・悲しみ・疲労時、荷物を持つ場面、別衣装では自動再生しない。人物や季節によって会話の機会は異なる。すべての仕草を図鑑から進行条件なしで確認できる。
+- 端末の視差効果の軽減やゲームの「低負荷・動きの軽減」を使う場合は会話中の再生を止め、図鑑では完成ポーズのみ表示する。タイマーと再生状態はセーブに残さない。
+- assets/characters/gestures/ の各WebPは3列×2段。上段から下段へ移り、動作ごとにテンポを変更。画像の読み込みに失敗した場合は元の立ち絵を維持する。
+
+| 人物 | 仕草 1 | 仕草 2 | 仕草 3 |
+| --- | --- | --- | --- |
+| 藤井海音 | [手を振る](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/amane/1)（挨拶） | [照れ隠し](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/amane/2)（褒める） | [腕を組む](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/amane/3)（勉強） |
+| 園田恋曲 | [両手で挨拶](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/koko/1)（挨拶） | [頬を包む](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/koko/2)（褒める） | [鍵盤を弾く](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/koko/3)（趣味） |
+| 高原和音 | [ゆるい敬礼](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/kazune/1)（挨拶） | [口元を隠す](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/kazune/2)（冗談） | [リズムを刻む](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/kazune/3)（趣味） |
+| 桜庭美咲 | [小さく手振り](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/misaki/1)（挨拶） | [胸に手を](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/misaki/2)（励ます） | [身を乗り出す](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/misaki/3)（自分の話） |
+| 一ノ瀬玲奈 | [会釈](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/rena/1)（挨拶） | [髪を払う](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/rena/2)（励ます） | [指を立てる](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/rena/3)（勉強） |
+| 白石栞 | [小さく挨拶](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/shiori/1)（挨拶） | [眼鏡を直す](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/shiori/2)（褒める） | [考え込む](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/shiori/3)（趣味） |
+| 朝比奈陽菜 | [ハイタッチ](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/hina/1)（挨拶） | [親指を立てる](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/hina/2)（励ます） | [気合を入れる](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/hina/3)（趣味） |
+| 水瀬紗月 | [お辞儀](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/satsuki/1)（挨拶） | [眼鏡に触れる](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/satsuki/2)（褒める） | [説明する](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/satsuki/3)（勉強） |
+| 夏川莉央 | [ピース](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/rio/1)（挨拶） | [髪を巻く](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/rio/2)（褒める） | [笑って手振り](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/rio/3)（冗談） |
+| 西園寺琴葉 | [優雅な会釈](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/kotoha/1)（挨拶） | [口元に手を](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/kotoha/2)（冗談） | [手を差し出す](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/kotoha/3)（励ます） |
+| 小日向結衣 | [大きく手振り](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/yui/1)（挨拶） | [手を合わせる](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/yui/2)（褒める） | [ガッツポーズ](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/yui/3)（趣味） |
+| 月城澪 | [振り向く](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/mio/1)（挨拶） | [前髪を整える](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/mio/2)（褒める） | [内緒の合図](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/mio/3)（前の会話） |
+| 七瀬彩葉 | [指先で挨拶](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/iroha/1)（挨拶） | [顎に手を](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/iroha/2)（自分の話） | [構図を決める](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/iroha/3)（趣味） |
+| 橘真白 | [お辞儀](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/mashiro/1)（挨拶） | [ほっと一息](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/mashiro/2)（励ます） | [ご案内](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/mashiro/3)（趣味） |
+| 星宮雫 | [頷く](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/shizuku/1)（挨拶） | [髪を押さえる](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/shizuku/2)（褒める） | [星を指す](https://akito0802.github.io/our-blue-days/?v=0.29.0#gestures/shizuku/3)（趣味） |
 
 ## v0.28.0 手ぶらの立ち絵と新しい表情
 - [追加した表情を見る](https://akito0802.github.io/our-blue-days/?v=0.28.0#expressions/amane/2)。図鑑の5つのボタンで、通常・前回の表情・新しい3表情を切り替える。スワイプや左右キーで同じ位置の表情のまま次の人物へ移動できる。
