@@ -22,9 +22,9 @@ body:has(#castBook[open]){overflow:hidden}
 .book-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;height:clamp(230px,calc(94dvh - 265px),640px);isolation:isolate;touch-action:pan-y pinch-zoom;background:radial-gradient(ellipse at 50% 80%,white 5%,transparent 72%),linear-gradient(145deg,var(--tint),#fafbff 65%,var(--tint))}
 .book-stage:before{content:"";position:absolute;inset:4% 8%;border:1px solid #ffffffc9;border-radius:50% 50% 8px 8px;z-index:-1}
 .book-stage:after{content:"";position:absolute;width:46%;bottom:1.2%;height:3%;background:radial-gradient(ellipse,#273c5933,transparent 70%);z-index:-1}
-.book-stage img{height:98%;flex:none;pointer-events:none}
+
 .book-stage.closeup{align-items:flex-start}
-.book-stage.closeup img{height:215%}
+
 .book-stage svg{max-width:100%;height:95%}
 .book-stage button{position:absolute;bottom:10px;right:10px;font-size:12px;border:1px solid #fff;background:#fffffff0;border-radius:22px}
 .book-copy{padding:14px 18px 4px;display:grid;gap:5px}
@@ -38,26 +38,32 @@ body:has(#castBook[open]){overflow:hidden}
 @media(max-height:610px){.book-head{padding-block:0}.book-copy{padding-top:6px}.book-nav{padding-block:4px}.book-stage{height:max(175px,calc(95dvh - 224px))}}
 .book-copy p{text-wrap:pretty}
 @media(max-width:349px){.book-copy p{font-size:13px}.book-copy{padding-inline:12px}.book-nav{padding-inline:12px}}
-.book-head{padding:6px 8px 6px 15px;gap:4px}
+.cast-image{display:block;position:relative;aspect-ratio:2/3;flex:none;pointer-events:none}
+.cast-crop{position:absolute;top:0;height:100%;display:block;overflow:hidden}
+.cast-image img{display:block;position:absolute;inset:0 auto auto 0;width:100%;height:100%;max-width:none}
+.book-stage .cast-image{height:98%}
+.book-stage.closeup .cast-image{height:215%}
+.book-stage{height:clamp(210px,calc(94dvh - 315px),605px)}
+.book-head{padding:5px 8px 5px 15px;gap:4px}
 .book-head b{font-size:13px;letter-spacing:.03em}
-.book-toggle{display:flex;border-radius:14px;background:#ebf3f9;margin-left:auto}
-.book-toggle button{padding:5px 11px;font-size:13px;line-height:1.3;background:none;white-space:nowrap}
-.book-toggle button[aria-pressed=true]{color:white;background:#27658d}
-@media(max-width:400px){
- .book-head{padding-left:9px}
- .book-head b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .book-toggle{margin:0 auto 0 0}
- .book-toggle button{padding-inline:15px}
-}
+#bookItems{margin-left:auto;font-size:12px;color:#285b80;background:#ecf4fa;min-height:44px;padding:5px 11px}
+#bookItems:disabled{opacity:1;color:#5d7386;background:none}
+.book-faces{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#ecf4fa;padding:3px}
+.book-faces button{padding:3px 1px;min-width:0;line-height:1.2;border:0;color:#345d79;background:transparent;font-size:13px;border-radius:10px}
+.book-faces button[aria-pressed=true]{color:white;background:#27658d}
+.book-copy{padding-top:9px}
+@media(max-width:360px){.book-faces button{font-size:11.5px}.book-head{padding-left:10px}.book-head b{font-size:12px}.book-copy small{font-size:11px}}
+@media(max-height:610px){.book-stage{height:max(162px,calc(94dvh - 274px))}}
 </style></head><body><main class="shell">
-<section id="title" class="screen title"><div id="titleArt" class="art" aria-hidden="true"></div><div class="title-content"><div class="eyebrow">HOSHIMI CITY · SCHOOL LIFE</div><h1 class="brand">Our Blue Days</h1><p class="tag">君と過ごす、かけがえのない日々。</p><button id="newBtn" class="primary">はじめから</button><button id="continueBtn" disabled>つづきから</button><button id="titleCast">キャラクター図鑑</button><button id="titleSaves">セーブ一覧・バックアップ</button><button id="newPlusBtn" hidden>周回プレイ</button><p id="titleStatus" class="muted" role="status">セーブデータを確認中…</p><div class="version">VERSION 0.27.0 · EXPRESSIONS</div></div></section>
+<section id="title" class="screen title"><div id="titleArt" class="art" aria-hidden="true"></div><div class="title-content"><div class="eyebrow">HOSHIMI CITY · SCHOOL LIFE</div><h1 class="brand">Our Blue Days</h1><p class="tag">君と過ごす、かけがえのない日々。</p><button id="newBtn" class="primary">はじめから</button><button id="continueBtn" disabled>つづきから</button><button id="titleCast">キャラクター図鑑</button><button id="titleSaves">セーブ一覧・バックアップ</button><button id="newPlusBtn" hidden>周回プレイ</button><p id="titleStatus" class="muted" role="status">セーブデータを確認中…</p><div class="version">VERSION 0.28.0 · AFTER CLASS</div></div></section>
 <section id="setup" class="screen setup" hidden><div class="eyebrow">NEW GAME</div><h2>新しい日々を始めよう</h2><label for="nameInput">主人公の名前</label><input id="nameInput" maxlength="20" placeholder="名前を入力" autocomplete="off" value="主人公"><div class="card"><b>星ヶ丘高等学校　1年生</b><span class="muted">15歳・春 / 難易度：カジュアル固定</span></div><div id="carryOptions" class="card" hidden></div><button id="startBtn" class="primary">入学する</button><button id="backBtn">戻る</button></section>
 <section id="game" class="screen" hidden><header class="header"><div class="row between"><div><small id="grade"></small><div id="date"></div></div><div style="text-align:right"><div class="time" id="clock"></div><small>ゲーム内時間</small></div></div></header><div class="hud"><div>所持金<strong id="money"></strong></div><div>体力<strong id="energy"></strong><div class="bar"><i id="energyBar"></i></div></div><div>気分<strong id="mood"></strong><div class="bar"><i id="moodBar"></i></div></div></div><div class="scene"><div id="sceneArt" style="height:100%" aria-hidden="true"></div><div id="place" class="place"></div><div id="scenePerson" class="scene-person" aria-hidden="true"></div><div id="weatherInfo" class="scene-note"></div></div><div class="dialogue" aria-live="polite"><div id="speaker" class="speaker"></div><p id="dialogue"></p></div><div id="status" class="status" role="status"></div><div id="panel" class="panel"></div></section>
 <nav id="nav" class="nav" hidden aria-label="ゲームメニュー"><button data-tab="action"><span>◇</span>行動</button><button data-tab="map"><span>⌖</span>移動</button><button data-tab="people"><span>♡</span>人物</button><button data-tab="phone"><span>▯</span>スマホ</button><button data-tab="player"><span>▤</span>自分</button><button data-tab="settings"><span>⚙</span>設定</button></nav>
 <section id="saveLibrary" class="screen setup" hidden><div class="eyebrow">MEMORIES & SAVE DATA</div><h2>セーブデータ管理</h2><p id="saveMessage" role="status" class="muted"></p><div id="saveControls"></div><div id="saveRows"></div><button id="saveBack">戻る</button></section><section id="end" class="screen end" hidden><div class="eyebrow">OUR BLUE DAYS</div><h2 id="endingName">30歳の節目</h2><p id="endingText"></p><p>30歳の節目を迎えました。これまでの人生の記録です。</p><div id="lifeEndSummary" class="card"></div><p class="muted">エンディングは思い出図鑑に記録されます。</p><button id="endPlus" class="primary">周回プレイへ</button><button id="endSaves">人生の記録を保存</button><button id="endHome">タイトルに戻る</button></section>
 </main><dialog id="castBook" aria-labelledby="bookTitle">
- <header class="book-head"><b id="bookTitle">キャラクター図鑑</b><div class="book-toggle" role="group" aria-label="表情切替"><button id="bookBase" aria-pressed="true">通常</button><button id="bookVariant" aria-pressed="false"></button></div><button id="bookClose" aria-label="図鑑を閉じる">×</button></header>
+ <header class="book-head"><b id="bookTitle">キャラクター図鑑</b><button id="bookItems"></button><button id="bookClose" aria-label="図鑑を閉じる">×</button></header>
  <div class="book-stage" id="bookStage"><button id="bookZoom">上半身</button></div>
+ <div id="bookFaces" class="book-faces" role="group" aria-label="表情切替"></div>
  <section class="book-copy" aria-live="polite" aria-atomic="true">
   <div class="book-name"><h2 id="bookName"></h2><span id="bookLatin" lang="en"></span></div>
   <small id="bookInfo"></small><p id="bookBio"></p>
@@ -66,7 +72,7 @@ body:has(#castBook[open]){overflow:hidden}
 </dialog>
 <script>
 'use strict';
-const VERSION='0.27.0', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
+const VERSION='0.28.0', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
 const WORLD={city:'星海市',school:'星ヶ丘高等学校',places:{"classroom":{"name":"1年生教室","kind":"school","area":"main","floor":2,"x":1,"y":0,"provisional":false},"library":{"name":"図書室","kind":"school","area":"main","floor":2,"x":2,"y":0,"provisional":false},"club":{"name":"軽音楽部部室","kind":"school","area":"club","floor":1,"x":3,"y":1,"provisional":false},"shore":{"name":"海岸遊歩道","kind":"city","area":"seaside","floor":0,"x":1,"y":2,"provisional":false},"home":{"name":"自宅","kind":"home","area":"residential","floor":0,"x":0,"y":1,"provisional":false},"classroom2":{"name":"2年生教室","kind":"school","area":"main","floor":3,"x":1,"y":0,"provisional":true},"classroom3":{"name":"3年生教室","kind":"school","area":"main","floor":3,"x":2,"y":0,"provisional":true},"roof":{"name":"屋上","kind":"school","area":"main","floor":4,"x":1,"y":0,"provisional":true},"hall":{"name":"講堂","kind":"school","area":"main","floor":1,"x":1,"y":0,"provisional":true},"cafeteria":{"name":"食堂","kind":"school","area":"main","floor":1,"x":2,"y":0,"provisional":true},"shop":{"name":"購買部","kind":"school","area":"main","floor":1,"x":3,"y":0,"provisional":true},"gym":{"name":"体育館","kind":"school","area":"sports","floor":1,"x":3,"y":0,"provisional":true},"ground":{"name":"グラウンド","kind":"school","area":"sports","floor":0,"x":3,"y":1,"provisional":true},"gate":{"name":"正門","kind":"school","area":"outside","floor":0,"x":0,"y":0,"provisional":true},"artroom":{"name":"美術室","kind":"school","area":"club","floor":2,"x":3,"y":1,"provisional":true},"council":{"name":"生徒会室","kind":"school","area":"main","floor":2,"x":2,"y":1,"provisional":true},"oldbuilding":{"name":"旧校舎","kind":"school","area":"outside","floor":0,"x":2,"y":1,"provisional":true},"courtyard":{"name":"中庭","kind":"school","area":"outside","floor":0,"x":1,"y":1,"provisional":true},"aquarium":{"name":"水族館","kind":"city","area":"seaside","floor":0,"x":2,"y":2,"provisional":true},"amusement":{"name":"遊園地","kind":"city","area":"seaside","floor":0,"x":3,"y":2,"provisional":true},"cinema":{"name":"映画館","kind":"city","area":"center","floor":0,"x":2,"y":1,"provisional":true},"cafe":{"name":"カフェ","kind":"city","area":"center","floor":0,"x":1,"y":1,"provisional":true},"mall":{"name":"ショッピングモール","kind":"city","area":"center","floor":0,"x":3,"y":1,"provisional":true},"park":{"name":"公園","kind":"city","area":"residential","floor":0,"x":0,"y":2,"provisional":true},"zoo":{"name":"動物園","kind":"city","area":"hills","floor":0,"x":3,"y":0,"provisional":true},"museum":{"name":"美術館","kind":"city","area":"hills","floor":0,"x":2,"y":0,"provisional":true},"planetarium":{"name":"プラネタリウム","kind":"city","area":"hills","floor":0,"x":2,"y":0,"provisional":true},"viewpark":{"name":"展望公園","kind":"city","area":"hills","floor":0,"x":1,"y":0,"provisional":true},"restaurant":{"name":"レストラン","kind":"city","area":"center","floor":0,"x":2,"y":1,"provisional":true},"arcade":{"name":"ゲームセンター","kind":"city","area":"center","floor":0,"x":3,"y":1,"provisional":true},"karaoke":{"name":"カラオケ","kind":"city","area":"center","floor":0,"x":3,"y":1,"provisional":true},"bowling":{"name":"ボウリング場","kind":"city","area":"center","floor":0,"x":3,"y":1,"provisional":true},"shrine":{"name":"神社","kind":"city","area":"hills","floor":0,"x":0,"y":0,"provisional":true},"convenience":{"name":"コンビニ","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true},"familyrestaurant":{"name":"ファミレス","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true},"ramen":{"name":"ラーメン屋","kind":"city","area":"center","floor":0,"x":1,"y":1,"provisional":true},"bookstore":{"name":"書店","kind":"city","area":"center","floor":0,"x":2,"y":1,"provisional":true},"supermarket":{"name":"スーパー","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true},"musicstore":{"name":"楽器店","kind":"city","area":"center","floor":0,"x":2,"y":1,"provisional":true},"livehouse":{"name":"ライブ会場","kind":"city","area":"center","floor":0,"x":3,"y":1,"provisional":true},"station":{"name":"星海駅","kind":"city","area":"center","floor":0,"x":1,"y":1,"provisional":true},"busstop":{"name":"バス停","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true}}};
 const FACILITY_GROUPS={"learning":"校内・学習","schoollife":"校内・学校生活","schoolclub":"校内・部活動","schooladmin":"校内・管理","schoolout":"校内・屋外・特別","traffic":"校外・交通・街並み","shopping":"校外・買い物・商業","food":"校外・飲食・アルバイト","leisure":"校外・娯楽・デート","nature":"校外・自然・観光","public":"校外・公共・生活","reslife":"校外・住宅・人間関係","special":"校外・特別・隠し"};const FACILITY_CATEGORY={"classroom":"learning","classroom2":"learning","classroom3":"learning","library":"learning","artroom":"learning","science":"learning","physics":"learning","chemistry":"learning","biology":"learning","computer":"learning","language":"learning","musicroom":"learning","homeec":"learning","studyroom":"learning","multimedia":"learning","cafeteria":"schoollife","shop":"schoollife","entrance":"schoollife","locker":"schoollife","classhall":"schoollife","stairwell":"schoollife","lounge":"schoollife","schoolwc":"schoollife","drinkcorner":"schoollife","schoolterrace":"schoollife","restroom":"schoollife","changing":"schoollife","schoolwater":"schoollife","commboard":"schoollife","schoolgarden":"schoollife","schoolbike":"schoollife","club":"schoolclub","gym":"schoolclub","ground":"schoolclub","bandstudio":"schoolclub","brassroom":"schoolclub","choirroom":"schoolclub","literaryroom":"schoolclub","photo_room":"schoolclub","dramaroom":"schoolclub","scienceclub":"schoolclub","tenniscourt":"schoolclub","pool":"schoolclub","budoroom":"schoolclub","trainingroom":"schoolclub","clubstorage":"schoolclub","council":"schooladmin","office":"schooladmin","principal":"schooladmin","viceprincipal":"schooladmin","schoolsecretary":"schooladmin","nurse":"schooladmin","counselor":"schooladmin","careerroom":"schooladmin","meetingroom":"schooladmin","broadcast":"schooladmin","roof":"schoolout","hall":"schoolout","gate":"schoolout","oldbuilding":"schoolout","courtyard":"schoolout","backgate":"schoolout","schoolpath":"schoolout","schoolhill":"schoolout","schoolbench":"schoolout","schoolgreenhouse":"schoolout","schooltrack":"schoolout","schoolbaseball":"schoolout","schoolaudience":"schoolout","schoolmemorial":"schoolout","station":"traffic","busstop":"traffic","stationplaza":"traffic","bus_terminal":"traffic","eaststation":"traffic","hillstation":"traffic","portterminal":"traffic","taxistand":"traffic","shoppingstreet":"traffic","promenade":"traffic","pedestrianbridge":"traffic","seabridge":"traffic","hillroad":"traffic","parking":"traffic","cyclepark":"traffic","mall":"shopping","convenience":"shopping","bookstore":"shopping","supermarket":"shopping","musicstore":"shopping","drugstore":"shopping","clothesstore":"shopping","shoestore":"shopping","accessoryshop":"shopping","flowerstore":"shopping","stationery":"shopping","electronics":"shopping","giftshop":"shopping","bakeryshop":"shopping","recordstore":"shopping","cafe":"food","restaurant":"food","familyrestaurant":"food","ramen":"food","seacafe":"food","dessert":"food","icecream":"food","burger":"food","pizza":"food","sushi":"food","udon":"food","diner":"food","chinese":"food","bistro":"food","foodcourt":"food","aquarium":"leisure","amusement":"leisure","cinema":"leisure","arcade":"leisure","karaoke":"leisure","bowling":"leisure","livehouse":"leisure","planetarium":"leisure","observatory":"leisure","theater":"leisure","concert":"leisure","skate":"leisure","sportscenter":"leisure","photobooth":"leisure","workshop":"leisure","shore":"nature","park":"nature","zoo":"nature","museum":"nature","viewpark":"nature","shrine":"nature","beach":"nature","harbor":"nature","lighthouse":"nature","tidalpool":"nature","river":"nature","forest":"nature","hilltrail":"nature","botanical":"nature","temple":"nature","cityhall":"public","police":"public","firestation":"public","hospital":"public","clinic":"public","postoffice":"public","publiclibrary":"public","community":"public","bank":"public","dentist":"public","publicwc":"public","home":"reslife","apartment":"reslife","sharedhousing":"reslife","residentialstreet":"reslife","neighborhood":"reslife","respark":"reslife","university":"reslife","vocational":"reslife","businessdistrict":"reslife","secretbeach":"special","secretgarden":"special","oldpier":"special","memorialhill":"special","nightterrace":"special"};const EXTRA_PLACES={"science":{"name":"理科室","kind":"school","area":"main","floor":2,"x":0.76,"y":0,"provisional":true},"physics":{"name":"物理実験室","kind":"school","area":"main","floor":3,"x":0.88,"y":0,"provisional":true},"chemistry":{"name":"化学実験室","kind":"school","area":"main","floor":2,"x":1,"y":0,"provisional":true},"biology":{"name":"生物実験室","kind":"school","area":"main","floor":3,"x":1.12,"y":0,"provisional":true},"computer":{"name":"情報処理室","kind":"school","area":"main","floor":2,"x":1.24,"y":0,"provisional":true},"language":{"name":"語学学習室","kind":"school","area":"main","floor":3,"x":0.76,"y":0,"provisional":true},"musicroom":{"name":"音楽室","kind":"school","area":"main","floor":2,"x":0.88,"y":0,"provisional":true},"homeec":{"name":"家庭科室","kind":"school","area":"main","floor":3,"x":1,"y":0,"provisional":true},"studyroom":{"name":"自習室","kind":"school","area":"main","floor":2,"x":1.12,"y":0,"provisional":true},"multimedia":{"name":"視聴覚室","kind":"school","area":"main","floor":3,"x":1.24,"y":0,"provisional":true},"entrance":{"name":"昇降口","kind":"school","area":"main","floor":1,"x":1.76,"y":0,"provisional":true},"locker":{"name":"ロッカールーム","kind":"school","area":"main","floor":1,"x":1.88,"y":0,"provisional":true},"classhall":{"name":"本校舎廊下","kind":"school","area":"main","floor":1,"x":2,"y":0,"provisional":true},"stairwell":{"name":"中央階段","kind":"school","area":"main","floor":1,"x":2.12,"y":0,"provisional":true},"lounge":{"name":"生徒ラウンジ","kind":"school","area":"main","floor":1,"x":2.24,"y":0,"provisional":true},"schoolwc":{"name":"生徒用トイレ","kind":"school","area":"main","floor":1,"x":1.76,"y":0,"provisional":true},"drinkcorner":{"name":"校内自販機コーナー","kind":"school","area":"main","floor":1,"x":1.88,"y":0,"provisional":true},"schoolterrace":{"name":"昼食テラス","kind":"school","area":"outside","floor":0,"x":2,"y":0,"provisional":true},"restroom":{"name":"休養室","kind":"school","area":"main","floor":1,"x":2.12,"y":0,"provisional":true},"changing":{"name":"更衣室","kind":"school","area":"main","floor":1,"x":2.24,"y":0,"provisional":true},"schoolwater":{"name":"手洗い場","kind":"school","area":"main","floor":1,"x":1.76,"y":0.12,"provisional":true},"commboard":{"name":"掲示板前","kind":"school","area":"main","floor":1,"x":1.88,"y":0.12,"provisional":true},"schoolgarden":{"name":"校内花壇","kind":"school","area":"outside","floor":0,"x":2,"y":0.12,"provisional":true},"schoolbike":{"name":"校内駐輪場","kind":"school","area":"outside","floor":0,"x":2.12,"y":0.12,"provisional":true},"bandstudio":{"name":"合奏練習室","kind":"school","area":"club","floor":1,"x":2.76,"y":0.88,"provisional":true},"brassroom":{"name":"吹奏楽部部室","kind":"school","area":"club","floor":2,"x":2.88,"y":0.88,"provisional":true},"choirroom":{"name":"合唱部部室","kind":"school","area":"club","floor":1,"x":3,"y":0.88,"provisional":true},"literaryroom":{"name":"文芸部部室","kind":"school","area":"club","floor":2,"x":3.12,"y":0.88,"provisional":true},"photo_room":{"name":"写真部部室","kind":"school","area":"club","floor":1,"x":3.24,"y":0.88,"provisional":true},"dramaroom":{"name":"演劇部部室","kind":"school","area":"club","floor":2,"x":2.76,"y":1,"provisional":true},"scienceclub":{"name":"科学部部室","kind":"school","area":"club","floor":1,"x":2.88,"y":1,"provisional":true},"tenniscourt":{"name":"テニスコート","kind":"school","area":"outside","floor":0,"x":3,"y":1,"provisional":true},"pool":{"name":"水泳プール","kind":"school","area":"outside","floor":0,"x":3.12,"y":1,"provisional":true},"budoroom":{"name":"武道場","kind":"school","area":"club","floor":2,"x":3.24,"y":1,"provisional":true},"trainingroom":{"name":"トレーニング室","kind":"school","area":"club","floor":1,"x":2.76,"y":1.12,"provisional":true},"clubstorage":{"name":"部活動用具庫","kind":"school","area":"club","floor":2,"x":2.88,"y":1.12,"provisional":true},"office":{"name":"職員室","kind":"school","area":"main","floor":1,"x":0,"y":0,"provisional":true},"principal":{"name":"校長室","kind":"school","area":"main","floor":1,"x":0,"y":0,"provisional":true},"viceprincipal":{"name":"副校長室","kind":"school","area":"main","floor":1,"x":0,"y":0,"provisional":true},"schoolsecretary":{"name":"事務室","kind":"school","area":"main","floor":1,"x":0.12,"y":0,"provisional":true},"nurse":{"name":"保健室","kind":"school","area":"main","floor":1,"x":0.24,"y":0,"provisional":true},"counselor":{"name":"相談室","kind":"school","area":"main","floor":1,"x":0,"y":0,"provisional":true},"careerroom":{"name":"進路指導室","kind":"school","area":"main","floor":1,"x":0,"y":0,"provisional":true},"meetingroom":{"name":"会議室","kind":"school","area":"main","floor":1,"x":0,"y":0,"provisional":true},"broadcast":{"name":"放送室","kind":"school","area":"main","floor":1,"x":0.12,"y":0,"provisional":true},"backgate":{"name":"裏門","kind":"school","area":"outside","floor":0,"x":1.76,"y":0.88,"provisional":true},"schoolpath":{"name":"校内散歩道","kind":"school","area":"outside","floor":0,"x":1.88,"y":0.88,"provisional":true},"schoolhill":{"name":"校舎裏の丘","kind":"school","area":"outside","floor":0,"x":2,"y":0.88,"provisional":true},"schoolbench":{"name":"中庭のベンチ","kind":"school","area":"outside","floor":0,"x":2.12,"y":0.88,"provisional":true},"schoolgreenhouse":{"name":"温室","kind":"school","area":"outside","floor":0,"x":2.24,"y":0.88,"provisional":true},"schooltrack":{"name":"陸上トラック","kind":"school","area":"outside","floor":0,"x":1.76,"y":1,"provisional":true},"schoolbaseball":{"name":"野球場","kind":"school","area":"outside","floor":0,"x":1.88,"y":1,"provisional":true},"schoolaudience":{"name":"屋外ステージ","kind":"school","area":"outside","floor":0,"x":2,"y":1,"provisional":true},"schoolmemorial":{"name":"創立記念碑","kind":"school","area":"outside","floor":0,"x":2.12,"y":1,"provisional":true},"stationplaza":{"name":"駅前広場","kind":"city","area":"center","floor":0,"x":0.76,"y":0.88,"provisional":true},"bus_terminal":{"name":"バスターミナル","kind":"city","area":"center","floor":0,"x":0.88,"y":0.88,"provisional":true},"eaststation":{"name":"星海東駅","kind":"city","area":"center","floor":0,"x":1,"y":0.88,"provisional":true},"hillstation":{"name":"丘陵駅","kind":"city","area":"center","floor":0,"x":1.12,"y":0.88,"provisional":true},"portterminal":{"name":"港の旅客ターミナル","kind":"city","area":"seaside","floor":0,"x":1.24,"y":0.88,"provisional":true},"taxistand":{"name":"タクシー乗り場","kind":"city","area":"center","floor":0,"x":0.76,"y":1,"provisional":true},"shoppingstreet":{"name":"駅前商店街","kind":"city","area":"center","floor":0,"x":0.88,"y":1,"provisional":true},"promenade":{"name":"中央大通り","kind":"city","area":"center","floor":0,"x":1,"y":1,"provisional":true},"pedestrianbridge":{"name":"歩道橋","kind":"city","area":"center","floor":0,"x":1.12,"y":1,"provisional":true},"seabridge":{"name":"星海大橋","kind":"city","area":"seaside","floor":0,"x":1.24,"y":1,"provisional":true},"hillroad":{"name":"坂道通り","kind":"city","area":"center","floor":0,"x":0.76,"y":1.12,"provisional":true},"parking":{"name":"立体駐車場","kind":"city","area":"center","floor":0,"x":0.88,"y":1.12,"provisional":true},"cyclepark":{"name":"市営駐輪場","kind":"city","area":"center","floor":0,"x":1,"y":1.12,"provisional":true},"drugstore":{"name":"ドラッグストア","kind":"city","area":"center","floor":0,"x":1.76,"y":0.88,"provisional":true},"clothesstore":{"name":"衣料品店","kind":"city","area":"center","floor":0,"x":1.88,"y":0.88,"provisional":true},"shoestore":{"name":"靴店","kind":"city","area":"center","floor":0,"x":2,"y":0.88,"provisional":true},"accessoryshop":{"name":"アクセサリー店","kind":"city","area":"center","floor":0,"x":2.12,"y":0.88,"provisional":true},"flowerstore":{"name":"花屋","kind":"city","area":"center","floor":0,"x":2.24,"y":0.88,"provisional":true},"stationery":{"name":"文房具店","kind":"city","area":"center","floor":0,"x":1.76,"y":1,"provisional":true},"electronics":{"name":"家電量販店","kind":"city","area":"center","floor":0,"x":1.88,"y":1,"provisional":true},"giftshop":{"name":"雑貨店","kind":"city","area":"center","floor":0,"x":2,"y":1,"provisional":true},"bakeryshop":{"name":"パン屋","kind":"city","area":"center","floor":0,"x":2.12,"y":1,"provisional":true},"recordstore":{"name":"レコード店","kind":"city","area":"center","floor":0,"x":2.24,"y":1,"provisional":true},"seacafe":{"name":"海辺のカフェ","kind":"city","area":"seaside","floor":0,"x":1.76,"y":0.88,"provisional":true},"dessert":{"name":"スイーツ店","kind":"city","area":"center","floor":0,"x":1.88,"y":0.88,"provisional":true},"icecream":{"name":"アイスクリーム店","kind":"city","area":"center","floor":0,"x":2,"y":0.88,"provisional":true},"burger":{"name":"ハンバーガー店","kind":"city","area":"center","floor":0,"x":2.12,"y":0.88,"provisional":true},"pizza":{"name":"ピザ店","kind":"city","area":"center","floor":0,"x":2.24,"y":0.88,"provisional":true},"sushi":{"name":"寿司店","kind":"city","area":"center","floor":0,"x":1.76,"y":1,"provisional":true},"udon":{"name":"うどん店","kind":"city","area":"center","floor":0,"x":1.88,"y":1,"provisional":true},"diner":{"name":"定食屋","kind":"city","area":"center","floor":0,"x":2,"y":1,"provisional":true},"chinese":{"name":"中華料理店","kind":"city","area":"center","floor":0,"x":2.12,"y":1,"provisional":true},"bistro":{"name":"洋食店","kind":"city","area":"center","floor":0,"x":2.24,"y":1,"provisional":true},"foodcourt":{"name":"フードコート","kind":"city","area":"center","floor":0,"x":1.76,"y":1.12,"provisional":true},"observatory":{"name":"展望タワー","kind":"city","area":"seaside","floor":0,"x":2.76,"y":1.88,"provisional":true},"theater":{"name":"市民劇場","kind":"city","area":"seaside","floor":0,"x":2.88,"y":1.88,"provisional":true},"concert":{"name":"コンサートホール","kind":"city","area":"seaside","floor":0,"x":3,"y":1.88,"provisional":true},"skate":{"name":"スケート場","kind":"city","area":"seaside","floor":0,"x":3.12,"y":1.88,"provisional":true},"sportscenter":{"name":"スポーツセンター","kind":"city","area":"seaside","floor":0,"x":3.24,"y":1.88,"provisional":true},"photobooth":{"name":"フォトスタジオ","kind":"city","area":"seaside","floor":0,"x":2.76,"y":2,"provisional":true},"workshop":{"name":"陶芸体験工房","kind":"city","area":"seaside","floor":0,"x":2.88,"y":2,"provisional":true},"beach":{"name":"星海海水浴場","kind":"city","area":"seaside","floor":0,"x":1.76,"y":0,"provisional":true},"harbor":{"name":"漁港","kind":"city","area":"seaside","floor":0,"x":1.88,"y":0,"provisional":true},"lighthouse":{"name":"灯台","kind":"city","area":"seaside","floor":0,"x":2,"y":0,"provisional":true},"tidalpool":{"name":"磯辺","kind":"city","area":"seaside","floor":0,"x":2.12,"y":0,"provisional":true},"river":{"name":"河川敷","kind":"city","area":"hills","floor":0,"x":2.24,"y":0,"provisional":true},"forest":{"name":"森林公園","kind":"city","area":"hills","floor":0,"x":1.76,"y":0,"provisional":true},"hilltrail":{"name":"丘の散策路","kind":"city","area":"hills","floor":0,"x":1.88,"y":0,"provisional":true},"botanical":{"name":"植物園","kind":"city","area":"hills","floor":0,"x":2,"y":0,"provisional":true},"temple":{"name":"寺院","kind":"city","area":"hills","floor":0,"x":2.12,"y":0,"provisional":true},"cityhall":{"name":"市役所","kind":"city","area":"center","floor":0,"x":0.76,"y":0.88,"provisional":true},"police":{"name":"交番","kind":"city","area":"center","floor":0,"x":0.88,"y":0.88,"provisional":true},"firestation":{"name":"消防署","kind":"city","area":"center","floor":0,"x":1,"y":0.88,"provisional":true},"hospital":{"name":"総合病院","kind":"city","area":"center","floor":0,"x":1.12,"y":0.88,"provisional":true},"clinic":{"name":"診療所","kind":"city","area":"center","floor":0,"x":1.24,"y":0.88,"provisional":true},"postoffice":{"name":"郵便局","kind":"city","area":"center","floor":0,"x":0.76,"y":1,"provisional":true},"publiclibrary":{"name":"市立図書館","kind":"city","area":"center","floor":0,"x":0.88,"y":1,"provisional":true},"community":{"name":"公民館","kind":"city","area":"center","floor":0,"x":1,"y":1,"provisional":true},"bank":{"name":"銀行","kind":"city","area":"center","floor":0,"x":1.12,"y":1,"provisional":true},"dentist":{"name":"歯科医院","kind":"city","area":"center","floor":0,"x":1.24,"y":1,"provisional":true},"publicwc":{"name":"公衆トイレ","kind":"city","area":"center","floor":0,"x":0.76,"y":1.12,"provisional":true},"apartment":{"name":"ワンルーム住宅街","kind":"city","area":"residential","floor":0,"x":0,"y":0.88,"provisional":true},"sharedhousing":{"name":"同居向け住宅街","kind":"city","area":"residential","floor":0,"x":0,"y":0.88,"provisional":true},"residentialstreet":{"name":"住宅街の路地","kind":"city","area":"residential","floor":0,"x":0,"y":0.88,"provisional":true},"neighborhood":{"name":"町内の広場","kind":"city","area":"residential","floor":0,"x":0.12,"y":0.88,"provisional":true},"respark":{"name":"児童公園","kind":"city","area":"residential","floor":0,"x":0.24,"y":0.88,"provisional":true},"university":{"name":"星海大学","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true},"vocational":{"name":"星海専門学校","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true},"businessdistrict":{"name":"オフィス街","kind":"city","area":"residential","floor":0,"x":0,"y":1,"provisional":true},"secretbeach":{"name":"入り江の小道","kind":"city","area":"seaside","floor":0,"x":0.76,"y":0,"provisional":true},"secretgarden":{"name":"丘の小さな庭園","kind":"city","area":"hills","floor":0,"x":0.88,"y":0,"provisional":true},"oldpier":{"name":"旧桟橋","kind":"city","area":"seaside","floor":0,"x":1,"y":0,"provisional":true},"memorialhill":{"name":"思い出の丘","kind":"city","area":"hills","floor":0,"x":1.12,"y":0,"provisional":true},"nightterrace":{"name":"星見のテラス","kind":"city","area":"hills","floor":0,"x":1.24,"y":0,"provisional":true}};Object.assign(WORLD.places,EXTRA_PLACES);
 const PEOPLE=[
@@ -793,7 +799,7 @@ function updateAudio(){if(!audioCtx||audioCtx.state!=='running'||!state||documen
 async function enableAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('音声非対応');if(!state.settings.bgm&&!state.settings.ambient){state.settings.bgm=true;save(true)}audioCtx??=new AC();await audioCtx.resume();updateAudio();status('サウンドを有効化しました')}catch(e){status('サウンドを開始できません：'+e.message,true)}}
 function playSfx(){if(!audioCtx||audioCtx.state!=='running'||!state?.settings.sfx||document.hidden)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(660,t+.09);g.gain.setValueAtTime(.045*state.settings.volume/100,t);g.gain.linearRampToValueAtTime(0,t+.11);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.12);o.onended=()=>{o.disconnect();g.disconnect()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audioStop();else updateAudio()});
-function render(){if(!state)return;if(state.finished){collect(state);const ending=endingCatalog()[state.secrets.ending],a=lifeSummary(state),p=$('lifeEndSummary');$('endingName').textContent=ending.name;$('endingText').textContent=ending.text;p.replaceChildren(node('b',state.name+'の人生'),node('span','年齢 '+a.age+'歳 / 進路 '+a.education),node('span','職業 '+a.career+' / 所持金 ¥'+a.money.toLocaleString()),node('span','配偶者 '+a.spouse+' / 子ども '+a.children+'人'),node('small','交際中 '+(a.partners.join('・')||'なし')),node('small','人生記録 '+a.events+'件'));show('end');updateAudio();return}showGame();document.body.classList.toggle('large',state.settings.largeText);$('grade').textContent=gradeOf(state)+' · '+ageOf(state)+'歳';$('date').textContent=dateText(state);$('clock').textContent=clockOf(state);$('money').textContent='¥'+state.money.toLocaleString('ja-JP');$('energy').textContent=state.energy+'/100';$('mood').textContent=state.mood+'/100';$('energyBar').style.width=state.energy+'%';$('moodBar').style.width=state.mood+'%';$('place').textContent=WORLD.places[state.location].name;$('speaker').textContent=state.speaker;$('dialogue').textContent=state.dialogue;const env=environment(state.elapsed);const sceneKey=[state.location,env.season,env.weather,env.light,state.settings.effects].join(':');if($('sceneArt').dataset.key!==sceneKey){$('sceneArt').innerHTML=sceneSVG(state.location,state.elapsed,state.settings.effects);$('sceneArt').dataset.key=sceneKey}$('weatherInfo').textContent=SEASONS[env.season]+'・'+WEATHER[env.weather]+' '+env.temp+'℃・'+LIGHT_NAMES[env.light];document.body.classList.toggle('low-motion',state.settings.lowMotion);const speaker=PEOPLE.find(x=>x.name===state.speaker);const citizenSpeaker=CITIZENS.find(p=>p.name===state.speaker);const portraitKey=speaker?[speaker.id,expressionFor(speaker,state),currentOutfit(speaker,state),appearanceStage(speaker,state)].join(':'):citizenSpeaker?['citizen',citizenSpeaker.id,...Object.values(citizenVisual(citizenSpeaker,state))].join(':'):'';if($('scenePerson').dataset.key!==portraitKey){if(speaker)showCastArt($('scenePerson'),speaker,'scene');else $('scenePerson').innerHTML=citizenSpeaker?citizenPortrait(citizenSpeaker,state):'';$('scenePerson').dataset.key=portraitKey}document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===tab||tab==='school'&&b.dataset.tab==='player'||tab==='conversation'&&b.dataset.tab==='action')));renderPanel();updateAudio()}
+function render(){if(!state)return;if(state.finished){collect(state);const ending=endingCatalog()[state.secrets.ending],a=lifeSummary(state),p=$('lifeEndSummary');$('endingName').textContent=ending.name;$('endingText').textContent=ending.text;p.replaceChildren(node('b',state.name+'の人生'),node('span','年齢 '+a.age+'歳 / 進路 '+a.education),node('span','職業 '+a.career+' / 所持金 ¥'+a.money.toLocaleString()),node('span','配偶者 '+a.spouse+' / 子ども '+a.children+'人'),node('small','交際中 '+(a.partners.join('・')||'なし')),node('small','人生記録 '+a.events+'件'));show('end');updateAudio();return}showGame();document.body.classList.toggle('large',state.settings.largeText);$('grade').textContent=gradeOf(state)+' · '+ageOf(state)+'歳';$('date').textContent=dateText(state);$('clock').textContent=clockOf(state);$('money').textContent='¥'+state.money.toLocaleString('ja-JP');$('energy').textContent=state.energy+'/100';$('mood').textContent=state.mood+'/100';$('energyBar').style.width=state.energy+'%';$('moodBar').style.width=state.mood+'%';$('place').textContent=WORLD.places[state.location].name;$('speaker').textContent=state.speaker;$('dialogue').textContent=state.dialogue;const env=environment(state.elapsed);const sceneKey=[state.location,env.season,env.weather,env.light,state.settings.effects].join(':');if($('sceneArt').dataset.key!==sceneKey){$('sceneArt').innerHTML=sceneSVG(state.location,state.elapsed,state.settings.effects);$('sceneArt').dataset.key=sceneKey}$('weatherInfo').textContent=SEASONS[env.season]+'・'+WEATHER[env.weather]+' '+env.temp+'℃・'+LIGHT_NAMES[env.light];document.body.classList.toggle('low-motion',state.settings.lowMotion);const speaker=PEOPLE.find(x=>x.name===state.speaker);const citizenSpeaker=CITIZENS.find(p=>p.name===state.speaker);const portraitKey=speaker?[speaker.id,expressionFor(speaker,state),currentOutfit(speaker,state),appearanceStage(speaker,state),carriesItem(speaker,state),schoolPortrait(speaker,state)].join(':'):citizenSpeaker?['citizen',citizenSpeaker.id,...Object.values(citizenVisual(citizenSpeaker,state))].join(':'):'';if($('scenePerson').dataset.key!==portraitKey){if(speaker)showCastArt($('scenePerson'),speaker,'scene');else $('scenePerson').innerHTML=citizenSpeaker?citizenPortrait(citizenSpeaker,state):'';$('scenePerson').dataset.key=portraitKey}document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===tab||tab==='school'&&b.dataset.tab==='player'||tab==='conversation'&&b.dataset.tab==='action')));renderPanel();updateAudio()}
 function showGame(){if(screen!=='game')show('game')}
 function head(p,title,detail){const h=node('div',undefined,'panel-head');h.append(node('h2',title));if(detail)h.append(node('small',detail));p.append(h)}
 const AREA={main:'本校舎',club:'特別教室・部室',sports:'運動施設',outside:'校外周辺',seaside:'海岸地区',center:'中心市街地',residential:'住宅地区',hills:'丘陵地区'};
@@ -808,11 +814,12 @@ function simTime(minute){const d=simDate(minute),m=minute%DAY;return (d.getUTCMo
 function npcMeter(parent,label,value){const row=node('div',undefined,'relation-row');row.append(node('span',label),node('small',Math.round(value)+'/100'));const bar=node('div',undefined,'bar'),fill=node('i');fill.style.width=clamp(value)+'%';bar.append(fill);parent.append(row,bar)}
 function renderNPCDetail(p,person){const n=state.npcs[person.id],c=node('div',undefined,'card');c.append(node('h3','現在の状態'),node('b',npcStatus(n)),node('small','開始 '+simTime(n.since)+' / 30分ごとに行動判定'));npcMeter(c,'体力',n.energy);for(const [k,label] of Object.entries(EMOTION_NAMES))npcMeter(c,label,n.emotions[k]);p.append(c);const t=node('div',undefined,'card');t.append(node('h3','性格パラメーター'));for(const [k,label] of Object.entries(TRAIT_NAMES))npcMeter(t,label,n.personality[k]);p.append(t);const ties=node('div',undefined,'card');ties.append(node('h3','NPC同士の関係'));const peers=PEOPLE.filter(x=>x.id!==person.id&&state.relations[person.id][x.id].met).sort((a,b)=>state.relations[person.id][b.id].friendship-state.relations[person.id][a.id].friendship);for(const peer of peers.slice(0,8)){const r=state.relations[person.id][peer.id];ties.append(node('small',peer.name+' / 友情 '+Math.round(r.friendship)+'・信頼 '+Math.round(r.trust)))}if(!peers.length)ties.append(node('small','記録された交流はまだない。'));p.append(ties);const history=node('div',undefined,'card');history.append(node('h3','最近の記憶'));for(const m of [...n.memories].reverse().slice(0,10))history.append(node('small',simTime(m.minute)+'　'+m.text));if(!n.memories.length)history.append(node('small','まだ記憶はありません。'));p.append(history)}
 function renderPeople(p){head(p,'登場人物','主要15人・一般35人');p.append(btn('一般NPC・街の住民一覧',()=>{citizenProfile=null;tab='citizens';render()},'primary'));
-if(profileId){const person=PEOPLE.find(x=>x.id===profileId);if(!person){profileId=null;renderPeople(p);return}const data=PROFILES[person.id],r=state.relations[person.id].player,own=state.relations.player[person.id];p.append(btn('← 人物一覧へ',()=>{profileId=null;renderPanel()}));const card=node('div',undefined,'card profile-detail');const pic=node('div',undefined,'profile-portrait');pic.style.background='linear-gradient(155deg,#edf5fa,'+data.accent+'55)';showCastArt(pic,person,'profile');card.append(pic,btn('高校時の全身を見る',()=>openBook(person.id),'subtle'),btn('表情を見比べる',()=>openBook(person.id,true),'subtle'),node('h2',person.name),node('small',data.kana),node('span',npcLifePath(state,person)+' / '+personAge(person,state)+'歳（現在）'),node('span','誕生日 '+data.month+'月'+data.day+'日 / 高校時 '+data.height+'cm・20歳 '+data.adultHeight+'cm'),node('span','所属：'+person.club),node('span','髪型：'+data.hair),node('span','瞳：'+data.eyes),node('span','趣味・好み：'+data.hobby),node('p',data.personality),node('small','高校期の冬制服で「'+CAST_EXPRESSIONS[person.id].label+'」を選ぶと、専用の表情を表示します。'));
+if(profileId){const person=PEOPLE.find(x=>x.id===profileId);if(!person){profileId=null;renderPeople(p);return}const data=PROFILES[person.id],r=state.relations[person.id].player,own=state.relations.player[person.id];p.append(btn('← 人物一覧へ',()=>{profileId=null;renderPanel()}));const card=node('div',undefined,'card profile-detail');const pic=node('div',undefined,'profile-portrait');pic.style.background='linear-gradient(155deg,#edf5fa,'+data.accent+'55)';showCastArt(pic,person,'profile');card.append(pic,btn('高校時の全身を見る',()=>openBook(person.id),'subtle'),btn('表情を見比べる',()=>openBook(person.id,true),'subtle'),node('h2',person.name),node('small',data.kana),node('span',npcLifePath(state,person)+' / '+personAge(person,state)+'歳（現在）'),node('span','誕生日 '+data.month+'月'+data.day+'日 / 高校時 '+data.height+'cm・20歳 '+data.adultHeight+'cm'),node('span','所属：'+person.club),node('span','髪型：'+data.hair),node('span','瞳：'+data.eyes),node('span','趣味・好み：'+data.hobby),node('p',data.personality),node('small','高校期の冬制服で「専用」の表情を選べます。持ち物の切り替えは図鑑から。'));
 const controls=node('div',undefined,'profile-controls');
 function choice(label,values,value,change){const l=node('label',label),select=document.createElement('select');for(const [key,title] of Object.entries(values)){const o=node('option',title);o.value=key;select.append(o)}select.value=value;select.onchange=()=>{change(select.value);showCastArt(pic,person,'preview')};l.append(select);controls.append(l)}
-const cue=CAST_EXPRESSIONS[person.id];
-choice('表情プレビュー',{...EXPRESSIONS,[cue.key]:cue.label+'（専用）'},previewExpression,v=>previewExpression=v);choice('衣装プレビュー',OUTFITS,previewOutfit,v=>previewOutfit=v);choice('容姿段階プレビュー',{school:'高校期',young:'卒業後の若年期',adult:'社会人期'},previewStage,v=>previewStage=v);card.append(controls,btn('標準表示に戻す',()=>{
+const options={...EXPRESSIONS};
+for(const face of faceChoices(person.id).slice(1))options[face.key]=face.label+'（専用）';
+choice('表情プレビュー',options,previewExpression,v=>previewExpression=v);choice('衣装プレビュー',OUTFITS,previewOutfit,v=>previewOutfit=v);choice('容姿段階プレビュー',{school:'高校期',young:'卒業後の若年期',adult:'社会人期'},previewStage,v=>previewStage=v);card.append(controls,btn('標準表示に戻す',()=>{
  previewExpression=expressionFor(person,state);previewOutfit=currentOutfit(person,state);previewStage=appearanceStage(person,state);
  const selects=controls.querySelectorAll('select');
  [previewExpression,previewOutfit,previewStage].forEach((value,i)=>selects[i].value=value);
@@ -897,67 +904,164 @@ const CAST_EXPRESSIONS={
  mashiro:{key:'worried',label:'心配'},
  shizuku:{key:'calm',label:'静かな微笑み',topic:'hobby'}
 };
+// Atlas rectangles in source pixels, indexed by character and expression.
+// The first two poses for characters without props use the original single images.
+const CAST_FRAMES={
+ amane:{"free":[1254,1254,[[148,-5,405,1268,328],[749,-4,406,1267,929]]],"reactions":[1536,1024,[[106,-3,362,1035,276],[593,-3,363,1035,763],[1080,-3,362,1035,1249]]]},
+ koko:{"reactions":[1536,1024,[[93,-5,401,1037,261],[580,-4,400,1036,747],[1086,-5,399,1037,1252]]],"free":[1774,887,[[308,-6,311,898,456],[1159,-6,310,898,1307]]]},
+ kazune:{"reactions":[1536,1024,[[144,-5,287,1035,282],[624,-5,287,1035,761],[1104,-5,287,1035,1242]]],"free":[1254,1254,[[175,-7,353,1271,343],[750,-7,353,1271,917]]]},
+ misaki:{"reactions":[1536,1024,[[130,-5,315,1036,295],[610,-5,316,1036,774],[1090,-4,316,1035,1254]]]},
+ rena:{"free":[1254,1254,[[148,-1,356,1255,323],[753,-1,356,1255,927]]],"reactions":[1536,1024,[[120,-3,301,1030,265],[618,-3,300,1030,765],[1120,-3,305,1030,1272]]]},
+ shiori:{"free":[1254,1254,[[155,-4,349,1267,321],[756,-4,348,1267,922]]],"reactions":[1536,1024,[[137,-3,295,1035,274],[622,-2,295,1034,757],[1112,-3,294,1035,1249]]]},
+ hina:{"reactions":[1536,1024,[[72,-5,405,1036,260],[584,-5,405,1036,772],[1096,-5,405,1036,1284]]]},
+ satsuki:{"reactions":[1536,1024,[[143,-2,274,1026,278],[622,-3,275,1027,757],[1103,-2,274,1026,1238]]],"free":[1254,1254,[[149,-8,335,1273,319],[776,-8,334,1273,946]]]},
+ rio:{"reactions":[1536,1024,[[108,-4,323,1037,265],[610,-4,323,1037,767],[1111,-4,324,1037,1269]]],"free":[1254,1254,[[149,-6,383,1268,340],[723,-6,383,1268,915]]]},
+ kotoha:{"reactions":[1536,1024,[[128,-6,322,1037,281],[608,-6,322,1037,761],[1088,-6,322,1037,1241]]]},
+ yui:{"reactions":[1536,1024,[[141,-5,295,1036,286],[616,-5,295,1036,760],[1102,-5,295,1036,1247]]],"free":[1254,1254,[[128,-11,376,1277,315],[749,-10,377,1275,935]]]},
+ mio:{"reactions":[1536,1024,[[156,-4,287,1035,275],[636,-4,287,1035,755],[1116,-4,286,1035,1235]]],"free":[1254,1254,[[180,-7,349,1270,326],[779,-7,349,1270,925]]]},
+ iroha:{"reactions":[1536,1024,[[138,-2,298,1033,280],[618,-2,298,1033,759],[1102,-2,297,1033,1243]]],"free":[1254,1254,[[151,-3,368,1265,320],[752,-3,368,1265,921]]]},
+ mashiro:{"reactions":[1536,1024,[[142,-6,272,1035,267],[637,-6,272,1035,763],[1133,-7,272,1036,1259]]],"free":[1254,1254,[[173,-5,326,1266,327],[783,-5,327,1266,936]]]},
+ shizuku:{"reactions":[1536,1024,[[81,-4,352,1036,274],[566,-4,351,1036,758],[1053,-4,351,1036,1244]]],"free":[1254,1254,[[87,-7,420,1265,316],[692,-6,420,1264,921]]]}
+};
+const NEW_FACES={
+ amane:['laugh','angry','surprise'],
+ koko:['laugh','shy','angry'],
+ kazune:['laugh','serious','surprise'],
+ misaki:['worried','shy','angry'],
+ rena:['laugh','shy','angry'],
+ shiori:['laugh','sad','surprise'],
+ hina:['laugh','sad','shy'],
+ satsuki:['laugh','surprise','angry'],
+ rio:['sad','surprise','angry'],
+ kotoha:['laugh','shy','surprise'],
+ yui:['laugh','sad','angry'],
+ mio:['shy','surprise','sad'],
+ iroha:['laugh','surprise','sad'],
+ mashiro:['laugh','shy','surprise'],
+ shizuku:['laugh','shy','sad'],
+};
+const CARRY_ITEMS={
+ amane:'ギターケース',koko:'鍵盤ケース',kazune:'ドラムバッグとスティック',
+ rena:'ファイル',shiori:'本',satsuki:'手帳',rio:'スマホとバッグ',
+ yui:'リュック',mio:'バッグ',iroha:'スケッチブック',mashiro:'エプロン',shizuku:'星図'
+};
+const FACE_TOPICS={laugh:'joke',shy:'compliment',surprise:'memory',serious:'hobby'};
+function faceChoices(id){
+ const cue=CAST_EXPRESSIONS[id];
+ return [{key:'neutral',label:'通常'},cue,...NEW_FACES[id].map(key=>({key,label:EXPRESSIONS[key],topic:id==='rena'&&key==='shy'?'encourage':FACE_TOPICS[key]}))];
+}
+function carriesItem(person,s){
+ const id=person.id,n=s.npcs?.[id];
+ if(!n||!CARRY_ITEMS[id]||appearanceStage(person,s)!=='school')return false;
+ const a=n.activity,loc=n.location;
+ if(['class','lunch','sleep','home','rest','inactive'].includes(a))return false;
+ if(['amane','koko','kazune'].includes(id))return a==='commute'||(a==='club'&&['club','bandstudio','musicroom'].includes(loc));
+ switch(id){
+  case 'rena': return loc==='council';
+  case 'shiori': return ['library','bookstore'].includes(loc);
+  case 'satsuki': return a==='study';
+  case 'rio': return a==='commute'||(a==='social'&&loc==='mall');
+  case 'mio': case 'yui':return a==='commute';
+  case 'iroha':return loc==='artroom';
+  case 'mashiro':return a==='work'&&loc==='cafe';
+  case 'shizuku':return ['viewpark','shore','nightterrace'].includes(loc)&&s.elapsed%DAY>=18*60;
+ }
+ return false;
+}
+function schoolPortrait(person,s){
+ if(appearanceStage(person,s)!=='school')return false;
+ if(currentOutfit(person,s)==='uniform')return true;
+ const n=s.npcs[person.id],month=dateOf(s).getUTCMonth()+1;
+ return (month<6||month>9)&&(n.activity==='commute'||(n.activity==='club'&&carriesItem(person,s)));
+}
 function expressionFor(person,s){
  const id=person.id,base=characterExpression(s.npcs?.[id],s.relations[id].player,id);
- if(!['neutral','smile','calm','laugh'].includes(base))return base;
- const cue=CAST_EXPRESSIONS[id],line=s.conversation?.last;
- if(cue.topic&&line?.id===id&&line.topic===cue.topic&&line.result==='positive'&&
-    line.minute===s.elapsed&&s.speaker===person.name&&s.dialogue===line.reply&&
-    appearanceStage(person,s)==='school'&&currentOutfit(person,s)==='uniform')return cue.key;
+ if(!['neutral','smile','calm','laugh','shy'].includes(base))return base;
+ const line=s.conversation?.last;
+ if(line?.id===id&&line.result==='positive'&&line.minute===s.elapsed&&s.speaker===person.name&&s.dialogue===line.reply&&schoolPortrait(person,s)){
+  const cue=faceChoices(id).find(face=>face.topic&&face.topic===line.topic);
+  if(cue)return cue.key;
+ }
  return base;
 }
-function castImage(person,variant,lazy=false){
- const img=new Image(),cue=CAST_EXPRESSIONS[person.id];
- img.alt=person.name+'の高校時代の立ち絵（'+(variant?cue.label:'通常')+'）';
- img.className='cast-image';
+function castImage(person,index,items=false,lazy=false){
+ const id=person.id,carrying=!!(items&&index<2&&CARRY_ITEMS[id]);
+ const wrapper=node('span',undefined,'cast-image');
+ const img=new Image(),face=faceChoices(id)[index];
+ wrapper.dataset.face=face.key;
+ wrapper.dataset.items=carrying?'yes':'no';
+ img.alt=person.name+'（'+face.label+'・'+(carrying?CARRY_ITEMS[id]:'手ぶら')+'）';
  if(lazy)img.loading='lazy';
  img.decoding='async';
- img.src='assets/characters/'+(variant?'expressions/':'')+person.id+'.webp';
- return img;
+ let folder=index===1?'expressions/':'';
+ if(index>=2||(!carrying&&CARRY_ITEMS[id])){
+  folder=index>=2?'reactions/':'free/';
+  const [w,h,frames]=CAST_FRAMES[id][index>=2?'reactions':'free'];
+  const [x,y,width,height,center]=frames[index>=2?index-2:index];
+  const half=Math.max(center-x,x+width-center);
+  wrapper.style.aspectRatio=(2*half)+' / '+height;
+  const clip=node('span',undefined,'cast-crop');
+  clip.style.left=100*(half+x-center)/(2*half)+'%';
+  clip.style.width=100*width/(2*half)+'%';
+  img.style.width=100*w/width+'%';
+  img.style.height=100*h/height+'%';
+  img.style.left=-100*x/width+'%';
+  img.style.top=-100*y/height+'%';
+  clip.append(img);wrapper.append(clip);
+ }else wrapper.append(img);
+ img.src='assets/characters/'+folder+id+'.webp';
+ return wrapper;
 }
 function showCastArt(target,person,mode){
  const preview=mode==='preview';
  const stage=preview?previewStage:appearanceStage(person,state);
- const outfit=preview?previewOutfit:currentOutfit(person,state);
  const expression=preview?previewExpression:expressionFor(person,state);
+ const outfit=preview?previewOutfit:currentOutfit(person,state);
  const dynamic=()=>{target.innerHTML=portrait(person.id,expression,outfit,stage)};
- const variant=CAST_EXPRESSIONS[person.id].key===expression;
- const standard=preview?expression==='neutral':['neutral','smile','calm','confident'].includes(expression);
- if(stage!=='school'||((mode==='scene'||preview)&&(outfit!=='uniform'||(!variant&&!standard)))){
+ let index=faceChoices(person.id).findIndex(f=>f.key===expression);
+ if(index<0&&!preview&&['neutral','smile','calm','confident'].includes(expression))index=0;
+ if(stage!=='school'||(preview&&(outfit!=='uniform'||index<0))||(mode==='scene'&&(!schoolPortrait(person,state)||index<0))){
   dynamic();return;
  }
- const img=castImage(person,variant,mode==='list');
- img.onerror=()=>{if(img.parentNode===target)dynamic()};
- target.replaceChildren(img);
+ const sprite=castImage(person,Math.max(0,index),!preview&&carriesItem(person,state),mode==='list');
+ sprite.querySelector('img').onerror=()=>{if(sprite.parentNode===target)dynamic()};
+ target.replaceChildren(sprite);
 }
-let bookIndex=0,bookVariant=false;
-$('bookBase').onclick=()=>{if(bookVariant){bookVariant=false;turnBook(0)}};
-$('bookVariant').onclick=()=>{if(!bookVariant){bookVariant=true;turnBook(0)}};
+let bookIndex=0,bookFace=0,bookItems=false;
 function turnBook(delta){
  bookIndex=(bookIndex+delta+PEOPLE.length)%PEOPLE.length;
  const person=PEOPLE[bookIndex],data=PROFILES[person.id],stage=$('bookStage');
- const cue=CAST_EXPRESSIONS[person.id],variant=bookVariant;
- $('bookVariant').textContent=cue.label;
- $('bookVariant').setAttribute('aria-pressed',String(variant));
- $('bookBase').setAttribute('aria-pressed',String(!variant));
- const img=castImage(person,variant);
- img.onerror=()=>{
-  if(img.parentNode!==stage)return;
+ const faces=faceChoices(person.id),face=faces[bookFace],prop=CARRY_ITEMS[person.id];
+ const hasItems=!!prop&&bookFace<2;
+ const sprite=castImage(person,bookFace,bookItems);
+ for(const [i,button] of [...$('bookFaces').children].entries()){
+  const label=faces[i].label;
+  button.textContent=label==='心を開いた笑顔'?'笑顔':label;
+  button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',String(bookFace===i));
+ }
+ $('bookItems').hidden=!prop;
+ $('bookItems').disabled=!hasItems;
+ $('bookItems').textContent=!hasItems?'手ぶら限定':bookItems?'荷物を外す':'荷物を持つ';
+ $('bookItems').title=prop||'';
+ sprite.querySelector('img').onerror=()=>{
+  if(sprite.parentNode!==stage)return;
   stage.replaceChildren($('bookZoom'));
-  stage.insertAdjacentHTML('afterbegin',portrait(person.id,variant?cue.key:'neutral'));
+  stage.insertAdjacentHTML('afterbegin',portrait(person.id,face.key));
   $('bookZoom').hidden=true;
  };
  $('bookZoom').hidden=false;
- stage.replaceChildren(img,$('bookZoom'));
+ stage.replaceChildren(sprite,$('bookZoom'));
  stage.style.setProperty('--tint',data.accent+'59');
  $('bookName').textContent=person.name;
  $('bookLatin').textContent=person.id.toUpperCase();
- $('bookInfo').textContent=data.kana+'　／　高校時 '+data.height+' cm';
+ $('bookInfo').textContent=data.kana+' ／ '+data.height+' cm ／ '+(hasItems&&bookItems?prop:'手ぶら');
  $('bookBio').textContent=data.intro;
  $('bookIndex').textContent=String(bookIndex+1).padStart(2,'0')+' / '+PEOPLE.length;
 }
-function openBook(id,variant=false){
- bookVariant=variant;
+function openBook(id,variant=false,index=variant?1:0){
+ bookFace=index;
+ bookItems=false;
  bookIndex=Math.max(0,PEOPLE.findIndex(p=>p.id===id));
  $('bookStage').classList.toggle('closeup',variant);
  $('bookZoom').textContent=variant?'全身':'上半身';
@@ -965,6 +1069,13 @@ function openBook(id,variant=false){
  $('castBook').showModal();
  $('castBook').scrollTop=0;
 }
+for(let i=0;i<5;i++){
+ const button=document.createElement('button');
+ button.type='button';
+ button.onclick=()=>{if(bookFace!==i){bookFace=i;turnBook(0)}};
+ $('bookFaces').append(button);
+}
+$('bookItems').onclick=()=>{bookItems=!bookItems;turnBook(0)};
 $('titleCast').onclick=()=>openBook('amane');
 $('bookClose').onclick=()=>$('castBook').close();
 $('bookPrev').onclick=()=>turnBook(-1);
@@ -982,12 +1093,15 @@ $('bookStage').ontouchend=e=>{
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)turnBook(dx<0?1:-1);
 };
 // Allow a direct link to a single illustration without creating or loading a save.
-const linkedCharacter=location.hash.match(/^#(characters|expressions)(?:\/([a-z]+))?$/);
-if(linkedCharacter)openBook(linkedCharacter[2],linkedCharacter[1]==='expressions');
+const linkedCharacter=location.hash.match(/^#(characters|expressions)(?:\/([a-z]+))?(?:\/([0-4]))?$/);
+if(linkedCharacter)openBook(linkedCharacter[2],linkedCharacter[1]==='expressions',linkedCharacter[3]===undefined?undefined:Number(linkedCharacter[3]));
 
 try{
  for(const person of PEOPLE){
-  const cue=CAST_EXPRESSIONS[person.id];
+  const choices=faceChoices(person.id),cue=choices[1],sheet=CAST_FRAMES[person.id];
+  const topics=choices.map(face=>face.topic).filter(Boolean);
+  if(new Set(topics).size!==topics.length||topics.some(t=>!TOPICS[t])||choices.length!==5||new Set(choices.map(c=>c.key)).size!==5||choices.some(c=>!EXPRESSIONS[c.key])||
+     sheet?.reactions?.[2].length!==3||(CARRY_ITEMS[person.id]&&sheet?.free?.[2].length!==2))throw Error('立ち絵設定エラー '+person.id);
   if(!cue?.label||!Object.hasOwn(EXPRESSIONS,cue.key)||(cue.topic&&!Object.hasOwn(TOPICS,cue.topic)))throw Error('表情設定エラー '+person.id);
  }
  selfTest();console.info('Our Blue Days core self-tests passed')}catch(e){console.error(e);$('titleStatus').textContent=e.message;$('newBtn').disabled=true}
