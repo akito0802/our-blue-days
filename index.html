@@ -3531,7 +3531,7 @@ function v8Free(s,b){
  const person=PEOPLE.find(p=>p.id===b.id),n=s.npcs[b.id];if(!person||!n||n.energy<25||n.emotions.stress>=75||s.finished||v8Legacy(s))return false;
  if(b.end>(MAX-START)/60000||s.phone.appointments.some(a=>['pending','accepted','active'].includes(a.status)&&(a.status==='active'||v8Overlap(b.start,b.end,a.start,a.start+90))))return false;
  if(s.economy.shifts.some(a=>a.status==='planned'&&v8Overlap(b.start,b.end,a.start,a.start+a.hours*60)))return false;
- if(classLessons('player',b.start).some(a=>v8Overlap(b.start,b.end,a.start,a.end)))return false;
+ if(lessons(b.start).some(a=>v8Overlap(b.start,b.end,a.start,a.end)))return false;
  // A 20-minute simulated transfer in each direction for the heroine's home.
  if(b.host==='heroine'&&(b.start%DAY<380||b.end%DAY>1360))return false;
  for(let m=b.start;m<b.end;m+=15){const plan=npcPlan(person,n,m);if(['class','work','sleep','inactive','commute'].includes(plan.activity)||['club','exercise','study'].includes(plan.activity)&&WORLD.places[plan.location]?.kind==='school')return false}
