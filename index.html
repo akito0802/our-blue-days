@@ -397,7 +397,7 @@ details[data-sister=sisterYounger] .sister-art{background:linear-gradient(145deg
    <p id="titleStatus" class="muted" role="status">セーブデータを確認中…</p>
   </div>
  </div>
- <div class="version">VER. 0.45.10.4</div>
+ <div class="version">VER. 0.45.10.5</div>
 </section>
 <section id="setup" class="screen setup" hidden><div class="eyebrow">NEW GAME</div><h2>新しい日々を始めよう</h2><label for="nameInput">主人公の名前</label><input id="nameInput" maxlength="20" placeholder="名前を入力" autocomplete="off" value="主人公"><div class="card"><b>星ヶ丘高等学校　1年生</b><span class="muted">15歳・春 / 難易度：カジュアル固定</span></div><div id="carryOptions" class="card" hidden></div><button id="startBtn" class="primary">入学する</button><button id="backBtn">戻る</button></section>
 <section id="game" class="screen" hidden>
@@ -3529,9 +3529,10 @@ function v8Legacy(s){return s.q40?.homeLife?.familyLife?.visit}
 function v8Overlap(a,b,c,d){return a<d&&c<b}
 function v8Free(s,b){
  const person=PEOPLE.find(p=>p.id===b.id),n=s.npcs[b.id];if(!person||!n||n.energy<25||n.emotions.stress>=75||s.finished||v8Legacy(s))return false;
- if(b.end>(MAX-START)/60000||s.phone.appointments.some(a=>['pending','accepted','active'].includes(a.status)&&(a.status==='active'||v8Overlap(b.start,b.end,a.start,a.start+90))))return false;
- if(s.economy.shifts.some(a=>a.status==='planned'&&v8Overlap(b.start,b.end,a.start,a.start+a.hours*60)))return false;
- if(lessons(b.start).some(a=>v8Overlap(b.start,b.end,a.start,a.end)))return false;
+ const from=b.start-(b.host==='heroine'?20:0),to=b.end+(b.host==='heroine'?20:0);
+ if(to>(MAX-START)/60000||s.phone.appointments.some(a=>['pending','accepted','active'].includes(a.status)&&(a.status==='active'||v8Overlap(from,to,a.start,a.start+90))))return false;
+ if(s.economy.shifts.some(a=>a.status==='planned'&&v8Overlap(from,to,a.start,a.start+a.hours*60)))return false;
+ if(lessons(b.start).some(a=>v8Overlap(from,to,a.start,a.end)))return false;
  // A 20-minute simulated transfer in each direction for the heroine's home.
  if(b.host==='heroine'&&(b.start%DAY<380||b.end%DAY>1360))return false;
  for(let m=b.start;m<b.end;m+=15){const plan=npcPlan(person,n,m);if(['class','work','sleep','inactive','commute'].includes(plan.activity)||['club','exercise','study'].includes(plan.activity)&&WORLD.places[plan.location]?.kind==='school')return false}
@@ -3544,15 +3545,16 @@ function v8Say(s,id,line){s.speaker=npcName(id);s.dialogue=line}
 function v8Reserve(s,id,host,room,start,minutes){
  if(!s.phone.contacts.includes(id)&&!npcHere(s,id))return false;
  const a=v8(s),ctx=v8Ctx(s,id,{invitationEvent:v8InviteEvent(s,id)});
+ if(host==='heroine'&&start<s.elapsed+20)return false;
  if(!V8.reserve(a,{id,host,room,start,minutes},ctx))return false;
  v8Say(s,id,'その予定なら大丈夫。'+simTimeCore(start)+'に会おうね。');return true;
 }
 function v8Begin(s){
- const a=v8(s),b=a.booking;if(!b||s.location!=='home'||s.elapsed<b.start||s.elapsed>=b.end)return false;
- if(b.host==='heroine'){if(s.elapsed+20>=b.end||!v8Free(s,{...b,start:s.elapsed+20})||!v8Consent(s,b.id))return false;tick(s,20)}
+ const a=v8(s),b=a.booking;if(!b||s.location!=='home'||s.elapsed<b.start-(b.host==='heroine'?20:0)||s.elapsed>=b.end)return false;
+ if(b.host==='heroine'){if(s.elapsed+20>=b.end||!v8Free(s,b)||!v8Consent(s,b.id))return false;const arrival=s.elapsed+20;tick(s,20);if(s.elapsed!==arrival||a.booking!==b)return false;}
  if(!V8.start(a,v8Ctx(s,b.id)))return false;
  a.active.used=[];a.active.greeted=false;s.npcs[b.id].location='home';s.npcs[b.id].activity='social';
- if(b.host==='player'&&s.q40?.homeLife)s.q40.homeLife.room=b.room==='bedroom'?'room':b.room;
+ if(s.q40?.homeLife)s.q40.homeLife.room=b.room==='bedroom'?'room':b.room;
  v8Say(s,b.id,V8LINES[b.id][0]);return true;
 }
 function v8Release(s,b,thanks=true){
@@ -3564,25 +3566,27 @@ function v8Event(s,b,i){
  const d=simDate(s.elapsed),m=d.getUTCMonth()+1,day=d.getUTCDate(),t=s.elapsed%DAY,n=s.npcs[b.id],r=s.romance.people[b.id];
  switch(i){case 22:return t>=660&&t<900;case 23:return t>=1020&&t<1260;case 49:return r.since!=null&&simDate(r.since).getUTCMonth()===d.getUTCMonth()&&simDate(r.since).getUTCDate()===day;case 50:return m===PROFILES[b.id].month&&day===PROFILES[b.id].day;case 51:return m===12&&[24,25].includes(day);case 52:return m===1&&day<=3;case 53:return m===2&&day===14;case 54:return m===3&&day===14;case 55:return environment(s.elapsed).weather==='rain';case 56:return n.energy<45&&n.energy>=30;case 57:return n.emotions.sadness>=30;case 58:return m===3&&schoolYear(s.elapsed)===2;default:return true}
 }
-function v8Gift(s,id){return Object.keys(ITEMS).find(k=>giftAllowed(s,id,k))}
+function v8Gifts(s,id){return Object.keys(ITEMS).filter(k=>giftAllowed(s,id,k))}
+function v8Gift(s,id){return v8Gifts(s,id)[0]}
 function v8Affection(s,id,i){const r=s.relations[id].player,n=s.npcs[id];return !deepRecord(s,id)?.limits?.includes(20)&&r.trust>=Math.max(60,V8.profiles[id].trust)&&n.emotions.stress<35&&npcSeed(id,Math.floor(s.elapsed/DAY),810+i)<.8}
-function v8Act(s,i){
- const a=v8(s),b=a.active;if(!b||b.used?.includes(i)||!v8Event(s,b,i))return false;const id=b.id,gift=[47,53,54].includes(i)?v8Gift(s,id):null;
+function v8Act(s,i,chosenGift){
+ const a=v8(s),b=a.active;if(!b||b.used?.includes(i)||!v8Event(s,b,i))return false;const id=b.id,gift=[47,53,54].includes(i)?(chosenGift&&v8Gifts(s,id).includes(chosenGift)?chosenGift:v8Gift(s,id)):null;
  const ctx=v8Ctx(s,id,{affectionConsent:v8Affection(s,id,i),giftReady:!!gift,eventAllowed:v8Event(s,b,i)});
  const plan=V8.action(a,i,ctx);if(!plan||s.energy<2)return false;
  b.used??=[];b.used.push(i);
  if(gift){if(!giftItem(s,id,gift)){b.used.pop();return false}if(plan.minutes>5)tick(s,plan.minutes-5)}
- else{tick(s,plan.minutes);s.energy=clamp(s.energy-2);s.mood=clamp(s.mood+2);const r=s.relations[id].player,n=s.npcs[id];
+ else{const target=s.elapsed+plan.minutes;tick(s,plan.minutes);if(s.elapsed<target){b.used=b.used.filter(x=>x!==i);return false}s.energy=clamp(s.energy-2);s.mood=clamp(s.mood+2);const r=s.relations[id].player,n=s.npcs[id];
  if([13,14].includes(i)&&V8.profiles[id].favorite==='音楽・楽器'||[10,11,12].includes(i)&&V8.profiles[id].favorite==='ゲーム・娯楽'||i>=20&&i<=29&&V8.profiles[id].favorite==='料理・食事'||i>=30&&i<=39&&V8.profiles[id].favorite==='勉強・相談'||[15,18,40].includes(i)&&V8.profiles[id].favorite==='読書・創作・静かな会話')n.emotions.happiness=clamp(n.emotions.happiness+2);
  if(i>=30&&i<=33)s.stats.study=clamp(s.stats.study+1);
  if(i===14||i===18)s.stats.creativity=clamp(s.stats.creativity+1);
  if(i>=20&&i<=29)s.energy=clamp(s.energy+3);
  if(!b.rewarded){r.friendship=clamp(r.friendship+1);r.trust=clamp(r.trust+1);b.rewarded=true;romanceDay(s,id)}
- v8Say(s,id,V8.labels[i]+'。'+V8LINES[id][i>=40?2:1])}
+ if(a.active)v8Say(s,id,V8.labels[i]+'。'+V8LINES[id][i>=40?2:1])}
  return true;
 }
-function v8Greet(s){const b=v8(s).active;if(!b||b.greeted||s.elapsed+5>b.end)return false;b.greeted=true;tick(s,5);v8Say(s,b.id,'ご家族にご挨拶しました。お邪魔します。');return true}
-function v8Extend(s){const b=v8(s).active;return !!b&&V8.extend(v8(s),15,v8Ctx(s,b.id))}
+function v8Greet(s){const b=v8(s).active;if(!b||b.greeted||s.elapsed+5>b.end)return false;b.greeted=true;tick(s,5);if(v8(s).active)v8Say(s,b.id,'ご家族にご挨拶しました。お邪魔します。');return true}
+function v8Extend(s){const b=v8(s).active;if(!b||!V8.extend(v8(s),15,v8Ctx(s,b.id)))return false;v8Say(s,b.id,'あと15分なら大丈夫。もう少し一緒に過ごそう。');return true}
+function v8Cancel(s){const b=v8(s).booking;if(!b||!V8.cancel(v8(s)))return false;if(s.phone.contacts.includes(b.id))phonePush(s,b.id,'player','訪問の予定を取り消すね。');return true}
 const v8NormBase=normalizeComplex;normalizeComplex=function(s){const old=s.complex?.q008;v8NormBase(s);s.complex.q008=V8.restore(old,s.elapsed);const b=s.complex.q008.active;if(b){if(s.location!=='home'||!V8.eligible(b.id,v8Rel(s,b.id)))s.complex.q008.active=null;else{b.used=Array.isArray(old.active.used)?[...new Set(old.active.used.filter(i=>Number.isInteger(i)&&i>=10&&i<60))]:[];b.greeted=old.active.greeted===true;b.rewarded=old.active.rewarded===true;s.npcs[b.id].location='home';s.npcs[b.id].activity='social'}}};
 const v8FreshBase=complexFresh;complexFresh=function(s){v8FreshBase(s);s.complex.q008=V8.fresh();return s};
 const v8VisitBase=scheduledVisit;scheduledVisit=function(s,id,m){const b=s.complex?.q008?.active;if(b&&b.id===id&&m>=b.start&&m<b.end)return {...b,place:'home'};return v8VisitBase(s,id,m)};
@@ -3593,17 +3597,18 @@ function v8Select(rows,label){const el=node('select');el.setAttribute('aria-labe
 function v8Panel(p,s){
  const a=v8(s),b=a.active||a.booking,c=node('div',undefined,'card');c.append(node('h3','自宅訪問・二人の時間'));
  if(a.active){c.append(node('b',npcName(b.id)+'と'+(b.host==='player'?'主人公の家':'相手の家')+'・'+V8ROOM[b.room]),node('small','終了予定 '+simTimeCore(b.end)+' / '+Math.max(0,b.end-s.elapsed)+'分｜部屋固定'),node('p',V8LINES[b.id][0]));
+ const gifts=v8Select(v8Gifts(s,b.id).map(k=>[k,ITEMS[k].name]),'贈り物');if(v8Gifts(s,b.id).length)c.append(node('small','持参する贈り物（既存の所持品）'),gifts);
  const greet=btn('家族に挨拶する（5分）',()=>changed(v8Greet(s)));greet.disabled=b.greeted===true||s.elapsed+5>b.end;c.append(greet);
- for(let k=0;k<5;k++){const d=node('details');d.append(node('summary',['日常・趣味','食事・料理','勉強・学校生活','恋人との交流','特別な訪問イベント'][k]));if(k===0)d.open=true;for(let i=10+k*10;i<20+k*10;i++){const item=i,gift=[47,53,54].includes(i)?v8Gift(s,b.id):null,plan=V8.action(a,i,v8Ctx(s,b.id,{affectionConsent:true,giftReady:!!gift,eventAllowed:v8Event(s,b,i)}));const x=btn(V8.labels[i]+(plan?'（'+plan.minutes+'分）':''),()=>changed(v8Act(s,item)));x.disabled=!plan||!v8Event(s,b,i)||b.used?.includes(i)||s.energy<2;d.append(x)}c.append(d)}
+ for(let k=0;k<5;k++){const d=node('details');d.append(node('summary',['日常・趣味','食事・料理','勉強・学校生活','恋人との交流','特別な訪問イベント'][k]));if(k===0)d.open=true;for(let i=10+k*10;i<20+k*10;i++){const item=i,gift=[47,53,54].includes(i)?v8Gift(s,b.id):null,plan=V8.action(a,i,v8Ctx(s,b.id,{affectionConsent:true,giftReady:!!gift,eventAllowed:v8Event(s,b,i)}));const x=btn(V8.labels[i]+(plan?'（'+plan.minutes+'分）':''),()=>changed(v8Act(s,item,gifts.value)));x.disabled=!plan||!v8Event(s,b,i)||b.used?.includes(i)||s.energy<2;d.append(x)}c.append(d)}
  const ext=btn('15分延長を相談する',()=>changed(v8Extend(s)));ext.disabled=!v8Consent(s,b.id)||!v8Free(s,{...b,start:s.elapsed,end:b.end+15})||b.end%DAY+15>1380;c.append(ext,btn('見送り・訪問を終了',()=>changed(v8End(s)),'primary'));p.append(c);return;
  }
- if(a.booking){c.append(node('p',npcName(b.id)+'｜'+simTimeCore(b.start)+'〜'+simTimeCore(b.end)),node('small',b.host==='heroine'?'相手の自宅への移動は20分（暫定）':'主人公の自宅で待ち合わせ'));const start=btn('玄関で出迎える／訪問を開始',()=>changed(v8Begin(s)),'primary');start.disabled=s.location!=='home'||s.elapsed<b.start||s.elapsed>=b.end;c.append(start,btn('予定を変更する／取り消す',()=>changed(V8.cancel(a))));if(s.location==='home'&&s.elapsed<b.start)c.append(btn('訪問時刻まで待つ',()=>{tick(s,b.start-s.elapsed);changed(true)}))}
- else{const candidates=PEOPLE.filter(p=>V8.eligible(p.id,v8Rel(s,p.id))&&(s.phone.contacts.includes(p.id)||npcHere(s,p.id)));const who=v8Select(candidates.map(p=>[p.id,p.name]),'訪問相手'),host=v8Select([['player','主人公の自宅に招く'],['heroine','招待イベントで相手の自宅へ']],'訪問先'),room=v8Select(Object.entries(V8ROOM),'部屋'),days=v8Select([['0','今日'],['1','明日'],['2','明後日'],['3','3日後'],['7','1週間後']],'日付'),clock=v8Select(Array.from({length:27},(_,i)=>[(i+16)*30,String(Math.floor((i+16)/2)).padStart(2,'0')+':'+(i%2?'30':'00')]),'開始時刻'),duration=v8Select([[0,'人物別の基本時間'],[30,'30分'],[60,'60分'],[90,'90分'],[120,'120分']],'訪問時間');const reserve=btn('日時を相談して予約する',()=>{const id=who.value,day=Math.floor(s.elapsed/DAY)+Number(days.value),start=day*DAY+Number(clock.value),minutes=Number(duration.value)||V8.profiles[id].minutes;changed(v8Reserve(s,id,host.value,host.value==='heroine'?'bedroom':room.value,start,minutes))},'primary');reserve.disabled=!candidates.length;c.append(node('small','本人の意思・信頼・予定・門限を確認します。相手宅は招待イベント限定。'),who,host,room,days,clock,duration,reserve);if(!candidates.length)c.append(node('small','訪問条件を満たす連絡先または目の前の相手がいません。'))}
+ if(a.booking){c.append(node('p',npcName(b.id)+'｜'+simTimeCore(b.start)+'〜'+simTimeCore(b.end)),node('small',b.host==='heroine'?'相手の自宅への移動は20分（暫定）':'主人公の自宅で待ち合わせ'));const start=btn('玄関で出迎える／訪問を開始',()=>changed(v8Begin(s)),'primary');const departure=b.start-(b.host==='heroine'?20:0);start.disabled=s.location!=='home'||s.elapsed<departure||s.elapsed>=b.end;c.append(start,btn('予定を変更する／取り消す',()=>changed(v8Cancel(s))));if(s.location==='home'&&s.elapsed<departure)c.append(btn('出発・訪問時刻まで待つ',()=>{tick(s,departure-s.elapsed);changed(true)}))}
+ else{const candidates=PEOPLE.filter(p=>V8.eligible(p.id,v8Rel(s,p.id))&&(s.phone.contacts.includes(p.id)||npcHere(s,p.id)));const who=v8Select(candidates.map(p=>[p.id,p.name]),'訪問相手'),host=v8Select([['player','主人公の自宅に招く'],['heroine','招待イベントで相手の自宅へ']],'訪問先'),room=v8Select(Object.entries(V8ROOM),'部屋'),days=v8Select([['0','今日'],['1','明日'],['2','明後日'],['3','3日後'],['7','1週間後']],'日付'),clock=v8Select(Array.from({length:27},(_,i)=>[(i+16)*30,String(Math.floor((i+16)/2)).padStart(2,'0')+':'+(i%2?'30':'00')]),'開始時刻'),duration=v8Select([[0,'人物別の基本時間'],[30,'30分'],[60,'60分'],[90,'90分'],[120,'120分']],'訪問時間');const reserve=btn('日時を相談して予約する',()=>{const id=who.value,day=Math.floor(s.elapsed/DAY)+Number(days.value),start=day*DAY+Number(clock.value),minutes=Number(duration.value)||V8.profiles[id].minutes;changed(v8Reserve(s,id,host.value,host.value==='heroine'?'bedroom':room.value,start,minutes))},'primary');reserve.disabled=!candidates.length;c.append(node('small','本人の意思・信頼・予定・門限を確認します。相手宅は招待イベント限定。'),...candidates.filter(p=>v8InviteEvent(s,p.id)).map(p=>node('p',p.name+'から自宅への招待の申し出があるよ。')),who,host,room,days,clock,duration,reserve);if(!candidates.length)c.append(node('small','訪問条件を満たす連絡先または目の前の相手がいません。'))}
  const counts=node('details');counts.append(node('summary','訪問回数'));for(const id of Object.keys(a.counts))counts.append(node('small',npcName(id)+'：'+a.counts[id]+'回'));c.append(counts);p.append(c);
 }
 const v8PanelBase=renderPanel;renderPanel=function(){if(state?.complex?.q008?.active){const p=$('panel');panelStart(p);p.replaceChildren();v8Panel(p,state);return}v8PanelBase();if(state&&!state.finished&&tab==='action'){const p=$('panel');for(const b of p.querySelectorAll('button'))if(b.textContent.includes('ヒロインを自宅に招く（30分後・60分訪問）'))b.remove();v8Panel(p,state)}};
 const v8OverviewBase=renderRomanceOverview;renderRomanceOverview=function(p){v8OverviewBase(p);v8Panel(p,state)};
-const v8RenderBase=render;render=function(){v8RenderBase();const b=state?.complex?.q008?.active;if(b&&screen==='game')$('place').textContent=(b.host==='player'?'自宅':npcName(b.id)+'の自宅')+'・'+V8ROOM[b.room]};
+const v8RenderBase=render;render=function(){v8RenderBase();const b=state?.complex?.q008?.active;if(b&&screen==='game'){$('place').textContent=(b.host==='player'?'自宅':npcName(b.id)+'の自宅')+'・'+V8ROOM[b.room];talkBackdrop($('sceneArt'),true)}};
 
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
 </script></body></html>
