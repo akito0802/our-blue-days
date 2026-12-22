@@ -46,5 +46,9 @@ const assert=require('node:assert/strict');
   await categories.first().locator('summary').tap();
   await categories.first().locator('button.choice').last().tap();
   await page.waitForFunction(()=>state.event0001.phase!=='opening');
+  const reply=page.locator('.shore-reply');
+  await reply.waitFor();
+  assert(await reply.evaluate(r=>parseFloat(getComputedStyle(r).fontSize)>=18));
+  await page.locator('#panel button.primary').tap();
  }finally{await browser.close()}
 })();
