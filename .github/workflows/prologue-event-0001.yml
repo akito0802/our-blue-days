@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/event-0001-coverage.cjs
+      - run: node tests/event-0001-expansion.cjs
       - run: node tests/prologue-event-0001-integration.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
