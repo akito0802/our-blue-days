@@ -1,17 +1,22 @@
-# PROLOGUE — 始まりの曲
-Q001–Q030 approved 2026-12-22. Draft integration, not a public release.
-## Content
+# PROLOGUE — 始まりの曲 / EVENT 0001
+Q001–Q030 and EVENT 0001 Q001–Q050 approved. v0.45.10.9 integration.
+## Prologue
 - 20 scenes, 80 displayed narrative lines per play, 20/35/15/10 by chapter.
-- Nine choices of three alternatives, each with a separately authored reaction. No gameplay stat or relationship effect.
-- Dream has no time or place, black screen and anonymous characters; wake at 06:30 with provisional text title.
-- Fixed scene display times, arrival at 07:45 and seat at 08:00. Existing fresh state stays at 08:00 classroom, so no NPC tick, food, money, relationships or ability changes are applied by reading the prologue.
-- Reuse existing conversation UI, background references, sister portraits. Parents have no portrait. Map IDs: home, residentialstreet, gate, commboard, classhall, classroom. Existing route geography confirmed by ID, exact walking route and visual assets still need browser verification.
-- Text progression, typewriter toggle, auto speed, pause at choices, history, hide UI, read skip, manual/autosave state, subsequent run skip, nonmutating replay, legacy saves without a prologue field preserved.
+- Nine choices of three alternatives with individual reactions; no gameplay stat/relationship changes.
+- Black dream, no time/location; 06:30 wake/title, fixed scene times, 08:00 classroom; no duplicated seating narration.
+- Existing conversation UI, background and sister portrait references; parents have no portrait.
+- First-run mandatory, skip after completion, history, playback controls, save/resume, read-only replay. Existing saves without the prologue field are not restarted.
+## EVENT 0001
+- Forced handoff for newly started runs after prologue completion/skip, including save/reload.
+- 24 approved opening choices and scores, 60 individually authored topics (two exchanges per topic), five score ranks and shared rank-specific conversation sections. 24 or 32 exchanges per route; 8-exchange blocks with natural choices, optional extension.
+- All 15 approved ending names/rewards; distinct three-exchange closing sequences. Contact consent/decline; no forced player love. Actual stat change respects existing 0–100 bounds. 17 impression categories, name reveal, archive and encounter transcript.
+- One-time relationship change, first-contact phone thread, encounter memory, subsequent greeting/hobby/memory/apology hooks. Free-seat context belongs to the event; normal seat map remains unchanged.
 ## Verification
-- Syntax check of full inline JS: PASS.
-- Core logic test: 869 assertions, 3 passes selecting each alternative in every choice scene; each selected line and reply, fixed times, chapter counts, restore, no duplicate choice, initial mandatory/repeat skip. Performed before wording-only refinement.
-- Full application simulated DOM test after refinement: 284 assertions (all 80 lines, scene clocks, parent/sister portrait rules, game state invariance, save normalization, replay). Existing core self-test reported pass and existing Q43 annual timetable checks reported 693. No errors in simulated execution. No real browser/IndexedDB/visual asset fetch or full regression across all systems.
-## Release gates
-- EVENT 0001 is still a separate unfinished long-form event. Handoff state is explicitly pending-event-0001. At present preview returns to the initial classroom with anonymous narrator line, not the fully implemented mandatory 24-choice encounter. No claim of seamless encounter completion, free-seat state integration or 24-item end-to-end verification.
-- Preserve main version v0.45.10.8; no merge until EVENT 0001 handoff and actual-browser/IndexedDB tests pass. Audio and high-resolution title image deferred by approval.
-- Data source data/prologue.json; identical inline data is bundled in index.html for standalone loading.
+- Exhaustive current route test: 23,760 terminal paths (accepted/declined contact tested), all 60 topics, five ranks, 15 endings, 24/32 exchanges, save reconstruction.
+- Mock DOM integration test and existing core self-tests, existing 693 timetable checks.
+- Real Chromium test in GitHub Actions: 390x844, prologue 80 lines, two IndexedDB save/reload checkpoints, forced encounter, accepted contact, reward applied once and return to main game. See workflow for the exact revision and status.
+## Scope limits / next work
+- This is an integrated playable first release, not certification of all 50 event questions. Not every initial-action/topic combination has an entirely independent 20–100-exchange script; shared score-specific sections are used. The 40 emotion/relationship categories, 40 downstream integration items, and 60 individual acting cues are not fully implemented. Future events are not yet authored. Fixed game time 08:00 throughout the encounter is used to preserve the existing schedule. Negative rewards are clipped at zero by existing relationship bounds.
+- The prologue's route IDs and existing background references are reused, not new bespoke visual assets. No full asset-by-asset or iPhone hardware test. Full regression of all game systems not claimed. Audio and high-resolution title image remain deferred.
+- Source data: data/prologue.json and data/event-0001.json, embedded inline in index.html for standalone loading.
+- Repeatable tests: tests/event-0001-coverage.cjs, tests/prologue-event-0001-integration.cjs, tests/prologue-event-0001-browser.cjs; workflow .github/workflows/prologue-event-0001.yml.
