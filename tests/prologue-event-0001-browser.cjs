@@ -26,9 +26,9 @@ for(let i=0;i<8;i++)await page.getByRole('button',{name:'次へ',exact:true}).cl
 await page.getByRole('button',{name:'ギターについて',exact:true}).click();
 for(let i=0;i<8;i++)await page.getByRole('button',{name:'次へ',exact:true}).click();
 await page.getByRole('button',{name:'音楽の話を続けたいと伝える',exact:true}).click();
-for(let i=0;i<6;i++)await page.getByRole('button',{name:'次へ',exact:true}).click();
+for(let i=0;i<4;i++)await page.getByRole('button',{name:'次へ',exact:true}).click();
 await page.getByRole('button',{name:'ありがとう。交換しよう。',exact:true}).click();
-for(let i=0;i<2;i++)await page.getByRole('button',{name:'次へ',exact:true}).click();
+for(let i=0;i<4;i++)await page.getByRole('button',{name:'次へ',exact:true}).click();
 assert.equal(await page.evaluate(()=>state.event0001.ending),1);assert.deepEqual(await page.evaluate(()=>state.event0001.applied),[5,8,4,0]);
 await page.evaluate(async()=>{await save(true);await queue});
 await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();await page.waitForFunction(()=>state?.event0001?.status==='result'&&!storageBusy);
