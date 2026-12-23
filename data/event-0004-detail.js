@@ -721,7 +721,7 @@ function ending(e){
 }
 // Immutable cursor: only the third exchange branches. Stops immediately on approved stop/deferral variants.
 // Exact original later lines remain in the source catalog for audit.
-function approvedDialogue(id){return [...(root.OBD_EVENT0004_APPROVED_NORMAL||[]),...(root.OBD_EVENT0004_APPROVED_SPECIAL_EARLY||[]),...(root.OBD_EVENT0004_APPROVED_SPECIAL||[])].find(t=>t.id===id);}
+function approvedDialogue(id){return [...(root.OBD_EVENT0004_APPROVED_NORMAL||[]),...(root.OBD_EVENT0004_APPROVED_SPECIAL_EARLY||[]),...(root.OBD_EVENT0004_APPROVED_SPECIAL||[]),...(root.OBD_EVENT0004_REAUTHORED_NORMAL||[]),...(root.OBD_EVENT0004_REAUTHORED_SPECIAL||[])].find(t=>t.id===id);}
 function dialogueStart(id){const t=approvedDialogue(id);return t?{id,round:0,status:'active',history:[]}:null;}
 function dialogueStep(cursor,choice=0){
  if(!cursor||cursor.status!=='active'||!Number.isInteger(cursor.round)||cursor.round<0||cursor.round>4||!Array.isArray(cursor.history)||cursor.history.length!==cursor.round||!Number.isInteger(choice)||choice<0||choice>2||(cursor.round!==2&&choice!==0))return null;
