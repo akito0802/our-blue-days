@@ -141,7 +141,7 @@ function speak(a,choice){
  const next=D.dialogueStep(a.cursor,choice);if(!next)return false;
  a.cursor=next;const p=next.history.at(-1);a.history.push({type:'topic',id:t.id,kind:t.kind,round:p.round,choice:p.choice,player:p.player,line:p.reply,cue:t.cue,source:t.source});
  clock(a,t.special?30:20,true);
- if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||['s24','s39'].includes(t.id)&&next.status==='completed')finish(a);}
+ if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||(['s24','s39'].includes(t.id)||t.id==='s26'&&chosen===1&&a.stats.changeAnxiety>=50)&&next.status==='completed')finish(a);}
  return true;
 }
 function act(a,k,v=null){
@@ -149,6 +149,7 @@ function act(a,k,v=null){
  if(a.status!=='active')return false;
  if(k==='opening'&&a.phase==='opening'&&Number.isInteger(v)&&old.openings[v]){
  a.opening=v;const o=A.openings[v];a.history.push({type:'opening',id:v,player:o.player,line:o.reply,cue:o.cue});openingEffects(a,v);clock(a,60);if([20,22,23].includes(v))finish(a,true);else a.phase='invite';
+ }else if(k==='wait'&&a.phase==='invite'&&a.opening===21&&!a.evidence.waitAnswered&&[1,3].includes(v)&&a.minute+v<=1110){a.evidence.waitAnswered=true;a.history.push({type:'transition',player:v===1?'一分くらいで戻れるよ。':'三分くらい待ってもらえる？',line:'うん、それくらいなら大丈夫。準備ができたら声かけてね。',source:'reauthored'});clock(a,v*60);a.history.push({type:'transition',player:'お待たせ、美咲。',line:'おかえり！ 準備できた？',source:'reauthored'});
  }else if(k==='invite'&&a.phase==='invite'&&typeof v==='boolean'){
  if(!v)finish(a,true);else{a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
  }else if(k==='topic'&&a.phase==='walk'&&v&&typeof v.id==='string'){

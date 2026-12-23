@@ -730,7 +730,7 @@ function dialogueStep(cursor,choice=0){
  if(cursor.mode==='story'&&r===4&&t.id==='s24')selected=['そろそろ、お別れの場所だね。','……うん。今日は本当にありがとう。'];
  if(cursor.mode==='story'&&r===4&&t.id==='s39'&&third===0)selected=['明日のことは、また予定を確認してからだね。','うん！ 今日話せてよかったな。'];
  if(cursor.mode==='story'&&r===4&&t.id==='s26'&&third!==1&&cursor.context?.nearHome===false)selected=['少し歩いてから、また話そうか。','……うん。今は静かに歩きたいな。'];
- if(cursor.mode==='story'&&r>=3&&third&&t.id==='s39'){selected=third===1?(r===3?['じゃあ、明日の予定を確認してからだね。','うん。無理に決めなくても大丈夫だよ。']:['また明日。','うん、またね！']):(r===3?['今日はありがとう。','こちらこそ！ また時間が合ったらね。']:['じゃあ、またね。','うん！ 気をつけてね。']);}
+ if(cursor.mode==='story'&&r>=3&&third&&t.id==='s39'){selected=third===1?(r===3?['じゃあ、明日の予定を確認してからだね。','うん。無理に決めなくても大丈夫だよ。']:['学校で会ったときに話そうか。','そうだね！']):(r===3?['今日はありがとう。','こちらこそ！ また時間が合ったらね。']:['うん。お互いの予定を大事にしよう。','ふふっ、そうだね。']);}
  if(cursor.mode==='story'&&r>=3&&third&&t.id==='s26'&&third===1){selected=r===3?['……。','……今は、少し静かに歩きたいな。']:['分かった。','……うん。'];}
  const stop=r===2&&choice===2&&['s17','s30','s40'].includes(t.id);
  return {...cursor,round:r+1,status:stop?'stopped':r===4?'completed':'active',history:[...cursor.history,{round:r+1,choice,player:selected[0],reply:selected[1],psychology:choice?selected[2]:null}]};
