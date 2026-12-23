@@ -1,0 +1,9 @@
+# EVENT 0003 — 風と栞の譚詩曲
+- Date: 2027-04-07, after school. Shiori and protagonist only; courtyard bench; pressed-flower bookmark; fictional novel 花の名前を知らない君へ.
+- 24 initial choices, 60 distinct topic scripts, 30 impressions, 15 endings. Topic scripts contain two authored exchanges and shared transition lines, plus a response choice and rank-sensitive reactions. 20 exchanges normally, 26 with one extra topic, 2 for leaving immediately.
+- Initial score 50, clamped 0–100, D/C/B/A/S. Relationship change is separate: new encounters affection ±2, friendship ±2, trust ±1, romance 0. Existing completed saves are not retroactively modified. Original impression retained as history; current impressions update through subsequent conversations. Amane/Kazune newly applied reward reduced; early greetings toned down.
+- No first-meeting contact exchange for Shiori. Conditional promises, private diary, bookmark and book metadata, history, replay from action log, no repeated award.
+- Trigger: first render at school from 15:00 to 17:20 on Apr 7 after EVENT 0002. Event moves player to bench; fixed 17:30 ending for regular routes, immediate departure exception. No new CG or audio. Existing background, simple lighting/weather filters and textual gestures.
+- Later daily greetings, hobby/memory and apology replies, private diary history (bounded 400 entries, based on available NPC memories). Future gift, joint work, contact event, graduation, romance, friendship network and diary sharing remain future event specifications; not implemented as complete playable events in this release.
+- New specific flower names, food preferences, novel details and precise event time are provisional authoring decisions.
+- Tests: exhaustive state-machine paths (including short departure), extra topic paths, 15 endings, 30 impressions, five ranks, replay and caps; browser regression includes old encounters and new route.
