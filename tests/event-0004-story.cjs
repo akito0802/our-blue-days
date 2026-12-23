@@ -1,14 +1,14 @@
 
 'use strict';
 const assert=require('node:assert/strict');
-for(const n of ['approved','content','core','approved-special','detail','runtime','story-n01-20','story-n21-40','story-n41-60','story-s01-16','story-runtime','memory'])require('../data/event-0004-'+n+'.js');
+for(const n of ['approved','content','core','approved-special','detail','runtime','story-n01-20','story-n21-40','story-n41-60','story-s01-16','polish','story-runtime','memory'])require('../data/event-0004-'+n+'.js');
 const W=globalThis.OBD_EVENT0004_CORE,D=globalThis.OBD_EVENT0004_DETAIL,Q=globalThis.OBD_EVENT0004_MEMORY;
 assert.equal(W.registry.length,100);assert.equal(W.catalog.length,100);assert.equal(W.catalog.filter(t=>t.source==='approved').length,24);assert.equal(W.catalog.filter(t=>t.source==='reauthored').length,76);
 const start=o=>{const a=W.blank();assert(W.act(a,'opening',o));if(a.status==='active')assert(W.act(a,'invite',true));return a;};
 const play=(a,id,b=0)=>{assert(W.act(a,'topic',{id}),id);while(a.phase==='dialogue')assert(W.act(a,'next',a.cursor.round===2?b:0));};
 const silence=(a,until)=>{while(a.phase==='walk'&&a.walkSeconds<until)assert(W.act(a,'silence'));};
 const finish=a=>{while(a.status==='active')assert(W.act(a,a.phase==='closing'?'closeNext':'silence'));};
-let branches=0;for(const t of W.catalog){assert.equal(t.pairs.length,5);assert.equal(t.alternatives.length,2);for(let ch=0;ch<3;ch++){let c=D.dialogueStart(t.id,'story');while(c.status==='active')c=D.dialogueStep(c,c.round===2?ch:0);assert.equal(c.history.length,ch===2&&['s17','s30','s40'].includes(t.id)?3:5);assert(c.history.every(x=>x.player&&x.reply));branches++;}}
+let branches=0;for(const t of W.catalog){assert.equal(t.pairs.length,5);assert.equal(t.alternatives.length,2);for(let ch=0;ch<3;ch++){let c=D.dialogueStart(t.id,'story-polished');while(c.status==='active')c=D.dialogueStep(c,c.round===2?ch:0);assert.equal(c.history.length,ch===2&&['s17','s30','s40'].includes(t.id)?3:5);assert(c.history.every(x=>x.player&&x.reply));branches++;}}
 assert.equal(branches,300);
 const setups={1:[0,'n11'],2:[0,'n11',300],3:[0,'n20'],4:[0,'n16'],5:[8],6:[0,'n19'],7:[0,'n14'],8:[0,'n31'],9:[0,'n51'],10:[0,'n01'],11:[0,'n04'],12:[0,'n14'],13:[0,'n58',300],14:[11],15:[0,'n40','n50'],16:[0,'n42'],17:[7],18:[0,'n34'],19:[0,'n34'],20:[8,'n34'],21:[0,['n38',1]],22:[7,'n31'],23:[7,'n31','n32','n39'],24:[7,'n31','n32',1440],25:[16],26:[8,'hurt'],27:[0,['n56',1]],28:[0,['n38',2],['n49',1]],29:[0,'n45'],30:[8,'hurt','clarify'],31:[8,'hurt','clarify'],32:[0,'n31'],33:[0,'n57'],34:[0,'n41'],35:[0,'n50'],36:[0,'n17'],37:[0,['n26',2]],38:[7,'n31','n32','n39','s23'],39:[0,'n58',1440]};
 for(const [n,seq] of Object.entries(setups)){const a=start(seq[0]);for(const x of seq.slice(1)){if(typeof x==='number')silence(a,x);else if(x==='hurt')assert(W.act(a,'hurtJoke'));else if(x==='clarify')assert(W.act(a,'clarify'));else if(Array.isArray(x))play(a,...x);else play(a,x);}const id='s'+n.padStart(2,'0');play(a,id);assert(a.topics.includes(id),id);assert.deepEqual(W.restore(a),a);}
@@ -25,4 +25,15 @@ const waited=W.blank();assert(W.act(waited,'opening',21));assert(W.act(waited,'w
 const home=start(0);play(home,'n01');finish(home);home.status='completed';home.phase='completed';assert(Q.homeEligible(home,{playerHome:true,misakiHome:true,contact:true,day:0,busy:false}));assert.equal(Q.homeRestore([0,0,0,0,0]).status,'completed');
 const old2=W.blank(900,2);assert(W.act(old2,'opening',0));assert(W.act(old2,'invite',true));assert(W.act(old2,'topic',W.available(old2).find(t=>t.id==='n01')));assert.deepEqual(W.restore(old2),old2);
 const main=home,before=JSON.stringify(main),rp=Q.startReplay(main);assert(W.act(rp,'opening',23));assert.equal(JSON.stringify(main),before);assert(Q.archiveReplay(main,rp));assert(!Q.archiveReplay(main,rp));const mainCopy=JSON.parse(JSON.stringify(main));delete mainCopy.replays;assert.equal(JSON.stringify(mainCopy),before);
-console.log('Schema 3: 100 topics / 1400 source line slots / 300 branches, 60 normal + 39 walk specials + home S40, 15/15 actual ending paths, 700 seeded playthroughs, schema-2 restore, replay isolation passed');
+console.log('Schema 4: 100 topics / 1400 source line slots / 300 branches, 60 normal + 39 walk specials + home S40, 15/15 actual ending paths, 700 seeded playthroughs, schema-2 restore, replay isolation passed');
+
+const P=globalThis.OBD_EVENT0004_POLISH;
+assert.equal(Object.keys(P).length,76);
+let revisedPairs=0;for(const [id,alternatives] of Object.entries(P)){for(let ch=1;ch<=2;ch++){let cursor=D.dialogueStart(id,'story-polished');for(let i=0;i<4;i++)cursor=D.dialogueStep(cursor,i===2?ch:0);assert.deepEqual([cursor.history[3].player,cursor.history[3].reply],alternatives[ch-1]);revisedPairs++;}}
+assert.equal(revisedPairs,152);
+const earlier=W.blank(900,3);assert(W.act(earlier,'opening',0));assert(W.act(earlier,'invite',true));play(earlier,'n01',1);assert.equal(earlier.schema,3);assert.equal(earlier.history.filter(h=>h.id==='n01')[3].player,'まずは学校に慣れたいな。');assert.deepEqual(W.restore(earlier),earlier);
+const revised=start(0);play(revised,'n01',1);assert.equal(revised.schema,4);assert.equal(revised.history.filter(h=>h.id==='n01')[3].player,P.n01[0][0]);assert.deepEqual(W.restore(revised),revised);
+const declined=W.blank();assert(W.act(declined,'opening',0));assert(W.act(declined,'invite',false));assert.equal(declined.ending,14);assert.equal(declined.history.at(-1).player,'今日は別々に帰ろうか。');assert.equal(declined.history.at(-1).type,'transition');
+const silent=W.blank();assert(W.act(silent,'opening',23));assert.equal(silent.history.length,1);
+const early=start(0);assert(W.act(early,'leave'));assert.equal(early.history.at(-1).type,'transition');
+console.log('Editorial branch-specific continuations 152/152; schema 3 preservation, refusal and early exit passed');

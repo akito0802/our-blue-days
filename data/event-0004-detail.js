@@ -727,11 +727,15 @@ function dialogueStep(cursor,choice=0){
  if(!cursor||cursor.status!=='active'||!Number.isInteger(cursor.round)||cursor.round<0||cursor.round>4||!Array.isArray(cursor.history)||cursor.history.length!==cursor.round||!Number.isInteger(choice)||choice<0||choice>2||(cursor.round!==2&&choice!==0))return null;
  const t=approvedDialogue(cursor.id);if(!t)return null;
  const r=cursor.round,third=cursor.history.find(h=>h.round===3)?.choice||0;let selected=choice?t.alternatives[choice-1]:t.pairs[r];
- if(cursor.mode==='story'&&r===4&&t.id==='s24')selected=['そろそろ、お別れの場所だね。','……うん。今日は本当にありがとう。'];
- if(cursor.mode==='story'&&r===4&&t.id==='s39'&&third===0)selected=['明日のことは、また予定を確認してからだね。','うん！ 今日話せてよかったな。'];
- if(cursor.mode==='story'&&r===4&&t.id==='s26'&&third!==1&&cursor.context?.nearHome===false)selected=['少し歩いてから、また話そうか。','……うん。今は静かに歩きたいな。'];
- if(cursor.mode==='story'&&r>=3&&third&&t.id==='s39'){selected=third===1?(r===3?['じゃあ、明日の予定を確認してからだね。','うん。無理に決めなくても大丈夫だよ。']:['学校で会ったときに話そうか。','そうだね！']):(r===3?['今日はありがとう。','こちらこそ！ また時間が合ったらね。']:['うん。お互いの予定を大事にしよう。','ふふっ、そうだね。']);}
- if(cursor.mode==='story'&&r>=3&&third&&t.id==='s26'&&third===1){selected=r===3?['……。','……今は、少し静かに歩きたいな。']:['分かった。','……うん。'];}
+ if(['story','story-polished'].includes(cursor.mode)&&r===4&&t.id==='s24')selected=['そろそろ、お別れの場所だね。','……うん。今日は本当にありがとう。'];
+ if(['story','story-polished'].includes(cursor.mode)&&r===4&&t.id==='s39'&&third===0)selected=['明日のことは、また予定を確認してからだね。','うん！ 今日話せてよかったな。'];
+ if(['story','story-polished'].includes(cursor.mode)&&r===4&&t.id==='s26'&&third!==1&&cursor.context?.nearHome===false)selected=['少し歩いてから、また話そうか。','……うん。今は静かに歩きたいな。'];
+ if(['story','story-polished'].includes(cursor.mode)&&r>=3&&third&&t.id==='s39'){selected=third===1?(r===3?['じゃあ、明日の予定を確認してからだね。','うん。無理に決めなくても大丈夫だよ。']:['学校で会ったときに話そうか。','そうだね！']):(r===3?['今日はありがとう。','こちらこそ！ また時間が合ったらね。']:['うん。お互いの予定を大事にしよう。','ふふっ、そうだね。']);}
+ if(['story','story-polished'].includes(cursor.mode)&&r>=3&&third&&t.id==='s26'&&third===1){selected=r===3?['……。','……今は、少し静かに歩きたいな。']:['分かった。','……うん。'];}
+ if(cursor.mode==='story-polished'&&r===3&&third&&root.OBD_EVENT0004_POLISH?.[t.id])selected=root.OBD_EVENT0004_POLISH[t.id][third-1];
+ // The approved question about an unclear word must not imply an actual confession.
+ if(cursor.mode==='story-polished'&&r===3&&t.id==='s20'&&third===1)selected=['ごめん、冗談のつもりだったんだ。','ふふっ、分かってるよ。びっくりしただけ。'];
+ if(cursor.mode==='story-polished'&&r===3&&t.id==='s30'&&third===1)selected=['冗談で笑ってほしかったけど、嫌な言い方になったと思う。','……そっか。そういうつもりだったんだね。'];
  const stop=r===2&&choice===2&&['s17','s30','s40'].includes(t.id);
  return {...cursor,round:r+1,status:stop?'stopped':r===4?'completed':'active',history:[...cursor.history,{round:r+1,choice,player:selected[0],reply:selected[1],psychology:choice?selected[2]:null}]};
 }

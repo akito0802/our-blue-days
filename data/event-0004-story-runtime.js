@@ -15,7 +15,7 @@ const catalog=registry.flatMap(t=>{
  return p?[{...t,source:'provisional',kind:p.kind,line:p.line,reply:p.reply}]:[];
 });
 const stageNames=old.places;
-function blank(at=900,schema=3){if(schema===1)return old.restore({schema:1,at,log:[]});if(schema===2)return old.blank(at);if(!Number.isInteger(at)||at<0||at>=1440)throw Error('invalid start');return {schema:3,status:'active',phase:'opening',at,minute:at,seconds:0,walkSeconds:0,stage:0,stats:{...initial},psychology:Object.fromEntries(D.psychology.map(x=>[x.id,0])),impressions:D.initialImpressions(),initialImpressions:D.initialImpressions(),opening:null,topics:[],history:[],log:[],cursor:null,promise:false,conflict:false,repaired:false,ending:null,closingIndex:0,score:75,evidence:{walkStarted:false,positiveFriendshipCount:0,childhoodTopicCount:0},memory:[],adjustments:[],seen:[],decayClock:0};}
+function blank(at=900,schema=4){if(schema===1)return old.restore({schema:1,at,log:[]});if(schema===2)return old.blank(at);if(!Number.isInteger(at)||at<0||at>=1440)throw Error('invalid start');return {schema,status:'active',phase:'opening',at,minute:at,seconds:0,walkSeconds:0,stage:0,stats:{...initial},psychology:Object.fromEntries(D.psychology.map(x=>[x.id,0])),impressions:D.initialImpressions(),initialImpressions:D.initialImpressions(),opening:null,topics:[],history:[],log:[],cursor:null,promise:false,conflict:false,repaired:false,ending:null,closingIndex:0,score:75,evidence:{walkStarted:false,positiveFriendshipCount:0,childhoodTopicCount:0},memory:[],adjustments:[],seen:[],decayClock:0};}
 const has=(a,...ids)=>ids.some(x=>a.topics.includes(x));
 function gates(a,n){
  const p=a.psychology,e=a.evidence,s=a.stats,i=a.impressions;
@@ -27,7 +27,7 @@ function gates(a,n){
  case 33:return e.keepsakeDiscussed===true;case 34:return has(a,'n41','n50')&&i[3]>=86;case 35:return has(a,'n50','n41','n40');case 36:return has(a,'n17');case 37:return e.birthdayDiscussed===true;case 38:return p[16]>=25&&e.unsaidImpulse===true;case 39:return a.stage===4&&e.scheduleCheckPossible===true;case 40:return false;
  default:return false;}
 }
-function available(a){if(a.schema!==3)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&a.walkSeconds+(t.special?150:100)<=1680&&(!a.conflict||['s26','s30','s31'].includes(t.id))&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
+function available(a){if(a.schema!==3&&a.schema!==4)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&a.walkSeconds+(t.special?150:100)<=1680&&(!a.conflict||['s26','s30','s31'].includes(t.id))&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
 function impact(a,key,psych,imps={},score=0,extra={}){
  if(a.seen.includes(key))return;
  a.seen.push(key);const delta={};
@@ -77,13 +77,14 @@ function finish(a,early=false){
  a.phase='closing';a.closingIndex=0;closePair(a);
 }
 function closePair(a){
- const pair=A.endings[a.ending].pairs[a.closingIndex];if(!pair)return;
+ let pair=A.endings[a.ending].pairs[a.closingIndex];if(!pair)return;
+ if(a.schema===4&&a.ending===4&&a.closingIndex===0&&!a.topics.some(id=>['n45','n46','s29'].includes(id))){pair=['今日は、いろんな考えを話せてよかった。','うん。いつもより君のことが分かった気がする。'];}
  a.history.push({type:'ending',id:a.ending+1,round:a.closingIndex+1,player:pair[0],line:pair[1],cue:A.endings[a.ending].cue});
  clock(a,30);a.closingIndex++;if(a.closingIndex===3){a.status='result';a.phase='result';}
 }
 function completeTopic(a,t,choice,stopped){
  const e=a.evidence,n=Number(t.id.slice(1)),key=t.id;
- if(stopped){a.memory.push({id:t.id,at:a.minute,completed:false,choice,source:t.source});if(t.id==='s17'&&choice===2)impact(a,t.id,[[10,18]],{},0);return;}
+ if(stopped){if(a.schema===4&&t.id==='s30'&&choice===2)e.apologyAcknowledged=false;a.memory.push({id:t.id,at:a.minute,completed:false,choice,source:t.source});if(t.id==='s17'&&choice===2)impact(a,t.id,[[10,18]],{},0);return;}
  a.topics.push(t.id);
  if(!t.special){
  effects(a,key,t.kind);
@@ -125,7 +126,7 @@ function completeTopic(a,t,choice,stopped){
  case 27:effects(a,key,'nostalgia');e.childhoodTopicCount++;break;
  case 28:case 29:effects(a,key,'listen');break;
  case 30:impact(a,key,[[7,15]],{29:2},2);e.apologyAcknowledged=true;break;
- case 31:impact(a,key,[[2,20],[7,20]],{29:3},3);if(choice!==2)e.apologyAcknowledged=true;break;
+ case 31:impact(a,key,[[2,20],[7,20]],{29:3},3);if(choice!==2)e.apologyAcknowledged=true;else if(a.schema===4)e.apologyAcknowledged=false;break;
  case 33:effects(a,key,'nostalgia');break;
  case 34:case 35:effects(a,key,'listen');break;
  case 36:case 37:impact(a,key,[[36,24]],{},1);break;
@@ -145,16 +146,16 @@ function speak(a,choice){
  return true;
 }
 function act(a,k,v=null){
- if(a.schema!==3)return old.act(a,k,v);
+ if(a.schema!==3&&a.schema!==4)return old.act(a,k,v);
  if(a.status!=='active')return false;
  if(k==='opening'&&a.phase==='opening'&&Number.isInteger(v)&&old.openings[v]){
  a.opening=v;const o=A.openings[v];a.history.push({type:'opening',id:v,player:o.player,line:o.reply,cue:o.cue});openingEffects(a,v);clock(a,60);if([20,22,23].includes(v))finish(a,true);else a.phase='invite';
  }else if(k==='wait'&&a.phase==='invite'&&a.opening===21&&!a.evidence.waitAnswered&&[1,3].includes(v)&&a.minute+v<=1110){a.evidence.waitAnswered=true;a.history.push({type:'transition',player:v===1?'一分くらいで戻れるよ。':'三分くらい待ってもらえる？',line:'うん、それくらいなら大丈夫。準備ができたら声かけてね。',source:'reauthored'});clock(a,v*60);a.history.push({type:'transition',player:'お待たせ、美咲。',line:'おかえり！ 準備できた？',source:'reauthored'});
  }else if(k==='invite'&&a.phase==='invite'&&typeof v==='boolean'){
- if(!v)finish(a,true);else{a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
+ if(!v){if(a.schema===4)a.history.push({type:'transition',player:'今日は別々に帰ろうか。',line:'そっか、分かった！ また時間が合う日にね。',source:'reauthored'});finish(a,true);}else{if(a.schema===4){a.history.push({type:'transition',player:a.opening===3?'じゃあ、行こうか。':'うん、一緒に帰ろう。',line:a.opening===3?'うん！':'やった。じゃあ、帰ろっか！',source:'reauthored'});}a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
  }else if(k==='topic'&&a.phase==='walk'&&v&&typeof v.id==='string'){
  const t=available(a).find(t=>t.id===v.id);if(!t)return false;
- if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id,'story',{nearHome:a.stage===4});a.phase='dialogue';if(!speak(a,0))return false;}
+ if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id,a.schema===4?'story-polished':'story',{nearHome:a.stage===4});a.phase='dialogue';if(!speak(a,0))return false;}
  else {a.history.push({type:'topic',id:t.id,kind:t.kind,player:t.line,line:t.reply,provisional:true});clock(a,100,true);completeTopic(a,t,0,false);if(a.walkSeconds>=1680)finish(a);}
  v={id:t.id};
  }else if(k==='next'&&a.phase==='dialogue'&&Number.isInteger(v)&&speak(a,v)){}
@@ -173,11 +174,11 @@ function act(a,k,v=null){
  a.conflict=false;a.repaired=true;a.evidence.apologyAcknowledged=false;a.psychology[31]=Math.max(0,a.psychology[31]-20);a.psychology[28]=Math.max(0,a.psychology[28]-15);clock(a,30);
  }else if(k==='stopTopic'&&a.phase==='dialogue'){const t=catalog.find(t=>t.id===a.cursor.id);completeTopic(a,t,0,true);a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}
  else if(k==='silence'&&a.phase==='walk'){a.history.push({type:'silence'});clock(a,Math.min(60,1680-a.walkSeconds),true);if(a.walkSeconds>=1680)finish(a);}
- else if(k==='leave'&&['walk','dialogue'].includes(a.phase)){finish(a,true);}
+ else if(k==='leave'&&['walk','dialogue'].includes(a.phase)){if(a.schema===4){a.history.push({type:'transition',player:'今日はこの辺で別れようか。',line:a.conflict?'……うん。少し考える時間が欲しいな。じゃあね。':'そっか。分かった！ 気をつけて帰ってね。',source:'reauthored'});}finish(a,true);}
  else if(k==='closeNext'&&a.phase==='closing'){closePair(a);}
  else return false;
  a.log.push([k,v]);return true;
 }
-function restore(raw){if(raw?.schema===1||raw?.schema===2)return old.restore(raw);if(!raw||raw.schema!==3||!Array.isArray(raw.log)||raw.log.length>512)return null;try{const a=blank(raw.at);for(const x of raw.log){if(!Array.isArray(x)||!act(a,x[0],x[1]))return null;}return a;}catch{return null;}}
-root.OBD_EVENT0004_CORE=Object.freeze({...old,registry,catalog,legacyCatalog:old.legacyCatalog,available,blank,act,restore,rank:a=>a.schema!==3?old.rank(a):D.rank(a.score),gates});
+function restore(raw){if(raw?.schema===1||raw?.schema===2)return old.restore(raw);if(!raw||![3,4].includes(raw.schema)||!Array.isArray(raw.log)||raw.log.length>512)return null;try{const a=blank(raw.at,raw.schema);for(const x of raw.log){if(!Array.isArray(x)||!act(a,x[0],x[1]))return null;}return a;}catch{return null;}}
+root.OBD_EVENT0004_CORE=Object.freeze({...old,registry,catalog,legacyCatalog:old.legacyCatalog,available,blank,act,restore,rank:a=>a.schema!==3&&a.schema!==4?old.rank(a):D.rank(a.score),gates});
 })(globalThis);
