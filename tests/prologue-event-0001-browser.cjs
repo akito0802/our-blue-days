@@ -7,7 +7,7 @@ const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];page.on('pageerror',e=>errors.push(String(e)));
 await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
 await page.waitForFunction(()=>screen==='title'&&!storageBusy);
-await page.locator('#newBtn').click();await page.locator('#nameInput').fill('検証用');await page.locator('#startBtn').click();
+await page.locator('#newBtn').click();await page.fill('#familyInput','青山');await page.locator('#nameInput').fill('検証用');await page.locator('#startBtn').click();
 await page.waitForFunction(()=>state?.prologue?.status==='active'&&!storageBusy);
 await page.evaluate(()=>{proType=false;render()});
 assert.equal(await page.locator('#clock').textContent(),'');
@@ -82,7 +82,6 @@ await page.waitForFunction(()=>state?.event0003?.status==='completed'&&!document
 assert.equal(await page.evaluate(()=>state.elapsed),1050);
 assert.equal(await page.evaluate(()=>state.relations.shiori.player.affection),before);
 assert.equal(await page.evaluate(()=>state.location),'schoolbench');
-
 // EVENT 0004: actual browser flow from existing Shiori event, save/reload, one-time application.
 await page.evaluate(()=>{state.phone.contacts.push('misaki');if(!travel(state,'home'))throw Error('departure trigger failed');render()});
 await page.waitForFunction(()=>state.event0004?.phase==='opening');
