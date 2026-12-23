@@ -2,7 +2,7 @@
 function installEvent0004(){
  const E=globalThis.OBD_EVENT0004_CORE;
  if(!E||!E.catalog.length)return;
- const APPROVED=globalThis.OBD_EVENT0004_APPROVED;
+ const APPROVED=globalThis.OBD_EVENT0004_APPROVED, DETAIL=globalThis.OBD_EVENT0004_DETAIL;
  const TITLE='幼なじみとの帰り道',route=['entrance','gate','promenade','residentialstreet','residentialstreet'];
  const busy=s=>s.finished||s.phone.appointments.some(x=>x.status==='active')||s.school?.seatStory?.active||s.complex?.q008?.active||s.complex?.q009?.active||q10(s).active;
  const eligible=s=>!!s&&!s.event0004&&s.event0003?.status==='completed'&&s.elapsed>=900&&s.elapsed<=1110&&WORLD.places[s.location]?.kind==='school'&&!busy(s);
@@ -37,7 +37,7 @@ function installEvent0004(){
  $('game').classList.add('obd-event0001');document.body.classList.toggle('large',state.settings.largeText);
  $('date').textContent='2027年4月7日（水）';$('grade').textContent='高校1年・放課後';$('clock').textContent=String(Math.floor(a.minute/60)).padStart(2,'0')+':'+String(a.minute%60).padStart(2,'0');$('weatherInfo').textContent=WEATHER[env.weather]||'';$('place').textContent=E.places[a.stage];$('status').textContent='';$('dialogue').onclick=null;$('dialogue').style.fontStyle='';
  const key=place+':'+env.light+':'+env.weather;if(artKey!==key||art.dataset.e4!=='yes'){const cfg=talkSetting(place,env);paintScene(art,place,a.minute,state.settings.effects,cfg?'assets/backgrounds/dialogue/'+cfg.file+'.webp':null);art.dataset.e4='yes';artKey=key;}
- const face=last?.kind==='compliment'?'shy':last?.kind==='hurt'?'serious':last?.kind==='kind'||last?.kind==='nostalgia'?'laugh':'neutral';
+ const face=last?.kind==='compliment'||/照れ|頬を赤/.test(last?.cue||'')?'shy':last?.kind==='hurt'||/真剣|不安|心配|笑顔が消/.test(last?.cue||'')?'serious':last?.kind==='kind'||last?.kind==='nostalgia'||/明るい笑顔|満面|懐かし/.test(last?.cue||'')?'laugh':'neutral';
  const idx=Math.max(0,faceChoices('misaki').findIndex(f=>f.key===face));if(spriteKey!==String(idx)||!sprite.firstChild){sprite.replaceChildren(castImage(person(),idx,false,false,'uniform',true));spriteKey=String(idx)}
  p.replaceChildren();head(p,TITLE,'EVENT 0004｜'+E.places[a.stage]);
  $('speaker').textContent='桜庭美咲';$('dialogue').textContent=last?.line||APPROVED?.openingIntro.reply||'お疲れ！ 高校初日、どうだった？';
@@ -45,8 +45,10 @@ function installEvent0004(){
  if(a.phase==='opening'){p.append(node('p',APPROVED?.openingIntro.narration||'放課後の昇降口。美咲が小走りで近づき、後ろから肩を軽く叩いた。'));E.openings.forEach((o,i)=>p.append(ctl(o[0],'opening',i)))}
  else if(a.phase==='invite'){if(last?.player)p.append(node('p','僕：'+last.player));if(last?.cue)p.append(node('small',last.cue));p.append(node('p','美咲：「ねえ、一緒に帰ろうよ！」'),ctl('一緒に帰る','invite',true),ctl('今日は別々に帰る','invite',false))}
  else if(a.phase==='walk'){if(last?.player)p.append(node('p','僕：'+last.player));if(last?.type==='silence')p.append(node('p','（二人はしばらく黙って歩いた。）'));
- const topics=E.available(a);for(const special of [false,true]){const list=topics.filter(t=>t.special===special);if(!list.length)continue;const d=node('details',undefined,'card');d.open=!special;d.append(node('summary',(special?'特殊会話':'通常会話')+'（'+list.length+'）'));for(const t of list)d.append(ctl(t.title+'：'+t.line,'topic',t));p.append(d)}p.append(ctl('黙って歩く','silence',null),ctl('ここで別れる','leave',null))}
- else if(a.status==='result'){p.append(node('h3',E.ends[a.ending]),node('p','総合評価：'+E.rank(a)));const d=node('details',undefined,'card');d.append(node('summary','関係値の詳細'));const labels=['好感度','信頼','親密','友情','潜在恋愛','恋心の自覚','安心','警戒','独占','嫉妬','関心','関係変化不安','思い出愛着','恋愛積極性','精神依存'];Object.keys(E.initial).forEach((k,i)=>d.append(node('p',labels[i]+' '+E.initial[k]+' → '+a.stats[k])));p.append(d,btn('自由行動へ戻る',()=>finish(a),'primary'))}
+ const topics=E.available(a);if(a.schema===2)p.append(node('small','開発確認版：未復元の台詞は仮素材として表示。正式版ではありません。'));for(const special of [false,true]){const list=topics.filter(t=>t.special===special);if(!list.length)continue;const d=node('details',undefined,'card');d.open=!special;d.append(node('summary',(special?'特殊会話':'通常会話')+'（'+list.length+'）'));for(const t of list)d.append(ctl((t.source==='provisional'?'［仮］':'')+t.title+'：'+t.line,'topic',t));p.append(d)}p.append(ctl('黙って歩く','silence',null),ctl('ここで別れる','leave',null))}
+ else if(a.phase==='dialogue'){const t=E.catalog.find(t=>t.id===a.cursor.id);p.append(node('h3',t.title),node('p','僕：'+last.player),node('small','会話 '+a.cursor.round+' / 5'));if(a.cursor.round===2){[t.pairs[2],...t.alternatives].forEach((pair,i)=>p.append(ctl(pair[0],'next',i)));}else p.append(ctl('次へ','next',0));p.append(ctl('この話題を終える','stopTopic',null),ctl('ここで別れる','leave',null));}
+ else if(a.phase==='closing'){p.append(node('h3',E.ends[a.ending]),node('p','僕：'+last.player),ctl('次へ','closeNext',null));}
+ else if(a.status==='result'){p.append(node('h3',E.ends[a.ending]),node('p','総合評価：'+E.rank(a)));if(a.schema===2){if(last?.type==='ending'&&last.player)p.append(node('p','僕：'+last.player));p.append(node('p',APPROVED.endings[a.ending].epilogue));const detail=node('details',undefined,'card');detail.append(node('summary','心理・印象の詳細'));for(const x of DETAIL.psychology)detail.append(node('p',x.name+' '+a.psychology[x.id]));for(const x of DETAIL.impressions)detail.append(node('p',x.name+' '+x.initial+' → '+a.impressions[x.id]));p.append(detail);}const d=node('details',undefined,'card');d.append(node('summary','関係値の詳細'));const labels=['好感度','信頼','親密','友情','潜在恋愛','恋心の自覚','安心','警戒','独占','嫉妬','関心','関係変化不安','思い出愛着','恋愛積極性','精神依存'];Object.keys(E.initial).forEach((k,i)=>d.append(node('p',labels[i]+' '+E.initial[k]+' → '+a.stats[k])));p.append(d,btn('自由行動へ戻る',()=>finish(a),'primary'))}
  const history=node('details',undefined,'card');history.append(node('summary','会話履歴'));for(const row of a.history){if(row.player)history.append(node('p','僕：'+row.player));if(row.line)history.append(node('p','美咲：'+row.line));}p.append(history,btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));p.scrollTop=0;
  }
  const baseRender=render;

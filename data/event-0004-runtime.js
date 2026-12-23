@@ -19,11 +19,11 @@ function gates(a,n){
  case 1:return has(a,'n11');case 2:return a.stage>=2&&p[34]>=20;case 3:return has(a,'n20');case 4:return has(a,'n16');case 5:return s.comfort>=80&&e.joke;case 6:return has(a,'n19','n26');case 7:return has(a,'n14')&&e.examDiscussed;case 8:return p[1]>=20||p[6]>=20;
  case 9:return has(a,'n51')&&i[18]>10;case 10:return has(a,'n01','n02','n49');case 11:return has(a,'n04','n38');case 12:return has(a,'n14')&&e.sameSchoolDiscussed;case 13:return a.stage>=2&&e.scheduleConsultWilling;case 14:return p[36]>=20;case 15:return has(a,'n41','n50')&&e.mutualLongTermIntent;case 16:return e.newSideDiscovered;
  case 17:return e.compliment===true;case 18:return has(a,'n34');case 19:return p[13]>=20&&s.comfort>=80;case 20:return has(a,'n34','n35','n37')&&e.joke&&s.comfort>=80;case 21:return e.knownGirlDiscussed===true;case 22:return e.care===true&&s.latentLove>initial.latentLove;case 23:return p[16]>=20&&p[9]>=20;case 24:return a.stage===4&&e.positiveFriendshipCount>=2&&p[15]>=20;
- case 25:return e.curt===true;case 26:return a.conflict&&e.hurtJoke===true;case 27:return e.childhoodQuarrelKnown===true;case 28:return s.changeAnxiety>=33&&has(a,'n04','n38','n49');case 29:return s.trust>=85&&e.worryDisclosureWilling===true;case 30:return a.conflict&&e.misunderstanding===true;case 31:return a.conflict&&e.bothAtFault===true&&e.repairWilling===true;case 32:return s.changeAnxiety>=32||p[1]>=30;
+ case 25:return e.curt===true;case 26:return a.stage===4&&a.conflict&&e.hurtJoke===true;case 27:return e.childhoodQuarrelKnown===true;case 28:return s.changeAnxiety>=33&&has(a,'n04','n38','n49');case 29:return s.trust>=85&&e.worryDisclosureWilling===true;case 30:return a.conflict&&e.misunderstanding===true;case 31:return a.conflict&&e.bothAtFault===true&&e.repairWilling===true;case 32:return s.changeAnxiety>=32||p[1]>=30;
  case 33:return e.keepsakeDiscussed===true;case 34:return has(a,'n41','n50')&&i[3]>=86;case 35:return has(a,'n50','n41','n40');case 36:return has(a,'n17');case 37:return e.birthdayDiscussed===true;case 38:return p[16]>=25&&e.unsaidImpulse===true;case 39:return a.stage===4&&e.scheduleCheckPossible===true;case 40:return false;
  default:return false;}
 }
-function available(a){if(a.schema===1)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
+function available(a){if(a.schema===1)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
 function impact(a,key,psych,imps={},score=0,extra={}){
  if(a.seen.includes(key))return;
  a.seen.push(key);const delta={};
@@ -67,7 +67,7 @@ function finish(a,early=false){
  if(early&&e.walkStarted&&a.walkSeconds<1440&&e.positiveFriendshipCount>0){e.lonelyReason=true;impact(a,'shortWalk',[[26,36]],{},0);}
  e.nearHome=a.stage===4;e.openIssue=a.conflict;e.repairConfirmed=a.repaired&&!a.conflict;e.seriousOpenIssue=a.conflict&&e.seriousConflict;
  a.ending=D.ending({...e,stats:a.stats,initial,psychology:a.psychology,impressions:a.impressions,initialImpressions:a.initialImpressions})-1;
- a.cursor=null;
+ if(a.cursor){a.memory.push({id:a.cursor.id,at:a.minute,completed:false,choice:a.cursor.history.find(x=>x.round===3)?.choice||0,source:'approved'});}a.cursor=null;
  // Do not force closing dialogue after refusal, silent departure or a request to stop.
  if(!e.walkStarted||early){a.status='result';a.phase='result';return;}
  a.phase='closing';a.closingIndex=0;closePair(a);
@@ -79,15 +79,15 @@ function closePair(a){
 }
 function completeTopic(a,t,choice,stopped){
  const e=a.evidence,n=Number(t.id.slice(1)),key=t.id;
- if(stopped){a.memory.push({id:t.id,at:a.minute,completed:false,choice});return;}
+ if(stopped){a.memory.push({id:t.id,at:a.minute,completed:false,choice,source:t.source});if(t.id==='s17'&&choice===2)impact(a,t.id,[[10,18]],{},0);return;}
  a.topics.push(t.id);
  if(!t.special){
  effects(a,key,t.kind);
  if(n===34||n===35||n===37)impact(a,key+':interest',[[13,25]],{},0);
- if(n===42){e.newSideDiscovered=true;impact(a,key+':growth',[[11,25]],{18:4},2);}
+ // n42 provisional line describes Misaki, not a newly discovered protagonist trait.
  if(n===45||n===46)e.worryDisclosureWilling=true;
  if(n===56)e.joke=true;
- if(n===57)e.keepsakeDiscussed=true;
+ // Photo discussion is not proof that a specific keepsake was discussed.
  // A tentative invitation is not a scheduled appointment.
  if(n===58)e.scheduleConsultWilling=true;
  }else{
