@@ -16,9 +16,9 @@ function installEvent0004(){
  if(raw.status==='completed'){if(a.status!=='result'||v.elapsed<a.minute)throw Error('EVENT 0004 完了状態が不正です');a.status='completed';a.phase='completed';a.delivered=raw.delivered===true;if(M){a.replays=M.normalizeReplays(a,raw.replays);if(raw.homeLog&&M.homeRestore(raw.homeLog))a.homeLog=raw.homeLog.slice();}}
  else if(v.elapsed!==a.at||v.location!=='entrance')throw Error('EVENT 0004 進行状態が不正です');
  v.event0004=a;return v};
- function deliver(s){const a=s?.event0004;if(a?.status!=='completed'||a.delivered||s.location!=='home'||!s.phone.contacts.includes('misaki'))return;
+ function deliver(s){const a=s?.event0004;if(a?.status!=='completed'||a.delivered||s.location!=='home'||!s.phone.contacts.includes('misaki'))return false;if(a.schema===2&&(!s.npcs.misaki||s.npcs.misaki.location||!['home','rest'].includes(s.npcs.misaki.activity)||Math.floor(s.elapsed/DAY)!==0))return false;
  const line=a.ending===14?'今日は一緒に帰れなかったけど、また明日ね。':a.ending===11||a.ending===12?'今日は少し気になったことがあったけど、また落ち着いて話そうね。':a.promise?'今日はありがとう！ 明日の待ち合わせ、また相談しようね。':'今日はお疲れ！ 明日もよろしくね。';
- phonePush(s,'misaki','npc',line,s.elapsed);a.delivered=true;remember(s.npcs.misaki,s.elapsed,'入学式当日の帰宅後の連絡','player');}
+ phonePush(s,'misaki','npc',line,s.elapsed);a.delivered=true;remember(s.npcs.misaki,s.elapsed,'入学式当日の帰宅後の連絡','player');return true;}
  function finish(a){if(storageBusy||active()!==a||a.status!=='result')return;
  const s=state,r=s.relations.misaki.player,rev=s.relations.player.misaki;
  // Apply only earned deltas to legacy relation model; preserve pre-existing values.
@@ -55,7 +55,7 @@ function installEvent0004(){
  render=function(){if(state&&!proActive()&&!e1Active()&&!['active','result'].includes(state.event0002?.status)&&!['active','result'].includes(state.event0003?.status)){
  if(['entrance','gate'].includes(state.location)&&begin(state))save(true);
  if(active()){draw();return}
- if(state.event0004?.status==='completed'&&state.location==='home'&&!state.event0004.delivered&&state.phone.contacts.includes('misaki')){deliver(state);save(true)}
+ if(state.event0004?.status==='completed'&&state.location==='home'&&!state.event0004.delivered&&state.phone.contacts.includes('misaki')){if(deliver(state))save(true)}
  }if(rendered){rendered=false;artKey='';spriteKey='';$('game').classList.remove('obd-event0001');$('sceneArt').dataset.e4='';$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('scenePerson').replaceChildren();$('dialogue').onclick=null;$('nav').hidden=false}return baseRender()};
  const basePanel=renderPanel;renderPanel=function(){if(active())return draw();return basePanel()};
  let replaySession=null,replayOwner=null;

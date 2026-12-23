@@ -109,6 +109,7 @@ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=
 await page.waitForFunction(()=>state?.event0004?.status==='completed'&&!storageBusy);
 assert.equal(await page.evaluate(()=>JSON.stringify(state.relations.misaki.player)),relation);
 await page.evaluate(()=>{if(!travel(state,'home'))throw Error('home travel failed');render()});
+await page.evaluate(()=>{if(!state.event0004.delivered){const target=21*60;if(state.elapsed<target)tick(state,target-state.elapsed);render()}});
 assert.equal(await page.evaluate(()=>state.event0004.delivered),true);
 const messages=await page.evaluate(()=>state.phone.threads.misaki.length);
 await page.evaluate(()=>render());
