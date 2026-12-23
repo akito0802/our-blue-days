@@ -16,3 +16,17 @@ Q001–Q050 採用済み。入学式当日放課後、昇降口から自宅付�
 - Complete time/route validation, final reply branch, active promise scheduling, full replay/collection, NPC initiative, independent initial relation model integration, sound/environment/SFX, UI options and accessibility.
 - Complete all 50 Q049 quality checks; do not count partial or untested as pass. Real iPhone and public version tests not performed. No final release or main merge until scope and quality are verified.
 - Current release version intentionally unchanged in index.html. PR #10 remains draft.
+
+## Q071 formal implementation checkpoint — S target, draft-only until mandatory quality passes
+Q001–Q071 authorized; Q071 all 100 criteria accepted; no new BGM, future 50 events linkage only. Do not merge before verification.
+### This checkpoint
+- `data/event-0004-approved.js`: Q064 exact 24 opening player/reply lines, cues, psychology labels and next steps; Q068 exact 15 endings, 45 base exchanges, conditions/cues/memory/epilogue, priority/rank thresholds; Q069 route and timings, Q067 animation timings, Q070 recall durations.
+- `data/event-0004-approved-special.js`: Q061–Q063 approved special 17–40, 24 topics / 120 base exchanges / 72 third-round choices / 336 line slots. Source data only; not yet substituted into playable topic catalog.
+- `data/event-0004-detail.js`: Q065 psychology 40 definitions and Q066 impression 30 definitions with approved initial values; candidate Q068 ending predicate, rank boundaries, dialogue cursor. These are isolated foundations; actual gameplay evidence integration/psychological state evolution is pending. Cursor stops on s17/s30/s40 third-round second alternate; later line adaptations remain pending.
+- Draft runtime now loads approved files, uses Q064 opening dialogue and records player lines and cue. Opening 21 (other friends' plans) ends joint-walk opportunity instead of forcing invitation. Opening 22 waiting/appointment handling is still incomplete. Legacy initial deltas and one-line topic/ending runtime remain provisional.
+- JS runtime execution: existing core smoke tests and legacy 15 witnesses, approved opening text 24, 72 candidate dialogue paths (including stop variants), 15 isolated predicate fixtures and precedence/rank checks passed. This is not a full browser or device test, nor proof of reachability for the new endings in gameplay.
+### Release blockers as of this checkpoint
+- Exact approved dialogue source Q052–Q060 (normal 60, special 01–16) not recovered in current retrieval; preserve titles/approval constraints, do not silently replace with invented dialogue. 76 approved full scripts still need exact source recovery/import.
+- Integrate approved 24 special scripts and all other authored topics into live dialogue engine, individual triggers, context/branch-aware continuations, conflict and consent evidence; remove legacy provisional topic logic.
+- Implement actual Q065 state evolution, decay and non-duplicating adjustments; Q066 impression updates; Q067 40 cues/assets and UI; Q068 15 endings with real evidence and reachability; Q069 8-stage route, schedule and time; Q070 memory/appointment/replay/phone lifecycle.
+- Full Q071 100-item acceptance checks, regression tests, actual iPhone confirmation and public verification outstanding. Main version stays 0.45.15. No S/A grade until required tests pass.
