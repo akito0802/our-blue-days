@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');
   });
   await p.goto('http://127.0.0.1:8765/index.html');
   await p.waitForFunction(()=>screen==='title'&&!storageBusy);
-  await p.click('#newBtn');await p.click('#startBtn');
+  await p.click('#newBtn');await p.fill('#familyInput','青山');await p.fill('#nameInput','悠真');await p.click('#startBtn');
   await p.waitForFunction(()=>!!proActive()&&!storageBusy);
   const before=await p.evaluate(()=>{
    proType=false;

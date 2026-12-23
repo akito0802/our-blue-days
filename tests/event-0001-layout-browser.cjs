@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
   page.setDefaultTimeout(5000);
   await page.goto('http://127.0.0.1:8765/index.html');
   await page.waitForFunction(()=>screen==='title'&&!storageBusy);
-  await page.click('#newBtn');
+  await page.click('#newBtn');await page.fill('#familyInput','青山');await page.fill('#nameInput','悠真');
   await page.click('#startBtn');
   await page.waitForFunction(()=>proActive()&&!storageBusy);
   await page.evaluate(()=>{
