@@ -46,10 +46,34 @@ function installEvent0002(){
  const begin=s=>{if(!s.event0002&&s.event0001?.status==='completed'&&s.elapsed===480&&CLASSROOM_IDS.includes(s.location)&&!s.relations.kazune.player.met){s.event0002=e2Blank();return true}return false};
  const baseValidate=validate;validate=function(s){const raw=s.event0002,v=baseValidate(s);if(raw){const a=e2Clean(raw);if(!a||a.status!=='completed'&&(v.elapsed!==480||!CLASSROOM_IDS.includes(v.location)))throw Error('EVENT 0002 保存内容が不正です');v.event0002=a}return v};
  function apply(s,a){if(a.status!=='result'||a.applied)return false;const r=s.relations.kazune.player,rev=s.relations.player.kazune;a.applied=['affection','friendship','trust','love'].map((k,i)=>{const before=r[k];r[k]=clamp(before+firstEncounterDelta(E2_END[a.ending][1])[i]);return r[k]-before});r.met=rev.met=true;a.carry=firstEncounterCarry(e2Carry(a));const em=s.npcs.kazune.emotions,m=e2Metrics(a);em.happiness=clamp(em.happiness+Math.round((m['喜び']-45)/10));em.stress=clamp(em.stress+Math.round((m['緊張']-48)/10));em.anger=clamp(em.anger+Math.round((m['不快感']-10)/15));remember(s.npcs.kazune,480,'最初の狂想曲：'+E2_END[a.ending][0]+'／'+e2Impressions(a).join('・'),'player');const rec=personConversation(s,'kazune'),topic=a.carry.commonMusic?'hobby':'greet',result=a.score>=60?'positive':a.score<40?'negative':'neutral',entry={id:'kazune',topic,minute:480,location:s.location,line:playerText(s,E2_OPEN[a.opening][2]),reply:E2_END[a.ending][2],result,affection:a.applied[0],friendship:a.applied[1],trust:a.applied[2]};rec.history.push(entry);rec.total++;rec.counts[topic]=(rec.counts[topic]||0)+1;if(rec.day!==0){rec.day=0;rec.daily={}}rec.daily[topic]=(rec.daily[topic]||0)+1;if(result==='positive')rec.lastPositive=topic;if(result==='negative')rec.lastNegative=480;s.conversation.history.push(entry);s.conversation.last=entry;s.npcs.kazune.counters.talks++;collect(s);return true}
+ const stages={
+  corridor:{place:'classhall',label:'1年生教室前・廊下',time:480,art:'assets/backgrounds/dialogue/e2-corridor.webp'},
+  gym:{place:'gym',label:'体育館・入学式',time:490,art:'assets/backgrounds/dialogue/e2-ceremony.webp'},
+  classroom:{place:'classroom',label:'1年A組',time:510}
+ };
+ function stageFor(a){
+  const scene=a.block[a.cursor]?.scene||(a.status==='result'?'classroom':'corridor');
+  const stage=stages[scene];
+  return {...stage,url:stage.art||roomArt(stage.place,stage.time)};
+ }
  let rendered=false,artKey='',spriteKey='';
- function action(k,v){if(storageBusy||pendingCut)return;const a=active();if(!a||!e2Do(a,k,v))return;if(a.status==='result')apply(state,a);save(true);draw()}
+ function action(k,v){if(storageBusy||pendingCut)return;const a=active();if(!a||!e2Do(a,k,v))return;if(a.status==='result')apply(state,a);save(true);
+  const {url}=stageFor(a);
+  if(url===artKey)draw();else cutWhenReady([url],draw)}
  function draw(){const a=active();if(!a)return;cancelCut();e1CleanupPro();if(e1Rendered){e1Rendered=false;$('game').classList.remove('obd-event0001');$('sceneArt').dataset.e1='';$('sceneArt').dataset.key='';$('scenePerson').dataset.key=''}showGame();audioStop();rendered=true;$('nav').hidden=true;const p=$('panel'),art=$('sceneArt'),person=$('scenePerson');$('game').classList.add('obd-event0001');document.body.classList.toggle('large',state.settings.largeText);$('date').textContent='2027年4月7日（水）';$('grade').textContent='高校1年・入学式の朝';$('clock').textContent='08:00';$('status').textContent='';$('dialogue').onclick=null;$('dialogue').style.fontStyle='';
- const row=a.block[a.cursor],scene=row?.scene||'corridor',id=row?.who||'kazune',face=row?.face||'surprise',place=scene==='gym'?'gym':scene==='classroom'?'classroom':'hall';$('place').textContent=scene==='gym'?'体育館':scene==='classroom'?'1年A組':'1年生教室前・廊下';const time=scene==='gym'?490:480;if(artKey!==scene||!art.dataset.e2){const cfg=talkSetting(place,environment(time));paintScene(art,place,time,state.settings.effects,scene==='corridor'?null:cfg?'assets/backgrounds/dialogue/'+cfg.file+'.webp':null);artKey=scene;art.dataset.e2='yes'}
+ const row=a.block[a.cursor],id=row?.who||(a.status==='result'?'narrator':'kazune'),face=row?.face||'surprise';
+ const {place,label,time,url}=stageFor(a);
+ $('place').textContent=label;
+ if(artKey!==url||!art.dataset.e2||!art.querySelector('img')){
+  paintScene(art,place,time,state.settings.effects,url);
+  const img=art.querySelector('img'),fallback=roomArt(place,time);
+  if(img&&fallback&&fallback!==url)img.onerror=()=>{
+   if(art.contains(img))paintScene(art,place,time,state.settings.effects,fallback);
+  };
+  artKey=url;art.dataset.e2='yes';
+ }
+ const next=a.block.slice(a.cursor+1).find(f=>f.scene!==row?.scene);
+ if(next)bufferArt(stages[next.scene].art||roomArt('classroom',510));
  const personData=PEOPLE.find(x=>x.id===id),key=id+':'+face+':'+a.known;if(spriteKey!==key||!person.firstChild){person.replaceChildren();if(personData){const fi=Math.max(0,faceChoices(id).findIndex(f=>f.key===face));const sprite=castImage(personData,fi,false,false,'uniform',true);if(id==='kazune'&&!a.known)sprite.querySelector('img')?.setAttribute('alt','女子生徒');person.append(sprite)}spriteKey=key}
  p.replaceChildren();head(p,'最初の狂想曲','EVENT 0002｜'+a.history.length+'往復');const control=(label,k,v)=>btn(label,()=>action(k,v),'choice');
  if(a.phase==='opening'){$('speaker').textContent='女子生徒';$('dialogue').textContent='いったた……。びっくりしたぁ！ ……ねえ、君、大丈夫？ ふふ、入学初日からすごい出会い方だね。';p.append(node('p','廊下の角で女子生徒とぶつかった。どさっ。間に挟まった鞄がむにっとへこみ、二人は転んでしまった。どちらも怪我はない。'));E2_OPEN.forEach((o,i)=>p.append(control(o[0],'opening',i)))}
