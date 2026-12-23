@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "source": "EVENT 0004 Q031",
+  "heroine": "misaki",
+  "prerequisite": "event0004.completed",
+  "note": "後続章の予約データのみ。自動発生・告白・交際は今回実装しない。各発生条件は後続章で確定する。",
+  "events": [
+    {
+      "id": "misaki-future-01",
+      "group": 1,
+      "title": "翌朝の待ち合わせ",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-02",
+      "group": 1,
+      "title": "いつもの帰り道",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-03",
+      "group": 1,
+      "title": "二人で勉強会",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-04",
+      "group": 1,
+      "title": "幼なじみのお菓子作り",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-05",
+      "group": 1,
+      "title": "久しぶりの休日のお出かけ",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-06",
+      "group": 1,
+      "title": "家族ぐるみの夕食",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-07",
+      "group": 1,
+      "title": "懐かしい写真",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-08",
+      "group": 1,
+      "title": "秘密基地への再訪",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-09",
+      "group": 1,
+      "title": "思い出の公園",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-10",
+      "group": 1,
+      "title": "幼少期の約束",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-11",
+      "group": 2,
+      "title": "初めて感じた嫉妬",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-12",
+      "group": 2,
+      "title": "いつもと違う距離感",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-13",
+      "group": 2,
+      "title": "美咲の誕生日",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-14",
+      "group": 2,
+      "title": "主人公の誕生日",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-15",
+      "group": 2,
+      "title": "雨の日の相合い傘",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-16",
+      "group": 2,
+      "title": "二人で過ごす夏祭り",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-17",
+      "group": 2,
+      "title": "花火大会の夜",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-18",
+      "group": 2,
+      "title": "文化祭の思い出",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-19",
+      "group": 2,
+      "title": "体育祭での応援",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-20",
+      "group": 2,
+      "title": "クリスマスの贈り物",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-21",
+      "group": 3,
+      "title": "ほかのヒロインの存在",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-22",
+      "group": 3,
+      "title": "幼なじみという立場",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-23",
+      "group": 3,
+      "title": "初めての大きなすれ違い",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-24",
+      "group": 3,
+      "title": "少し離れて過ごす日々",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-25",
+      "group": 3,
+      "title": "友達への恋愛相談",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-26",
+      "group": 3,
+      "title": "素直になれない気持ち",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-27",
+      "group": 3,
+      "title": "自分の恋心に気づく瞬間",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-28",
+      "group": 3,
+      "title": "友情を失うことへの恐れ",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-29",
+      "group": 3,
+      "title": "本音を語り合う夜",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-30",
+      "group": 3,
+      "title": "仲直りと新しい関係",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-31",
+      "group": 4,
+      "title": "初めてのデート",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-32",
+      "group": 4,
+      "title": "告白を決意する日",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-33",
+      "group": 4,
+      "title": "主人公からの告白",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-34",
+      "group": 4,
+      "title": "美咲からの告白",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-35",
+      "group": 4,
+      "title": "友情を選ぶ結末",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-36",
+      "group": 4,
+      "title": "交際開始",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-37",
+      "group": 4,
+      "title": "初めて恋人として下校する日",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-38",
+      "group": 4,
+      "title": "恋人としての初めての記念日",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-39",
+      "group": 4,
+      "title": "家族への交際報告",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-40",
+      "group": 4,
+      "title": "幼なじみから恋人になった実感",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-41",
+      "group": 5,
+      "title": "進路についての相談",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-42",
+      "group": 5,
+      "title": "別々の進路への不安",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-43",
+      "group": 5,
+      "title": "受験勉強と支え合い",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-44",
+      "group": 5,
+      "title": "高校最後の夏祭り",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-45",
+      "group": 5,
+      "title": "卒業式前日の帰り道",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-46",
+      "group": 5,
+      "title": "卒業式での約束",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-47",
+      "group": 5,
+      "title": "卒業後の新生活",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-48",
+      "group": 5,
+      "title": "遠距離恋愛への対応",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-49",
+      "group": 5,
+      "title": "成人後の思い出の場所への再訪",
+      "implemented": false,
+      "unlock": null
+    },
+    {
+      "id": "misaki-future-50",
+      "group": 5,
+      "title": "幼少期の約束と未来への選択",
+      "implemented": false,
+      "unlock": null
+    }
+  ]
+}
