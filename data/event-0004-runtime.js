@@ -4,9 +4,14 @@
 const old=root.OBD_EVENT0004_CORE,D=root.OBD_EVENT0004_DETAIL,A=root.OBD_EVENT0004_APPROVED,S=root.OBD_EVENT0004_APPROVED_SPECIAL;
 const initial=old.initial, cap=x=>Math.max(0,Math.min(100,x)), id=(p,n)=>p+String(n).padStart(2,'0');
 const names=["入学式の感想","新しいクラス","担任の先生","新しい友達","クラスメイトの印象","学校の施設","部活動","委員会活動","今後の授業","高校生活の目標","初めて出会った日の思い出","幼稚園時代","小学校時代","中学校時代","昔の登下校","秘密基地","夏祭りの思い出","花火大会の思い出","家族旅行の思い出","幼少期に交わした約束","趣味について","お菓子作り","好きな食べ物","散歩","休日の過ごし方","家族について","普段の生活習慣","最近の出来事","お互いの好み","帰宅後の予定","幼なじみという関係","親友としての関係","異性の友達","友情と恋愛の違い","恋愛への憧れ","好きな人について","恋愛相談","ほかの友達との関係","お互いの魅力","これからの二人の関係","将来の夢","自分自身の成長","性格について","高校生活への期待","高校生活への不安","悩み事について","自分らしさ","大切にしたいもの","環境の変化と心境","未来の自分たち","高校の制服姿","春の風景","いつもの帰り道の景色","お互いの呼び方","普段は言わない感謝","昔の冗談と笑い話","懐かしい写真","明日の登校","少しの沈黙","今日という日の思い出"], mapping=[1,2,4,3,0,0,9,0,8,42,0,11,12,13,26,15,16,0,17,20,29,21,23,22,25,27,24,0,0,30,32,31,36,35,34,0,33,38,39,50,41,44,0,6,7,46,0,43,48,0,5,51,53,55,56,58,14,54,57,59], missing=["初めて出会った日の回想","昔と変わらない帰り道","幼少期の約束を思い出す","秘密基地について語る","昔の恥ずかしい失敗談","家族ぐるみの思い出","受験勉強を一緒にした思い出","幼なじみでよかったと伝える","お互いの制服姿を改めて意識する","高校生になった実感を語る","新しい友達について語る","同じ高校に進学できた喜び","今後の登下校について相談する","高校生活でやりたいことを語る","三年間の新しい約束","お互いの成長を実感する"], conditions=["出会いに関する通常会話を経験","通学路を歩行中・懐かしさが高まる","幼少期の約束について会話済み","秘密基地の思い出が話題に上がる","安心感が高く、冗談を交わせる状態","家族や家族旅行について会話済み","中学校・受験について会話済み","友情や感謝が高まる","制服について会話済み・新鮮さを感じる","入学式や新しい環境について会話済み","新しい交友関係について会話済み","中学校の思い出や進学について会話済み","通学路を歩行中・双方に相談の意思がある","高校生活への期待が高まる","将来の話題を経験・双方の意思が一致","相手の成長について肯定的な会話を経験"];
-const registry=[...names.map((title,i)=>({id:id('n',i+1),title,special:false,source:'missing',previewId:mapping[i]?'t'+mapping[i]:null})),...missing.map((title,i)=>({id:id('s',i+1),title,condition:conditions[i],special:true,source:'missing'})),...S.map(t=>({...t,special:true,source:'approved'}))];
+// Import gate: no invented approval. Exact source entries must have canonical ID/title and five complete pairs plus two alternatives.
+const validSource=t=>Array.isArray(t?.pairs)&&t.pairs.length===5&&t.pairs.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==='string'&&x.trim()))&&Array.isArray(t.alternatives)&&t.alternatives.length===2&&t.alternatives.every(p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==='string'&&x.trim()))&&typeof t.approval==='string';
+function sourceRows(list,base){const seen=new Set();for(const t of list){if(!validSource(t)||seen.has(t.id)||!base.some(b=>b.id===t.id&&b.title===t.title))throw Error('Invalid or mismatched approved dialogue source: '+t.id);seen.add(t.id);}return base.map(b=>{const t=list.find(t=>t.id===b.id);return t?{...b,...t,special:b.special,source:'approved',context:b.special?'walk':undefined}:b;});}
+const normalBase=names.map((title,i)=>({id:id('n',i+1),title,special:false,source:'missing',previewId:mapping[i]?'t'+mapping[i]:null}));
+const specialBase=missing.map((title,i)=>({id:id('s',i+1),title,condition:conditions[i],special:true,source:'missing'}));
+const registry=[...sourceRows(root.OBD_EVENT0004_APPROVED_NORMAL||[],normalBase),...sourceRows(root.OBD_EVENT0004_APPROVED_SPECIAL_EARLY||[],specialBase),...S.map(t=>({...t,special:true,source:'approved'}))];
 const catalog=registry.flatMap(t=>{
- if(t.source==='approved')return [{...t,kind:'approved',line:t.pairs[0][0],reply:t.pairs[0][1]}];
+ if(t.source==='approved')return [{...t,kind:t.kind||'approved',line:t.pairs[0][0],reply:t.pairs[0][1]}];
  const p=old.catalog.find(x=>x.id===t.previewId);
  return p?[{...t,source:'provisional',kind:p.kind,line:p.line,reply:p.reply}]:[];
 });
@@ -120,7 +125,7 @@ function speak(a,choice){
  const t=catalog.find(t=>t.id===a.cursor.id);
  const next=D.dialogueStep(a.cursor,choice);if(!next)return false;
  a.cursor=next;const p=next.history.at(-1);a.history.push({type:'topic',id:t.id,kind:t.kind,round:p.round,choice:p.choice,player:p.player,line:p.reply,cue:t.cue});
- clock(a,30,true);
+ clock(a,t.special?30:20,true);
  if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||t.id==='s24'&&next.status==='completed')finish(a);}
  return true;
 }

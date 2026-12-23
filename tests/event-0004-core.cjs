@@ -84,3 +84,12 @@ let seed2=517;const rand2=()=>{seed2=(Math.imul(seed2,1664525)+1013904223)>>>0;r
 const reached=new Set();for(let j=0;j<1500;j++){const a=startV(j%24);let limit=0;while(a.status==='active'&&limit++<100){const av=V.available(a);assert(a.phase==='closing'?V.act(a,'closeNext'):a.phase==='dialogue'?V.act(a,'next',a.cursor.round===2?Math.floor(rand2()*3):0):av.length&&rand2()<.55?V.act(a,'topic',{id:av[Math.floor(rand2()*av.length)].id}):rand2()<.08?V.act(a,'leave'):V.act(a,'silence'));}assert.equal(a.status,'result');assert(a.walkSeconds<=1680);assert.equal(a.stats.awareness,0);assert.deepEqual(V.restore(V.snapshot(a)),a);reached.add(a.ending+1);}
 assert.deepEqual([...reached].sort((a,b)=>a-b),Object.keys(actualPaths).map(Number).sort((a,b)=>a-b));
 console.log('Schema-2: 1500 deterministic runs, actual ending paths '+[...reached].sort((a,b)=>a-b).join(',')+'; save roundtrip and 28-minute movement bound passed');
+
+// Import validation and reusable 5-exchange engine for recovered normal/early special text.
+// Deliberate test-only fixture, never persisted or counted as approved production content.
+const normalFixture={id:'n01',title:'入学式の感想',approval:'TEST-ONLY',pairs:Array.from({length:5},(_,i)=>['テスト主人公'+i,'テスト美咲'+i]),alternatives:[['テスト選択A','テスト返答A','テスト心理'],['テスト選択B','テスト返答B','テスト心理']],kind:'neutral'};
+globalThis.OBD_EVENT0004_APPROVED_NORMAL=[normalFixture];
+let cur=D.dialogueStart('n01');for(let i=0;i<5;i++)cur=D.dialogueStep(cur,i===2?1:0);
+assert.equal(cur.status,'completed');assert.equal(cur.history[2].reply,'テスト返答A');assert.equal(cur.history.length,5);
+delete globalThis.OBD_EVENT0004_APPROVED_NORMAL;
+console.log('Shared dialogue cursor supports recovered normal text; test-only fixture removed');
