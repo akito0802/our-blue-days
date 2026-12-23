@@ -23,7 +23,7 @@ function gates(a,n){
  case 33:return e.keepsakeDiscussed===true;case 34:return has(a,'n41','n50')&&i[3]>=86;case 35:return has(a,'n50','n41','n40');case 36:return has(a,'n17');case 37:return e.birthdayDiscussed===true;case 38:return p[16]>=25&&e.unsaidImpulse===true;case 39:return a.stage===4&&e.scheduleCheckPossible===true;case 40:return false;
  default:return false;}
 }
-function available(a){if(a.schema===1)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
+function available(a){if(a.schema===1)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&a.walkSeconds+(t.special?150:100)<=1680&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
 function impact(a,key,psych,imps={},score=0,extra={}){
  if(a.seen.includes(key))return;
  a.seen.push(key);const delta={};
@@ -37,7 +37,7 @@ function impact(a,key,psych,imps={},score=0,extra={}){
 function effects(a,key,kind){
  const e=a.evidence;
  if(kind==='compliment'){impact(a,key,[[9,34],[10,24]],{14:2,15:3,18:2},2);e.compliment=true;e.flutterEvidence=true;}
- else if(kind==='nostalgia'){impact(a,key,[[1,14],[34,25]],{6:1,13:1},2);e.childhoodTopicCount++;e.positiveFriendshipCount++;}
+ else if(kind==='nostalgia'){impact(a,key,[[1,14],[34,25]],{6:1,13:1},2);e.positiveFriendshipCount++;}
  else if(kind==='listen'){impact(a,key,[[2,18],[7,22],[8,20]],{1:2,3:3,16:2},3);e.deepDialogue=true;e.care=true;}
  else if(kind==='kind'){impact(a,key,[[1,18],[4,15],[6,18]],{2:1,6:2},3);e.positiveFriendshipCount++;e.care=true;}
  else if(kind==='hurt'){impact(a,key,[[27,20],[28,45],[29,25],[31,45],[22,24]],{1:-5,2:-4,26:6,27:3},-20,{changeAnxiety:5});a.conflict=true;a.repaired=false;e.hurtJoke=true;e.seriousConflict=true;}
@@ -83,6 +83,7 @@ function completeTopic(a,t,choice,stopped){
  a.topics.push(t.id);
  if(!t.special){
  effects(a,key,t.kind);
+ if(n>=11&&n<=20&&t.kind==='nostalgia')e.childhoodTopicCount++;
  if(n===34||n===35||n===37)impact(a,key+':interest',[[13,25]],{},0);
  // n42 provisional line describes Misaki, not a newly discovered protagonist trait.
  if(n===45||n===46)e.worryDisclosureWilling=true;
@@ -101,7 +102,7 @@ function completeTopic(a,t,choice,stopped){
  case 24:impact(a,key,[[15,34],[14,18]],{},2);break;
  case 25:impact(a,key,choice===1?[[25,15],[26,20]]:[[4,20],[7,10]],{19:choice===1?2:-2},choice===1?0:2);break;
  case 26:if(choice===1)effects(a,key,'hurt');else impact(a,key,[[7,15]],{29:2},2);break;
- case 27:effects(a,key,'nostalgia');break;
+ case 27:effects(a,key,'nostalgia');e.childhoodTopicCount++;break;
  case 28:case 29:effects(a,key,'listen');break;
  case 30:impact(a,key,[[7,15]],{29:2},2);break;
  case 31:impact(a,key,[[2,20],[7,20]],{29:3},3);if(choice!==2&&e.repairConfirmedExternally===true){a.conflict=false;a.repaired=true;}break;
@@ -120,7 +121,7 @@ function speak(a,choice){
  const next=D.dialogueStep(a.cursor,choice);if(!next)return false;
  a.cursor=next;const p=next.history.at(-1);a.history.push({type:'topic',id:t.id,kind:t.kind,round:p.round,choice:p.choice,player:p.player,line:p.reply,cue:t.cue});
  clock(a,30,true);
- if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}
+ if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||t.id==='s24'&&next.status==='completed')finish(a);}
  return true;
 }
 function act(a,k,v=null){
@@ -137,7 +138,7 @@ function act(a,k,v=null){
  v={id:t.id};
  }else if(k==='next'&&a.phase==='dialogue'&&Number.isInteger(v)&&speak(a,v)){}
  else if(k==='stopTopic'&&a.phase==='dialogue'){const t=catalog.find(t=>t.id===a.cursor.id);completeTopic(a,t,0,true);a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}
- else if(k==='silence'&&a.phase==='walk'){a.history.push({type:'silence'});clock(a,60,true);if(a.walkSeconds>=1680)finish(a);}
+ else if(k==='silence'&&a.phase==='walk'){a.history.push({type:'silence'});clock(a,Math.min(60,1680-a.walkSeconds),true);if(a.walkSeconds>=1680)finish(a);}
  else if(k==='leave'&&['walk','dialogue'].includes(a.phase)){finish(a,true);}
  else if(k==='closeNext'&&a.phase==='closing'){closePair(a);}
  else return false;
