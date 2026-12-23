@@ -3,7 +3,7 @@ function installEvent0004(){
  const E=globalThis.OBD_EVENT0004_CORE;
  if(!E||!E.catalog.length)return;
  const APPROVED=globalThis.OBD_EVENT0004_APPROVED, DETAIL=globalThis.OBD_EVENT0004_DETAIL;
- const TITLE='幼なじみとの帰り道',route=['entrance','gate','promenade','residentialstreet','residentialstreet'];
+ const TITLE='花風のロンド',route=['entrance','gate','promenade','residentialstreet','residentialstreet'];
  const busy=s=>s.finished||s.phone.appointments.some(x=>x.status==='active')||s.school?.seatStory?.active||s.complex?.q008?.active||s.complex?.q009?.active||q10(s).active;
  const eligible=s=>!!s&&!s.event0004&&s.event0003?.status==='completed'&&s.elapsed>=900&&s.elapsed<=1110&&WORLD.places[s.location]?.kind==='school'&&!busy(s);
  const active=()=>state?.event0004&&['active','result'].includes(state.event0004.status)?state.event0004:null;
@@ -58,6 +58,6 @@ function installEvent0004(){
  if(state.event0004?.status==='completed'&&state.location==='home'&&!state.event0004.delivered&&state.phone.contacts.includes('misaki')){deliver(state);save(true)}
  }if(rendered){rendered=false;artKey='';spriteKey='';$('game').classList.remove('obd-event0001');$('sceneArt').dataset.e4='';$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('scenePerson').replaceChildren();$('dialogue').onclick=null;$('nav').hidden=false}return baseRender()};
  const basePanel=renderPanel;renderPanel=function(){if(active())return draw();return basePanel()};
- const baseCollection=renderCollection;renderCollection=function(p){baseCollection(p);const a=state.event0004;if(a?.status!=='completed')return;const d=node('details',undefined,'card');d.append(node('summary','EVENT 0004｜桜庭美咲・'+E.ends[a.ending]),node('small','到達済みの結末：1 / 15（このセーブ）'));for(const row of a.history){if(row.player)d.append(node('p','僕：'+row.player));if(row.line)d.append(node('p','美咲：'+row.line))}p.append(d)};
+ const baseCollection=renderCollection;renderCollection=function(p){baseCollection(p);const a=state.event0004;if(a?.status!=='completed')return;const d=node('details',undefined,'card');d.append(node('summary','EVENT 0004｜花風のロンド｜桜庭美咲・'+E.ends[a.ending]),node('small','到達済みの結末：1 / 15（このセーブ）'));for(const row of a.history){if(row.player)d.append(node('p','僕：'+row.player));if(row.line)d.append(node('p','美咲：'+row.line))}p.append(d)};
  const baseReply=personalReply;personalReply=function(s,id,topic,out,rec){out=baseReply(s,id,topic,out,rec);const a=s.event0004;if(id==='misaki'&&a?.status==='completed'&&Math.floor(s.elapsed/DAY)===1&&topic==='greet'&&out.result!=='negative'){out.reply=a.ending===11||a.ending===12?'おはよう。昨日のこと、また話せたらいいな。':a.promise?'おはよう！ 昨日の約束、覚えてるよ。':'おはよう！ 昨日はお疲れ。今日もよろしくね。'}return out};
 }
