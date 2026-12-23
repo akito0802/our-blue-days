@@ -65,7 +65,7 @@ function clock(a,seconds,walking=false){
  if(decay>0){for(const n of [9,10,11,13,16,17,23,25,26,33,34,35,36])a.psychology[n]=cap(a.psychology[n]-decay*2);a.decayClock+=decay;}
  if(a.stage===4&&a.evidence.positiveFriendshipCount>=2&&!a.evidence.arrival){a.evidence.arrival=true;impact(a,'arrival',[[14,20],[15,25]],{},0);}
 }
-function finish(a,early=false){
+function finish(a,early=false,withFarewell=false){
  if(a.phase==='closing'||a.status!=='active')return;
  const e=a.evidence;
  if(early&&e.walkStarted&&a.walkSeconds<1440&&e.positiveFriendshipCount>0){e.lonelyReason=true;impact(a,'shortWalk',[[26,36]],{},0);}
@@ -73,11 +73,13 @@ function finish(a,early=false){
  a.ending=D.ending({...e,stats:a.stats,initial,psychology:a.psychology,impressions:a.impressions,initialImpressions:a.initialImpressions})-1;
  if(a.cursor){a.memory.push({id:a.cursor.id,at:a.minute,completed:false,choice:a.cursor.history.find(x=>x.round===3)?.choice||0,source:catalog.find(t=>t.id===a.cursor.id)?.source||'approved'});}a.cursor=null;
  // Do not force closing dialogue after refusal, silent departure or a request to stop.
- if(!e.walkStarted||early){a.status='result';a.phase='result';return;}
+ if(!e.walkStarted||early&&!withFarewell){a.status='result';a.phase='result';return;}
+ if(early&&withFarewell)e.earlyFarewell=true;
  a.phase='closing';a.closingIndex=0;closePair(a);
 }
 function closePair(a){
  let pair=A.endings[a.ending].pairs[a.closingIndex];if(!pair)return;
+ if(a.schema===4&&a.evidence.earlyFarewell&&a.ending===0&&a.closingIndex===0)pair=['今日は、この辺で別れようか。','うん。分かった！ 気をつけて帰ってね。'];
  if(a.schema===4&&a.ending===4&&a.closingIndex===0&&!a.topics.some(id=>['n45','n46','s29'].includes(id))){pair=['今日は、いろんな考えを話せてよかった。','うん。いつもより君のことが分かった気がする。'];}
  a.history.push({type:'ending',id:a.ending+1,round:a.closingIndex+1,player:pair[0],line:pair[1],cue:A.endings[a.ending].cue});
  clock(a,30);a.closingIndex++;if(a.closingIndex===3){a.status='result';a.phase='result';}
@@ -174,8 +176,10 @@ function act(a,k,v=null){
  a.conflict=false;a.repaired=true;a.evidence.apologyAcknowledged=false;a.psychology[31]=Math.max(0,a.psychology[31]-20);a.psychology[28]=Math.max(0,a.psychology[28]-15);clock(a,30);
  }else if(k==='stopTopic'&&a.phase==='dialogue'){const t=catalog.find(t=>t.id===a.cursor.id);completeTopic(a,t,0,true);a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}
  else if(k==='silence'&&a.phase==='walk'){a.history.push({type:'silence'});clock(a,Math.min(60,1680-a.walkSeconds),true);if(a.walkSeconds>=1680)finish(a);}
+ else if(k==='farewell'&&a.schema===4&&a.phase==='walk'){finish(a,true,true);}
  else if(k==='leave'&&['walk','dialogue'].includes(a.phase)){if(a.schema===4){a.history.push({type:'transition',player:'今日はこの辺で別れようか。',line:a.conflict?'……うん。少し考える時間が欲しいな。じゃあね。':'そっか。分かった！ 気をつけて帰ってね。',source:'reauthored'});}finish(a,true);}
  else if(k==='closeNext'&&a.phase==='closing'){closePair(a);}
+ else if(k==='stopFarewell'&&a.schema===4&&a.phase==='closing'){a.status='result';a.phase='result';}
  else return false;
  a.log.push([k,v]);return true;
 }

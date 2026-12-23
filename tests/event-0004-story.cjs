@@ -37,3 +37,7 @@ const declined=W.blank();assert(W.act(declined,'opening',0));assert(W.act(declin
 const silent=W.blank();assert(W.act(silent,'opening',23));assert.equal(silent.history.length,1);
 const early=start(0);assert(W.act(early,'leave'));assert.equal(early.history.at(-1).type,'transition');
 console.log('Editorial branch-specific continuations 152/152; schema 3 preservation, refusal and early exit passed');
+
+const farewell=start(0);play(farewell,'n31');assert(W.act(farewell,'farewell'));assert.equal(farewell.ending,10);assert.equal(farewell.phase,'closing');finish(farewell);assert.equal(farewell.history.filter(h=>h.type==='ending').length,3);assert.deepEqual(W.restore(farewell),farewell);
+const shortFarewell=start(0);play(shortFarewell,'n31');assert(W.act(shortFarewell,'farewell'));assert(W.act(shortFarewell,'stopFarewell'));assert.equal(shortFarewell.status,'result');assert.equal(shortFarewell.history.filter(h=>h.type==='ending').length,1);
+console.log('Optional early farewell and stop handling passed');
