@@ -114,6 +114,15 @@ const messages=await page.evaluate(()=>state.phone.threads.misaki.length);
 await page.evaluate(()=>render());
 assert.equal(await page.evaluate(()=>state.phone.threads.misaki.length),messages);
 
+// Q070 replay archive: only collection records may change, not world time, relation, money or phone.
+const worldBefore=await page.evaluate(()=>JSON.stringify({elapsed:state.elapsed,location:state.location,relation:state.relations.misaki.player,money:state.money,phone:state.phone,inventory:state.economy.inventory}));
+await page.evaluate(()=>{tab='collection';renderPanel()});
+await page.getByText('EVENT 0004｜花風のロンド｜桜庭美咲',{exact:true}).click();
+await page.getByRole('button',{name:'別の分岐を回想する（開発版）',exact:true}).click();
+await page.getByRole('button',{name:'何も言わず立ち去る',exact:true}).click();
+await page.getByRole('button',{name:'回想の発見を図鑑に登録',exact:true}).click();
+assert.equal(await page.evaluate(()=>JSON.stringify({elapsed:state.elapsed,location:state.location,relation:state.relations.misaki.player,money:state.money,phone:state.phone,inventory:state.economy.inventory})),worldBefore);
+assert.equal(await page.evaluate(()=>state.event0004.replays.length),1);
 assert.deepEqual(errors,[]);
 console.log('PASS: Chromium 390x844, 80 prologue lines, IndexedDB reload at prologue and encounter result, forced encounter, 24 exchanges, accepted contact, no duplicate rewards, EVENT 0002 36 exchanges, ceremony, result reload, no duplicate rewards, return to game.');
 }finally{await browser.close()}

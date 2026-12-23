@@ -98,7 +98,7 @@ function completeTopic(a,t,choice,stopped){
  if(n===58)e.scheduleConsultWilling=true;
  }else{
  switch(n){
- case 17:effects(a,key,choice===1?'listen':'compliment');break;
+ case 17:effects(a,key,choice===1?'listen':'compliment');if(choice===0&&e.compliment&&a.impressions[18]-a.initialImpressions[18]>=4)e.newSideDiscovered=true;break;
  case 18:case 32:effects(a,key,'kind');if(choice===1)impact(a,key+':mixed',[[16,24],[21,15]],{30:2},0);break;
  case 19:case 20:effects(a,key,choice===1?'compliment':'kind');break;
  case 21:impact(a,key,[[17,20],[35,10]],{23:2},0);break;
