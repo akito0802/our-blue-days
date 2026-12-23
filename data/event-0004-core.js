@@ -3,7 +3,7 @@
 (function(root){
 'use strict';
 const initial=Object.freeze({affection:75,trust:90,closeness:85,friendship:95,latentLove:35,awareness:0,comfort:95,guard:5,possessiveness:25,jealousy:20,interest:80,changeAnxiety:30,nostalgia:95,initiative:15,dependence:20});
-const openings=[
+const draftOpenings=[
 ['笑顔で挨拶する','お疲れ！ 高校初日、どうだった？',{comfort:1}],
 ['いつも通り返事する','あはは、いつも通りだね！',{}],
 ['美咲の名前を呼ぶ','はーい、美咲です！',{friendship:1}],
@@ -28,6 +28,8 @@ const openings=[
 ['待っていてと頼む','いいよ、ここで待ってるね。',{}],
 ['一人で帰ると伝える','そっか。じゃあ、また明日ね。',{}],
 ['何も言わず立ち去る','……あれ？ また明日ね。',{changeAnxiety:2}]];
+const approved=root.OBD_EVENT0004_APPROVED;
+const openings=approved?approved.openings.map((o,i)=>[o.title,o.reply,draftOpenings[i][2],o.player,o.cue]):draftOpenings;
 const ends=['いつも通りの帰り道','深まる友情','新しい約束','懐かしい思い出','最高の理解者','小さな胸の高鳴り','いつもと違う君','名前のない感情','別れたくない夕暮れ','言えなかった一言','少しの寂しさ','すれ違う気持ち','揺れる幼なじみ','仲直りの帰り道','一人で帰る日'];
 const closing=['じゃ、また明日！','やっぱり一緒に帰ると楽しいね！','明日の待ち合わせ、忘れないでね！','昔のこと、また話そうね。','話を聞いてくれてありがとう。','なんか今日、ちょっと楽しかったな。','今日はいつもと少し違ったね。','……ううん、なんでもない！','もう着いちゃったね。','……また、明日ね。','今日はちょっと寂しかったな。','少し考えたいな。','なんだろう、落ち着かないな。','話せてよかった。ごめんね。','じゃあ、またね。'];
 const places=['昇降口','校舎前・校門','通学路','住宅街','自宅付近'];
@@ -42,7 +44,7 @@ function advance(a,n){a.minute=Math.min(1439,a.minute+n);a.stage=Math.min(4,1+Ma
 function act(a,k,v=null){
  if(a.status!=='active')return false;
  if(k==='opening'&&a.phase==='opening'&&Number.isInteger(v)&&openings[v]){
- a.opening=v;const o=openings[v];apply(a,o[2]);a.history.push({type:'opening',id:v,line:o[1]});if(v===22||v===23)finish(a,true);else a.phase='invite';
+ a.opening=v;const o=openings[v];apply(a,o[2]);a.history.push({type:'opening',id:v,line:o[1],...(o[3]?{player:o[3],cue:o[4]}:{})});if(v===20||v===22||v===23)finish(a,true);else a.phase='invite';
  }else if(k==='invite'&&a.phase==='invite'&&typeof v==='boolean'){if(!v)finish(a,true);else{a.phase='walk';advance(a,2);}}
  else if(k==='topic'&&a.phase==='walk'&&v&&available(a).some(t=>t.id===v.id&&t.kind===v.kind)){
  if(v.kind==='apology'&&!a.conflict)return false;if(v.kind==='promise'&&a.promise)return false;
