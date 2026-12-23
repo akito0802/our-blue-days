@@ -32,6 +32,8 @@ const ends=['いつも通りの帰り道','深まる友情','新しい約束','�
 const closing=['じゃ、また明日！','やっぱり一緒に帰ると楽しいね！','明日の待ち合わせ、忘れないでね！','昔のこと、また話そうね。','話を聞いてくれてありがとう。','なんか今日、ちょっと楽しかったな。','今日はいつもと少し違ったね。','……ううん、なんでもない！','もう着いちゃったね。','……また、明日ね。','今日はちょっと寂しかったな。','少し考えたいな。','なんだろう、落ち着かないな。','話せてよかった。ごめんね。','じゃあ、またね。'];
 const places=['昇降口','校舎前・校門','通学路','住宅街','自宅付近'];
 const effects={kind:{affection:1,friendship:1,trust:1},neutral:{},nostalgia:{nostalgia:1,friendship:1},compliment:{latentLove:1,affection:1},awkward:{changeAnxiety:2},hurt:{trust:-1,friendship:-1,changeAnxiety:3},apology:{trust:1,changeAnxiety:-2},promise:{trust:1},listen:{trust:1,comfort:1}};
+const catalog=root.OBD_EVENT0004_TOPICS||[];
+function available(a){return catalog.filter(t=>!a.topics.includes(t.id)&&(t.kind!=='apology'||a.conflict)&&(t.kind!=='promise'||!a.promise)&&(!t.special||a.topics.length>=1&&(t.kind!=='compliment'||a.stats.latentLove>=36)&&(t.kind!=='awkward'||a.stats.changeAnxiety>=32||a.stats.latentLove>=37)));}
 const cap=n=>Math.max(0,Math.min(100,n));
 function blank(at=900){if(!Number.isInteger(at)||at<0||at>=1440)throw Error('invalid start time');return {schema:1,status:'active',phase:'opening',at,minute:at,stage:0,stats:{...initial},opening:null,topics:[],history:[],log:[],promise:false,conflict:false,repaired:false,ending:null};}
 function apply(a,delta){for(const [k,v] of Object.entries(delta)){if(k in initial&&k!=='awareness')a.stats[k]=cap(a.stats[k]+v);}}
@@ -42,9 +44,9 @@ function act(a,k,v=null){
  if(k==='opening'&&a.phase==='opening'&&Number.isInteger(v)&&openings[v]){
  a.opening=v;const o=openings[v];apply(a,o[2]);a.history.push({type:'opening',id:v,line:o[1]});if(v===22||v===23)finish(a,true);else a.phase='invite';
  }else if(k==='invite'&&a.phase==='invite'&&typeof v==='boolean'){if(!v)finish(a,true);else{a.phase='walk';advance(a,2);}}
- else if(k==='topic'&&a.phase==='walk'&&v&&typeof v.id==='string'&&/^[a-z0-9_-]{1,40}$/.test(v.id)&&Object.hasOwn(effects,v.kind)&&!a.topics.includes(v.id)){
+ else if(k==='topic'&&a.phase==='walk'&&v&&available(a).some(t=>t.id===v.id&&t.kind===v.kind)){
  if(v.kind==='apology'&&!a.conflict)return false;if(v.kind==='promise'&&a.promise)return false;
- a.topics.push(v.id);apply(a,effects[v.kind]);if(v.kind==='hurt')a.conflict=true;if(v.kind==='apology'){a.conflict=false;a.repaired=true;}if(v.kind==='promise')a.promise=true;a.history.push({type:'topic',id:v.id,kind:v.kind});advance(a,3);
+ a.topics.push(v.id);apply(a,effects[v.kind]);if(v.kind==='hurt')a.conflict=true;if(v.kind==='apology'){a.conflict=false;a.repaired=true;}if(v.kind==='promise')a.promise=true;const t=catalog.find(x=>x.id===v.id);a.history.push({type:'topic',id:v.id,kind:v.kind,player:t.line,line:t.reply});advance(a,3);
  }else if(k==='silence'&&a.phase==='walk'){a.history.push({type:'silence'});advance(a,3);}
  else if(k==='leave'&&a.phase==='walk'){finish(a,true);}
  else return false;
@@ -53,5 +55,5 @@ function act(a,k,v=null){
 function restore(raw){if(!raw||raw.schema!==1||!Array.isArray(raw.log)||raw.log.length>30)return null;try{const a=blank(raw.at);for(const x of raw.log)if(!Array.isArray(x)||!act(a,x[0],x[1]))return null;return a;}catch{return null;}}
 function rank(a){const n=(a.stats.trust-initial.trust)*2+(a.stats.friendship-initial.friendship)+(a.stats.affection-initial.affection)-(a.stats.changeAnxiety-initial.changeAnxiety);return n>=6?'S':n>=3?'A':n>=0?'B':n>=-3?'C':'D';}
 function snapshot(a){return JSON.parse(JSON.stringify(a));}
-root.OBD_EVENT0004_CORE=Object.freeze({initial,openings,ends,places,blank,act,restore,rank,snapshot});
+root.OBD_EVENT0004_CORE=Object.freeze({initial,openings,ends,places,catalog,available,blank,act,restore,rank,snapshot});
 })(typeof globalThis!=='undefined'?globalThis:window);
