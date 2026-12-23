@@ -82,6 +82,52 @@ await page.waitForFunction(()=>state?.event0003?.status==='completed'&&!document
 assert.equal(await page.evaluate(()=>state.elapsed),1050);
 assert.equal(await page.evaluate(()=>state.relations.shiori.player.affection),before);
 assert.equal(await page.evaluate(()=>state.location),'schoolbench');
+// EVENT 0004: actual browser flow from existing Shiori event, save/reload, one-time application.
+await page.evaluate(()=>{state.phone.contacts.push('misaki');if(!travel(state,'home'))throw Error('departure trigger failed');render()});
+await page.waitForFunction(()=>state.event0004?.phase==='opening');
+assert.equal(await page.locator('#place').textContent(),'昇降口');
+await page.getByRole('button',{name:'笑顔で挨拶する',exact:true}).click();
+await page.getByRole('button',{name:'一緒に帰る',exact:true}).click();
+await page.getByRole('button',{name:'入学式の感想：入学式、どうだった？',exact:true}).click();
+const log=await page.evaluate(()=>JSON.stringify(state.event0004.log));
+await page.evaluate(async()=>{await save(true);await queue});
+await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();
+await page.waitForFunction(()=>state?.event0004?.phase==='dialogue'&&!storageBusy);
+assert.equal(await page.evaluate(()=>JSON.stringify(state.event0004.log)),log);
+await page.getByRole('button',{name:'次へ',exact:true}).click();
+await page.getByRole('button',{name:'少し不安もあるな。',exact:true}).click();
+await page.getByRole('button',{name:'次へ',exact:true}).click();
+await page.getByRole('button',{name:'次へ',exact:true}).click();
+assert.equal(await page.evaluate(()=>state.event0004.history.filter(h=>h.id==='n01').length),5);
+assert.equal(await page.locator('#panel button').filter({hasText:'入学式の感想：入学式、どうだった？'}).count(),0);
+while(await page.evaluate(()=>state.event0004.status==='active')){const phase=await page.evaluate(()=>state.event0004.phase);await page.getByRole('button',{name:phase==='closing'?'次へ':'黙って歩く',exact:true}).click();}
+await page.waitForFunction(()=>state.event0004.status==='result');
+const priorLove=await page.evaluate(()=>state.relations.misaki.player.love);
+await page.getByRole('button',{name:'自由行動へ戻る',exact:true}).click();
+await page.waitForFunction(()=>state.event0004.status==='completed'&&!document.querySelector('#nav').hidden);
+assert.equal(await page.evaluate(()=>state.location),'residentialstreet');
+assert.equal(await page.evaluate(()=>state.relations.misaki.player.love),priorLove);
+const relation=await page.evaluate(()=>JSON.stringify(state.relations.misaki.player));
+await page.evaluate(async()=>{await save(true);await queue});
+await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();
+await page.waitForFunction(()=>state?.event0004?.status==='completed'&&!storageBusy);
+assert.equal(await page.evaluate(()=>JSON.stringify(state.relations.misaki.player)),relation);
+await page.evaluate(()=>{if(!travel(state,'home'))throw Error('home travel failed');render()});
+await page.evaluate(()=>{if(!state.event0004.delivered){const target=21*60;if(state.elapsed<target)tick(state,target-state.elapsed);render()}});
+assert.equal(await page.evaluate(()=>state.event0004.delivered),true);
+const messages=await page.evaluate(()=>state.phone.threads.misaki.length);
+await page.evaluate(()=>render());
+assert.equal(await page.evaluate(()=>state.phone.threads.misaki.length),messages);
+
+// Q070 replay archive: only collection records may change, not world time, relation, money or phone.
+const worldBefore=await page.evaluate(()=>JSON.stringify({elapsed:state.elapsed,location:state.location,relation:state.relations.misaki.player,money:state.money,phone:state.phone,inventory:state.economy.inventory}));
+await page.evaluate(()=>{tab='collection';renderPanel()});
+await page.getByText('EVENT 0004｜花風のロンド｜桜庭美咲',{exact:true}).click();
+await page.getByRole('button',{name:'別の分岐を回想する（開発版）',exact:true}).click();
+await page.getByRole('button',{name:'何も言わず立ち去る',exact:true}).click();
+await page.getByRole('button',{name:'回想の発見を図鑑に登録',exact:true}).click();
+assert.equal(await page.evaluate(()=>JSON.stringify({elapsed:state.elapsed,location:state.location,relation:state.relations.misaki.player,money:state.money,phone:state.phone,inventory:state.economy.inventory})),worldBefore);
+assert.equal(await page.evaluate(()=>state.event0004.replays.length),1);
 assert.deepEqual(errors,[]);
 console.log('PASS: Chromium 390x844, 80 prologue lines, IndexedDB reload at prologue and encounter result, forced encounter, 24 exchanges, accepted contact, no duplicate rewards, EVENT 0002 36 exchanges, ceremony, result reload, no duplicate rewards, return to game.');
 }finally{await browser.close()}
