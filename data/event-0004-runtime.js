@@ -106,7 +106,7 @@ function completeTopic(a,t,choice,stopped){
  case 23:impact(a,key,[[16,25],[23,15],[4,15]],{30:3},2);e.mixedFeelingRecorded=true;e.unsaidImpulse=true;break;
  case 24:impact(a,key,[[15,34],[14,18]],{},2);break;
  case 25:impact(a,key,choice===1?[[25,15],[26,20]]:[[4,20],[7,10]],{19:choice===1?2:-2},choice===1?0:2);break;
- case 26:if(choice===1)effects(a,key,'hurt');else impact(a,key,[[7,15]],{29:2},2);break;
+ case 26:if(choice===1)effects(a,key,'hurt');else {impact(a,key,[[7,15]],{29:2},2);if(choice===0)e.apologyAcknowledged=true;}break;
  case 27:effects(a,key,'nostalgia');e.childhoodTopicCount++;break;
  case 28:case 29:effects(a,key,'listen');break;
  case 30:impact(a,key,[[7,15]],{29:2},2);break;
@@ -142,7 +142,16 @@ function act(a,k,v=null){
  else {a.history.push({type:'topic',id:t.id,kind:t.kind,player:t.line,line:t.reply,provisional:true});clock(a,100,true);completeTopic(a,t,0,false);if(a.walkSeconds>=1680)finish(a);}
  v={id:t.id};
  }else if(k==='next'&&a.phase==='dialogue'&&Number.isInteger(v)&&speak(a,v)){}
- else if(k==='stopTopic'&&a.phase==='dialogue'){const t=catalog.find(t=>t.id===a.cursor.id);completeTopic(a,t,0,true);a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}
+ else if(k==='hurtJoke'&&a.phase==='walk'&&a.evidence.joke&&!a.conflict&&!a.seen.includes('hurtJoke')){
+ const t=old.catalog.find(x=>x.id==='t92');if(!t)return false;
+ a.history.push({type:'topic',id:'draft-hurt',kind:'hurt',player:t.line,line:t.reply,provisional:true});
+ effects(a,'hurtJoke','hurt');clock(a,30);
+ }else if(k==='repair'&&a.phase==='walk'&&a.conflict&&a.evidence.apologyAcknowledged===true&&!a.seen.includes('repairConfirm')){
+ // Draft-only bridge: actual prior hurt, completed apology and explicit acceptance.
+ a.history.push({type:'topic',id:'draft-repair',kind:'apology',player:'ごめん、次は気をつけるね。もう話しても大丈夫？',line:'うん、分かってくれてありがとう。少しずついつも通りにしよう。',provisional:true});
+ impact(a,'repairConfirm',[[2,18],[7,15],[4,15]],{29:3,26:-2},5);
+ a.conflict=false;a.repaired=true;a.evidence.apologyAcknowledged=false;a.psychology[31]=Math.max(0,a.psychology[31]-20);a.psychology[28]=Math.max(0,a.psychology[28]-15);clock(a,30);
+ }else if(k==='stopTopic'&&a.phase==='dialogue'){const t=catalog.find(t=>t.id===a.cursor.id);completeTopic(a,t,0,true);a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}
  else if(k==='silence'&&a.phase==='walk'){a.history.push({type:'silence'});clock(a,Math.min(60,1680-a.walkSeconds),true);if(a.walkSeconds>=1680)finish(a);}
  else if(k==='leave'&&['walk','dialogue'].includes(a.phase)){finish(a,true);}
  else if(k==='closeNext'&&a.phase==='closing'){closePair(a);}
