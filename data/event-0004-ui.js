@@ -2,6 +2,7 @@
 function installEvent0004(){
  const E=globalThis.OBD_EVENT0004_CORE;
  if(!E||!E.catalog.length)return;
+ const APPROVED=globalThis.OBD_EVENT0004_APPROVED;
  const TITLE='幼なじみとの帰り道',route=['entrance','gate','promenade','residentialstreet','residentialstreet'];
  const busy=s=>s.finished||s.phone.appointments.some(x=>x.status==='active')||s.school?.seatStory?.active||s.complex?.q008?.active||s.complex?.q009?.active||q10(s).active;
  const eligible=s=>!!s&&!s.event0004&&s.event0003?.status==='completed'&&s.elapsed>=900&&s.elapsed<=1110&&WORLD.places[s.location]?.kind==='school'&&!busy(s);
@@ -39,10 +40,10 @@ function installEvent0004(){
  const face=last?.kind==='compliment'?'shy':last?.kind==='hurt'?'serious':last?.kind==='kind'||last?.kind==='nostalgia'?'laugh':'neutral';
  const idx=Math.max(0,faceChoices('misaki').findIndex(f=>f.key===face));if(spriteKey!==String(idx)||!sprite.firstChild){sprite.replaceChildren(castImage(person(),idx,false,false,'uniform',true));spriteKey=String(idx)}
  p.replaceChildren();head(p,TITLE,'EVENT 0004｜'+E.places[a.stage]);
- $('speaker').textContent='桜庭美咲';$('dialogue').textContent=last?.line||'お疲れ！ 高校初日、どうだった？';
+ $('speaker').textContent='桜庭美咲';$('dialogue').textContent=last?.line||APPROVED?.openingIntro.reply||'お疲れ！ 高校初日、どうだった？';
  const ctl=(label,k,v)=>btn(label,()=>choose(k,v),'choice');
- if(a.phase==='opening'){p.append(node('p','放課後の昇降口。美咲が小走りで近づき、後ろから肩を軽く叩いた。'));E.openings.forEach((o,i)=>p.append(ctl(o[0],'opening',i)))}
- else if(a.phase==='invite'){p.append(node('p','美咲：「ねえ、一緒に帰ろうよ！」'),ctl('一緒に帰る','invite',true),ctl('今日は別々に帰る','invite',false))}
+ if(a.phase==='opening'){p.append(node('p',APPROVED?.openingIntro.narration||'放課後の昇降口。美咲が小走りで近づき、後ろから肩を軽く叩いた。'));E.openings.forEach((o,i)=>p.append(ctl(o[0],'opening',i)))}
+ else if(a.phase==='invite'){if(last?.player)p.append(node('p','僕：'+last.player));if(last?.cue)p.append(node('small',last.cue));p.append(node('p','美咲：「ねえ、一緒に帰ろうよ！」'),ctl('一緒に帰る','invite',true),ctl('今日は別々に帰る','invite',false))}
  else if(a.phase==='walk'){if(last?.player)p.append(node('p','僕：'+last.player));if(last?.type==='silence')p.append(node('p','（二人はしばらく黙って歩いた。）'));
  const topics=E.available(a);for(const special of [false,true]){const list=topics.filter(t=>t.special===special);if(!list.length)continue;const d=node('details',undefined,'card');d.open=!special;d.append(node('summary',(special?'特殊会話':'通常会話')+'（'+list.length+'）'));for(const t of list)d.append(ctl(t.title+'：'+t.line,'topic',t));p.append(d)}p.append(ctl('黙って歩く','silence',null),ctl('ここで別れる','leave',null))}
  else if(a.status==='result'){p.append(node('h3',E.ends[a.ending]),node('p','総合評価：'+E.rank(a)));const d=node('details',undefined,'card');d.append(node('summary','関係値の詳細'));const labels=['好感度','信頼','親密','友情','潜在恋愛','恋心の自覚','安心','警戒','独占','嫉妬','関心','関係変化不安','思い出愛着','恋愛積極性','精神依存'];Object.keys(E.initial).forEach((k,i)=>d.append(node('p',labels[i]+' '+E.initial[k]+' → '+a.stats[k])));p.append(d,btn('自由行動へ戻る',()=>finish(a),'primary'))}
