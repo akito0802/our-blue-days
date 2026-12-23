@@ -20,6 +20,7 @@ jobs:
       - run: node tests/event-0002.cjs
       - run: node tests/event-0003.cjs
       - run: node tests/event-0004-core.cjs
+      - run: node tests/event-0004-story.cjs
       - run: node tests/prologue-event-0001-integration.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium

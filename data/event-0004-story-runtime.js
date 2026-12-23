@@ -23,11 +23,11 @@ function gates(a,n){
  case 1:return has(a,'n11');case 2:return a.stage>=2&&p[34]>=20;case 3:return has(a,'n20');case 4:return has(a,'n16');case 5:return s.comfort>=80&&e.joke;case 6:return has(a,'n19','n26');case 7:return has(a,'n14')&&e.examDiscussed;case 8:return p[1]>=20||p[6]>=20;
  case 9:return has(a,'n51')&&i[18]>10;case 10:return has(a,'n01','n02','n49');case 11:return has(a,'n04','n38');case 12:return has(a,'n14')&&e.sameSchoolDiscussed;case 13:return a.stage>=2&&e.scheduleConsultWilling;case 14:return p[36]>=20;case 15:return has(a,'n41','n50')&&e.mutualLongTermIntent;case 16:return e.newSideDiscovered;
  case 17:return e.compliment===true;case 18:return has(a,'n34');case 19:return p[13]>=20&&s.comfort>=80;case 20:return has(a,'n34','n35','n37')&&e.joke&&s.comfort>=80;case 21:return e.knownGirlDiscussed===true;case 22:return e.care===true&&s.latentLove>initial.latentLove;case 23:return p[16]>=20&&p[9]>=20;case 24:return a.stage===4&&e.positiveFriendshipCount>=2&&p[15]>=20;
- case 25:return e.curt===true;case 26:return a.stage===4&&a.conflict&&e.hurtJoke===true;case 27:return e.childhoodQuarrelKnown===true;case 28:return s.changeAnxiety>=33&&has(a,'n04','n38','n49');case 29:return s.trust>=85&&e.worryDisclosureWilling===true;case 30:return a.conflict&&e.misunderstanding===true;case 31:return a.conflict&&e.bothAtFault===true&&e.repairWilling===true;case 32:return s.changeAnxiety>=32||p[1]>=30;
+ case 25:return e.curt===true;case 26:return a.conflict&&e.hurtJoke===true;case 27:return e.childhoodQuarrelKnown===true;case 28:return s.changeAnxiety>=33&&has(a,'n04','n38','n49');case 29:return s.trust>=85&&e.worryDisclosureWilling===true;case 30:return a.conflict&&e.misunderstanding===true;case 31:return a.conflict&&e.bothAtFault===true&&e.repairWilling===true;case 32:return s.changeAnxiety>=32||p[1]>=30;
  case 33:return e.keepsakeDiscussed===true;case 34:return has(a,'n41','n50')&&i[3]>=86;case 35:return has(a,'n50','n41','n40');case 36:return has(a,'n17');case 37:return e.birthdayDiscussed===true;case 38:return p[16]>=25&&e.unsaidImpulse===true;case 39:return a.stage===4&&e.scheduleCheckPossible===true;case 40:return false;
  default:return false;}
 }
-function available(a){if(a.schema!==3)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&a.walkSeconds+(t.special?150:100)<=1680&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
+function available(a){if(a.schema!==3)return old.available(a);if(a.phase!=='walk')return [];return catalog.filter(t=>!a.topics.includes(t.id)&&!a.memory.some(m=>m.id===t.id)&&a.walkSeconds+(t.special?150:100)<=1680&&(!a.conflict||['s26','s30','s31'].includes(t.id))&&(!t.special||t.context==='walk'&&gates(a,Number(t.id.slice(1)))));}
 function impact(a,key,psych,imps={},score=0,extra={}){
  if(a.seen.includes(key))return;
  a.seen.push(key);const delta={};
@@ -141,7 +141,7 @@ function speak(a,choice){
  const next=D.dialogueStep(a.cursor,choice);if(!next)return false;
  a.cursor=next;const p=next.history.at(-1);a.history.push({type:'topic',id:t.id,kind:t.kind,round:p.round,choice:p.choice,player:p.player,line:p.reply,cue:t.cue,source:t.source});
  clock(a,t.special?30:20,true);
- if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||t.id==='s24'&&next.status==='completed')finish(a);}
+ if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||['s24','s39'].includes(t.id)&&next.status==='completed')finish(a);}
  return true;
 }
 function act(a,k,v=null){
@@ -153,7 +153,7 @@ function act(a,k,v=null){
  if(!v)finish(a,true);else{a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
  }else if(k==='topic'&&a.phase==='walk'&&v&&typeof v.id==='string'){
  const t=available(a).find(t=>t.id===v.id);if(!t)return false;
- if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id,'story');a.phase='dialogue';if(!speak(a,0))return false;}
+ if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id,'story',{nearHome:a.stage===4});a.phase='dialogue';if(!speak(a,0))return false;}
  else {a.history.push({type:'topic',id:t.id,kind:t.kind,player:t.line,line:t.reply,provisional:true});clock(a,100,true);completeTopic(a,t,0,false);if(a.walkSeconds>=1680)finish(a);}
  v={id:t.id};
  }else if(k==='next'&&a.phase==='dialogue'&&Number.isInteger(v)&&speak(a,v)){}
