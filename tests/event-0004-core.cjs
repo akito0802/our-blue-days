@@ -93,3 +93,13 @@ let cur=D.dialogueStart('n01');for(let i=0;i<5;i++)cur=D.dialogueStep(cur,i===2?
 assert.equal(cur.status,'completed');assert.equal(cur.history[2].reply,'テスト返答A');assert.equal(cur.history.length,5);
 delete globalThis.OBD_EVENT0004_APPROVED_NORMAL;
 console.log('Shared dialogue cursor supports recovered normal text; test-only fixture removed');
+
+require('../data/event-0004-memory.js');
+const M=globalThis.OBD_EVENT0004_MEMORY;
+const main=V.blank();assert(V.act(main,'opening',23));main.status='completed';main.phase='completed';
+const beforeMain=JSON.stringify(main), replay=M.startReplay(main);assert(replay!==main);assert(V.act(replay,'opening',7));assert(V.act(replay,'invite',true));playV(replay,'s17');assert(V.act(replay,'leave'));
+assert.equal(JSON.stringify(main),beforeMain);assert(M.archiveReplay(main,replay));assert(!M.archiveReplay(main,replay));const afterMain=JSON.parse(JSON.stringify(main));delete afterMain.replays;assert.equal(JSON.stringify(afterMain),beforeMain);assert(M.collection(main,main.replays).includes('e:'+replay.ending));assert.deepEqual(M.normalizeReplays(main,main.replays),main.replays);
+assert.equal(M.normalizeReplays(main,[{schema:2,at:main.at,log:[['topic',{id:'fake'}]]}]).length,0);
+const inspected=M.inspect(replay);assert(inspected.records.some(m=>m.id==='topic:s17'&&m.lines.length===5));assert.equal(M.recallable({minute:0,importance:20},31*1440),false);assert(M.recallable({minute:0,importance:20,unresolved:true},1000*1440));
+replay.status='completed';replay.phase='completed';const ctx={playerHome:true,misakiHome:true,contact:true,day:0,busy:false};assert(M.homeEligible(replay,ctx));for(const k of ['playerHome','misakiHome','contact'])assert(!M.homeEligible(replay,{...ctx,[k]:false}));assert(!M.homeEligible(replay,{...ctx,day:1}));assert(!M.homeEligible(main,ctx));assert.equal(M.homeRestore([0,0,2]).status,'stopped');assert.equal(M.homeRestore([0,0,2,0]),null);assert.equal(M.homeRestore([0,0,0,0,0]).status,'completed');
+console.log('Q070 replay isolation, collection deduplication, memory recall and home-only S40 guards passed');
