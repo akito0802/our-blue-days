@@ -99,7 +99,11 @@ function completeTopic(a,t,choice,stopped){
  if(n===40||n===32)e.mutualLongTermIntent=true;
  if(n===42){e.newSideDiscovered=true;impact(a,key+':discovery',[[11,24]],{18:4},2);}
  if(n===57)e.keepsakeDiscussed=true;
- if(n===56)e.childhoodQuarrelKnown=true;
+ if(n===56&&choice===1)e.childhoodQuarrelKnown=true;
+ if(n===38&&choice===1)e.knownGirlDiscussed=true;
+ if(n===26&&choice===2)e.birthdayDiscussed=true;
+ if(n===58||n===15||n===13)e.scheduleCheckPossible=true;
+ if(n===38&&choice===2||n===49&&choice===1)impact(a,key+':anxiety',[[22,24],[26,18]],{22:2},0);
  }else{
  switch(n){
  case 1:case 2:case 3:case 4:case 5:case 6:case 7:case 12:effects(a,key,'nostalgia');break;
@@ -120,8 +124,8 @@ function completeTopic(a,t,choice,stopped){
  case 26:if(choice===1){effects(a,key,'hurt');impact(a,key+':dismissal',[[22,45],[28,20]],{1:-2,27:3},-8,{changeAnxiety:15});}else {impact(a,key,[[7,15]],{29:2},2);if(choice===0)e.apologyAcknowledged=true;}break;
  case 27:effects(a,key,'nostalgia');e.childhoodTopicCount++;break;
  case 28:case 29:effects(a,key,'listen');break;
- case 30:impact(a,key,[[7,15]],{29:2},2);break;
- case 31:impact(a,key,[[2,20],[7,20]],{29:3},3);if(choice!==2&&e.repairConfirmedExternally===true){a.conflict=false;a.repaired=true;}break;
+ case 30:impact(a,key,[[7,15]],{29:2},2);e.apologyAcknowledged=true;break;
+ case 31:impact(a,key,[[2,20],[7,20]],{29:3},3);if(choice!==2)e.apologyAcknowledged=true;break;
  case 33:effects(a,key,'nostalgia');break;
  case 34:case 35:effects(a,key,'listen');break;
  case 36:case 37:impact(a,key,[[36,24]],{},1);break;
@@ -149,17 +153,21 @@ function act(a,k,v=null){
  if(!v)finish(a,true);else{a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
  }else if(k==='topic'&&a.phase==='walk'&&v&&typeof v.id==='string'){
  const t=available(a).find(t=>t.id===v.id);if(!t)return false;
- if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id);a.phase='dialogue';if(!speak(a,0))return false;}
+ if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id,'story');a.phase='dialogue';if(!speak(a,0))return false;}
  else {a.history.push({type:'topic',id:t.id,kind:t.kind,player:t.line,line:t.reply,provisional:true});clock(a,100,true);completeTopic(a,t,0,false);if(a.walkSeconds>=1680)finish(a);}
  v={id:t.id};
  }else if(k==='next'&&a.phase==='dialogue'&&Number.isInteger(v)&&speak(a,v)){}
  else if(k==='hurtJoke'&&a.phase==='walk'&&a.evidence.joke&&!a.conflict&&!a.seen.includes('hurtJoke')){
  const t=old.legacyCatalog.find(x=>x.id==='t92');if(!t)return false;
- a.history.push({type:'topic',id:'draft-hurt',kind:'hurt',player:t.line,line:t.reply,provisional:true});
+ a.history.push({type:'topic',id:'draft-hurt',kind:'hurt',player:t.line,line:t.reply,source:'reauthored'});
  effects(a,'hurtJoke','hurt');clock(a,30);
+ }else if(k==='clarify'&&a.phase==='walk'&&a.conflict&&a.evidence.hurtJoke&&!a.seen.includes('clarify')){
+ a.history.push({type:'topic',id:'story-clarify',kind:'listen',player:'ごめん。ふざけたつもりだったけど、嫌な言い方になったね。',line:'……私も、わざと傷つけようとしてるって決めつけちゃった。少し落ち着いて話せる？',source:'reauthored'});
+ a.evidence.misunderstanding=true;a.evidence.bothAtFault=true;a.evidence.repairWilling=true;
+ impact(a,'clarify',[[7,12]],{29:2},1);clock(a,30);
  }else if(k==='repair'&&a.phase==='walk'&&a.conflict&&a.evidence.apologyAcknowledged===true&&!a.seen.includes('repairConfirm')){
  // Draft-only bridge: actual prior hurt, completed apology and explicit acceptance.
- a.history.push({type:'topic',id:'draft-repair',kind:'apology',player:'ごめん、次は気をつけるね。もう話しても大丈夫？',line:'うん、分かってくれてありがとう。少しずついつも通りにしよう。',provisional:true});
+ a.history.push({type:'topic',id:'draft-repair',kind:'apology',player:'ごめん、次は気をつけるね。もう話しても大丈夫？',line:'うん、分かってくれてありがとう。少しずついつも通りにしよう。',source:'reauthored'});
  impact(a,'repairConfirm',[[2,18],[7,15],[4,15]],{29:3,26:-2},5);
  a.conflict=false;a.repaired=true;a.evidence.apologyAcknowledged=false;a.psychology[31]=Math.max(0,a.psychology[31]-20);a.psychology[28]=Math.max(0,a.psychology[28]-15);clock(a,30);
  }else if(k==='stopTopic'&&a.phase==='dialogue'){const t=catalog.find(t=>t.id===a.cursor.id);completeTopic(a,t,0,true);a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680)finish(a);}

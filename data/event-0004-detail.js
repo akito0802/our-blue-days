@@ -722,11 +722,13 @@ function ending(e){
 // Immutable cursor: only the third exchange branches. Stops immediately on approved stop/deferral variants.
 // Exact original later lines remain in the source catalog for audit.
 function approvedDialogue(id){return [...(root.OBD_EVENT0004_APPROVED_NORMAL||[]),...(root.OBD_EVENT0004_APPROVED_SPECIAL_EARLY||[]),...(root.OBD_EVENT0004_APPROVED_SPECIAL||[]),...(root.OBD_EVENT0004_REAUTHORED_NORMAL||[]),...(root.OBD_EVENT0004_REAUTHORED_SPECIAL||[])].find(t=>t.id===id);}
-function dialogueStart(id){const t=approvedDialogue(id);return t?{id,round:0,status:'active',history:[]}:null;}
+function dialogueStart(id,mode){const t=approvedDialogue(id);return t?{id,round:0,status:'active',history:[],...(mode?{mode}: {})}:null;}
 function dialogueStep(cursor,choice=0){
  if(!cursor||cursor.status!=='active'||!Number.isInteger(cursor.round)||cursor.round<0||cursor.round>4||!Array.isArray(cursor.history)||cursor.history.length!==cursor.round||!Number.isInteger(choice)||choice<0||choice>2||(cursor.round!==2&&choice!==0))return null;
  const t=approvedDialogue(cursor.id);if(!t)return null;
- const r=cursor.round,selected=choice?t.alternatives[choice-1]:t.pairs[r];
+ const r=cursor.round,third=cursor.history.find(h=>h.round===3)?.choice||0;let selected=choice?t.alternatives[choice-1]:t.pairs[r];
+ if(cursor.mode==='story'&&r>=3&&third&&t.id==='s39'){selected=third===1?(r===3?['じゃあ、明日の予定を確認してからだね。','うん。無理に決めなくても大丈夫だよ。']:['また明日。','うん、またね！']):(r===3?['今日はありがとう。','こちらこそ！ また時間が合ったらね。']:['じゃあ、またね。','うん！ 気をつけてね。']);}
+ if(cursor.mode==='story'&&r>=3&&third&&t.id==='s26'&&third===1){selected=r===3?['……。','……今は、少し静かに歩きたいな。']:['分かった。','……うん。'];}
  const stop=r===2&&choice===2&&['s17','s30','s40'].includes(t.id);
  return {...cursor,round:r+1,status:stop?'stopped':r===4?'completed':'active',history:[...cursor.history,{round:r+1,choice,player:selected[0],reply:selected[1],psychology:choice?selected[2]:null}]};
 }
