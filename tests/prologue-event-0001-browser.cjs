@@ -105,7 +105,7 @@ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=
 await page.waitForFunction(()=>state?.event0003?.status==='result'&&!storageBusy);
 await page.locator('.chapter[data-end][data-id="0003"]').waitFor();
 const before=await page.evaluate(()=>state.relations.shiori.player.affection);
-await page.getByRole('button',{name:'中庭に残る',exact:true}).click();
+await page.getByRole('button',{name:'下校の案内へ進む',exact:true}).click();
 await page.waitForFunction(()=>state?.event0003?.status==='completed'&&!!document.querySelector('[data-first-day-step]'));
 assert.equal(await page.evaluate(()=>state.elapsed),1050);
 assert.equal(await page.evaluate(()=>state.relations.shiori.player.affection),before);
@@ -136,7 +136,7 @@ await page.waitForFunction(()=>state.event0004.status==='result');
 await page.getByRole('button',{name:'イベント結果を見る'}).click();
 await page.locator('.chapter[data-end][data-id="0004"]').waitFor();
 const priorLove=await page.evaluate(()=>state.relations.misaki.player.love);
-await page.getByRole('button',{name:'自由行動へ戻る',exact:true}).click();
+await page.getByRole('button',{name:'帰宅の案内へ進む',exact:true}).click();
 await page.waitForFunction(()=>state.event0004.status==='completed'&&!!document.querySelector('[data-first-day-step]'));
 assert.equal(await page.evaluate(()=>state.location),'residentialstreet');
 assert.equal(await page.evaluate(()=>state.relations.misaki.player.love),priorLove);
