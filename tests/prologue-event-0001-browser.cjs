@@ -19,6 +19,7 @@ await page.getByRole('button',{name:'次へ',exact:true}).click();
 if(i===30){await page.evaluate(async()=>{await save(true);await queue});await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();await page.waitForFunction(()=>state?.prologue?.cursor===31&&!storageBusy);await page.evaluate(()=>{proType=false;render()})}
 }
 await page.waitForFunction(()=>state.event0001?.phase==='opening');
+await page.locator('.chapter[data-id="0001"] button.primary').click();
 assert.equal(await page.locator('#clock').textContent(),'08:00');
 await page.locator('#panel details').filter({hasText:'雑談'}).locator('summary').click();
 await page.getByRole('button',{name:'音楽について話しかける',exact:true}).click();
@@ -39,9 +40,11 @@ for(let i=0;i<4;i++)await readPair();
 assert.equal(await page.evaluate(()=>state.event0001.ending),1);assert.deepEqual(await page.evaluate(()=>state.event0001.applied),[2,2,1,0]);
 await page.evaluate(async()=>{await save(true);await queue});
 await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();await page.waitForFunction(()=>state?.event0001?.status==='result'&&!storageBusy);
+await page.locator('.chapter[data-end][data-id="0001"]').waitFor();
 assert.equal(await page.evaluate(()=>state.relations.amane.player.affection),2);
 await page.getByRole('button',{name:'入学式の準備へ',exact:true}).click();
 await page.waitForFunction(()=>state.event0001?.status==='completed'&&state.event0002?.phase==='opening');
+await page.locator('.chapter[data-id="0002"] button.primary').click();
 assert.equal(await page.locator('#speaker').textContent(),'ナレーション');
 assert.equal(await page.locator('#dialogue').textContent(),"廊下の角を曲がった瞬間、向かいから来た女子生徒とぶつかった。どさっ！ 鞄を挟んで二人とも転び、資料が床に散らばった。");
 assert.equal(await page.locator('#panel .choice').count(),0);
@@ -63,6 +66,7 @@ assert.equal(await page.evaluate(()=>state.phone.contacts.includes('kazune')),fa
 await page.evaluate(async()=>{await save(true);await queue});
 await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();
 await page.waitForFunction(()=>state?.event0002?.status==='result'&&!storageBusy);
+await page.locator('.chapter[data-end][data-id="0002"]').waitFor();
 assert.equal(await page.evaluate(()=>state.relations.kazune.player.affection),2);
 await page.getByRole('button',{name:'教室から学校生活を始める',exact:true}).click();
 await page.waitForFunction(()=>state.event0002?.status==='completed'&&!document.querySelector('#nav').hidden);
@@ -72,6 +76,7 @@ assert.equal(await page.evaluate(()=>state.relations.player.kazune.love),0);
 assert.equal(await page.evaluate(()=>state.relations.player.amane.love),0);
 await page.evaluate(()=>{tick(state,900-state.elapsed);render()});
 await page.waitForFunction(()=>state?.event0003?.phase==='opening');
+await page.locator('.chapter[data-id="0003"] button.primary').click();
 assert.equal(await page.locator('#place').textContent(),'中庭のベンチ');
 await page.getByRole('button',{name:'相手の反応に合わせて静かに接する',exact:true}).click();
 for(let i=0;i<8;i++)await readPair();
@@ -89,6 +94,7 @@ assert.equal(await page.evaluate(()=>state.phone.contacts.includes('shiori')),fa
 await page.evaluate(async()=>{await save(true);await queue});
 await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();
 await page.waitForFunction(()=>state?.event0003?.status==='result'&&!storageBusy);
+await page.locator('.chapter[data-end][data-id="0003"]').waitFor();
 const before=await page.evaluate(()=>state.relations.shiori.player.affection);
 await page.getByRole('button',{name:'中庭に残る',exact:true}).click();
 await page.waitForFunction(()=>state?.event0003?.status==='completed'&&!document.querySelector('#nav').hidden);
@@ -98,6 +104,7 @@ assert.equal(await page.evaluate(()=>state.location),'schoolbench');
 // EVENT 0004: actual browser flow from existing Shiori event, save/reload, one-time application.
 await page.evaluate(()=>{state.phone.contacts.push('misaki');if(!travel(state,'home'))throw Error('departure trigger failed');render()});
 await page.waitForFunction(()=>state.event0004?.phase==='opening');
+await page.locator('.chapter[data-id="0004"] button.primary').click();
 assert.equal(await page.locator('#place').textContent(),'昇降口');
 await page.getByRole('button',{name:'笑顔で挨拶する',exact:true}).click();await readWalk();
 await page.getByRole('button',{name:'一緒に帰る',exact:true}).click();await readWalk();
@@ -116,6 +123,8 @@ assert.equal(await page.evaluate(()=>state.event0004.history.filter(h=>h.id==='n
 assert.equal(await page.locator('#panel button').filter({hasText:'入学式の感想：入学式、どうだった？'}).count(),0);
 while(await page.evaluate(()=>state.event0004.status==='active')){const phase=await page.evaluate(()=>state.event0004.phase);await page.getByRole('button',{name:phase==='closing'?'次へ':'黙って歩く',exact:true}).click();await readWalk();}
 await page.waitForFunction(()=>state.event0004.status==='result');
+await page.getByRole('button',{name:'イベント結果を見る'}).click();
+await page.locator('.chapter[data-end][data-id="0004"]').waitFor();
 const priorLove=await page.evaluate(()=>state.relations.misaki.player.love);
 await page.getByRole('button',{name:'自由行動へ戻る',exact:true}).click();
 await page.waitForFunction(()=>state.event0004.status==='completed'&&!document.querySelector('#nav').hidden);

@@ -18,6 +18,7 @@ const assert=require('node:assert/strict');
    state.location='classroom';
    render();
   });
+  await page.getByRole('button',{name:'イベントを始める'}).tap();
   const categories=page.locator('#panel .e1-category');
   for(const [width,height] of [[355,715],[320,568],[390,844],[844,390],[1366,820]]){
    await page.setViewportSize({width,height});
