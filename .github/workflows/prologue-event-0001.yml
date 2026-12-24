@@ -24,6 +24,7 @@ jobs:
       - run: node tests/opening-school-days.cjs
       - run: node tests/first-day-route.cjs
       - run: node tests/first-home-story.cjs
+      - run: node tests/first-dinner-story.cjs
       - run: node tests/prologue-event-0001-integration.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
