@@ -30,15 +30,101 @@ if(a.topics.includes(58))x.add(12);if(a.topics.includes(49))x.add(17);if(a.topic
 return [...x].map(i=>E3_IMPRESSIONS[i])}
 function e3Ending(a){const s=E3_STANCES[a.stance],n=a.score;if(a.opening===22)return 8;if(s[2]>=10){if(n<60)return s[2];return s[2]===14?9:8}if(n>=60)return s[2]<5?s[2]:s[2]===9?4:0;if(n<20)return 10;if(n<40)return s[2]===7?12:14;return s[2]>=5?s[2]:5+s[2]}
 function e3Reward(a){return a.score>=80?[2,2,1,0]:a.score>=60?[1,1,1,0]:a.score>=40?[0,1,0,0]:a.score>=20?[0,0,0,0]:[-1,0,-1,0]}
-function e3TopicRows(a,t){const rank=E3_RANK(a.score),low=rank<2;
-const second=['……今は、そこまでお話しするのは難しいです。','……すみません、うまく答えられなくて。',t[4],t[4]+' ……そういう見方もありますね。',t[4]+' また機会があれば、少しお話ししたいです。'][rank];
-return [[t[1],low?'……'+t[2].replace(/^……/,''):t[2],'shiori',low?'neutral':'shy','本に視線を落とす'],[t[3],second,'shiori','neutral','言葉を選ぶ'],['（少し間が空いた。）',low?'……。':'……。','shiori','neutral','本の表紙をそっと撫でる'],['（木々が風に揺れる。）',low?'そろそろ時間を確認しますね。':'静かな場所ですね。','shiori','neutral','遠くの景色を眺める']]}
+// One follow-up per topic. Preserve four exchanges for existing saved cursors.
+const E3_FOLLOW=[
+ ["目線ひとつで伝わることもあるよね。", "はい。前のページに戻って、確かめたくなります。"],
+ ["最初の一行で決めたこともある？", "あります。声に出してみたくなる文章でした。"],
+ ["今の季節だと、どこが気になる？", "やっぱり、庭に最初の花が咲くところです。"],
+ ["庭に行くたび、続きを読みたくなりそうだ。", "はい。次はどんな花が咲くのかなって。"],
+ ["口数と、考えてることの多さは別だもんね。", "……そういうところを分かってもらえると、嬉しいです。"],
+ ["その子には、大きな一歩だったんだろうな。", "はい。その一言までが、長かったんです。"],
+ ["今日はどう聞こえた？", "知らない場所でも、大丈夫って言われた気がしました。"],
+ ["本を閉じてからも、まだ物語の中にいる感じ？", "ええ。しばらく、そこにいたくて。"],
+ ["僕も後になって言いたいことが浮かぶんだ。", "私も、家に帰ってからよく思い出します。"],
+ ["読み終わったら、その先の話も聞かせて。", "はい。そのときは、遠慮なくお話しできますね。"],
+ ["昔の本も、まだ手元にある？", "ええ。背がすっかり日に焼けていますけど。"],
+ ["寝る前って、続きが気にならない？", "つい、あと一章だけって思ってしまいます。"],
+ ["今日はしおりまで飛んだもんね。", "ふふ。今度はちゃんと押さえておきます。"],
+ ["本屋で予定より長く過ごしそうだね。", "はい。一冊だけのつもりが、なかなか決まらなくて。"],
+ ["その押し花も、ページを開くたびに見られるし。", "ええ。少しずつ色が変わるんですよ。"],
+ ["最初は主人公ばかり追っちゃうからなあ。", "二度目は、周りの人の言葉が気になったりします。"],
+ ["顔を上げたら、同じ景色が広がってたりして。", "今も、ちょうどそんな感じでした。"],
+ ["僕も歌詞の響きが耳に残ることがあるよ。", "言葉だけでも、音が聞こえる気がしますよね。"],
+ ["言えなかった言葉まで気になりそう。", "はい。むしろ、そちらが気になることもあります。"],
+ ["始まりは、しおりが風に飛ばされるところかな。", "……それなら、最初の一行はもう書けそうです。"],
+ ["僕なら、まず地図が見たいな。", "見返しに地図があると、何度も開いてしまいます。"],
+ ["知らない花の名前が出てくることもある？", "あります。写真を探すのも楽しみなんです。"],
+ ["同じ庭を二人が別々に見たら、面白そうだね。", "片方だけが覚えている花も、あるかもしれません。"],
+ ["自分の気持ちにぴったりの一文を見つけると嬉しいよね。", "ええ。私が言いたかったのはこれだって。"],
+ ["自分だったらどうするか、とか？", "はい。すぐには答えが出ないこともあります。"],
+ ["自分のために書くのもいいと思うよ。", "……はい。書いていると、少し気持ちが整理できるんです。"],
+ ["最初の一冊って迷うな。", "いつも読み返す本があれば、それを知りたいです。"],
+ ["好きな場面を一つずつ選んでみたいな。", "同じ場面でも、理由は違うかもしれませんね。"],
+ ["まずは小説の棚を探そうかな。", "私も、きっとそこから見てしまいます。"],
+ ["黙ってても、隣でページをめくる音がするのっていいな。", "……一人のときとは、少し違いますね。"],
+ ["式が終わって、やっと肩の力が抜けたよ。", "私もです。それで、ここで本を開いたんです。"],
+ ["新しいお気に入りが見つかるといいね。", "はい。最初に何を借りるか、今から迷っています。"],
+ ["でも、こうして一人と話せたよ。", "……私もです。少しほっとしました。"],
+ ["まずは隣の席の人からかな。", "明日は、私からも挨拶してみたいです。"],
+ ["同じ市内でも、知らない人って多いね。", "ええ。校門を入ったとき、知らない顔ばかりでした。"],
+ ["もう、しおりを見るたびに思い出しそうだよ。", "……今日は特に、そうかもしれませんね。"],
+ ["僕も言葉を探すのに時間がかかるんだ。", "そう聞くと、少し安心します。"],
+ ["最初の一言がいちばん難しかったよ。", "声をかけてくださって、助かりました。"],
+ ["挨拶できる人が増えるだけでも嬉しいな。", "廊下ですれ違うのも楽しみになりますね。"],
+ ["好きなものが違っても、話は聞いてみたいな。", "自分では選ばない本にも出会えそうです。"],
+ ["僕は一人だとギターを弾くことが多いよ。", "好きなことに集中できる時間ですね。"],
+ ["さっきから、葉っぱの音まで聞こえるよ。", "……本当ですね。風が通っていきます。"],
+ ["この中庭も秋には違って見えそうだ。", "その頃に、同じ場所から眺めてみたいです。"],
+ ["足元を見て歩くのも楽しそうだね。", "はい。昨日はなかった花を見つけたりして。"],
+ ["色まで覚えるのは大変そうだね。", "気になった花だけ、少しずつ調べています。"],
+ ["本に挟んでも、かさばらないように？", "はい。ページに跡がつかないようにしています。"],
+ ["冬の本に春の花を挟むのもいいかも。", "春を待ちながら読むんですね。"],
+ ["今日はどんな気分で選んだの？", "入学式なので、明るい色がいいかなって。"],
+ ["校舎から少し離れるだけで静かだね。", "ここなら、ゆっくり読めそうです。"],
+ ["ううん。風が先に結末を読みたがってるみたいだ。", "ふふっ。私より、せっかちですね。"],
+ ["僕も考え事をするときはよく歩くよ。", "歩いているうちに、頭の中が静かになりますよね。"],
+ ["僕は温かいココアが好きだな。", "焼き菓子にも合いそうですね。"],
+ ["僕はカレーが好きだけど、辛さは控えめでもおいしいよね。", "甘口なら、私も食べられます。"],
+ ["散歩の途中で本を読むこともある？", "はい。鞄には、たいてい一冊入っています。"],
+ ["僕は物語の続きを想像するのが好きなんだ。", "同じ文章でも、人によって続きが変わりそうですね。"],
+ ["歌詞を読むと、短い物語みたいな曲もあるよ。", "今度は、言葉にも耳を澄ませてみます。"],
+ ["僕は軽音楽部を見てみたいんだ。", "演奏を聴けるといいですね。"],
+ ["僕も、この学校で好きなことを続けたいな。", "好きなことから、誰かと知り合えるといいですね。"],
+ ["今は最初より、少し話しやすい気がするよ。", "……私も、さっきほど緊張していません。"],
+ ["次は僕からも声をかけるね。", "……はい。私も、気づいたらご挨拶します。"]
+];
+function e3TopicRows(a,t){
+ const id=a.topics.at(-1),low=a.score<40,extra=a.topics.length>1;
+ const [p,n]=E3_FOLLOW[id];
+ let [,question,answer,follow,reply]=t;
+ if(id===55)follow='ロックの曲が多いかな。弾き語りも練習してるよ。';
+ if(id===59)follow='それだけでも、ちょっと安心するよ。';
+ if(id===45&&a.opening===5)question='さっきの押し花、乾かすのに何日もかかるの？';
+ if(id===30&&a.opening===16)question='式の間も、ずっと緊張してた？';
+ if(id===29&&a.topics.includes(41))answer='さっきみたいに、何も話さずに過ごすのも好きです。';
+ if(id===41&&a.topics.includes(29))answer='さっきお話しした読書の時間も、そうですね。';
+ if(id===55&&a.topics.includes(56))question='僕が軽音楽部を見たいのは、ギターを弾いてるからなんだ。';
+ const finalQuestion=id===56&&a.topics.includes(55)?'僕はギターを続けたいから、軽音楽部を見に行くつもりだよ。':p;
+ return [[question,low?'……'+answer.replace(/^……/,''):answer,'shiori',low?'neutral':'shy','本に視線を落とす'],
+ [follow,reply,'shiori','neutral','言葉を選ぶ'],
+ [finalQuestion,n,'shiori',low?'neutral':'shy','本の表紙をそっと撫でる'],
+ [extra?'（栞がしおりを指でなぞった。）':'（栞がふと顔を上げた。）',low?'……あの。':extra?'もうひとつだけ、いいですか……。':'あの、私……。','shiori','neutral','言葉を探す']];
+}
 function e3Do(a,k,v){if(a.status!=='active')return false;let ok=false;
 if(k==='opening'&&a.phase==='opening'&&Number.isInteger(v)&&E3_OPEN[v]){const o=E3_OPEN[v];a.opening=v;E3_SCORE(a,o[1]);if(v===22){a.stance=8;a.ending=8;ok=e3Block(a,'closing',[[o[2],o[3],'shiori','shy','会釈する'],['（僕は中庭を離れることにした。）',E3_END[8][2],'player']])}
-else{const low=a.score<40;ok=e3Block(a,'intro',[[o[2],'あっ……あの、ありがとうございます……。','shiori','shy','視線をそらす'],['（しおりを受け取る。）',o[3],'shiori',low?'neutral':'shy','控えめに微笑む',v===10],['もしかして、君も1年生？','はい。1年B組です。'],['僕はA組の{playerName}。'+(v===10?'よろしくね。':'名前を聞いてもいい？'),v===10?'……よろしくお願いします。':'……白石栞、です。','shiori','shy','唇を結んで言葉を探す',true],['白石さん、よろしくね。','……{playerSurname}さん、よろしくお願いします。'],[v===17?'（許可を得て隣に座った。）':'隣に座ってもいいかな？',v===17?'……はい。':low?'少しだけなら。':'はい、どうぞ。','shiori','neutral','両手を重ねる'],['（本を開いたまま、少し間が空いた。）','……。','shiori','neutral','本を胸元に抱える'],['どんな本を読んでるの？','『花の名前を知らない君へ』です。','shiori','neutral','本の表紙を見せる']])}}
+else{
+ const low=a.score<40;
+ const first=v===20?'ごめん、急にいろいろ聞いて。まず、これをどうぞ。':
+  [0,1,2,3,12,18,21,23].includes(v)?'（彼女がしおりを両手で受け取った。）':'（拾ったしおりを、彼女にそっと手渡した。）';
+ const thanks=v===20?'ありがとうございます。……私も、一度に答えられなくてすみません。':[1,12,13,18,23].includes(v)?'大切にしているものなので、見つかってよかったです。':'ありがとうございます。飛んでいってしまうかと思いました。';
+ ok=e3Block(a,'intro',[[o[2],o[3],'shiori','shy','視線をそらす',v===10],[first,thanks,'shiori','neutral','しおりを見つめる'],
+ ['もしかして、君も1年生？','はい。1年B組です。'],
+ [v===9?'僕はA組だよ。君の名前も聞いていい？':v===10?'僕はA組の{playerName}。よろしくね。':'僕はA組の{playerName}。名前を聞いてもいい？',v===10?'……よろしくお願いします。':'……白石栞、です。','shiori','shy','言葉を選ぶ',true],
+ [v===10?'白石さんも、ここでひと休み？':'白石さん、よろしくね。',v===10?'はい。{playerSurname}さんもですか？':'……{playerSurname}さん、よろしくお願いします。'],
+ [v===17?'（さっき勧めてもらった席に腰を下ろす。）':v===10?'うん。隣に座ってもいいかな？':'隣に座ってもいいかな？',v===17?'（栞は膝の上に本を置いた。）':low?'少しだけなら。':'はい、どうぞ。','shiori','neutral','両手を重ねる'],['（本を開いたまま、少し間が空いた。）','……。','shiori','neutral','本を胸元に抱える'],[v===7?'さっき教えてくれた本、素敵な題名だね。':'どんな本を読んでるの？',v===7?'私も、その題名に惹かれて手に取ったんです。':'『花の名前を知らない君へ』です。','shiori','neutral','本の表紙を見せる']])}}
 else if(k==='topic'&&['topic','topic2'].includes(a.phase)&&Number.isInteger(v)&&E3_TOPICS[v]&&!a.topics.includes(v)){const extra=a.phase==='topic2';a.topics.push(v);E3_SCORE(a,v<30?6:4);ok=e3Block(a,extra?'extra':'mid',e3TopicRows(a,E3_TOPICS[v]))}
-else if(k==='response'&&a.phase==='response'&&Number.isInteger(v)&&v>=0&&v<=2){E3_SCORE(a,[10,0,-15][v]);const rank=E3_RANK(a.score);ok=e3Block(a,'responseLines',[[['ゆっくりで大丈夫だよ。','そうなんだね。','もう、その話はいいよ。'][v],['……ありがとうございます。','はい。','……分かりました。'][v],'shiori',v===0?'shy':'neutral','言葉を探す'],['（少し間を置いた。）',rank>=3?'……それで、何のお話でしたっけ。':'……。','shiori','neutral','本に視線を落とす']])}
-else if(k==='stance'&&a.phase==='stance'&&Number.isInteger(v)&&E3_STANCES[v]){if(v===10){if(a.topics.length>=2)return false;a.phase='topic2';ok=true}else{a.stance=v;E3_SCORE(a,E3_STANCES[v][1]);a.ending=e3Ending(a);const end=E3_END[a.ending],high=a.ending<5,low=a.ending>=10;ok=e3Block(a,'closing',[[E3_STANCES[v][3],E3_STANCES[v][4],'shiori',low?'neutral':'shy','言葉を探す'],['（中庭の時計に目を向けた。）','もう、こんな時間なんですね……。','shiori','neutral','遠くの景色を眺める'],['（下校を知らせるチャイムが聞こえた。）','そろそろ帰る時間ですね。','shiori','neutral','本を閉じる'],['（栞がしおりを挟み直す。）',end[1],'shiori',high?'shy':'neutral','しおりを眺める'],[high?'じゃあ、また明日。':'それじゃあ。',high?'……それでは、また明日。':'……失礼します。','shiori','neutral','軽く会釈する'],['（春の風が木々を揺らした。）',end[2],'player']])}}
+else if(k==='response'&&a.phase==='response'&&Number.isInteger(v)&&v>=0&&v<=2){E3_SCORE(a,[10,0,-15][v]);const rank=E3_RANK(a.score),extra=a.topics.length>1;ok=e3Block(a,'responseLines',[[['ゆっくりで大丈夫だよ。','うん、どうしたの？','もう、その話はいいよ。'][v],['……ありがとうございます。','ええと……。','……分かりました。'][v],'shiori',v===0?'shy':'neutral','言葉を探す'],['（少し間を置いた。）',v===2?'（栞は言いかけた言葉を飲み込んだ。）':extra?'……気づいたら、ずいぶん長くお話ししていましたね。':rank>=3?'最初は緊張していたんですけど、今は少し、ほっとしています。':'……しおりを拾っていただけて、よかったです。','shiori','neutral','本に視線を落とす']])}
+else if(k==='stance'&&a.phase==='stance'&&Number.isInteger(v)&&E3_STANCES[v]){if(v===10){if(a.topics.length>=2)return false;a.phase='topic2';ok=true}else{a.stance=v;E3_SCORE(a,E3_STANCES[v][1]);a.ending=e3Ending(a);const end=E3_END[a.ending],high=a.ending<5,low=a.ending>=10;ok=e3Block(a,'closing',[[E3_STANCES[v][3],E3_STANCES[v][4],'shiori',low?'neutral':'shy','言葉を探す'],['（中庭の時計に目を向けた。）','もう、こんな時間なんですね……。','shiori','neutral','遠くの景色を眺める'],['（校舎の方から、下校する生徒たちの声が聞こえた。）','私も、そろそろ本をしまいますね。','shiori','neutral','本を閉じる'],['（栞がしおりを挟み直す。）',end[1],'shiori',high?'shy':'neutral','しおりを眺める'],[({1:'うん。僕も一冊、選んでおくね。',2:'うん。僕も落ち着いたよ。',3:'もちろん。また話そう。',4:'うん、また明日。'})[a.ending]||(high?'じゃあ、また明日。':'それじゃあ。'),high?'（栞は小さく微笑み、手を振った。）':'（栞は静かに頭を下げた。）','shiori','neutral','軽く会釈する'],['（春の風が木々を揺らした。）',end[2],'player']])}}
 else if(k==='next'&&a.block[a.cursor]){const row=a.block[a.cursor++];a.known||=row.reveal;a.history.push({...row,known:a.known,rank:E3_RANK(a.score)});if(a.cursor===a.block.length){const phase=a.phase;a.block=[];a.cursor=0;if(phase==='intro')a.phase='topic';else if(phase==='mid'||phase==='extra')a.phase='response';else if(phase==='responseLines')a.phase='stance';else if(phase==='closing'){a.phase='result';a.status='result'}}ok=true}
 if(ok)a.log.push([k,v]);return ok}
 function e3Carry(a){return {metAt:a.at,ending:a.ending,impressions:e3Impressions(a),currentImpressions:e3Impressions(a),topics:[...a.topics],book:E3_BOOK,bookmark:{kind:'押し花',season:'春',owner:'shiori',gifted:false},promises:a.ending<5&&a.opening!==22?[a.stance===1?'おすすめの本':a.stance===9?'小説の続き':a.stance===2?'一緒に読書':'挨拶']:[],diary:[{day:0,text:'中庭でしおりを拾ってもらった。'+E3_END[a.ending][3],private:true}],visits:0,lastDay:-1,repairCount:0,lastTopic:null,unresolved:a.score<40||a.ending>=10,closeness:35,comfort:35,interest:35,initiative:a.score>=80?1:0,crushExperience:0}}
@@ -58,10 +144,10 @@ function installEvent0003(){
  p.replaceChildren();head(p,E3_TITLE,'EVENT 0003｜'+a.history.length+'往復');const control=(label,k,v)=>btn(label,()=>action(k,v),'choice');
  if(a.phase==='opening'){$('speaker').textContent='女子生徒';$('dialogue').textContent='……あっ。';p.append(node('p',(['rain','snow'].includes(env.weather)?'中庭の屋根のあるベンチで、女子生徒が本を読んでいた。':'放課後の中庭。ベンチに座った女子生徒が本を読んでいた。')+'春風に押し花のしおりが舞い、僕の足元に落ちた。'));E3_OPEN.forEach((o,i)=>p.append(control(o[0],'opening',i)))}
  else if(['topic','topic2'].includes(a.phase)){$('speaker').textContent='白石栞';$('dialogue').textContent='……何か、お話ししますか？';for(const [label,start] of [['読書・文学',0],['学校生活・日常',30]]){const d=node('details',undefined,'card');d.append(node('summary',label+'（30話題）'));E3_TOPICS.slice(start,start+30).forEach((t,j)=>{if(!a.topics.includes(start+j))d.append(control(t[0],'topic',start+j))});p.append(d)}}
- else if(a.phase==='response'){$('speaker').textContent='白石栞';$('dialogue').textContent='……。';['ゆっくりで大丈夫だよ。','そうなんだね。','もう、その話はいいよ。'].forEach((t,i)=>p.append(control(t,'response',i)))}
- else if(a.phase==='stance'){$('speaker').textContent='白石栞';$('dialogue').textContent='……。';E3_STANCES.forEach((t,i)=>{if(i!==10||a.topics.length<2)p.append(control(t[0],'stance',i))})}
+ else if(a.phase==='response'){$('speaker').textContent='ナレーション';$('dialogue').textContent=a.phase==='response'?'栞が次の言葉を探している。':'僕は栞の様子を見ながら、次の言葉を考えた。';['ゆっくりで大丈夫だよ。','うん、どうしたの？','もう、その話はいいよ。'].forEach((t,i)=>p.append(control(t,'response',i)))}
+ else if(a.phase==='stance'){$('speaker').textContent='ナレーション';$('dialogue').textContent=a.phase==='response'?'栞が次の言葉を探している。':'僕は栞の様子を見ながら、次の言葉を考えた。';E3_STANCES.forEach((t,i)=>{if(i!==10||a.topics.length<2)p.append(control(t[0],'stance',i))})}
  else if(a.status==='result'){$('speaker').textContent='ナレーション';$('dialogue').textContent=E3_TITLE+' — '+E3_END[a.ending][0];p.append(node('h3',E3_END[a.ending][0]),node('p','第一印象：'+e3Impressions(a).join('・')),node('small','会話評価 '+['D','C','B','A','S'][E3_RANK(a.score)]+' / '+a.score));const finish=home=>{if(storageBusy)return;apply3(state,a);a.status='completed';a.phase='completed';if(a.opening!==22&&state.elapsed<E3_END_MINUTE)tick(state,E3_END_MINUTE-state.elapsed);setNPCPlan(PEOPLE.find(x=>x.id==='shiori'),state.npcs.shiori,state.elapsed,false);state.speaker='ナレーション';state.dialogue='中庭での会話が終わった。';tab='action';if(home)travel(state,'home');save(true);render()};if(typeof firstDayRouteApplies==='function'&&firstDayRouteApplies(state))p.append(btn('下校の案内へ進む',()=>finish(false),'primary'));else p.append(btn('中庭に残る',()=>finish(false),'primary'),btn('下校する',()=>finish(true),'choice'))}
- else if(row){$('speaker').textContent=who==='player'?'僕':a.known||row.reveal?'白石栞':'女子生徒';$('dialogue').textContent=txt(row.n);if(row.cue)p.append(node('small','（'+row.cue+'）','muted'));p.append(btn('次へ',()=>action('next',null),'primary'));$('dialogue').onclick=()=>action('next',null)}
+ else if(row){$('speaker').textContent=who==='player'?'僕':/^（.*）$/u.test(row.n)?'ナレーション':a.known||row.reveal?'白石栞':'女子生徒';$('dialogue').textContent=txt(row.n);if(row.cue)p.append(node('small','（'+row.cue+'）','muted'));p.append(btn('次へ',()=>action('next',null),'primary'));$('dialogue').onclick=()=>action('next',null)}
  p.append(btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));presentPair('e3',a,row);p.scrollTop=0}
  const baseRender=render;render=function(){if(!proActive()&&!e1Active()&&state&&!['active','result'].includes(state.event0002?.status)){if(begin(state))save(true);if(active()){draw();return}}if(rendered){rendered=false;artKey='';spriteKey='';$('game').classList.remove('obd-event0001');$('sceneArt').dataset.e3='';$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('scenePerson').replaceChildren();$('dialogue').onclick=null;$('nav').hidden=false}return baseRender()};
  const basePanel=renderPanel;renderPanel=function(){if(active())return draw();return basePanel()};

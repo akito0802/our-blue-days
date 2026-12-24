@@ -147,14 +147,45 @@ function speak(a,choice){
  if(next.status!=='active'){const chosen=next.history.find(x=>x.round===3)?.choice||0;completeTopic(a,t,chosen,next.status==='stopped');a.cursor=null;a.phase='walk';if(a.walkSeconds>=1680||(['s24','s39'].includes(t.id)||t.id==='s26'&&chosen===1&&a.stats.changeAnxiety>=50)&&next.status==='completed')finish(a);}
  return true;
 }
+// Keep the invitation in the transcript so replay and the live scene agree.
+function openingReply(i,reply){
+ if([3,4,5,6,15,16,18,20,21,22,23].includes(i))return reply;
+ if(i===17)return 'そっか。入学式だったもんね。よかったら、ゆっくり一緒に帰らない？';
+ if(i===19)return '今日はまっすぐ帰りたいな。途中まで一緒に歩くのはどう？';
+ return reply+'　ねえ、一緒に帰ろうよ！';
+}
+function departure(a,together){
+ const answers={
+  5:'僕のクラスにも、少し話せた子がいるよ。',
+  6:'僕も、今日話した子と少しずつ仲良くなれたらいいな。',
+  15:'ちょっとぼんやりしてた。声をかけてくれてありがとう。',
+  16:'うん、大丈夫。ちょっと気が抜けただけだよ。',
+  18:'帰り道、少し話せたらと思って。',
+  21:a.evidence.waitAnswered?'うん、もう準備できたよ。':'ごめん、もう大丈夫だった。'
+ };
+ if(!together){
+  const change={3:'ごめん、自分から誘ったのに。今日はやっぱり一人で帰ってもいい？',18:'帰りに誘おうかと思ったけど、また今度にするね。',21:a.evidence.waitAnswered?'待ってもらったのにごめん。今日は別々に帰ろう。':'やっぱり時間がかかりそうだから、先に帰ってて。'};
+  return [change[a.opening]||((answers[a.opening]||'')+'今日は別々に帰ろうか。'),'そっか、分かった！ また時間が合う日にね。'];
+ }
+ if(a.opening===3)return ['じゃあ、行こうか。','うん！'];
+ if(a.opening===4)return ['うん、歩きながら聞かせて。','じゃあ、靴を履き替えたら出発ね！'];
+ if(a.opening===19)return ['うん、寄り道はまた今度にしよう。','決まり！ じゃあ、帰ろっか。'];
+ if(answers[a.opening])return [answers[a.opening]+'一緒に帰らない？','うん！ じゃあ、帰ろっか。'];
+ return ['うん、一緒に帰ろう。','やった。じゃあ、帰ろっか！'];
+}
 function act(a,k,v=null){
  if(a.schema!==3&&a.schema!==4)return old.act(a,k,v);
  if(a.status!=='active')return false;
  if(k==='opening'&&a.phase==='opening'&&Number.isInteger(v)&&old.openings[v]){
- a.opening=v;const o=A.openings[v];a.history.push({type:'opening',id:v,player:o.player,line:o.reply,cue:o.cue});openingEffects(a,v);clock(a,60);if([20,22,23].includes(v))finish(a,true);else a.phase='invite';
+ a.opening=v;const o=A.openings[v];a.history.push({type:'opening',id:v,player:o.player,line:a.schema===4?openingReply(v,o.reply):o.reply,cue:o.cue});openingEffects(a,v);clock(a,60);if([20,22,23].includes(v))finish(a,true);else a.phase='invite';
  }else if(k==='wait'&&a.phase==='invite'&&a.opening===21&&!a.evidence.waitAnswered&&[1,3].includes(v)&&a.minute+v<=1110){a.evidence.waitAnswered=true;a.history.push({type:'transition',player:v===1?'一分くらいで戻れるよ。':'三分くらい待ってもらえる？',line:'うん、それくらいなら大丈夫。準備ができたら声かけてね。',source:'reauthored'});clock(a,v*60);a.history.push({type:'transition',player:'お待たせ、美咲。',line:'おかえり！ 準備できた？',source:'reauthored'});
  }else if(k==='invite'&&a.phase==='invite'&&typeof v==='boolean'){
- if(!v){if(a.schema===4)a.history.push({type:'transition',player:'今日は別々に帰ろうか。',line:'そっか、分かった！ また時間が合う日にね。',source:'reauthored'});finish(a,true);}else{if(a.schema===4){a.history.push({type:'transition',player:a.opening===3?'じゃあ、行こうか。':'うん、一緒に帰ろう。',line:a.opening===3?'うん！':'やった。じゃあ、帰ろっか！',source:'reauthored'});}a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
+ if(a.schema===4){
+  const [player,line]=departure(a,v);
+  a.history.push({type:'transition',player,line,source:'reauthored'});
+ }
+ if(!v)finish(a,true);
+ else {a.evidence.walkStarted=true;a.phase='walk';a.stage=1;}
  }else if(k==='topic'&&a.phase==='walk'&&v&&typeof v.id==='string'){
  const t=available(a).find(t=>t.id===v.id);if(!t)return false;
  if(t.source==='approved'||t.source==='reauthored'){a.cursor=D.dialogueStart(t.id,a.schema===4?'story-polished':'story',{nearHome:a.stage===4});a.phase='dialogue';if(!speak(a,0))return false;}
