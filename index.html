@@ -5382,7 +5382,8 @@ const E5_IMPRESSIONS=[
  ['優しいけれど控えめな人','相手を尊重する人','無理をしない人','丁寧に考える人','ゆっくり仲良くなれそうな人'],
  ['まだよく分からない人','少し距離のある人','会話が続きにくい人','様子を見たい人','今は静かにしたい人'],
  ['印象に残る人','また話したい人','気になる同級生','意外な共通点のある人','友達になれそうな人']];
-function e5Blank(){return {schema:1,status:'active',stage:'title',group:0,sub:0,opening:-1,score:50,turn:0,counts:[0,0,0],topicOrder:[],address:'surname',call:'夏川さん',known:false,rows:[],cursor:0,ops:[],history:[],ending:null}}
+const E5_FOLLOW_REPLIES=["私はまだ校舎の場所を覚えてる途中！","私は階段の位置から覚えることにしたよ。","朝は余裕を持ちたいのに、つい急いじゃうんだよね。","私は目印になるお店を覚えると迷いにくいかも。","私は新しいクラスにちょっとわくわくした！","私は友達と話したり、のんびりしたりしたいな。","私は時間割を何度か確認する派かな。","私は顔と名前をセットで覚えたいな。","私はまだお気に入りの場所を探してるところ！","私はいくつか見学してから考えたいな。","私は移動中によく音楽を聴くよ。","私は気分が明るくなる曲も好き！","私は演奏を聴く側も楽しいと思うな。","私は気に入った曲を口ずさむことがあるよ。","私は会場の一体感が気になる！","私は歌詞の一言が心に残ることもあるよ。","私は外では周りの音も聞こえるように気をつけたいな。","私は朝なら軽快な曲を選びたい！","雨の日はしっとりした曲もいいね。","私は曲がどうやってできるのか興味あるな。","私はその日の気分に合う服を考えるのが楽しい！","私は明るい色も落ち着いた色も合わせ方次第だと思う。","私は学校のルールの中で自分らしく着たいな。","私は朝、鏡で整える時間が好きかも。","私は取り出しやすさも大切にしたいな。","私は小さなアクセントがあると楽しいと思う！","私は歩く日には履きやすい靴がいいな。","私は予定に合わせて服を選ぶのが好き。","私は一色だけアクセントを入れるのも好き！","私は毎日使うものほど大切にしたいな。","私は気になった投稿を軽く見るくらいでも楽しいと思う。","私はあとで思い出せる写真が好きだな。","私は空の色がきれいだと撮りたくなる！","私は気分転換になる短い動画も見るよ。","私は時間を決めて見るのもいいと思う。","私は急ぎじゃなければゆっくり返してもいいと思うな。","私は気分が伝わるなら絵文字もありだと思う！","私はお気に入りの写真だけ残すのもいいなって思う。","私は便利そうなものなら試してみたい。","私は自分に合う流行だけ楽しみたいな。","私は話すのも好きだけど、相手のペースも大切にしたい。","私は最初は挨拶からでいいと思う！","私は一人でのんびりする時間も欲しいな。","私は少人数でも大人数でも、無理なく楽しめるのがいい。","私は相談されたらまずちゃんと聞きたいな。","私は話を聞くことと話すこと、どっちも大切だと思う。","私は相手も笑える冗談が好き！","私は守れない約束は軽くしないようにしたいな。","私は困ってる人に声をかけられるようになりたい。","私は相手に気を使うだけじゃなく、自分も大事にしたいな。","私はその日の気分で食べたいものが変わるんだ。","私はちょっとした甘いおやつがあると嬉しい！","私は温かい飲み物でひと息つくのも好き。","私は作ったものを誰かと食べるのも楽しそうだな。","私はお弁当の彩りも楽しみたいな。","私はどっちも、その日のメニュー次第かな！","私は無理せずおいしく食べられる辛さがいいな。","私は休憩のときに小さなおやつを楽しみたい。","私は話しやすい雰囲気のカフェもいいな。","私は朝に余裕を作って食べたいな。","私は気分に合わせて外に出たり家で休んだりしたい。","私は気になった本から少しずつ読んでみたいな。","私は登場人物に共感できる映画もいいと思う。","私は面白い作品に出会うと続きが気になる！","私は遊ぶ時間も息抜きとして大事だと思う。","私はみんなで応援する雰囲気も楽しそうだと思う！","私は景色が変わる道を歩くのも好きだな。","私は水槽を眺めながらゆっくり過ごしたい。","私は空が澄んでるとつい見上げちゃうかも。","私はきれいな景色を見たり写真を撮ったりしたいな。","私は過ごしやすい季節が好きかな。","私は春の新鮮な雰囲気が好き！","私は夏なら涼しいところでものんびりしたい。","私は秋の服や景色も楽しみたいな。","私は寒い日にあったかくして過ごすのがいいな。","私は晴れたら少し外に出たくなる！","私は曇りの日も落ち着いて過ごせると思う。","私は雨の日は濡れずに楽しめることを探したいな。","私は夕焼けの色が少しずつ変わるのが好き。","私は朝に余裕があると気持ちも落ち着くと思う。","私は身近なことにつながる授業だと興味がわくな。","私は難しいところは一つずつ覚えたい。","私は大事なところを見返せるようにしたいな。","私は後回しにしすぎないようにしたい！","私は集中できるなら音楽もありだと思うな。","私は静かに過ごしたいときに使ってみたい。","私はみんなで準備する時間も楽しみ！","私は勝ち負けだけじゃなく楽しめたらいいな。","私は今までできなかったことにも挑戦してみたい。","私は高校生活の思い出をたくさん作りたいな。","私は人に優しくできる人って素敵だと思う。","私は落ち込んでも次のことを考えられるようにしたい。","私は自分の良いところも大切にしたいな。","私は小さな成功を積み重ねたいと思う！","私は大切な人と笑って過ごす時間が好き。","私は気持ちのこもった言葉が嬉しいな。","私は少し休んで気持ちを整えるのも大事だと思う。","私は無理しすぎず続けたいな。","私は新しいことに少しずつ慣れていきたい！","私は今日は忘れ物に気をつけて、楽しく過ごしたいな。"];
+function e5Blank(schema=2){return {schema,status:'active',stage:'title',group:0,sub:0,opening:-1,score:50,turn:0,counts:[0,0,0],topicOrder:[],address:'surname',call:'夏川さん',known:false,rows:[],cursor:0,ops:[],history:[],ending:null}}
 function e5Active(s){return s?.event0005?.status==='active'}
 function e5Block(a,next,rows){a.stage=next;a.rows=rows;a.cursor=0}
 function e5Name(a){return a.address==='given'?'{playerGivenName}くん':a.address==='nickname'?'{playerGivenName}っち':'{playerSurname}くん'}
@@ -5396,7 +5397,7 @@ function e5Row(a){
  if(a.stage==='opening'){const i=a.group*8+a.sub*3;return q('生徒手帳を返そう。',[E5_OPEN[i][0],E5_OPEN[i+1][0],a.sub===2?'選び直す':E5_OPEN[i+2][0]])}
  if(a.stage==='call')return q('どう呼ぼう？',['莉央さんって呼ぶね','莉央ちゃん、でいいかな？','うん、莉央']);
  if(a.stage==='address')return q('どう呼んでもらおう？',['苗字で大丈夫だよ','名前で呼んでいいよ','あだ名でも大丈夫だよ']);
- if(a.stage==='topic'){const t=e5Topic(a);return a.turn<100?q(t[0],[t[1],'そうだね、まだよく分からないかな。','ごめん、その話はまた今度でもいい？']):q('さっきの話題、もう少し話す？（'+t[0]+'）',['莉央はどう思う？','うん、また今度考えてみるよ。','そろそろ教室に戻ろうか。'])}
+ if(a.stage==='topic'){const t=e5Topic(a);if(a.schema===2)return a.turn<100?q(t[0],[t[1],'まだうまく答えられないかな。','ごめん、その話はまた今度でもいい？']):q('さっきの話題、もう少し話す？（'+t[0]+'）',[a.call+'はどう？','うん、また今度考えてみるよ。','その話はここまでにしようか。']);return a.turn<100?q(t[0],[t[1],'そうだね、まだよく分からないかな。','ごめん、その話はまた今度でもいい？']):q('さっきの話題、もう少し話す？（'+t[0]+'）',['莉央はどう思う？','うん、また今度考えてみるよ。','そろそろ教室に戻ろうか。'])}
  if(a.stage==='result')return {speaker:'result',line:E5_ENDINGS[a.ending][0]};
  return null;
 }
@@ -5414,7 +5415,8 @@ function e5Core(a,pick,s){
   if(a.sub===2&&pick===2){e5Block(a,'sub',[]);return true}
   const i=a.group*8+a.sub*3+pick,o=E5_OPEN[i];a.opening=i;a.score=clamp(46+o[2]*3);
   a.topicOrder=Array.from({length:100},(_,j)=>(j+i*7)%100);
-  e5Block(a,'call',[[i>=8&&i<20||i===23?'narrator':'player',o[0]],['rio',o[1]],['narrator','女子生徒は手帳を受け取り、表紙を確かめた。'],['rio','私、夏川莉央！ 同じ一年生だよね？ 名前聞いていい？'],['player','僕は{playerName}。よろしく。'],['rio','{playerSurname}くんね！ 夏川さんってちょっとかたいし、莉央って呼んでくれていいよ！']]);return true;
+  const openingRows=a.schema===2?([16,17,18,23].includes(i)?(i===16?[['narrator','（少し戸惑いながら手帳を差し出す。）']]:i===17?[['narrator','（言葉に詰まりながら手帳を差し出す。）'],['player','これ……。']]:i===18?[['narrator','（深呼吸してから声をかける。）'],['player','落としましたよ。']]:[['player','どうぞ。']]):[[i>=8&&i<20?'narrator':'player',o[0]]]):[[i>=8&&i<20||i===23?'narrator':'player',o[0]]];
+  e5Block(a,'call',[...openingRows,['rio',o[1]],['narrator',a.schema===2?'女子生徒は手帳の表紙を確かめた。無事に持ち主の手元へ戻った。':'女子生徒は手帳を受け取り、表紙を確かめた。'],['rio','私、夏川莉央！ 同じ一年生だよね？ 名前聞いていい？'],['player','僕は{playerName}。よろしく。'],['rio','{playerSurname}くんね！ 夏川さんってちょっとかたいし、莉央って呼んでくれていいよ！']]);return true;
  }
  if(a.stage==='call'){
   a.call=['莉央さん','莉央ちゃん','莉央'][pick];a.score=clamp(a.score+(pick===2?2:1));
@@ -5427,7 +5429,7 @@ function e5Core(a,pick,s){
   const t=e5Topic(a),extra=a.turn>=100;a.history.push(['rio',row.line]);a.counts[pick]++;a.turn++;a.score=clamp(a.score+[2,0,-4][pick]);
   const target=a.score>=85?150:a.score>=70?100:a.score>=55?60:a.score>=40?40:20;
   const done=a.turn>=Math.max(20,target)||a.turn>=150;
-  const response=pick===0?(extra?'私はね、'+t[2]:t[2]):pick===1?['そっか、ゆっくり考えればいいよ。','うん、まだ始まったばかりだもんね。','そういうこともあるよね。'][a.turn%3]:['うん、もちろん！ 別の話にしよ。','分かった、無理に聞かないよ。','ごめんね、気にしないで！'][a.turn%3];
+  const response=pick===0?(a.schema===2?(extra?E5_FOLLOW_REPLIES[a.topicOrder[(a.turn-1)%100]]:t[2]):extra?'私はね、'+t[2]:t[2]):pick===1?['そっか、ゆっくり考えればいいよ。','うん、まだ始まったばかりだもんね。','そういうこともあるよね。'][a.turn%3]:['うん、もちろん！ 別の話にしよ。','分かった、無理に聞かないよ。','ごめんね、気にしないで！'][a.turn%3];
   const rows=[['player',row.options[pick]],['rio',response]];
   if(done){a.ending=a.score>=60?0:a.score>=40?1:2;rows.push(['narrator','時計を見ると、そろそろ教室に戻る時間だった。'],['rio','あっ、もうこんな時間！'],['player','うん、そろそろ行こうか。'],['rio',E5_ENDINGS[a.ending][1]],['narrator','生徒手帳をきっかけに始まった朝の会話が、静かに終わった。'])}
   e5Block(a,done?'result':'topic',rows);return true;
@@ -5460,8 +5462,8 @@ function e5Advance(s,pick=null){
 const e5ValidateBase=validate;
 validate=function(s){
  const raw=s.event0005,v=e5ValidateBase(s);if(!raw)return v;
- if(!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>1200)throw Error('莉央イベントの保存内容が不正です');
- const a=e5Blank();for(const pick of raw.ops){if(!e5Core(a,pick,v))throw Error('莉央イベントの分岐が不正です');a.ops.push(pick)}
+ if(!introEnabled(v)||![1,2].includes(raw.schema)||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>1200)throw Error('莉央イベントの保存内容が不正です');
+ const a=e5Blank(raw.schema);for(const pick of raw.ops){if(!e5Core(a,pick,v))throw Error('莉央イベントの分岐が不正です');a.ops.push(pick)}
  if(raw.status==='completed'){if(e5Row(a)?.speaker!=='result'||v.elapsed<E5_END)throw Error('莉央イベントの完了記録が不正です');a.status='completed';a.memory={minute:E5_AT,place:'classhall',person:'rio',ending:a.ending,item:'生徒手帳'};a.impression=e5Impression(a);a.metrics=e5Metrics(a);a.reunited=raw.reunited===true}
  else if(v.elapsed!==E5_AT||v.location!=='classhall')throw Error('莉央イベントの時刻が不正です');
  v.event0005=a;introSync(v);if(a.status==='active')e5Say(v);return v;
