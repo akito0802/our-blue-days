@@ -24,8 +24,105 @@ const E2_STANCES=[
 ["黙ってしまう",-7,"silence","……。","あれ？ どうしたの？"]];
 const E2_RANK=n=>Math.max(0,Math.min(4,Math.floor(n/20)));
 const E2_SCORE=(a,n)=>a.score=Math.max(0,Math.min(100,a.score+n));
-function e2Blank(){return {schema:1,status:'active',phase:'opening',score:50,opening:null,topics:[],stance:null,ending:null,known:false,block:[],cursor:0,history:[],log:[],applied:null,carry:null}}
-function e2Block(a,phase,rows){a.phase=phase;a.cursor=0;a.block=rows.map(r=>({p:r[0],n:r[1],who:r[2]||'kazune',scene:r[3]||'corridor',face:r[4]||'neutral'}));return true}
+
+/* Dialogue continuity pass. Schema 1 remains replayable verbatim. */
+function e2Continuity(a,phase,rows){
+ const set=(i,p,n,face)=>{rows[i][0]=p;rows[i][1]=n;if(face)rows[i][4]=face;};
+ const low=a.score<40,high=a.score>=60;
+ if(phase==='intro'){
+  const after=[
+   ['（ほっとして立ち上がり、床の資料を拾う。）','私も前を見てなかったしね。ありがと！'],
+   ['（二人とも怪我がないことを確認し、資料を拾う。）','うん、どこも痛くないよ。君も平気そうでよかった！'],
+   ['（女子生徒が差し出した手を借りて立ち上がる。）','あっ、資料も拾わなきゃ。手伝ってくれる？'],
+   ['（少し距離を取り、散らばった資料を拾う。）','もう平気だよ。君も落ち着いた？'],
+   ['（立ち上がり、女子生徒の方を確認する。）','じゃあ、資料を集めよっか。'],
+   ['（気まずさをごまかすように資料を拾う。）','ふふっ、ありがと。もう大丈夫だよ。'],
+   ['（言葉の代わりに床の資料を拾う。）','あ、手伝ってくれるんだ。ありがと。'],
+   ['（残りの資料を集め、女子生徒に渡す。）','これで全部かな。助かったよ！'],
+   ['（廊下の端に寄り、資料を集める。）','うん、ここなら通れるね。'],
+   ['（笑いながら散らばった資料を拾う。）','でも次はちゃんと前を見ようね！'],
+   ['（資料を拾い、二人とも立ち上がる。）','私もごめんね。怪我なくてよかった！'],
+   ['（少し気まずいまま資料を拾う。）','……とりあえず、怪我がなくてよかった。'],
+   ['（お互いに怪我がないか確かめる。）','よし、平気だね。資料も集めよ！'],
+   ['（うなずいて立ち上がり、資料を拾う。）','うん、慌てなくていいよ。'],
+   ['（立ち上がり、女子生徒の様子を確認する。）','本当に平気だよ。資料も拾えば大丈夫！'],
+   ['（制服を整え、落ちていた資料を拾う。）','うん、これで全部だね。'],
+   ['（時計を気にしながら資料を拾う。）','まだ間に合いそう。慌てず行こうね。'],
+   ['（自己紹介の途中で、床の資料に気づく。）','あっ、先に資料だけ拾っちゃおうか。'],
+   ['（立ち上がって、床の資料に手を伸ばす。）','……ありがと。怪我はない？'],
+   ['（足を止め、落ちた資料を拾う。）','……うん、ありがとう。'],
+   ['（二人で資料を集め、廊下の端に寄る。）','これで通り道も空いたね。'],
+   ['（気まずくなり、床に散った資料を拾う。）','……まあ、怪我がなかったのはよかった。'],
+   ['（互いの無事を確かめて、資料を集める。）','うん、もう大丈夫。心配してくれてありがと！'],
+   ['（相手の様子に合わせて立ち上がり、資料を拾う。）','うん、落ち着いたよ。ありがと！']
+  ][a.opening];
+  set(1,...after,'neutral');
+  set(2,'（資料を抱え直した女子生徒が口を開く。）',low?'……私、高原和音。君は？':a.opening===17?'そうだ、まだ私の名前を言ってなかったね。高原和音！ よろしく！':'そういえば、名前まだだったね！ 私、高原和音。君は？',low?'neutral':'laugh');
+  if(a.opening===17){set(3,'うん、よろしくね。',low?'うん。':'うん、覚えたよ！');}
+  else set(3,'{playerName}だよ。よろしく。',low?'うん、よろしく。':'{playerGivenName}くんね！ よろしく！');
+  if([11,18,19,21].includes(a.opening))set(4,'（制服の裾を整え、少し間を置く。）','……次は、お互い気をつけようね。','neutral');
+  set(6,'僕はA組だよ。',low?'そっか。A組なんだね。':'近いじゃん！ 休み時間にすれ違うかもね。');
+  set(7,'（和音が指先で小さくリズムを刻む。）',low?'あ、ごめん。つい癖で。ドラムの練習をしてるんだ。':'あ、またリズム取っちゃった！ 私、ドラムやってるんだ。音楽が好きでさ。','neutral');
+ }
+ if(phase==='mid'||phase==='extra'){
+  const id=a.topics.at(-1),t=E2_TOPICS[id],d=E2_DEEP[id],extra=phase==='extra';
+  // Preserve the actual answer; low affinity must not turn a question into a refusal followed by unrelated lines.
+  set(0,t[1],t[2],low?'neutral':'laugh');set(1,t[3],t[4],low?'neutral':'laugh');
+  set(2,d[0],d[1],'neutral');set(3,d[2],d[3],'neutral');
+  if(id===7)set(1,'ロックとかをよく弾くよ。中学から独学で練習してるんだ。','へえ、ロック！ 独学で続けてるんだね。すごいじゃん！');
+  if(id===14)set(0,'僕もギターを弾くんだ。いつか和音さんの演奏も聴いてみたいな。','えっ、ギター弾くんだ！ いいね、君の音も聴いてみたい！');
+  if(id===28)set(2,'練習で行き詰まったときはどうしてる？','少し休んでから、できないところをゆっくりやるかな。');
+  if(id===36){set(0,'さっきC組って言ってたね。教室は近いのかな。','うん、A組なら同じ学年だし、廊下で会うかもね！');}
+  if(id===37)set(0,'中学校の頃と比べて、高校ってどんな感じ？','まだ初日だからかな。知らない人が多くて、少し落ち着かないかも。');
+  if(id===42)set(0,'好きな食べ物は？','うーん、今はこれって一つに絞れないな。おいしいものなら元気出るよね！');
+  if(id===49)set(3,'記録を見返すと自信にもなりそう。','いいね！ 昨日より進めたって分かるもん。');
+  if(id===55)set(0,'同じクラスに藤井海音さんって子がいるんだ。','へえ、藤井海音さん？ どんな子？');
+  if(id===56)set(0,'同じクラスの藤井海音さんも音楽に興味があるんだ。','ほんと？ 君も音楽好きなら三人で話せることありそう！');
+  if(id===58)set(3,'お互い自分のペースで続けようね。','うん！ 無理せず頑張ろ！');
+  if(id===59)set(1,'見かけたら挨拶するね。','うん、楽しみにしてる！');
+  if(extra){
+   set(4,'話題を変えてみてよかった。',low?'……うん。少し気分が変わったかな。':'ね！ さっきとは違う話も聞けて面白かった！');
+   set(5,'（二人は廊下の端に寄り、通り道を空ける。）','そろそろ人が増えてきたね。');
+   set(6,'先生の案内があったら移動しよう。','うん、聞き逃さないようにしなくちゃ。');
+   set(7,'もう少し話せたね。',low?'うん。ありがとう。':'ふふっ、話してると時間が早いね！');
+  }else{
+   set(4,id===38?'僕だけじゃないって分かって、少し安心した。':'こうして話してると、少し緊張がほぐれるな。',low?'……そうなんだね。':'うん、初日って何かと緊張するもんね！');
+   set(5,'（廊下を行き交う生徒を眺める。）','みんな新しい制服だね。');
+   set(6,'そろそろ入学式の案内があるかな。','うん。先生の声、聞こえるようにしとこうね。');
+   set(7,'話を聞かせてくれてありがとう。',low?'うん。':'ふふっ、こちらこそ！');
+  }
+ }
+ if(phase==='closing'){
+  const kind=a.stance[2],music=a.topics.some(i=>i<30||i===55||i===56||i===58),unresolved=['boundary','misunderstanding','silence'].includes(kind)||low;
+  if(kind==='joy')set(0,'朝から二人で転ぶなんて、なかなかないよね。','あはは！ 本当だよ。次は普通に会おうね！');
+  if(kind==='repair')set(0,'朝のこと、改めてごめん。','うん。ちゃんと言ってくれてありがとう。');
+  if(kind==='shy')set(0,'あ、えっと……話せてよかった。','ふふっ、無理に話さなくてもいいよ。');
+  if(kind==='misunderstanding')set(0,'うまく言えないけど、今はその話はいいかな。','……そっか。分かった。','neutral');
+  if(kind==='music'&&!music)set(0,'さっきドラムをやってるって言ってたよね。今度、音楽の話も聞いていい？','うん、時間が合ったら話そう！');
+  set(2,'（海音が廊下にやって来る。）','そろそろ行こう。……あれ、知り合い？','neutral');
+  set(3,'廊下で知り合った高原和音さん。こちらは同じクラスの藤井海音さんだよ。','藤井海音。よろしくね。');
+  if(music||kind==='music'||kind==='common')set(4,'海音さんも音楽に興味があるんだ。',unresolved?'そうなんだ。よろしくね。':'わっ、そうなの？ また話せるといいね！',unresolved?'neutral':'laugh');
+  else set(4,'和音さんはC組なんだって。',unresolved?'うん。よろしく。':'うん、C組！ よろしくね！',unresolved?'neutral':'laugh');
+  set(6,'（体育館に着き、クラスごとの座席に向かう。）',E2_END[a.ending][2],unresolved?'neutral':high?'laugh':'neutral');
+  set(7,'（A組の席に向かう。）',unresolved?'じゃあ、また。':'またあとでね！');
+  set(8,'（入学式が始まった。）','僕はA組の席で、式の進行に耳を傾けた。');
+  set(9,'（校長先生の話が続く。）','体育館には静かな時間が流れている。');
+  set(10,'（式典が終わり、廊下で和音と再会した。）',unresolved?'お疲れさま。':'終わったぁ〜！ なんだか緊張しちゃった！',unresolved?'neutral':'laugh');rows[10][3]='corridor';
+  set(11,'少し緊張したね。','ふふ、入学式って独特の雰囲気だね。');rows[11][3]='corridor';
+  set(12,'（和音が海音の隣に立つ。）',unresolved?'そろそろ教室に戻るね。':'朝はびっくりしたけど、無事に式が終わってよかったね！',unresolved?'neutral':'laugh');rows[12][3]='corridor';
+  set(13,'これから高校生活が始まるんだね。',unresolved?'そうだね。':high?'なんか楽しみになってきた！':'うん、そうだね。');
+  set(14,'そろそろ教室に戻ろうか。',unresolved?'うん。じゃあね。':high?'うん！ また会ったら話そうね！':'うん、またね。',unresolved?'neutral':'shy');
+  set(15,'またね。',unresolved?'（和音は軽く会釈して、C組へ戻った。）':'（和音は手を振り、C組へ戻った。）');
+  set(16,unresolved?'朝は少し気まずくなっちゃったな。':'和音さん、元気な子だね。',unresolved?'そっか。次に会ったとき、落ち着いて話せるといいね。':music||kind==='music'||kind==='common'?'うん。ドラムやってるんだね。':'うん。C組なんだね。');
+  set(17,music||kind==='music'||kind==='common'?'軽音楽部で会えるかもしれないね。':'廊下でまた会うかもしれないね。',unresolved?'そうだね。無理に急がなくてもいいんじゃない？':'そうだね。また機会があれば話せるといいね。');
+  set(18,'（A組の教室に戻る。）',E2_END[a.ending][3]);
+  set(19,'（教室の自分の席に着いた。）','これから、新しい高校生活が始まる。');
+ }
+ return rows;
+}
+
+function e2Blank(schema=2){return {schema,status:'active',phase:'opening',score:50,opening:null,topics:[],stance:null,ending:null,known:false,block:[],cursor:0,history:[],log:[],applied:null,carry:null}}
+function e2Block(a,phase,rows){if(a.schema===2)rows=e2Continuity(a,phase,rows);a.phase=phase;a.cursor=0;a.block=rows.map(r=>({p:r[0],n:r[1],who:r[2]||'kazune',scene:r[3]||'corridor',face:r[4]||'neutral'}));return true}
 function e2Tags(a){return [E2_OPEN[a.opening]?.[4],...a.topics.map(i=>i<30?'music':i===30||i===33?'joy':i===35||i===38||i===52?'trust':i===50||i===56?'common':'friend'),a.stance?.[2]].filter(Boolean)}
 function e2Impressions(a){const x=new Set([E2_OPEN[a.opening]?.[5]||'まだ判断できない人']),n=a.score,t=e2Tags(a);if(n>=60){x.add('話しやすそうな人');x.add('もっと知りたい人')}if(n>=80){x.add('一緒にいると楽しそうな人');x.add('どこか気になる人');x.add('印象に残る人')}if(t.includes('trust'))x.add('思いやりがある人');if(t.includes('joy'))x.add('面白い人');if(t.includes('boundary'))x.add('距離感が近すぎる人');if(t.includes('misunderstanding'))x.add('信用できるか分からない人');if(t.includes('silence'))x.add('責任感に欠ける人');if(a.opening===16)x.add('不注意な人');if(a.opening===6&&n<40)x.add('頼りない人');if(a.opening===9)x.add('天然な人');if(n>=60&&t.includes('repair'))x.add('誠実な人');if(n>=60&&t.includes('friend'))x.add('話しやすそうな人');if(a.opening===13)x.add('何を考えているか分からない人');if(n<20)x.add('失礼な人');if(n<40)x.add('まだ判断できない人');return [...x]}
 function e2Ending(a){const t=a.stance[2],n=a.score;if(t==='boundary')return n<60?11:14;if(t==='misunderstanding')return n<60?13:14;if(t==='silence')return n<40?12:7;if(t==='mismatch')return n<40?10:8;if(t==='later')return n<40?14:9;if(n>=60){return ({joy:0,music:1,trust:2,interest:3,common:4,friend:2,repair:2,shy:7,quiet:8})[t]??5}if(n<20)return 10;if(n<40)return 12;return ({joy:5,music:6,trust:6,friend:6,interest:5,common:8,shy:7,quiet:7,repair:14})[t]??5}
@@ -36,7 +133,7 @@ else if(k==='topic'&&['topic','topic2'].includes(a.phase)&&Number.isInteger(v)&&
 else if(k==='stance'&&a.phase==='stance'&&Number.isInteger(v)&&E2_STANCES[v]){if(v===9){if(a.topics.length>=2)return false;a.phase='topic2';ok=true}else{a.stance=[...E2_STANCES[v]];E2_SCORE(a,a.stance[1]);a.ending=e2Ending(a);const low=a.score<40,high=a.score>=60;ok=e2Block(a,'closing',[[a.stance[3],a.stance[4],'kazune','corridor',low?'neutral':'laugh'],['（先生が入学式への移動を促す。）','あっ、式が始まる！','kazune','corridor','surprise'],['（海音が廊下に現れた。）','そろそろ行こう。……あれ、知り合い？','amane','corridor'],['こちらは高原和音さん。','藤井海音。よろしくね。','amane','corridor'],['海音さんも音楽に興味があるんだ。',high?'わっ、そうなの？ 今度お話ししよ！':'そうなんだ。よろしくね。','kazune','corridor',high?'laugh':'neutral'],['三人で会場に向かおう。','うん、行こう！','kazune','corridor'],['（体育館に着き、それぞれの座席を探す。）',E2_END[a.ending][2],'kazune','gym',high?'laugh':'neutral'],['（席に着く。）',high?'またあとでね！':'じゃあ、また。','kazune','gym'],['（入学式が始まった。）',low?'和音は前を向いて式に集中している。':'ふと視線が合うと、和音が小さく微笑んだ。','narrator','gym'],['（校長先生の話が続く。）',low?'静かな時間が流れる。':'朝のことを思い出したらしく、和音は笑いをこらえている。','narrator','gym'],['（式典が終わり、生徒たちが立ち上がる。）',low?'お疲れさま。':'終わったぁ〜！ 校長先生の話、長くなかった？','kazune','gym',low?'neutral':'laugh'],['少し緊張したね。','ふふ、入学式って独特の雰囲気だね。','amane','gym'],['（海音も合流する。）',low?'朝はびっくりしたね。':'あはは！ 朝のこと、思い出しちゃった！','kazune','gym',low?'neutral':'laugh'],['これから高校生活が始まるんだね。',high?'なんか高校生活、楽しくなりそうじゃん！':'そうだね。','kazune','corridor'],['そろそろ教室に戻ろうか。',high?'あーあ、もう戻る時間かぁ。 また会ったら絶対話しかけてよね！ 約束！ 今日はびっくりしたね！':'じゃあね、また。','kazune','corridor',high?'shy':'neutral'],['またね。',low?'（和音は小さく手を振り、C組へ戻った。）':'（和音は明るく手を振り、C組へ戻った。）','narrator','corridor'],['和音さん、元気な子だね。','うん。音楽が好きなんだね。','amane','corridor'],['軽音楽部で会えるかもしれないね。','そうだね。また三人で話せたらいいね。','amane','corridor'],['（A組の教室に戻る。）',E2_END[a.ending][3],'player','classroom'],['（新しい学校生活が始まる。）',high?'入学初日に新しい知り合いができた。':'これから、どんな毎日が待っているんだろう。','player','classroom']])}}
 else if(k==='next'&&a.block[a.cursor]){const row=a.block[a.cursor++];a.history.push({...row,rank:E2_RANK(a.score)});if(a.phase==='intro'&&a.cursor>=3)a.known=true;if(a.cursor===a.block.length){const phase=a.phase;a.block=[];a.cursor=0;if(phase==='intro')a.phase='topic';else if(phase==='mid'||phase==='extra')a.phase='stance';else if(phase==='closing'){a.phase='result';a.status='result'}}ok=true}
 if(ok)a.log.push([k,v]);return ok}
-function e2Clean(raw){if(!raw||raw.schema!==1||!Array.isArray(raw.log)||raw.log.length>100)return null;const a=e2Blank();for(const x of raw.log)if(!Array.isArray(x)||!e2Do(a,x[0],x[1]))return null;if(a.status==='result'){if(!Array.isArray(raw.applied)||raw.applied.length!==4||raw.applied.some(x=>!Number.isInteger(x)||Math.abs(x)>15))return null;a.applied=[...raw.applied];a.carry=e2Carry(a);const c=raw.carry||{};for(const k of ['visits','lastDay','repairCount','closeness','comfort','interest','initiative','crushExperience'])if(Number.isInteger(c[k]))a.carry[k]=Math.max(k==='lastDay'?-1:0,Math.min(k==='visits'||k==='lastDay'||k==='repairCount'?100000:k==='initiative'?3:100,c[k]));if(typeof c.unresolved==='boolean')a.carry.unresolved=c.unresolved;if(typeof c.lastTopic==='string'&&c.lastTopic.length<40)a.carry.lastTopic=c.lastTopic;if(raw.status==='completed'){a.status='completed';a.phase='completed'}}return a}
+function e2Clean(raw){if(!raw||![1,2].includes(raw.schema)||!Array.isArray(raw.log)||raw.log.length>100)return null;const a=e2Blank(raw.schema);for(const x of raw.log)if(!Array.isArray(x)||!e2Do(a,x[0],x[1]))return null;if(a.status==='result'){if(!Array.isArray(raw.applied)||raw.applied.length!==4||raw.applied.some(x=>!Number.isInteger(x)||Math.abs(x)>15))return null;a.applied=[...raw.applied];a.carry=e2Carry(a);const c=raw.carry||{};for(const k of ['visits','lastDay','repairCount','closeness','comfort','interest','initiative','crushExperience'])if(Number.isInteger(c[k]))a.carry[k]=Math.max(k==='lastDay'?-1:0,Math.min(k==='visits'||k==='lastDay'||k==='repairCount'?100000:k==='initiative'?3:100,c[k]));if(typeof c.unresolved==='boolean')a.carry.unresolved=c.unresolved;if(typeof c.lastTopic==='string'&&c.lastTopic.length<40)a.carry.lastTopic=c.lastTopic;if(raw.status==='completed'){a.status='completed';a.phase='completed'}}return a}
 function e2Carry(a){return {metAt:480,ending:a.ending,impressions:e2Impressions(a),topics:[...a.topics],opening:a.opening,commonMusic:a.topics.some(i=>i<30),contact:false,unresolved:a.score<40||[10,11,12,13].includes(a.ending),visits:0,lastDay:-1,repairCount:0,closeness:e2Metrics(a)['親近感'],comfort:e2Metrics(a)['安心感'],interest:e2Metrics(a)['主人公への興味'],initiative:e2Metrics(a)['和音から話しかける頻度'],crushExperience:e2Metrics(a)['将来的な恋愛への影響'],lastTopic:null}}
 function e2Metrics(a){const tags=e2Tags(a),has=t=>tags.includes(t)?1:0,n=a.score,positive=Math.max(0,n-50),negative=Math.max(0,50-n),music=has('music'),common=has('common'),trust=has('trust')+has('repair'),boundary=has('boundary'),quiet=has('quiet'),shy=has('shy'),bad=has('mismatch')+has('misunderstanding')+has('silence'),joy=has('joy'),interest=has('interest'),friend=has('friend'),clip=v=>Math.round(Math.max(0,Math.min(100,v))),reward=a.ending===null?[0,0,0,0]:E2_END[a.ending][1],ap=a.applied||reward;
 const v=[ap[0],ap[1],ap[2],30+positive*.8+trust*8-negative*.5,40+positive*.8+interest*12+music*8,ap[3],35+music*20+common*20+positive*.5,45+trust*12+positive*.65-negative*.8-boundary*14,45+positive*.9+joy*16-bad*6,40+positive+music*10+joy*10,48-positive*.5+negative*.7+shy*12+boundary*8,38-positive*.45+negative*.8+bad*9,25+shy*18+interest*8+boundary*8,18+common*16+music*15+joy*12,25+negative*.7+bad*12+boundary*15,10+negative*.8+boundary*25+bad*12,35+negative*.7+boundary*18+bad*8-trust*10,35+positive*.8+friend*10+common*8,30+positive*.85+trust*10-boundary*15,40+positive*.8+music*10-quiet*12-negative*.6,38+positive*.8+interest*10+common*8,45+positive*.8+trust*10-negative*.6,55-positive*.7+boundary*18+negative*.5-trust*10,35+positive+friend*8+music*8-negative*.5, n,40+music*18+common*10+positive*.6,Math.min(100,(music+common)*25+positive*.5),35+trust*12+common*12+positive*.5,40+trust*15+positive*.7-negative*.5,20+Math.abs(n-50)*.8+interest*10+music*8,a.history.length,35+positive*.8+friend*8-negative*.6,Math.abs(n-50),positive-negative, n>=60?'親しげ':n<40?'慎重':'自然',n>=80?3:n>=60?2:n>=40?1:0,a.topics.length,e2Impressions(a).join('・'),30+positive*.9+friend*10-negative*.5,Math.max(0,Math.round(positive/10))+Math.max(0,ap[3])];
@@ -79,8 +176,8 @@ function installEvent0002(){
  const personData=PEOPLE.find(x=>x.id===id),key=id+':'+face+':'+a.known;if(spriteKey!==key||!person.firstChild){person.replaceChildren();if(personData){const fi=Math.max(0,faceChoices(id).findIndex(f=>f.key===face));const sprite=castImage(personData,fi,false,false,'uniform',true);if(id==='kazune'&&!a.known)sprite.querySelector('img')?.setAttribute('alt','女子生徒');person.append(sprite)}spriteKey=key}
  p.replaceChildren();head(p,'最初の狂想曲','EVENT 0002｜'+a.history.length+'往復');const control=(label,k,v)=>btn(label,()=>action(k,v),'choice');
  if(a.phase==='opening'){$('speaker').textContent='女子生徒';$('dialogue').textContent=E2_COLLISION_REPLY;p.append(node('small','どう反応しよう？'));E2_OPEN.forEach((o,i)=>p.append(control(o[0],'opening',i)))}
- else if(['topic','topic2'].includes(a.phase)){$('speaker').textContent='高原和音';$('dialogue').textContent='ねえ、何の話しよっか？';for(const [label,start] of [['音楽・楽器',0],['学校生活・日常',30]]){const d=node('details',undefined,'card');d.append(node('summary',label+'（30話題）'));E2_TOPICS.slice(start,start+30).forEach((t,j)=>{if(!a.topics.includes(start+j))d.append(control(t[0],'topic',start+j))});p.append(d)}}
- else if(a.phase==='stance'){$('speaker').textContent='高原和音';$('dialogue').textContent='そろそろどうしよっか？';E2_STANCES.forEach((t,i)=>{if(i!==9||a.topics.length<2)p.append(control(t[0],'stance',i))})}
+ else if(['topic','topic2'].includes(a.phase)){$('speaker').textContent='高原和音';$('dialogue').textContent=a.schema===2?(a.phase==='topic2'?'じゃあ、違う話もしよっか？':'式まで少し時間があるね。何か話さない？'):'ねえ、何の話しよっか？';for(const [label,start] of [['音楽・楽器',0],['学校生活・日常',30]]){const d=node('details',undefined,'card');d.append(node('summary',label+'（30話題）'));E2_TOPICS.slice(start,start+30).forEach((t,j)=>{if(!a.topics.includes(start+j))d.append(control(t[0],'topic',start+j))});p.append(d)}}
+ else if(a.phase==='stance'){$('speaker').textContent='高原和音';$('dialogue').textContent=a.schema===2?'そろそろ式に行く時間かな。どうする？':'そろそろどうしよっか？';E2_STANCES.forEach((t,i)=>{if(i!==9||a.topics.length<2)p.append(control(t[0],'stance',i))})}
  else if(a.status==='result'){$('speaker').textContent='ナレーション';$('dialogue').textContent='最初の狂想曲 — '+E2_END[a.ending][0];p.append(node('h3',E2_END[a.ending][0]),node('p','第一印象：'+e2Impressions(a).join('・')),node('small','評価 '+['D','C','B','A','S'][E2_RANK(a.score)]+' / '+a.score),btn('教室から学校生活を始める',()=>{if(storageBusy)return;apply(state,a);a.status='completed';a.phase='completed';if(state.elapsed===480)tick(state,30);state.speaker='ナレーション';state.dialogue='入学式が終わった。新しい学校生活が始まる。';save(true);tab='action';render()},'primary'))}
  else if(row){$('speaker').textContent=id==='player'?'僕':id==='narrator'?'ナレーション':id==='amane'?'藤井海音':a.known||a.phase==='intro'&&a.cursor===2?'高原和音':'女子生徒';$('dialogue').textContent=txt(row.n);p.append(...(id==='kazune'?[node('small',row.face==='laugh'?'（満面の笑顔）':row.face==='shy'?'（恥ずかしそうに目をそらす）':row.face==='angry'?'（表情を曇らせる）':row.face==='surprise'?'（驚いた表情）':'（落ち着いた表情）','muted')]:[]),btn('次へ',()=>action('next',null),'primary'));$('dialogue').onclick=()=>action('next',null)}
  p.append(btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));if(a.phase==='opening')presentTurns('e2:arrival',[{speaker:'ナレーション',line:E2_COLLISION_TEXT}]);else presentPair('e2',a,row);p.scrollTop=0;
