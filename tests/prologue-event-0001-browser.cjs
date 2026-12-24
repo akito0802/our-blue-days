@@ -35,7 +35,10 @@ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=
 assert.equal(await page.evaluate(()=>state.relations.amane.player.affection),2);
 await page.getByRole('button',{name:'入学式の準備へ',exact:true}).click();
 await page.waitForFunction(()=>state.event0001?.status==='completed'&&state.event0002?.phase==='opening');
-assert.equal(await page.locator('#speaker').textContent(),'女子生徒');
+assert.equal(await page.locator('#speaker').textContent(),'ナレーション');
+assert.equal(await page.locator('#dialogue').textContent(),"廊下の角を曲がった瞬間、向かいから来た女子生徒とぶつかった。どさっ！ 鞄を挟んで二人とも転び、資料が床に散らばった。");
+assert.equal(await page.locator('#panel').getByText('女子生徒：「いったた……。びっくりしたぁ！ ……ねえ、君、大丈夫？ ふふ、入学初日からすごい出会い方だね。」',{exact:true}).count(),1);
+assert.equal(await page.evaluate(()=>state.event0002.history.length),0);
 await page.getByRole('button',{name:'謝罪と怪我の確認を同時に行う',exact:true}).click();
 for(let i=0;i<8;i++)await page.getByRole('button',{name:'次へ',exact:true}).click();
 await page.locator('#panel details').filter({hasText:'音楽・楽器'}).locator('summary').click();
