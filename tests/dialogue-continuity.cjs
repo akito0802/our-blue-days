@@ -16,7 +16,7 @@ const core=new Function([
  section('const HARUKA_TITLE=','function firstHarukaEligible'),
  section('function firstHarukaRows','function firstHarukaSay'),
  'const SISTER_ART={sisterOlder:{name:"遥"}};',
- 'return {e1Blank,e1Do,e2Blank,e2Do,e3Blank,e3Do,firstHomeSay,firstDinnerRows,firstHarukaRows};'
+ 'return {e1Blank,e1Do,e2Blank,e2Do,e3Blank,e3Do,e3Carry,firstHomeSay,firstDinnerRows,firstHarukaRows};'
 ].join('\n'))();
 function run(id,steps){
  const a=core['e'+id+'Blank'](),act=core['e'+id+'Do'];
@@ -76,7 +76,7 @@ for(const opening of [0,1,2,18,21,23]){
  const old=core.e3Blank(900,1);assert.ok(core.e3Do(old,'opening',opening));
  assert.doesNotMatch(old.block[1].p,/受け取ったしおりを確かめる/);
 }
-const rio=new Function('const DAY=1440,clamp=x=>Math.max(0,Math.min(100,x));\n'+section('const E5_TITLE=','function e5Metrics')+'\nreturn {e5Blank,e5Row,e5Core,E5_FOLLOW_REPLIES};')();
+const rio=new Function('const DAY=1440,clamp=x=>Math.max(0,Math.min(100,x));\n'+section('const E5_TITLE=','function e5Metrics')+'\nreturn {e5Blank,e5Row,e5Core,e5TopicId,E5_FOLLOW_REPLIES};')();
 assert.equal(rio.E5_FOLLOW_REPLIES.length,100);
 let followChecks=0;
 for(const schema of [1,2])for(let i=0;i<24;i++)for(const mode of [0,1,2]){
@@ -96,3 +96,28 @@ for(const schema of [1,2])for(let i=0;i<24;i++)for(const mode of [0,1,2]){
 }
 assert.equal(followChecks,1200);
 console.log('PASS: revised handover, Rio follow-up responses, address and schema 1/2 replay');
+
+let remembered=0,declined=0;
+for(let i=0;i<24;i++)for(const mode of [0,1,2]){
+ const a=rio.e5Blank(3),ops=[];let steps=0;
+ while(rio.e5Row(a)?.speaker!=='result'&&steps++<1200){
+  const row=rio.e5Row(a);let pick=null;
+  if(row.speaker==='choice')pick=a.stage==='group'?Math.floor(i/8):a.stage==='sub'?Math.floor(i%8/3):a.stage==='opening'?i%8%3:a.stage==='topic'&&mode===1&&a.turn%7===1?2:a.stage==='topic'&&mode===2&&a.turn%5===1?1:0;
+  if(a.stage==='topic'&&row.speaker==='choice'){
+   if(a.turn<100&&pick===2)declined++;
+   if(a.turn>=100){const id=rio.e5TopicId(a);assert.notEqual(a.topicAnswers[id],2);assert.ok(!a.followOrder.slice(0,a.turn-100).includes(id));remembered++;}
+  }
+  assert.ok(rio.e5Core(a,pick,{}));ops.push(pick);
+ }
+ assert.equal(a.stage,'result');
+ const restored=rio.e5Blank(3);for(const op of ops)assert.ok(rio.e5Core(restored,op,{}));assert.deepEqual(restored,a);
+}
+assert.ok(declined>0);assert.equal(remembered,3600);
+for(const stance of [0,1,2,3,4,9,11,12,13,14,15]){
+ const a=core.e3Blank(900,3);
+ const step=(k,v)=>{while(a.block.length)assert.ok(core.e3Do(a,'next',null));assert.ok(core.e3Do(a,k,v));};
+ step('opening',20);step('topic',2);step('response',2);step('stance',stance);
+ if([11,12,13,14].includes(stance))assert.doesNotMatch(a.block[4].p,/また明日|また話そう/);
+ assert.deepEqual(core.e3Carry(a).promises,({1:['おすすめの本'],4:['挨拶'],9:['小説の続き']}[stance]||[]));
+}
+console.log('PASS: schema 3 refusal memory, non-repetition, stance-specific farewells and promises');
