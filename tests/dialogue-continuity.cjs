@@ -68,3 +68,31 @@ for(const people of [['parent1','sisterYounger'],['parent1','sisterOlder']]){
  assert.equal(rows[4][2][0],rows[5][1]);
 }
 console.log('PASS: introductions, music, 60 reading and school topics, departures, family knowledge');
+
+ // New dialogue revisions are versioned so existing saves replay the original rows.
+for(const opening of [0,1,2,18,21,23]){
+ const a=core.e3Blank(900,2);assert.ok(core.e3Do(a,'opening',opening));
+ assert.match(a.block[1].p,/受け取ったしおりを確かめる/);
+ const old=core.e3Blank(900,1);assert.ok(core.e3Do(old,'opening',opening));
+ assert.doesNotMatch(old.block[1].p,/受け取ったしおりを確かめる/);
+}
+const rio=new Function('const DAY=1440,clamp=x=>Math.max(0,Math.min(100,x));\n'+section('const E5_TITLE=','function e5Metrics')+'\nreturn {e5Blank,e5Row,e5Core,E5_FOLLOW_REPLIES};')();
+assert.equal(rio.E5_FOLLOW_REPLIES.length,100);
+let followChecks=0;
+for(const schema of [1,2])for(let i=0;i<24;i++)for(const mode of [0,1,2]){
+ const a=rio.e5Blank(schema),ops=[];let steps=0;
+ while(rio.e5Row(a)?.speaker!=='result'&&steps++<1200){
+  const row=rio.e5Row(a);let pick=null;
+  if(row.speaker==='choice')pick=a.stage==='group'?Math.floor(i/8):a.stage==='sub'?Math.floor(i%8/3):a.stage==='opening'?i%8%3:mode;
+  const follow=schema===2&&a.stage==='topic'&&row.speaker==='choice'&&a.turn>=100;
+  const id=a.topicOrder[a.turn%100];
+  if(follow){assert.ok(row.options[0].startsWith(a.call));assert.doesNotMatch(row.options[2],/教室/);}
+  assert.ok(rio.e5Core(a,pick,{}));ops.push(pick);
+  if(follow&&pick===0){assert.equal(a.rows[1][1],rio.E5_FOLLOW_REPLIES[id]);followChecks++;}
+ }
+ assert.equal(a.stage,'result');assert.equal(a.opening,i);
+ const restored=rio.e5Blank(schema);for(const op of ops)assert.ok(rio.e5Core(restored,op,{}));
+ assert.deepEqual(restored,a);
+}
+assert.equal(followChecks,1200);
+console.log('PASS: revised handover, Rio follow-up responses, address and schema 1/2 replay');
