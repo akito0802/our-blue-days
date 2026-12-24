@@ -32,7 +32,8 @@ const assert=require('node:assert/strict');
    render();
   });
   for(let i=1;i<=20;i++){
-   await p.click('#panel button.primary');
+   await p.click('#panel [data-turn]');
+   await p.click('#panel button.primary:not([data-turn])');
    if(i===6)await check('e2-ceremony');
    if(i===13)await check('e2-corridor');
    if(i===18||i===20)await check('classroom');

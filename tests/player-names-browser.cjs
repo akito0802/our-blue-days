@@ -38,6 +38,7 @@ const assert=require('node:assert/strict');
     for(let i=0;i<cursor;i++)act(a,'next',null);
     if(key==='event0003')state.elapsed=900;
     render();
+    $('dialogue').click();
     lines.push($('dialogue').textContent);
     a.status='completed';
    }
