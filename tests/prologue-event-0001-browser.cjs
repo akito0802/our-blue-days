@@ -69,12 +69,21 @@ await page.waitForFunction(()=>state?.event0002?.status==='result'&&!storageBusy
 await page.locator('.chapter[data-end][data-id="0002"]').waitFor();
 assert.equal(await page.evaluate(()=>state.relations.kazune.player.affection),2);
 await page.getByRole('button',{name:'教室から学校生活を始める',exact:true}).click();
-await page.waitForFunction(()=>state.event0002?.status==='completed'&&!document.querySelector('#nav').hidden);
+await page.waitForFunction(()=>state.event0002?.status==='completed'&&!!document.querySelector('[data-first-day-step]'));
 assert.equal(await page.evaluate(()=>state.elapsed),510);
 assert.equal(await page.evaluate(()=>state.relations.kazune.player.affection),2);
 assert.equal(await page.evaluate(()=>state.relations.player.kazune.love),0);
 assert.equal(await page.evaluate(()=>state.relations.player.amane.love),0);
-await page.evaluate(()=>{tick(state,900-state.elapsed);render()});
+// Advance the actual first-day guide instead of jumping the clock.
+assert.equal(await page.locator('#nav').isHidden(),true);
+for(let i=0;i<12;i++){
+ if(await page.evaluate(()=>!!state.event0003))break;
+ await page.waitForFunction(()=>!storageBusy&&!pendingCut&&!!document.querySelector('[data-first-day-step]'));
+ const step=await page.locator('[data-first-day-step]').getAttribute('data-first-day-step');
+ await page.locator('[data-first-day-step]').click();
+ if(step==='orientation')await page.getByRole('button',{name:'この回をスキップ',exact:true}).click();
+}
+assert.equal(await page.evaluate(()=>state.elapsed),900);
 await page.waitForFunction(()=>state?.event0003?.phase==='opening');
 await page.locator('.chapter[data-id="0003"] button.primary').click();
 assert.equal(await page.locator('#place').textContent(),'中庭のベンチ');
@@ -97,12 +106,13 @@ await page.waitForFunction(()=>state?.event0003?.status==='result'&&!storageBusy
 await page.locator('.chapter[data-end][data-id="0003"]').waitFor();
 const before=await page.evaluate(()=>state.relations.shiori.player.affection);
 await page.getByRole('button',{name:'中庭に残る',exact:true}).click();
-await page.waitForFunction(()=>state?.event0003?.status==='completed'&&!document.querySelector('#nav').hidden);
+await page.waitForFunction(()=>state?.event0003?.status==='completed'&&!!document.querySelector('[data-first-day-step]'));
 assert.equal(await page.evaluate(()=>state.elapsed),1050);
 assert.equal(await page.evaluate(()=>state.relations.shiori.player.affection),before);
 assert.equal(await page.evaluate(()=>state.location),'schoolbench');
 // EVENT 0004: actual browser flow from existing Shiori event, save/reload, one-time application.
-await page.evaluate(()=>{state.phone.contacts.push('misaki');if(!travel(state,'home'))throw Error('departure trigger failed');render()});
+await page.evaluate(()=>{state.phone.contacts.push('misaki')});
+await page.locator('[data-first-day-step="departure"]').click();
 await page.waitForFunction(()=>state.event0004?.phase==='opening');
 await page.locator('.chapter[data-id="0004"] button.primary').click();
 assert.equal(await page.locator('#place').textContent(),'昇降口');
@@ -127,7 +137,7 @@ await page.getByRole('button',{name:'イベント結果を見る'}).click();
 await page.locator('.chapter[data-end][data-id="0004"]').waitFor();
 const priorLove=await page.evaluate(()=>state.relations.misaki.player.love);
 await page.getByRole('button',{name:'自由行動へ戻る',exact:true}).click();
-await page.waitForFunction(()=>state.event0004.status==='completed'&&!document.querySelector('#nav').hidden);
+await page.waitForFunction(()=>state.event0004.status==='completed'&&!!document.querySelector('[data-first-day-step]'));
 assert.equal(await page.evaluate(()=>state.location),'residentialstreet');
 assert.equal(await page.evaluate(()=>state.relations.misaki.player.love),priorLove);
 const relation=await page.evaluate(()=>JSON.stringify(state.relations.misaki.player));
@@ -135,7 +145,8 @@ await page.evaluate(async()=>{await save(true);await queue});
 await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>screen==='title'&&!!cached);await page.locator('#continueBtn').click();
 await page.waitForFunction(()=>state?.event0004?.status==='completed'&&!storageBusy);
 assert.equal(await page.evaluate(()=>JSON.stringify(state.relations.misaki.player)),relation);
-await page.evaluate(()=>{if(!travel(state,'home'))throw Error('home travel failed');render()});
+await page.locator('[data-first-day-step="return"]').click();
+await page.waitForFunction(()=>state.location==='home'&&!pendingCut&&!storageBusy);
 await page.evaluate(()=>{if(!state.event0004.delivered){const target=21*60;if(state.elapsed<target)tick(state,target-state.elapsed);render()}});
 assert.equal(await page.evaluate(()=>state.event0004.delivered),true);
 const messages=await page.evaluate(()=>state.phone.threads.misaki.length);
