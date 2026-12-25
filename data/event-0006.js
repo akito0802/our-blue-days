@@ -45,7 +45,7 @@ function end(a,early=false){
  else if(a.score>=65)n=14+(a.opening+g+positive)%5;
  else n=19+(a.opening+neutral)%5;
  a.ending=n;
- block(a,'result',[['narrator',early?'二人の会話は、ここで一区切りとなった。':'昼休みの終わりが近づいていた。'],['hina',ENDS[n][1]],['narrator','グラウンドでの出会いが終わった。']]);
+ block(a,'result',[...(a.schema>=3&&early&&a.known?[['player','そろそろ戻るね。']]:[]),['narrator',early?'二人の会話は、ここで一区切りとなった。':'昼休みの終わりが近づいていた。'],['hina',ENDS[n][1]],['narrator','グラウンドでの出会いが終わった。']]);
 }
 function step(a,pick,ctx={}){
  const r=row(a);if(!r||r.speaker==='result')return false;
@@ -59,17 +59,48 @@ function step(a,pick,ctx={}){
  if(a.stage==='opening'&&a.schema>=2){a.opening=a.group*6+pick;block(a,'tone');return true}
  if(a.stage==='opening'||a.stage==='tone'){
   const i=a.stage==='tone'?a.opening:a.group*6+pick,o=OPEN[i];a.opening=i;a.score=cap(48+o[2]*5);
-  const mood=a.schema>=2?((ctx.weather||0)+pick+i)%10:((ctx.weather||0)+(ctx.social||0)+i)%10;a.reaction=i*10+mood;const react=REACTIONS[a.reaction];
+  const mood=a.schema>=3?pick:a.schema>=2?((ctx.weather||0)+pick+i)%10:((ctx.weather||0)+(ctx.social||0)+i)%10;a.reaction=i*10+mood;const react=REACTIONS[a.reaction];
   const act=i===5?'「これ、君の？」と尋ね、ボールを返した。':i===9?'「慌てなくて大丈夫だよ」と声をかけた。':i===15?'「僕は{playerName}。よろしく」と伝えてボールを渡した。':i===16?'「僕は運動はあまり得意じゃないんだ」と話し、ボールを返した。':i===14?'「ナイスパス、かな？」と冗談を言って返した。':'（'+o[0]+'。）';
   const line=[['narrator',act],['narrator','女子生徒は'+react.gesture+'ボールを受け取った。'],['hina',react.line]];
+  if(a.schema>=3){
+   const actions=[
+    [['narrator','僕はボールを拾い、彼女の手元へ丁寧に差し出した。']],
+    [['narrator','笑顔でボールを差し出した。']],
+    [['narrator','足元のボールをそっと止め、彼女へ渡した。']],
+    [['narrator','彼女が受け取れるよう、足でボールを軽く転がした。']],
+    [['narrator','僕はボールを拾って、彼女が近づくまで待った。']],
+    [['player','これ、君の？'],['narrator','ボールを差し出した。']],
+    [['player','大丈夫？ 急がなくてもいいよ。'],['narrator','ボールを差し出した。']],
+    [['player','怪我とかしてない？'],['narrator','ボールを差し出した。']],
+    [['narrator','ボールを拾い、彼女の方へ数歩歩いた。']],
+    [['player','慌てなくて大丈夫だよ。'],['narrator','ボールを差し出した。']],
+    [['narrator','ボールについた土を軽く払い、差し出した。']],
+    [['player','サッカーの邪魔しちゃってない？'],['narrator','ボールを差し出した。']],
+    [['player','サッカー、好きなの？'],['narrator','ボールを差し出した。']],
+    [['player','走るの、すごく速いね。'],['narrator','ボールを差し出した。']],
+    [['player','ナイスパス……かな？'],['narrator','軽く笑ってボールを返した。']],
+    [['player','僕は{playerName}。よろしく。'],['narrator','ボールを差し出した。']],
+    [['player','僕は運動はあまり得意じゃないんだ。'],['narrator','ボールを差し出した。']],
+    [['player','昼休みはいつも運動してるの？'],['narrator','ボールを差し出した。']],
+    [['narrator','少し照れながらボールを差し出した。']],
+    [['narrator','僕は黙ってボールを差し出した。']],
+    [['player','あ、その……これ。'],['narrator','言葉に詰まりながらボールを差し出した。']],
+    [['narrator','目を合わせず、そっとボールを返した。']],
+    [['player','どうぞ。'],['narrator','短く答え、ボールを差し出した。']],
+    [['narrator','ボールを返し、その場を離れようとした。']]
+   ];
+   const reactionLine=i===3?'女子生徒は'+react.gesture+'足元のボールを止めた。':'女子生徒は'+react.gesture+'ボールを受け取った。';
+   line.splice(0,line.length,...actions[i],['narrator',reactionLine],['hina',react.line]);
+  }
   if(i===23){a.ending=29;a.early=true;block(a,'result',[...line,['narrator','僕はその場を離れた。']]);return true}
   line.push(['hina',i===15?'同じ一年生だね！':'私、朝比奈陽菜！ 同じ一年生だよね。名前、聞いてもいい？']);
   a.known=i===15;if(a.schema>=2&&i===15)line.push(['narrator','邪魔にならないよう、グラウンドの端に寄った。']);block(a,i===15?'category':'name',line);return true;
  }
  if(a.stage==='name'){
-  a.history.push(['player',r.options[pick]]);
-  if(pick===2){end(a,true);return true}
-  a.known=true;block(a,'category',[['hina','よろしく、{playerSurname}くん！'],['narrator','邪魔にならないよう、グラウンドの端に寄った。']]);return true;
+  if(a.schema<3)a.history.push(['player',r.options[pick]]);
+  const speech=a.schema>=3?[['player',r.options[pick]]]:[];
+  if(pick===2){end(a,true);a.rows.unshift(...speech);return true}
+  a.known=true;block(a,'category',[...speech,['hina','よろしく、{playerSurname}くん！'],['narrator','邪魔にならないよう、グラウンドの端に寄った。']]);return true;
  }
  if(a.stage==='category'||a.stage==='category2'){
   const c=categories(a),more=a.stage==='category2';if(pick===r.options.length-1){end(a,true);return true}
@@ -83,11 +114,12 @@ function step(a,pick,ctx={}){
   a.topic=ids[pick];a.askedAgain=a.topic in a.answers;block(a,'answer');return true;
  }
  if(a.stage==='answer'){
-  const id=a.topic,t=TOPICS[id],again=a.askedAgain;const spoken=r.options[pick];a.history.push(['player',spoken]);a.turn++;a.counts[pick]++;a.groups[a.group]++;a.elapsed=Math.min(45,Math.ceil(a.turn*45/150));
+  const id=a.topic,t=TOPICS[id],again=a.askedAgain;const spoken=r.options[pick];if(a.schema<3)a.history.push(['player',spoken]);a.turn++;a.counts[pick]++;a.groups[a.group]++;a.elapsed=Math.min(45,Math.ceil(a.turn*45/150));
   if(again)a.follow[id]=pick+1;else a.answers[id]=pick;
   a.score=cap(a.score+[2,0,-2][pick]);
   const reply=pick===0?(again?(a.schema>=2?FOLLOW[id]:'さっきの話で言ったことも大切にしたいな。'+t[2]):t[2]):pick===1?'うん、急いで答えなくて大丈夫だよ。':'分かった、その話はここまでにしよう。';
-  if(a.turn>=150||!categories(a).length){end(a,false);a.rows.unshift(['hina',reply])}else block(a,'category',[['hina',reply]]);
+  const exchange=a.schema>=3?[['player',spoken],['hina',reply]]:[['hina',reply]];
+  if(a.turn>=150||!categories(a).length){end(a,false);a.rows.unshift(...exchange)}else block(a,'category',exchange);
   return true;
  }
  return false;
