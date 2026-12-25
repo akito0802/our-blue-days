@@ -775,7 +775,7 @@ details[data-sister=sisterYounger] .sister-art{background:linear-gradient(145deg
  <footer class="book-nav"><button id="bookPrev">← 前へ</button><span id="bookIndex"></span><button id="bookNext" class="primary">次へ →</button></footer>
 </dialog>
 <dialog id="gateBook" aria-labelledby="gateBookTitle"><div class="gb-head"><h2 id="gateBookTitle">全施設 背景図鑑</h2><button id="gateBookClose" aria-label="背景図鑑を閉じる">閉じる</button></div><div id="bgOverview" class="gb-count" role="status"></div><div class="gb-filters"><label for="bgCategory">施設カテゴリ</label><select id="bgCategory"></select><label for="bgSearch">施設名・ID検索</label><input id="bgSearch" type="search" placeholder="教室、図書室など"><label for="bgFacility">施設を選択</label><select id="bgFacility"></select><div id="bgHomePanel" hidden><label for="bgHome">自宅の部屋</label><select id="bgHome"></select></div><div class="gb-controls"><button id="bgPrev">← 前の施設</button><button id="bgNext">次の施設 →</button></div><p id="bgFacilityCount" class="gb-count"></p></div><p class="gb-count" id="gateBookCount" role="status"></p><div class="gb-preview" id="gateBookPreview"><span>背景を選んで確認</span></div><p id="gateBookLabel" class="gb-count" role="status"></p><div class="gb-controls"><button id="gateBookScan">登録画像を一括確認</button><button id="gateBookRetry">選択画像を再確認</button></div><p class="gb-count">専用＝条件別の画像、共用＝v0.36・v0.37のイラストを季節・時間・天候に合わせて表示。48条件は画像48枚という意味ではありません。一括確認は同じファイルを1回だけ読み込みます。</p><div id="gateBookGrid"></div></dialog>
-<script src="data/event-0002.js?v=dialogue172"></script><script src="data/event-0003-content.js"></script><script src="data/event-0003.js?v=dialogue172"></script><script src="data/event-0004-approved.js"></script><script src="data/event-0004-approved-special.js"></script><script src="data/event-0004-detail.js"></script><script src="data/event-0004-content.js"></script><script src="data/event-0004-core.js"></script><script src="data/event-0004-runtime.js"></script><script src="data/event-0004-story-n01-20.js"></script><script src="data/event-0004-story-n21-40.js"></script><script src="data/event-0004-story-n41-60.js"></script><script src="data/event-0004-story-s01-16.js"></script><script src="data/event-0004-polish.js"></script><script src="data/event-0004-story-runtime.js?v=dialogue172"></script><script src="data/event-0004-memory.js"></script><script src="data/event-0004-ui.js?v=dialogue172"></script>
+<script src="data/event-0002.js?v=dialogue172"></script><script src="data/event-0003-content.js"></script><script src="data/event-0003.js?v=dialogue172"></script><script src="data/event-0004-approved.js"></script><script src="data/event-0004-approved-special.js"></script><script src="data/event-0004-detail.js"></script><script src="data/event-0004-content.js"></script><script src="data/event-0004-core.js"></script><script src="data/event-0004-runtime.js"></script><script src="data/event-0004-story-n01-20.js"></script><script src="data/event-0004-story-n21-40.js"></script><script src="data/event-0004-story-n41-60.js"></script><script src="data/event-0004-story-s01-16.js"></script><script src="data/event-0004-polish.js"></script><script src="data/event-0004-story-runtime.js?v=dialogue172"></script><script src="data/event-0004-memory.js"></script><script src="data/event-0004-ui.js?v=dialogue172"></script><script src="data/event-0006.js?v=1"></script>
 <script>
 'use strict';
 const VERSION='0.45.20', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
@@ -5649,6 +5649,77 @@ const e5CollectionBase=renderCollection;renderCollection=function(p){
  e5CollectionBase(p);const a=state.event0005;if(a?.status!=='completed')return;
  const d=node('details',undefined,'card');d.append(node('summary','EVENT 0005｜'+E5_TITLE),node('small','2027年4月9日 08:00・校舎内の廊下・夏川莉央・'+E5_ENDINGS[a.ending][0]+'・生徒手帳'));
  for(const [speaker,line] of a.history)d.append(node('p',(speaker==='rio'?'莉央：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
+};
+
+
+/* EVENT 0006 / 春風のアレグロ */
+const E6=globalThis.OBDEvent6,E6_AT=2*DAY+735;
+const e6Ctx=()=>({weather:Math.max(0,Object.keys(WEATHER).indexOf(environment(E6_AT).weather)),social:0});
+const e6Active=s=>s?.event0006?.status==='active';
+function e6Say(s){const a=s.event0006,r=E6.row(a);if(!r)return;const known=a.history.some(([who,line])=>who==='hina'&&line.includes('朝比奈陽菜'));s.speaker=r.speaker==='hina'?(known||r.line.includes('朝比奈陽菜')?'朝比奈陽菜':'女子生徒'):'ナレーション';if(r.speaker==='player')s.speaker=s.name;s.dialogue=playerText(s,r.line)}
+function e6Begin(s){
+ if(!E6||!introEnabled(s)||s.event0006||s.elapsed!==E6_AT||introPending(s)?.id!=='0006')return false;
+ s.event0006=E6.blank();s.location='ground';s.visited=[...new Set([...s.visited,'ground'])];tab='action';e6Say(s);return true;
+}
+function e6Finish(s){
+ const a=s.event0006;if(!e6Active(s)||E6.row(a)?.speaker!=='result'||s.elapsed!==E6_AT)return false;
+ a.status='completed';a.memory=E6.memory(a);
+ const r=s.relations.hina.player,rev=s.relations.player.hina;
+ if(a.known){r.met=rev.met=true;const delta=a.score>=65?[2,2,1]:a.score>=48?[1,1,0]:[0,0,0];for(const [i,k] of ['affection','friendship','trust'].entries())r[k]=clamp(r[k]+delta[i])}
+ introSync(s);tick(s,Math.max(1,a.elapsed));s.speaker='ナレーション';s.dialogue='グラウンドでの出会いが終わった。';return true;
+}
+function e6Advance(s,pick=null){
+ const a=s.event0006;if(!e6Active(s)||s.elapsed!==E6_AT)return false;
+ if(E6.row(a)?.speaker==='result')return pick===null&&e6Finish(s);
+ if(a.ops.length>=3000||!E6.step(a,pick,e6Ctx()))return false;
+ a.ops.push(pick);e6Say(s);return true;
+}
+const e6ValidateBase=validate;
+validate=function(s){
+ const raw=s.event0006,v=e6ValidateBase(s);if(!raw)return v;
+ if(!E6||!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>3000)throw Error('陽菜イベントの保存内容が不正です');
+ const a=E6.blank();for(const pick of raw.ops){if(!E6.step(a,pick,e6Ctx()))throw Error('陽菜イベントの分岐が不正です');a.ops.push(pick)}
+ if(raw.status==='completed'){if(E6.row(a)?.speaker!=='result'||v.elapsed<E6_AT+Math.max(1,a.elapsed))throw Error('陽菜イベントの完了記録が不正です');a.status='completed';a.memory=E6.memory(a);a.reunited=raw.reunited===true}
+ else if(v.elapsed!==E6_AT||v.location!=='ground')throw Error('陽菜イベントの時刻が不正です');
+ v.event0006=a;introSync(v);if(a.status==='active')e6Say(v);return v;
+};
+let e6Rendered=false,e6ArtKey='',e6SpriteKey='';
+function e6Draw(){
+ const s=state,a=s.event0006,r=E6.row(a),p=$('panel'),art=$('sceneArt'),sprite=$('scenePerson');
+ cancelCut();showGame();audioStop();tab='action';e6Rendered=true;$('nav').hidden=true;$('game').classList.add('obd-event0001','obd-event0006');$('game').dataset.panel='action';
+ const m=735+a.elapsed;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent='2027年4月9日（金）';$('grade').textContent='高校1年';$('place').textContent='グラウンド';
+ const env=environment(E6_AT+a.elapsed);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';document.body.classList.toggle('large',s.settings.largeText);
+ const url=roomArt('ground',E6_AT+a.elapsed),keyArt=[url,env.weather,env.light,s.settings.effects].join(':');
+ if(e6ArtKey!==keyArt){paintScene(art,'ground',E6_AT+a.elapsed,s.settings.effects,url);e6ArtKey=keyArt;for(const i of [0,1,2])bufferArt(spritePath('hina',i,false,'uniform'))}
+ const face=a.opening<0?0:a.turn===0?E6.REACTIONS[a.reaction]?.face||0:a.score>=65?1:a.score<40?2:0;
+ const key=r.speaker==='title'?'title':String(face);
+ if(e6SpriteKey!==key){if(key==='title')sprite.replaceChildren();else sprite.replaceChildren(castImage(PEOPLE.find(x=>x.id==='hina'),face,false,false,'uniform',true));e6SpriteKey=key}
+ p.replaceChildren();head(p,'春風のアレグロ','EVENT 0006'+(a.known?'｜朝比奈陽菜':''));e6Say(s);$('speaker').textContent=s.speaker;$('dialogue').textContent=s.dialogue;$('dialogue').onclick=null;
+ const cursor=a.ops.length,controls=node('div',undefined,'choices'),act=pick=>{if(state!==s||a!==s.event0006||a.ops.length!==cursor||!e6Active(s)||!p.contains(controls)||storageBusy||pendingCut)return;if(e6Advance(s,pick)){save(true);render()}};
+ if(r.speaker==='title'||r.speaker==='result'){
+  const card=node('div',undefined,'card');card.style.cssText='border:1px solid #97b9a1;text-align:center;background:linear-gradient(155deg,#f5faf2,#e5f1eb);color:#365b48;padding:24px 16px';
+  card.append(node('small','OUR BLUE DAYS / EVENT 0006'),node('h2','春風のアレグロ'),node('p',r.speaker==='title'?'2027.04.09 — 12:15｜グラウンド':$('clock').textContent+'｜'+E6.ENDS[a.ending][0]));
+  p.append(card);if(r.speaker==='result')card.append(node('small','第一印象：'+E6.impressions(a).join('・')),node('small','連絡先：未交換'));
+  controls.append(btn(r.speaker==='title'?'物語を始める':'昼休みに戻る',()=>act(null),'primary'));
+ }else if(r.speaker==='choice')r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));
+ else{controls.append(btn('次へ',()=>act(null),'primary'));$('dialogue').onclick=()=>act(null)}
+ p.append(controls,btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));p.scrollTop=0;
+}
+const e6RenderBase=render;render=function(){
+ if(state&&e6Begin(state))save(true);if(e6Active(state)){e6Draw();return}
+ if(e6Rendered){e6Rendered=false;e6ArtKey=e6SpriteKey='';$('game').classList.remove('obd-event0001','obd-event0006');$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}
+ e6RenderBase();
+};
+const e6PanelBase=renderPanel;renderPanel=function(){if(e6Active(state)){e6Draw();return}return e6PanelBase()};
+const e6ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){
+ out=e6ReplyBase(s,id,topic,out,rec);const a=s.event0006;
+ if(id==='hina'&&a?.status==='completed'&&!a.reunited&&topic==='greet'){a.reunited=true;out.reply=a.known?(a.score>=65?'あっ、{playerSurname}くん！ この前はありがとね！':'{playerSurname}くん、この前はボールありがとう。'):'あっ、ボールを返してくれた人だ！';out.reply=playerText(s,out.reply)}
+ return out;
+};
+const e6CollectionBase=renderCollection;renderCollection=function(p){
+ e6CollectionBase(p);const a=state.event0006;if(a?.status!=='completed')return;
+ const d=node('details',undefined,'card');d.append(node('summary','EVENT 0006｜春風のアレグロ'),node('small','2027年4月9日 12:15・グラウンド・朝比奈陽菜・'+E6.ENDS[a.ending][0]));
+ for(const [speaker,line] of a.history)d.append(node('p',(speaker==='hina'?'陽菜：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
 };
 
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
