@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');
   assert.equal(await p.locator('#newBtn').isEnabled(),true);
   assert.equal(await p.locator('#bookIndex').innerText(),'17 / 17');
   assert.equal(await p.locator('#bookLooks button:visible').count(),3);
-  assert.equal(await p.locator('#bookMoves button:visible').count(),0);
+  assert.equal(await p.locator('#bookMoves button:visible').count(),6);
   assert.equal(await p.locator('#bookFaces button:visible').count(),20);
   await p.locator('#bookZoom').click();
   const checks=await p.evaluate(async()=>{
