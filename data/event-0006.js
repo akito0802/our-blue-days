@@ -96,6 +96,26 @@ function metrics(a){const initial=cap(48+(OPEN[a.opening]?.[2]||0)*5),n=Math.max
 const v=[a.score,50+25*p-15*b,initial+15*p,initial+8*p,45+35*p,40+2*a.groups[0],40+2*(a.groups[3]+a.groups[4]),50+15*p-10*b,45+25*p,50+20*b-20*p];
 return Object.fromEntries(DOMAINS.flatMap((d,i)=>ASPECTS.map((s,j)=>[d+'・'+s,Math.round(cap([initial,v[i],(initial+v[i])/2,50+(v[i]-initial),v[i]+Math.min(a.turn,20)/4,v[i]-8*b,v[i]+5*p,v[i]+5*(1-b),v[i]+3*p,(v[i]+a.score)/2][j]))])))}
 function impressions(a){const base=a.score<45?40:a.score>=75?45:a.opening>=18?5:0;return [...new Set([IMP[base+(Math.max(0,a.opening)%5)],IMP[10+Math.min(4,Math.floor(a.counts[0]/Math.max(1,a.turn)*5))],IMP[a.groups[0]>0?25:20]])]}
-function memory(a){return {place:'ground',person:'hina',item:'サッカーボール',opening:a.opening,reaction:a.reaction,known:a.known,ending:a.ending,early:a.early,turn:a.turn,elapsed:a.elapsed,impressions:impressions(a),metrics:metrics(a),topics:TOPICS.map((t,i)=>({id:i,label:t[0],answer:Object.hasOwn(a.answers,i)?a.answers[i]:null,follow:a.follow[i]||null})),history:a.history.slice()}}
+
+function carry(a){
+ const yes=i=>a.answers[i]===0,seen=i=>Object.hasOwn(a.answers,i),pos=Object.keys(a.answers).map(Number).filter(yes),declined=Object.keys(a.answers).map(Number).filter(i=>a.answers[i]===2),uncertain=Object.keys(a.answers).map(Number).filter(i=>a.answers[i]===1),names=ids=>ids.map(i=>TOPICS[i][0]),spoken=a.history.filter(x=>x[0]==='player'),hina=a.history.filter(x=>x[0]==='hina'),initial=cap(48+(OPEN[a.opening]?.[2]||0)*5),m=metrics(a),im=impressions(a),reaction=REACTIONS[a.reaction],nameFull=a.history.some(x=>x[1].includes('{playerName}')),nameSurname=a.known;
+ const agreement= yes(95),sportsRequest=yes(96),contact=false;
+ const topicGroup=(g)=>names(pos.filter(i=>i>=STARTS[g]&&i<STARTS[g+1]));
+ const data={
+  初期行動:{選択ID:a.opening,選択内容:OPEN[a.opening]?.[0]||null,反応ID:a.reaction,反応の仕草:reaction?.gesture||null,最初の返答:reaction?.line||null,返却物:'サッカーボール',場所:'ground',開始時刻:'12:15',名前交換前終了:!a.known,初動評価:initial},
+  会話:{往復数:a.turn,選択テーマ数:Object.keys(a.answers).length,肯定回数:a.counts[0],中立回数:a.counts[1],辞退回数:a.counts[2],会話した話題:names(pos),保留話題:names(uncertain),辞退話題:names(declined),深掘り済み:names(Object.keys(a.follow).map(Number)),分野別回数:a.groups.slice(),最初の発言:spoken[0]?.[1]||null,最後の発言:spoken.at(-1)?.[1]||null,陽菜の最後の発言:hina.at(-1)?.[1]||null,会話履歴:a.history.slice(),話題別選択:{...a.answers}},
+  主人公:{苗字を伝えた:nameSurname,姓名を伝えた:nameFull,ギター経験を伝えた:yes(38)?true:null,運動への自信を伝えた:yes(19)||a.opening===16?'自信がない':null,好きな季節:yes(90)?'春と秋':null,好きな場所:yes(91)?'静かな場所':null,初対面の緊張を伝えた:yes(93)?true:null,音楽について話した:pos.some(i=>i>=36&&i<=38),人間関係について話した:topicGroup(4),名前の呼び方:nameSurname?'{playerSurname}くん':null},
+  心理:{総合:a.score,初期:initial,親近感:m['親近感・直近'],安心感:m['安心感・直近'],信頼:m['信頼・直近'],誠実さ:m['誠実さ・直近'],会話相性:m['会話の相性・直近'],配慮:m['相手への配慮・直近'],再会関心:m['再会への関心・直近'],警戒心:m['警戒心・直近']},
+  第一印象:{初期評価:initial,終了評価:a.score,評価差:a.score-initial,印象一覧:im,主要印象:im[0]||null,補助印象:im[1]||null,第三印象:im[2]||null,好意的選択数:a.counts[0],中立選択数:a.counts[1],辞退選択数:a.counts[2]},
+  趣味スポーツ:{スポーツ話題:topicGroup(0),学校生活話題:topicGroup(1),趣味話題:topicGroup(2),価値観話題:topicGroup(3),日常生活話題:topicGroup(5),過去話題:topicGroup(6),目標話題:topicGroup(7),共通点話題:topicGroup(8),ギターの開示:yes(38),運動経験の開示:yes(19)||a.opening===16},
+  約束:{挨拶合意:agreement,スポーツ再会話の希望:sportsRequest,趣味の再会話希望:yes(97),学校での交流希望:yes(98),別れの挨拶:yes(99),日時確定の約束:null,場所確定の約束:null,連絡先交換:contact,約束の話題を選択:seen(59),今後交流の話題:names(pos.filter(i=>i>=95))},
+  終了:{結末ID:a.ending,結末名:ENDS[a.ending]?.[0]||null,早期離脱:a.early,経過分:a.elapsed,終了理由:a.early?'プレイヤーの終了意思':a.turn>=150?'時間上限':'会話候補終了'},
+  日常連携:{人物ID:'hina',名前を知っている:nameSurname,初回再会挨拶候補:nameSurname?'{playerSurname}くん':'ボールを返してくれた人',ギター会話候補:yes(38),スポーツ会話候補:topicGroup(0),学校会話候補:topicGroup(1),目標会話候補:topicGroup(7),再質問を避ける話題:names(declined),再会希望:agreement||sportsRequest||yes(97)||yes(98),呼称:nameSurname?'{playerSurname}くん':null},
+  後続連携:{初対面記録:true,連絡先取得済み:contact,恋愛イベント作成済み:false,関係性初期評価:a.score,次の交流で利用可能な肯定話題:names(pos),次の交流で避けたい話題:names(declined),会話保留情報:names(uncertain),引継ぎ元:'EVENT 0006',エンディングID:a.ending,具体的な約束:null}
+ };
+ return data;
+}
+
+function memory(a){return {place:'ground',person:'hina',item:'サッカーボール',opening:a.opening,reaction:a.reaction,known:a.known,ending:a.ending,early:a.early,turn:a.turn,elapsed:a.elapsed,impressions:impressions(a),metrics:metrics(a),topics:TOPICS.map((t,i)=>({id:i,label:t[0],answer:Object.hasOwn(a.answers,i)?a.answers[i]:null,follow:a.follow[i]||null})),history:a.history.slice(),carry:carry(a)}}
 root.OBDEvent6={TOPICS,FOLLOW,OPEN,ENDS,REACTIONS,IMP,blank,row,step,memory,metrics,impressions};
 })(typeof globalThis==='object'?globalThis:this);
