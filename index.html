@@ -5689,7 +5689,7 @@ validate=function(s){
  const raw=s.event0006,v=e6ValidateBase(s);if(!raw)return v;
  if(!E6||!introEnabled(v)||![1,2].includes(raw.schema)||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>3000)throw Error('陽菜イベントの保存内容が不正です');
  const a=E6.blank(raw.schema);for(const pick of raw.ops){if(!E6.step(a,pick,e6Ctx()))throw Error('陽菜イベントの分岐が不正です');a.ops.push(pick)}
- if(raw.status==='completed'){if(E6.row(a)?.speaker!=='result'||v.elapsed<E6_AT+Math.max(1,a.elapsed))throw Error('陽菜イベントの完了記録が不正です');a.status='completed';a.memory=E6.memory(a);a.reunited=raw.reunited===true}
+ if(raw.status==='completed'){if(E6.row(a)?.speaker!=='result'||v.elapsed<E6_AT+Math.max(1,a.elapsed))throw Error('陽菜イベントの完了記録が不正です');a.status='completed';a.memory=E6.memory(a);a.reunited=raw.reunited===true;a.recalled=Object.fromEntries(['hobby','school'].filter(k=>raw.recalled?.[k]===true).map(k=>[k,true]))}
  else if(v.elapsed!==E6_AT||v.location!=='ground')throw Error('陽菜イベントの時刻が不正です');
  v.event0006=a;introSync(v);if(a.status==='active')e6Say(v);return v;
 };
@@ -5724,6 +5724,9 @@ const e6PanelBase=renderPanel;renderPanel=function(){if(e6Active(state)){e6Draw(
 const e6ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){
  out=e6ReplyBase(s,id,topic,out,rec);const a=s.event0006;
  if(id==='hina'&&a?.status==='completed'&&!a.reunited&&topic==='greet'){a.reunited=true;out.reply=a.known?(a.score>=65?'あっ、{playerSurname}くん！ この前はありがとね！':'{playerSurname}くん、この前はボールありがとう。'):'あっ、ボールを返してくれた人だ！';out.reply=playerText(s,out.reply)}
+ else if(id==='hina'&&a?.status==='completed'&&out?.result==='positive'&&a.known&&['hobby','school'].includes(topic)){
+  a.recalled??={};if(!a.recalled[topic]){const m=a.memory?.carry;let line='';if(topic==='hobby'&&m?.主人公?.ギター経験を伝えた===true)line='そういえば、ギターを弾くって言ってたよね。最近も練習してる？';else if(topic==='hobby'&&m?.趣味スポーツ?.スポーツ話題?.length)line='この前、グラウンドでスポーツの話をしたよね。話せて楽しかった！';else if(topic==='school'&&m?.趣味スポーツ?.学校生活話題?.length)line='この前は学校の話もしたね。新しい生活、少しずつ慣れていけるといいね。';if(line){out.reply=line;a.recalled[topic]=true}}
+ }
  return out;
 };
 const e6CollectionBase=renderCollection;renderCollection=function(p){
