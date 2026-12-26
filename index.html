@@ -759,6 +759,19 @@ body.low-motion #game.obd-event0006 #scenePerson .cast-image{transition:none;tra
 .cast-image[data-cast="anon"] .rion-face{width:15.625%;height:8.33333333%;left:42.28515625%;top:9.1796875%;transform:rotate(-12deg);transform-origin:50% 37.5%}
 
 </style>
+<style>
+#game.obd-event0007 #sceneArt::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(150deg,var(--e7-light,transparent),transparent 70%),linear-gradient(0deg,var(--e7-weather,transparent),transparent 60%);z-index:1}
+#game.obd-event0007 #scenePerson .cast-image{transform:translateX(var(--e7-shift,0px));transition:transform .15s ease}
+#game.obd-event0007 .dialogue{border-color:var(--e7-accent,#9db6d1)!important}
+#game.obd-event0007 .e7-time{border-left:3px solid #9db6d1;padding:2px 8px;font-size:.8rem}
+#game.obd-event0007 .e7-boundary{background:linear-gradient(150deg,#eef3fa,#e4e9f3)!important;color:#253d58!important;border:1px solid #9fb6cc;text-align:center;box-shadow:inset 0 -3px #93aec9}
+#game.obd-event0007 .e7-cover{display:block;max-width:100%;width:100%;height:clamp(58px,12dvh,118px);object-fit:cover;border-radius:8px;margin:6px auto}
+#game.obd-event0007 .e7-math{font-size:clamp(16px,4vw,22px);line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+#game.obd-event0007 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#game.obd-event0007 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#game.obd-event0007 #scenePerson .cast-image{transition:none;transform:none}}
+body.low-motion #game.obd-event0007 #scenePerson .cast-image{transition:none;transform:none}
+</style>
 </head><body><main class="shell">
 <section id="title" class="screen title">
  <div id="titleArt" class="art" aria-hidden="true"></div>
@@ -847,6 +860,8 @@ body.low-motion #game.obd-event0006 #scenePerson .cast-image{transition:none;tra
 </dialog>
 <dialog id="gateBook" aria-labelledby="gateBookTitle"><div class="gb-head"><h2 id="gateBookTitle">全施設 背景図鑑</h2><button id="gateBookClose" aria-label="背景図鑑を閉じる">閉じる</button></div><div id="bgOverview" class="gb-count" role="status"></div><div class="gb-filters"><label for="bgCategory">施設カテゴリ</label><select id="bgCategory"></select><label for="bgSearch">施設名・ID検索</label><input id="bgSearch" type="search" placeholder="教室、図書室など"><label for="bgFacility">施設を選択</label><select id="bgFacility"></select><div id="bgHomePanel" hidden><label for="bgHome">自宅の部屋</label><select id="bgHome"></select></div><div class="gb-controls"><button id="bgPrev">← 前の施設</button><button id="bgNext">次の施設 →</button></div><p id="bgFacilityCount" class="gb-count"></p></div><p class="gb-count" id="gateBookCount" role="status"></p><div class="gb-preview" id="gateBookPreview"><span>背景を選んで確認</span></div><p id="gateBookLabel" class="gb-count" role="status"></p><div class="gb-controls"><button id="gateBookScan">登録画像を一括確認</button><button id="gateBookRetry">選択画像を再確認</button></div><p class="gb-count">専用＝条件別の画像、共用＝v0.36・v0.37のイラストを季節・時間・天候に合わせて表示。48条件は画像48枚という意味ではありません。一括確認は同じファイルを1回だけ読み込みます。</p><div id="gateBookGrid"></div></dialog>
 <script src="data/event-0002.js?v=dialogue172"></script><script src="data/event-0003-content.js"></script><script src="data/event-0003.js?v=dialogue172"></script><script src="data/event-0004-approved.js"></script><script src="data/event-0004-approved-special.js"></script><script src="data/event-0004-detail.js"></script><script src="data/event-0004-content.js"></script><script src="data/event-0004-core.js"></script><script src="data/event-0004-runtime.js"></script><script src="data/event-0004-story-n01-20.js"></script><script src="data/event-0004-story-n21-40.js"></script><script src="data/event-0004-story-n41-60.js"></script><script src="data/event-0004-story-s01-16.js"></script><script src="data/event-0004-polish.js"></script><script src="data/event-0004-story-runtime.js?v=dialogue172"></script><script src="data/event-0004-memory.js"></script><script src="data/event-0004-ui.js?v=dialogue172"></script><script src="data/event-0006.js?v=3"></script><script src="data/event-0006-presentation.js?v=1"></script>
+<script src="data/event-0007.js?v=1"></script>
+<script src="data/event-0007-presentation.js?v=1"></script>
 <script>
 'use strict';
 const VERSION='0.45.26', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
@@ -6083,5 +6098,77 @@ const e6CollectionBase=renderCollection;renderCollection=function(p){
  for(const [speaker,line] of a.history)d.append(node('p',(speaker==='hina'?'陽菜：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
 };
 
+
+/* EVENT 0007 — 指先のプレリュード */
+const E7=globalThis.OBDEvent7,E7P=globalThis.OBDEvent7Presentation,E7_AT=2*DAY+960;
+const e7Active=s=>s?.event0007?.status==='active';
+function e7Ctx(s){return {seed:[...s.name].reduce((v,c)=>v+c.codePointAt(0),Math.floor(s.stats.social||0))%10,study:Math.round(s.stats.study||0)}}
+function e7Say(s){const a=s.event0007,r=E7.row(a);if(!r)return;const known=a.history.some(([who,line])=>who==='satsuki'&&line.includes('水瀬紗月'));s.speaker=r.speaker==='satsuki'?(known||r.line.includes('水瀬紗月')?'水瀬紗月':'女子生徒'):r.speaker==='player'?s.name:'ナレーション';s.dialogue=playerText(s,r.line)}
+function e7Begin(s){
+ if(!E7||!introEnabled(s)||s.event0007||s.elapsed!==E7_AT||introPending(s)?.id!=='0007')return false;
+ s.event0007=E7.blank(e7Ctx(s));s.location='library';s.visited=[...new Set([...s.visited,'library'])];tab='action';e7Say(s);return true;
+}
+function e7Finish(s){
+ const a=s.event0007;if(!e7Active(s)||E7.row(a)?.speaker!=='result'||s.elapsed!==E7_AT)return false;
+ a.status='completed';a.memory=E7.memory(a);
+ const r=s.relations.satsuki.player,rev=s.relations.player.satsuki;
+ if(a.known){r.met=rev.met=true;const delta=a.score>=65?[2,2,1]:a.score>=48?[1,1,0]:[0,0,0];for(const [i,k] of ['affection','friendship','trust'].entries())r[k]=clamp(r[k]+delta[i]);}
+ if(Object.values(a.quiz).some(q=>q.understood===true))s.stats.study=clamp(s.stats.study+1);
+ introSync(s);tick(s,Math.max(1,a.elapsed));s.speaker='ナレーション';s.dialogue='図書室での出会いが終わった。';return true;
+}
+function e7Advance(s,pick=null){
+ const a=s.event0007;if(!e7Active(s)||s.elapsed!==E7_AT)return false;
+ if(E7.row(a)?.speaker==='result')return pick===null&&e7Finish(s);
+ if(a.ops.length>=4000||!E7.step(a,pick))return false;
+ a.ops.push(pick);e7Say(s);return true;
+}
+const e7ValidateBase=validate;
+validate=function(s){
+ const raw=s.event0007,v=e7ValidateBase(s);if(!raw)return v;
+ if(!E7||!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>4000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!Number.isInteger(raw.ctx?.study)||raw.ctx.study<0||raw.ctx.study>100||v.event0006?.status!=='completed')throw Error('紗月イベントの保存内容が不正です');
+ const a=E7.blank(raw.ctx);for(const pick of raw.ops){if(!E7.step(a,pick))throw Error('紗月イベントの分岐が不正です');a.ops.push(pick)}
+ if(raw.status==='completed'){if(E7.row(a)?.speaker!=='result'||v.elapsed<E7_AT+Math.max(1,a.elapsed))throw Error('紗月イベントの完了記録が不正です');a.status='completed';a.memory=E7.memory(a);a.reunited=raw.reunited===true;a.recalled=Object.fromEntries(['hobby','school','memory'].filter(k=>raw.recalled?.[k]===true).map(k=>[k,true]));}
+ else if(v.elapsed!==E7_AT||v.location!=='library')throw Error('紗月イベントの時刻が不正です');
+ v.event0007=a;introSync(v);if(a.status==='active')e7Say(v);return v;
+};
+let e7Rendered=false,e7ArtKey='',e7SpriteKey='';
+function e7Draw(){
+ const s=state,a=s.event0007,r=E7.row(a),p=$('panel'),art=$('sceneArt'),sprite=$('scenePerson');
+ cancelCut();showGame();audioStop();tab='action';e7Rendered=true;$('nav').hidden=true;$('game').classList.add('obd-event0001','obd-event0007');$('game').dataset.panel='action';
+ const m=960+a.elapsed;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent='2027年4月9日（金）';$('grade').textContent='高校1年';$('place').textContent='図書室';
+ const env=environment(E7_AT+a.elapsed),cue=E7P.choose(a,r,env);E7P.apply($('game'),cue,s.settings.effects&&!s.settings.lowMotion);document.body.classList.toggle('low-motion',s.settings.lowMotion);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';document.body.classList.toggle('large',s.settings.largeText);
+ const url=roomArt('library',E7_AT+a.elapsed),keyArt=[url,env.weather,env.light,s.settings.effects].join(':');
+ if(e7ArtKey!==keyArt){paintScene(art,'library',E7_AT+a.elapsed,s.settings.effects,url);e7ArtKey=keyArt;for(const i of [0,1,2,3,4])bufferArt(spritePath('satsuki',i,false,'uniform'))}
+ const face=cue.face,key=String(face);
+ if(e7SpriteKey!==key){sprite.replaceChildren(castImage(PEOPLE.find(x=>x.id==='satsuki'),face,false,false,'uniform',true));e7SpriteKey=key}
+ p.replaceChildren();head(p,E7.TITLE,'EVENT 0007'+(a.known?'｜水瀬紗月':''));if(r.speaker!=='title'&&r.speaker!=='result')p.append(node('small',$('clock').textContent+'｜図書室・残り'+(60-a.elapsed)+'分｜'+a.turn+'往復','e7-time'));e7Say(s);$('speaker').textContent=s.speaker;$('dialogue').textContent=s.dialogue;$('dialogue').onclick=null;
+ const cursor=a.ops.length,controls=node('div',undefined,'choices'),act=pick=>{if(state!==s||a!==s.event0007||a.ops.length!==cursor||!e7Active(s)||!p.contains(controls)||storageBusy||pendingCut)return;if(e7Advance(s,pick)){save(true);render()}};
+ if(r.speaker==='title'||r.speaker==='result'){
+  const card=node('div',undefined,'card e7-boundary event-boundary-marker');card.style.padding='24px 16px';
+  card.append(node('small','OUR BLUE DAYS / EVENT 0007'),node('h2',E7.TITLE),node('p',r.speaker==='title'?'2027.04.09 — 16:00｜図書室':$('clock').textContent+'｜'+E7.ENDS[a.ending][0]));
+  if(url){const cover=node('img',undefined,'e7-cover');cover.src=url;cover.alt='放課後の図書室';card.append(cover);}
+  if(r.speaker==='result')card.append(node('small','第一印象：'+E7.impressions(a).slice(0,4).join('・')),node('small','数学：'+a.signals.correct+'問正解｜理解自己申告：'+Object.values(a.quiz).filter(q=>q.understood===true).length+'件'));
+  p.append(card);controls.append(btn(r.speaker==='title'?'物語を始める':'放課後へ戻る',()=>act(null),'primary'));
+ }else if(r.speaker==='choice'){if(a.stage==='quiz'||a.stage==='understanding')p.append(node('p',r.line,'e7-math'));r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));}
+ else{controls.append(btn('次へ',()=>act(null),'primary'));$('dialogue').onclick=()=>act(null)}
+ p.append(controls,btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));p.scrollTop=0;
+}
+const e7RenderBase=render;render=function(){
+ if(state&&e7Begin(state))save(true);if(e7Active(state)){e7Draw();return}
+ if(e7Rendered){e7Rendered=false;e7ArtKey=e7SpriteKey='';E7P.clear($('game'));$('game').classList.remove('obd-event0001','obd-event0007');$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}
+ e7RenderBase();
+};
+const e7PanelBase=renderPanel;renderPanel=function(){if(e7Active(state)){e7Draw();return}return e7PanelBase()};
+const e7ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){
+ out=e7ReplyBase(s,id,topic,out,rec);const a=s.event0007;if(id!=='satsuki'||a?.status!=='completed'||!out)return out;
+ if(!a.reunited&&topic==='greet'){a.reunited=true;out.reply=playerText(s,a.known?'{playerSurname}くん、この前は図書室で会ったわね。':'あ……先日、同じ参考書を手に取った方ね。');}
+ else if(a.known&&out.result==='positive'&&['hobby','school','memory'].includes(topic)){a.recalled??={};if(!a.recalled[topic]){const m=a.memory?.carry;let line='';if(topic==='hobby'&&m?.人物?.ギター===true)line='ギターを弾くと言っていたわね。最近も練習しているの？';else if(topic==='school'&&m?.約束?.再学習)line='この前、また一緒に勉強しようと話したわね。都合が合えば考えましょう。';else if(topic==='school'&&m?.数学?.単元?.length)line='先日考えた'+m.数学.単元[0]+'の問題、あとで振り返ってみた？';else if(topic==='memory'&&m?.約束?.情報交換)line='この前は参考書の情報交換について話したわね。';if(line){out.reply=line;a.recalled[topic]=true}}}
+ return out;
+};
+const e7CollectionBase=renderCollection;renderCollection=function(p){
+ e7CollectionBase(p);const a=state.event0007;if(a?.status!=='completed')return;
+ const d=node('details',undefined,'card');d.append(node('summary','EVENT 0007｜'+E7.TITLE),node('small','2027年4月9日 16:00・図書室・水瀬紗月・'+E7.ENDS[a.ending][0]));
+ for(const [speaker,line] of a.history)d.append(node('p',(speaker==='satsuki'?'紗月：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
+};
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
 </script></body></html>
