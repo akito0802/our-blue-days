@@ -12,7 +12,7 @@ const assert=require('node:assert/strict');
   await p.waitForFunction(()=>screen==='title'&&!storageBusy);
   assert.equal(await p.locator('#newBtn').isEnabled(),true);
   assert.equal(await p.locator('#bookIndex').innerText(),'16 / 18');
-  assert.equal(await p.locator('#bookLooks button:visible').count(),3);
+  assert.equal(await p.locator('#bookLooks button:visible').count(),4);
   assert.equal(await p.locator('#bookMoves button:visible').count(),6);
   assert.equal(await p.locator('#bookFaces button:visible').count(),20);
   await p.locator('#bookZoom').click();
@@ -100,7 +100,7 @@ const assert=require('node:assert/strict');
   await p.locator('#bookPrev').click();
   await p.locator('#bookPrev').click();
   await p.locator('#bookPrev').click();
-  assert.equal(await p.locator('#bookStage .cast-image').getAttribute('data-look'),'uniform');
+  assert.equal(await p.locator('#bookStage .cast-image').getAttribute('data-look'),'adult');
   for(const [width,height] of [[320,568],[390,844],[844,390],[1366,900]]){
    await p.setViewportSize({width,height});
    assert(await p.evaluate(()=>$('castBook').scrollWidth<=$('castBook').clientWidth+1&&

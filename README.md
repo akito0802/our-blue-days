@@ -1,8 +1,20 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.45.24
+学園恋愛・人生シミュレーション / v0.45.25
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
+
+## v0.45.25　璃音・詩乃・愛音の20歳の立ち絵
+
+| 人物 | 成人私服 | 表情数 | 仕草の例 |
+|---|---|---:|---|
+| [銀城璃音](https://akito0802.github.io/our-blue-days/index.html?v=0.45.25#adult-art/rion) | 淡いブルーのジャケットとワイドパンツ | 20 | [楽譜を読む](https://akito0802.github.io/our-blue-days/index.html?v=0.45.25#adult/rion/2) |
+| [九条詩乃](https://akito0802.github.io/our-blue-days/index.html?v=0.45.25#adult-art/shino) | 桜の刺繍をあしらった和風ワンピース | 20 | [お茶を差し出す](https://akito0802.github.io/our-blue-days/index.html?v=0.45.25#adult/shino/2) |
+| [黒瀬愛音](https://akito0802.github.io/our-blue-days/index.html?v=0.45.25#adult-art/anon) | 黒のライダースとローズピンクのドレス | 40 | [歌う](https://akito0802.github.io/our-blue-days/index.html?v=0.45.25#adult/anon/1) |
+
+- タイトルの人物図鑑で「20歳」を選ぶと成人版の私服に切り替わります。20歳の設定画面からも立ち絵を開けます。
+- 3人それぞれに全身1枚と仕草6種類を新規制作。通常以外の表情には既存の表情パーツを使い、顔の位置や傾きに合わせて調整しています。仕草には固有の表情が付きます。
+- 本編では出会った人物が20歳の誕生日を迎えると、人物一覧・プロフィール・日常会話で成人版の立ち絵を使用します。
 
 ## v0.45.24　成人版 身体プロフィール Rev 0.2
 

@@ -30,7 +30,7 @@ const {chromium}=require('playwright');
    const moves=p.locator('#bookMoves button');
    assert.equal(new Set(await moves.allTextContents()).size,6);
    await p.locator('#bookFaces button').nth(6).click();
-   for(const [k,look] of ['uniform','summer','casual'].entries()){
+   for(const [k,look] of ['uniform','summer','casual','adult'].entries()){
     await p.locator('#bookLooks button').nth(k).click();
     if(k)await frame(id,look,5);
     for(let i=0;i<6;i++){
@@ -51,7 +51,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('#bookFaces button').nth(6).getAttribute('aria-pressed'),'true');
    await p.emulateMedia({reducedMotion:'reduce'});
    await p.evaluate(()=>{for(let i=0;i<6;i++)$('bookMoves').children[i].click()});
-   await frame(id,'casual',5);
+   await frame(id,'adult',5);
    for(const [width,height] of [[320,568],[390,844],[844,390],[1366,900]]){
     await p.setViewportSize({width,height});
     await moves.nth(1).scrollIntoViewIfNeeded();
@@ -65,7 +65,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('#bookStage .motion-frame').count(),0);
    await p.emulateMedia({reducedMotion:'no-preference'});
   }
-  assert.equal(poses.size,54);
+  assert.equal(poses.size,72);
   // Automatic reply gestures release the sprite. A new reply cancels the previous one.
   await p.evaluate(async()=>{
    const stage=document.createElement('div'),person=PEOPLE.find(p=>p.id==='rion');
@@ -86,6 +86,6 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('#bookName').innerText(),'九条詩乃');
   assert.equal(await p.locator('#bookStage .motion-frame').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('54 distinct outfit gestures, direct links, rapid switches, reduced motion and responsive layouts passed');
+  console.log('72 distinct outfit gestures, direct links, rapid switches, reduced motion and responsive layouts passed');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
