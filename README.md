@@ -1,8 +1,12 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.45.25
+学園恋愛・人生シミュレーション / v0.45.26
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
+
+## v0.45.26　20歳の私服と仕草を再調整
+
+身体プロフィール改訂版を参考に、[銀城璃音](https://akito0802.github.io/our-blue-days/index.html?v=0.45.26#adult-art/rion)のブラウス、[九条詩乃](https://akito0802.github.io/our-blue-days/index.html?v=0.45.26#adult-art/shino)の合わせ襟、[黒瀬愛音](https://akito0802.github.io/our-blue-days/index.html?v=0.45.26#adult-art/anon)のドレスの立体感を調整しました。各6種類の仕草にも反映しています。身長、胸囲、ウエスト、カップの設定は作画の目安です。愛音の体重とスリーサイズは暫定値のままです。
 
 ## v0.45.25　璃音・詩乃・愛音の20歳の立ち絵
 

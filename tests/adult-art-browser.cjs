@@ -18,7 +18,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
      if(id==='anon'&&j%10===0)$('anonGroups').children[j/10].click();
      const btn=$('bookFaces').children[j];check(!btn.hidden,'face hidden');btn.click();
      const sprite=$('bookStage').querySelector('.cast-image'),img=sprite.querySelector('img');
-     await img.decode();check(img.src.endsWith('/'+id+'/adult.webp')&&img.naturalWidth===1024&&img.naturalHeight===1536,'asset');
+     await img.decode();check(img.src.endsWith('/'+id+'/adult.webp?v=0.45.26')&&img.naturalWidth===1024&&img.naturalHeight===1536,'asset');
      const layer=sprite.querySelector('.rion-face');
      check(!!layer===(j>0),'neutral expression');
      faces.add(layer?getComputedStyle(layer).backgroundPosition:'base');
@@ -31,7 +31,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
      check(illustratedLook(person,s)!=='adult'&&!availableLooks(id).includes('adult'),'age 19');
      s.elapsed++;s.speaker=person.name;
      check(illustratedLook(person,s)==='adult'&&availableLooks(id).includes('adult'),'birthday');
-     check(gameAssets(s).includes('assets/characters/'+id+'/adult.webp'),'preload');
+     check(gameAssets(s).includes('assets/characters/'+id+'/adult.webp?v=0.45.26'),'preload');
      for(const mode of ['profile','scene','list']){
       const art=node('div');showCastArt(art,person,mode);
       check(art.querySelector('.cast-image')?.dataset.look==='adult',mode);

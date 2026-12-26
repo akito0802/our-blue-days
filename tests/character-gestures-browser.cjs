@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
   const frame=async(id,look,i)=>{
    await p.waitForFunction(([id,look,i])=>{
     const s=document.querySelector('#bookStage .cast-image'),img=s?.querySelector('.motion-frame img');
-    return s?.dataset.move===String(i)&&img?.src.endsWith('/'+id+'/'+look+'-gestures.webp')&&img.naturalWidth>0;
+    return s?.dataset.move===String(i)&&img?.src.endsWith('/'+id+'/'+look+'-gestures.webp'+(look==='adult'?'?v=0.45.26':''))&&img.naturalWidth>0;
    },[id,look,i],{timeout:5000});
    assert(await p.evaluate(i=>{
     const s=$('bookStage').querySelector('.cast-image'),f=s.querySelector('.motion-frame'),img=f.querySelector('img');
