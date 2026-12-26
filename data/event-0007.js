@@ -133,7 +133,7 @@ const OPEN=[
 ['参考書を諦めてその場を立ち去る',null,'……失礼しました。',-1,'shelf']
 ];
 const STYLES=[['冷静','小さくうなずく。','',0],['丁寧','静かに会釈する。','',0],['気遣い','相手の様子を確かめる。','慌てなくていいわ。',0],['驚き','一瞬目を見開く。','少し驚いたわ。',2],['緊張','一度息を整える。','',1],['知的関心','参考書に目を向ける。','',0],['安心','肩の力を抜く。','',0],['喜び','小さく微笑む。','',2],['慎重','少し距離を保つ。','',3],['控えめ','静かに視線を戻す。','',3]];
-const REACTIONS=OPEN.flatMap((o,i)=>STYLES.map((v,j)=>({id:i*10+j,kind:v[0],gesture:v[1],line:o[2]+(j===2&&i<20?' 慌てなくていいわ。':''),face:v[3]})));
+const REACTIONS=OPEN.flatMap((o,i)=>STYLES.map((v,j)=>({id:i*10+j,kind:v[0],gesture:v[1],line:o[2]+(i>=20?'':j===1?' お気遣いなく。':j===2&&i!==4?' 慌てなくていいわ。':j===4?' ……少し緊張したわね。':j===6&&i!==11?' 落ち着いて話しましょう。':j===8?' 図書室だから、静かにね。':''),face:v[3]})));
 const QUIZ={
 4:['3x+2x を整理すると？',['5x','6x','5x²'],0,'同類項の係数3と2を足すと5よ。','xの部分は変えずに係数を足してみて。'],
 5:['x²+5x+6 を因数分解すると？',['(x+2)(x+3)','(x+1)(x+6)','(x-2)(x-3)'],0,'足すと5、掛けると6になる2と3を使うの。','積が6、和が5になる二つの数を考えて。'],
@@ -166,7 +166,7 @@ const groupOf=i=>START.findIndex((x,j)=>j<10&&i>=x&&i<START[j+1]);
 const unanswered=a=>TOPICS.map((_,i)=>i).filter(i=>!Object.hasOwn(a.answers,i));
 const follows=a=>Object.keys(a.answers).map(Number).filter(i=>a.answers[i].kind==='talk'&&!a.follow[i]);
 const available=(a,g)=>unanswered(a).filter(i=>groupOf(i)===g).concat(a.followCount<50?follows(a).filter(i=>groupOf(i)===g).map(i=>i+100):[]);
-function blank(ctx={}){return {schema:1,status:'active',ctx:{seed:Math.max(0,Math.trunc(Number(ctx.seed)||0))%10,study:cap(Number(ctx.study)||0)},stage:'title',rows:[],cursor:0,ops:[],opening:-1,reaction:-1,group:0,page:0,topic:-1,followMode:false,turn:0,elapsed:0,score:50,known:false,book:'shelf',shared:false,agreed:[],answers:{},follow:{},followCount:0,quiz:{},hint:false,history:[],counts:[0,0,0,0],groups:Array(10).fill(0),early:false,ending:null,reason:null,signals:{courtesy:0,effort:0,respect:0,curiosity:0,care:0,correct:0,wrong:0,declined:0,quiet:0},trace:[]}}
+function blank(ctx={}){return {schema:1,status:'active',ctx:{seed:Math.max(0,Math.trunc(Number(ctx.seed)||0))%10,study:cap(Number(ctx.study)||0)},stage:'title',rows:[],cursor:0,ops:[],opening:-1,reaction:-1,group:0,page:0,topic:-1,followMode:false,turn:0,elapsed:0,score:50,known:false,book:'shelf',shared:false,agreed:[],answers:{},follow:{},followCount:0,quiz:{},hint:false,history:[],counts:[0,0,0,0],groups:Array(10).fill(0),early:false,ending:null,reason:null,signals:{courtesy:0,effort:0,respect:0,curiosity:0,care:0,correct:0,wrong:0,declined:0,quiet:0,disagree:0,rude:0,honest:0},trace:[]}}
 function row(a){
  if(a.cursor<a.rows.length)return {speaker:a.rows[a.cursor][0],line:a.rows[a.cursor][1]};
  if(a.stage==='title')return {speaker:'title',line:TITLE};
@@ -187,25 +187,33 @@ function row(a){
  }
  if(a.stage==='answer'){
   const t=TOPICS[a.topic];if(a.followMode)return q('この話をどう深めよう？',['さっきの話、参考になったよ。','その考え方を大切にしたいね。','この話はここまでにしよう。'],['follow','respect','decline']);
-  return q('どう話す？',[t[1],'今はこの話を聞くだけにする。','別の話にしよう。'].concat(a.topic===19?[]:QUIZ[a.topic]?['問題に挑戦する。']:[]),['talk','listen','decline'].concat(a.topic===19?[]:QUIZ[a.topic]?['quiz']:[]));
+  const pairs=[[t[1],'talk'],['今はこの話題を保留しよう。','listen'],['別の話にしよう。','decline']];
+  if(a.topic!==19&&QUIZ[a.topic]){pairs.push(['問題に挑戦する。','quiz']);if(a.ctx.study>=65)pairs.push(['別の解法も考えたい。','alt']);}
+  if(a.topic>=55&&a.topic<75)pairs.push(['その考え方には共感するよ。','respect'],['僕は少し違う考え方かな。','disagree']);
+  if(a.topic>=20&&a.topic<35)pairs.push(['まだ自分の方法を見つけられていないんだ。','honest']);
+  if(a.topic>=35&&a.topic<55)pairs.push(['話してくれてありがとう。','courtesy']);
+  if(a.topic===69||a.topic===72)pairs.push(['無理して話さなくても大丈夫だよ。','care']);
+  if(a.topic===70||a.topic===66)pairs.push(['その話、どうでもいいよ。','rude']);
+  return q('どう話す？',pairs.map(x=>x[0]),pairs.map(x=>x[1]));
  }
  if(a.stage==='quiz'){const z=QUIZ[a.topic];return q(z[0],z[1].concat(a.hint?[]:['ヒントを聞く'],'解説を聞く','問題をやめる'),[0,1,2].concat(a.hint?[]:['hint'],'explain','skip'));}
+ if(a.stage==='understanding')return q('解説を聞いて、どう感じた？',['理解できたと思う。','まだ少し分からない。','後で自分で復習したい。'],['yes','no','later']);
  return null;
 }
 function metricBases(a){const s=a.signals;return [a.score,cap(35+s.correct*5+s.curiosity*2-s.wrong),cap(35+s.effort*4),cap(35+s.courtesy*3+s.respect*3),cap(40+s.care*4+s.quiet*2-s.declined),cap(40+s.care*2+s.correct*2-s.declined),cap(35+s.respect*4),cap(Math.min(10,s.curiosity+Math.floor(s.respect/2)),10),cap(40-s.care*3-s.courtesy*2+s.declined*2),cap(25+a.agreed.length*10+s.curiosity*2)];}
-function metrics(a){const init=[50,35,35,35,40,40,35,0,40,25],b=metricBases(a);return Object.fromEntries(DOMAINS.flatMap((d,i)=>{const h=[init[i],...a.trace.map(x=>x[i]),b[i]],v=[init[i],b[i],h.reduce((n,x)=>n+x,0)/h.length,50+b[i]-init[i],Math.max(...h),Math.min(...h),100-(Math.max(...h)-Math.min(...h)),b[i],b[i],(b[i]+init[i])/2];return ASPECTS.map((k,j)=>[d+'・'+k,cap(v[j])])}))}
+function metrics(a){const init=[50,35,35,35,40,40,35,0,40,25],b=metricBases(a);return Object.fromEntries(DOMAINS.flatMap((d,i)=>{const h=[init[i],...a.trace.map(x=>x[i]),b[i]],avg=h.reduce((n,x)=>n+x,0)/h.length,v=[init[i],b[i],avg,50+b[i]-init[i],Math.max(...h),Math.min(...h),100-(Math.max(...h)-Math.min(...h)),50+b[i]-(h.at(-2)??init[i]),h.filter(x=>x>=init[i]).length/h.length*100,(b[i]+avg)/2];return ASPECTS.map((k,j)=>[d+'・'+k,cap(v[j])])}))}
 function impressions(a){const s=a.signals,o=Math.max(0,a.opening),g=[s.courtesy>0?Math.min(4,s.courtesy-1):o%5,s.correct>0?1:s.curiosity>2?4:0,s.effort>2?2:s.effort?3:0,s.care?Math.min(4,s.care-1):3,s.respect?Math.min(4,s.respect-1):0,o>=16?3:0,o>=16?o%5:3,a.groups[4]>0?4:a.groups[3]>0?3:0,a.score<35?4:a.score<45?3:a.known?0:1,a.agreed.length?1:a.groups[0]>2?2:a.score>75?3:0];return g.map((x,i)=>IMP[i*5+x]);}
-function ending(a){const s=a.signals,n=a.turn,g=a.groups;
+function ending(a){const s=a.signals,n=a.turn,g=a.groups,has=i=>a.answers[i]?.kind==='talk',positive=a.score>=60;
  if(a.opening===23||!a.known&&n===0&&a.opening>=20)return 29;
- if(s.declined>=5&&a.score<35)return 28;
- if(a.score<40&&g[4]+g[5]>0)return 26;
- if(a.score<45&&n>4)return 27;
+ if(s.rude>=2)return 28;
+ if(s.disagree>=2&&a.score<55)return 26;
+ if(s.declined>=5&&a.score<48)return 27;
  if(n<3&&a.opening>=16)return 25;
- if(a.score>=62&&g[0]>=2&&s.effort>=2){if(s.correct>=2&&s.respect>=2)return 3;if(s.respect>=2)return 2;if(s.wrong>0||s.effort>=5&&s.correct===0)return 4;if(s.correct>=1)return 1;return 0;}
- if(a.score>=60&&(s.care>=2||s.courtesy>=2||s.respect>=3)){if(s.care>=3)return 7;if(s.respect>=4)return 8;if(s.quiet>=3)return 6;if(s.courtesy>=3)return 5;return 9;}
+ if(positive&&g[0]>=2&&s.effort>=2){if(a.shared&&s.correct>=1)return 3;if(has(16)&&s.respect>=1)return 2;if(s.wrong>0||s.effort>=5&&s.correct===0)return 4;if(s.correct>=1)return 1;return 0;}
+ if(a.score>=58&&(s.care>=3||s.courtesy>=3||s.respect>=4||s.honest>=2||s.quiet>=3)){if(s.care>=3)return 7;if(s.respect>=4)return 8;if(s.honest>=2)return 9;if(s.courtesy>=3)return 5;return 6;}
  if(a.score>=58&&(g[2]+g[3]+g[5]>=2||a.agreed.length)){if(a.agreed.includes(96))return 13;if(a.agreed.includes(95)||a.agreed.includes(98))return 14;if(g[3]>=2)return 11;if(s.quiet>=2)return 12;return 10;}
- if(a.score>=60&&s.curiosity>=2){if(g[7]>1)return 17;if(g[4]>1)return 16;if(g[8]>1)return 18;if(n>=15)return 19;return 15;}
- if(a.book==='shared')return 20;if(a.book==='satsuki'||a.book==='player')return 22;if(a.agreed.length)return 24;if(n<3)return 23;return a.known?21:20;
+ if(positive&&s.curiosity>=2){if(g[7]>1)return 17;if(g[4]>1)return 16;if(g[8]>1)return 18;if(n>=15)return 19;return 15;}
+ if(a.agreed.length)return 24;if(a.book==='shared')return 20;if(a.book==='satsuki'||a.book==='player')return 22;if(n<3)return 23;return a.known?21:20;
 }
 function finish(a,reason,rows=[]){a.reason=reason;a.early=reason==='early';a.ending=ending(a);let last=[...rows];if(a.book==='shared'){last.push(['narrator','共同閲覧を終え、参考書を本棚に戻した。']);a.book='shelf';}else if(a.book==='satsuki'||a.book==='player'){last.push(['narrator','参考書はまだ図書室内にある。貸出の約束はしていない。']);}if(a.opening!==23)last.push(['satsuki',END_DATA[a.ending][1]]);last.push(['narrator','静かな放課後の出会いが終わった。']);block(a,'result',last);}
 function turn(a,rows){a.turn++;a.elapsed=Math.min(60,Math.max(1,Math.ceil(a.turn*0.4)));a.trace.push(metricBases(a));a.page=0;a.hint=false;if(a.turn>=150||a.elapsed>=60||a.topic===99&&a.answers[99]?.kind==='talk'||unanswered(a).length===0&&(a.followCount>=50||!follows(a).length)){finish(a,'complete',rows);}else block(a,'category',rows);}
@@ -223,22 +231,30 @@ function step(a,pick){
   const i=a.topic,t=TOPICS[i],s=a.signals;let line='',player=r.options[pick];
   if(a.followMode){a.follow[i]=id;a.followCount++;if(id==='decline'){line='ええ、この話はここまでにしましょう。';s.quiet++;}else if(id==='respect'){line='考え方を尊重してくれてありがとう。';s.respect++;a.score=cap(a.score+2);}else{line='そう言ってもらえるなら、話した甲斐があったわ。';s.curiosity++;a.score=cap(a.score+1);}turn(a,[['player',player],['satsuki',line]]);return true;}
   a.answers[i]={kind:id,player};a.groups[groupOf(i)]++;a.counts[id==='talk'?0:id==='listen'?1:id==='decline'?2:3]++;
-  if(id==='decline'){s.declined++;a.score=cap(a.score-2);line='分かったわ。別の話にしましょう。';}
-  else if(id==='listen'){s.quiet++;line='ええ。無理に答える必要はないわ。';}
-  else if(id==='quiz'){s.effort++;block(a,'quiz',[['player',player],['satsuki','では、一問考えてみましょう。']]);return true;}
+  if(id==='decline'){s.declined++;a.score=cap(a.score-1);line=['ええ、別の単元にしましょう。','分かったわ。ほかの勉強方法でもいいわね。','そうね、別の話にしましょう。','無理に趣味の話を続けなくてもいいわ。','考え方の話はここまでにしましょう。','分かったわ。答えにくいことは聞かないから。','ええ、日常の話はまた機会があれば。','昔の話はここまでにしましょう。','将来については、まだ考える時間があるわね。','ええ。今後のことは急がなくていいわ。'][groupOf(i)];}
+  else if(id==='listen'){s.quiet++;line=['今すぐ考えなくても大丈夫よ。','あとで自分の勉強方法を振り返ってみてもいいわね。','ええ、まだ新学期だからね。','それなら、この話はひとまず置いておきましょう。','すぐに答えが出ることばかりではないわね。','無理に話す必要はないわ。','分かったわ。','今はここまでにしましょう。','まだ決めなくてもいいと思うわ。','そうね。予定は無理に決めなくていいわ。'][groupOf(i)];}
+  else if(id==='quiz'||id==='alt'){s.effort++;if(id==='alt')s.respect++;block(a,'quiz',[['player',player],['satsuki',id==='alt'?'いいわね。まず一つ解いて、考え方も確かめましょう。':'では、一問考えてみましょう。']]);return true;}
+  else if(id==='respect'){s.respect++;a.score=cap(a.score+2);line='考え方を受け止めてくれてありがとう。 '+t[2];}
+  else if(id==='disagree'){s.disagree++;a.score=cap(a.score-1);line='そうなのね。違う考え方があることも覚えておきたいわ。';}
+  else if(id==='honest'){s.honest++;s.effort++;a.score=cap(a.score+2);line='無理に得意だと言う必要はないわ。 '+t[2];}
+  else if(id==='courtesy'){s.courtesy++;a.score=cap(a.score+2);line='こちらこそ。丁寧に聞いてくれてありがとう。';}
+  else if(id==='care'){s.care++;a.score=cap(a.score+3);line='そう言ってくれると安心するわ。ありがとう。';}
+  else if(id==='rude'){s.rude++;a.score=cap(a.score-12);line='……その言い方は少し残念ね。';if(s.rude>=2){a.turn++;a.elapsed=Math.max(1,Math.ceil(a.turn*.4));finish(a,'early',[['player',player],['satsuki',line]]);return true;}}
   else {s.curiosity++;if(i<35)s.effort++;if(i>=55&&i<75)s.respect++;if(i===68||i===72)s.care++;a.score=cap(a.score+1);line=t[2];if(i>=95&&i<=98)a.agreed.push(i);if(i===19){a.shared=true;a.book='shared';block(a,'quiz',[['player',player],['satsuki',line]]);return true;}}
   turn(a,[['player',player],['satsuki',line]]);return true;
  }
  if(a.stage==='quiz'){const i=a.topic,z=QUIZ[i],s=a.signals;if(id==='hint'){a.hint=true;s.effort++;block(a,'quiz',[['player','ヒントを教えて。'],['satsuki',z[4]]]);return true;}
   const correct=Number.isInteger(id)?id===z[2]:null;a.quiz[i]={answer:typeof id==='number'?z[1][id]:null,correct,hint:a.hint,explained:id!=='skip',understood:null};s.effort++;if(correct===true){s.correct++;a.score=cap(a.score+2);}else if(correct===false){s.wrong++;a.score=cap(a.score+1);}
   const line=id==='skip'?'分かったわ。問題はここまでにしましょう。':(correct===true?'正解ね。':correct===false?'惜しいわ。':'順を追って考えましょう。')+z[3];
-  turn(a,[['player',r.options[pick]],['satsuki',line]]);return true;}
+  if(id==='skip'){turn(a,[['player','問題はここまでにするね。'],['satsuki',line]]);return true;}
+  block(a,'understanding',[['player',typeof id==='number'?r.options[pick]:id==='explain'?'解説を教えて。':r.options[pick]],['satsuki',line]]);return true;}
+ if(a.stage==='understanding'){a.quiz[a.topic].understood=id==='yes'?true:id==='no'?false:null;a.quiz[a.topic].selfReport=id;a.signals.effort++;turn(a,[['player',r.options[pick]],['satsuki',id==='yes'?'自分でもう一度解けるか確かめてみてね。':id==='no'?'分からない箇所を後で整理してみるといいわ。':'ええ。復習する時間を取ってみましょう。']]);return true;}
  return false;
 }
 function memory(a){const spoken=a.history.filter(x=>x[0]==='player'),topics=Object.keys(a.answers).map(Number),talked=topics.filter(i=>a.answers[i].kind==='talk'),declined=topics.filter(i=>a.answers[i].kind==='decline'),m=metrics(a);const sections=[
 ['初対面',{人物:'satsuki',場所:'library',日付:'2027-04-09',時刻:'16:00',初期行動:OPEN[a.opening]?.[0]??null,反応ID:a.reaction,反応:REACTIONS[a.reaction]?.kind??null,参考書:'数学Ⅰ',名前交換:a.known,初回発言:spoken[0]?.[1]??null}],
 ['会話',{往復:a.turn,履歴:a.history.slice(),話題回答:{...a.answers},話題一覧:topics.map(i=>TOPICS[i][0]),肯定話題:talked.map(i=>TOPICS[i][0]),辞退話題:declined.map(i=>TOPICS[i][0]),深掘り:{...a.follow},最後の発言:spoken.at(-1)?.[1]??null,分類回数:a.groups.slice(),選択回数:a.counts.slice()}],
-['数学',{問題履歴:{...a.quiz},問題数:Object.keys(a.quiz).length,正解数:a.signals.correct,誤答数:a.signals.wrong,ヒント数:Object.values(a.quiz).filter(x=>x.hint).length,解説数:Object.values(a.quiz).filter(x=>x.explained).length,理解度確認:null,単元: Object.keys(a.quiz).map(i=>TOPICS[i][0]),問題中止:Object.values(a.quiz).filter(x=>!x.explained).length,数学話題:talked.filter(i=>i<20).map(i=>TOPICS[i][0])}],
+['数学',{問題履歴:{...a.quiz},問題数:Object.keys(a.quiz).length,正解数:a.signals.correct,誤答数:a.signals.wrong,ヒント数:Object.values(a.quiz).filter(x=>x.hint).length,解説数:Object.values(a.quiz).filter(x=>x.explained).length,理解度確認:Object.fromEntries(Object.entries(a.quiz).map(([i,z])=>[i,z.understood])),単元: Object.keys(a.quiz).map(i=>TOPICS[i][0]),問題中止:Object.values(a.quiz).filter(x=>!x.explained).length,数学話題:talked.filter(i=>i<20).map(i=>TOPICS[i][0])}],
 ['学習',{開始学力:a.ctx.study,努力:a.signals.effort,知的関心:a.signals.curiosity,学習姿勢:m['努力・現在'],学習方法:talked.filter(i=>i>=20&&i<35).map(i=>TOPICS[i][0]),共同学習:a.shared,得意科目の自己申告:null,苦手科目の自己申告:null,計画の会話:talked.includes(29),学力への評価:m['知性・現在']}],
 ['人物',{ギター:talked.includes(51)?true:null,趣味の話:talked.filter(i=>i>=45&&i<55).map(i=>TOPICS[i][0]),価値観の話:talked.filter(i=>i>=55&&i<65).map(i=>TOPICS[i][0]),人間関係の話:talked.filter(i=>i>=65&&i<75).map(i=>TOPICS[i][0]),食事の話:talked.filter(i=>i>=75&&i<80).map(i=>TOPICS[i][0]),過去の話:talked.filter(i=>i>=80&&i<85).map(i=>TOPICS[i][0]),目標の話:talked.filter(i=>i>=85&&i<95).map(i=>TOPICS[i][0]),名前:a.known?'{playerSurname}':null,個人情報の追加開示:null,共通点:talked.filter(i=>[53,55,56,69,74].includes(i)).map(i=>TOPICS[i][0])}],
 ['第一印象',{一覧:impressions(a),初期評価:50+(OPEN[a.opening]?.[3]||0)*3,終了評価:a.score,礼儀:a.signals.courtesy,配慮:a.signals.care,尊重:a.signals.respect,静けさ:a.signals.quiet,警戒:m['警戒・現在'],信頼:m['信頼・現在'],好感:a.score}],
