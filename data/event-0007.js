@@ -149,6 +149,7 @@ const QUIZ={
 14:['2,4,6 の平均値は？',['3','4','6'],1,'合計12を個数3で割って4よ。','合計を個数で割って。'],
 19:['x²−9 を因数分解すると？',['(x−3)(x+3)','(x−3)²','(x+3)²'],0,'平方の差 a²−b²=(a−b)(a+b) を使うわ。','9は3²と考えてみて。']
 };
+const ALT={4:'3x+2x=x+x+x+x+xと考えても5xになるわ。',5:'(x+2)(x+3)を展開して元の式に戻ることでも確認できるわ。',6:'7²=49で7は非負だから√49=7ね。',7:'−2x−6>0を−2(x+3)>0と見て、x+3<0と考えてもいいわ。',8:'それぞれの要素を照合すると、1はAだけ、3はBだけ、2だけが両方にあるわ。',9:'x²−4x+5=(x²−4x+4)+1と整理すると頂点が分かるわ。',10:'x=0を境にxと−xで同じ高さになることからも軸を確認できるわ。',11:'0以上ではx²はxの増加とともに増えるので、右端で最大ね。',12:'辺の長さが3:4:5の直角三角形としても確かめられるわ。',13:'相似な直角三角形では対辺と斜辺の比は一定なのよ。',14:'4を中心に2と6が同じだけ離れているので、平均は4と分かるわ。',19:'二つの式を展開するとx²−9になることを確かめられるわ。'};
 const END_DATA=[
 ['知性が結んだ小さな縁','考え方を交わせて良かったわ。'],['解答の先にあるもの','答えまでの過程も大切だと感じたわ。'],['重なり合う思考','違う考え方を聞けて勉強になったわ。'],['学び合う二人','私にも新しい発見があったわ。ありがとう。'],['努力という共通点','真剣に考える姿勢、素敵だと思うわ。'],
 ['誠実さの余韻','丁寧に話してくれてありがとう。'],['静かな安心感','落ち着いて話せたわ。ありがとう。'],['優しさに触れた午後','気遣ってくれてありがとう。'],['信頼の最初の一頁','言葉を大切にする人なのね。'],['飾らない言葉','率直に話してくれて良かったわ。'],
@@ -165,7 +166,7 @@ const block=(a,stage,rows=[])=>{a.stage=stage;a.rows=rows;a.cursor=0};
 const q=(line,options,ids)=>({speaker:'choice',line,options,ids});
 const groupOf=i=>START.findIndex((x,j)=>j<10&&i>=x&&i<START[j+1]);
 const unanswered=a=>TOPICS.map((_,i)=>i).filter(i=>!Object.hasOwn(a.answers,i));
-const follows=a=>Object.keys(a.answers).map(Number).filter(i=>a.answers[i].kind==='talk'&&!a.follow[i]);
+const follows=a=>Object.keys(a.answers).map(Number).filter(i=>a.answers[i].kind==='talk'&&!a.follow[i]&&i!==81);
 const available=(a,g)=>unanswered(a).filter(i=>groupOf(i)===g).concat(a.followCount<50?follows(a).filter(i=>groupOf(i)===g).map(i=>i+100):[]);
 function blank(ctx={}){return {schema:1,status:'active',ctx:{seed:Math.max(0,Math.trunc(Number(ctx.seed)||0))%10,study:cap(Number(ctx.study)||0)},stage:'title',rows:[],cursor:0,ops:[],opening:-1,reaction:-1,group:0,page:0,topic:-1,followMode:false,turn:0,elapsed:0,score:50,known:false,book:'shelf',shared:false,agreed:[],answers:{},follow:{},followCount:0,quiz:{},hint:false,history:[],counts:[0,0,0,0],groups:Array(10).fill(0),early:false,ending:null,reason:null,signals:{courtesy:0,effort:0,respect:0,curiosity:0,care:0,correct:0,wrong:0,declined:0,quiet:0,disagree:0,rude:0,honest:0},trace:[]}}
 function row(a){
@@ -205,7 +206,19 @@ function row(a){
 }
 function metricBases(a){const s=a.signals;return [a.score,cap(35+s.correct*5+s.curiosity*2-s.wrong),cap(35+s.effort*4),cap(35+s.courtesy*3+s.respect*3),cap(40+s.care*4+s.quiet*2-s.declined),cap(40+s.care*2+s.correct*2-s.declined),cap(35+s.respect*4),cap(Math.min(10,s.curiosity+Math.floor(s.respect/2)),10),cap(40-s.care*3-s.courtesy*2+s.declined*2),cap(25+a.agreed.length*10+s.curiosity*2)];}
 function metrics(a){const init=[50,35,35,35,40,40,35,0,40,25],b=metricBases(a);return Object.fromEntries(DOMAINS.flatMap((d,i)=>{const h=[init[i],...a.trace.map(x=>x[i]),b[i]],avg=h.reduce((n,x)=>n+x,0)/h.length,v=[init[i],b[i],avg,50+b[i]-init[i],Math.max(...h),Math.min(...h),100-(Math.max(...h)-Math.min(...h)),50+b[i]-(h.at(-2)??init[i]),h.filter(x=>x>=init[i]).length/h.length*100,(b[i]+avg)/2];return ASPECTS.map((k,j)=>[d+'・'+k,cap(v[j])])}))}
-function impressions(a){const s=a.signals,o=Math.max(0,a.opening),g=[s.courtesy>0?Math.min(4,s.courtesy-1):o%5,s.correct>0?1:s.curiosity>2?4:0,s.effort>2?2:s.effort?3:0,s.care?Math.min(4,s.care-1):3,s.respect?Math.min(4,s.respect-1):0,o>=16?3:0,o>=16?o%5:3,a.groups[4]>0?4:a.groups[3]>0?3:0,a.score<35?4:a.score<45?3:a.known?0:1,a.agreed.length?1:a.groups[0]>2?2:a.score>75?3:0];return g.map((x,i)=>IMP[i*5+x]);}
+function impressionScores(a){const s=a.signals,o=Math.max(0,a.opening),g=a.groups,known=a.known?10:0,v=[
+[36+s.courtesy*6,35+s.courtesy*5,35+s.quiet*3,30+known+s.courtesy*3,30+s.care*6],
+[35+s.correct*6,30+s.correct*7,30+s.respect*4,35+s.honest*6,32+s.curiosity*5],
+[30+s.effort*4,32+g[0]*3,28+s.wrong*4+s.effort*2,32+s.honest*5,30+g[1]*5],
+[30+s.care*6,32+s.care*7,32+s.respect*6,35+s.quiet*4,35+s.courtesy*4],
+[34+s.courtesy*4,33+s.honest*7,30+a.agreed.length*12,33+s.respect*4,35+s.honest*6],
+[35+(o<4?10:0),35+s.quiet*5,30+s.correct*4,36+s.quiet*4,35+s.courtesy*3],
+[30+(o>=16?20:0),30+(o===16?22:0),30+(o===17?22:0),30+(o===18?22:0),30+(o>=20?25:0)],
+[30+s.respect*5,30+g[2]*3+g[3]*3,30+s.disagree*5+s.respect*2,30+g[3]*5,30+g[4]*5],
+[50-known,35+s.declined*4,35+s.rude*10,30+s.disagree*8,30+s.rude*15],
+[30+a.turn/3,30+a.agreed.length*10,30+g[0]*4+g[1]*2,30+s.curiosity*4,30+s.respect*3+s.care*2]];
+ return Object.fromEntries(v.flatMap((group,i)=>group.map((n,j)=>[IMP[i*5+j],cap(n)])));}
+function impressions(a){const scores=impressionScores(a);return Array.from({length:10},(_,i)=>IMP.slice(i*5,i*5+5).reduce((best,x)=>scores[x]>scores[best]?x:best));}
 function ending(a){const s=a.signals,n=a.turn,g=a.groups,has=i=>a.answers[i]?.kind==='talk',positive=a.score>=60;
  if(a.opening===23||!a.known&&n===0&&a.opening>=20)return 29;
  if(s.rude>=2)return 28;
@@ -239,18 +252,19 @@ function step(a,pick){
   else if(id==='quiz'||id==='alt'){s.effort++;if(id==='alt')s.respect++;block(a,'quiz',[['player',player],['satsuki',id==='alt'?'いいわね。まず一つ解いて、考え方も確かめましょう。':'では、一問考えてみましょう。']]);return true;}
   else if(id==='mathWeak'){s.honest++;s.effort++;a.score=cap(a.score+2);line='そうなのね。苦手だと素直に言えることも大切だと思うわ。無理なく基礎を確認してみましょう。';}
   else if(id==='reader'){s.curiosity++;a.score=cap(a.score+1);line='読書が好きなのね。図書室で気になる本に出会えるといいわね。';}
-  else if(id==='respect'){s.respect++;a.score=cap(a.score+2);line='考え方を受け止めてくれてありがとう。 '+t[2];}
+  else if(id==='respect'){s.respect++;a.score=cap(a.score+2);line='考え方を受け止めてくれてありがとう。';}
   else if(id==='disagree'){s.disagree++;a.score=cap(a.score-1);line='そうなのね。違う考え方があることも覚えておきたいわ。';}
   else if(id==='honest'){s.honest++;s.effort++;a.score=cap(a.score+2);line='無理に得意だと言う必要はないわ。 '+t[2];}
   else if(id==='courtesy'){s.courtesy++;a.score=cap(a.score+2);line='こちらこそ。丁寧に聞いてくれてありがとう。';}
   else if(id==='care'){s.care++;a.score=cap(a.score+3);line='そう言ってくれると安心するわ。ありがとう。';}
   else if(id==='rude'){s.rude++;a.score=cap(a.score-12);line='……その言い方は少し残念ね。';if(s.rude>=2){a.turn++;a.elapsed=Math.max(1,Math.floor(a.turn*.4));finish(a,'early',[['player',player],['satsuki',line]]);return true;}}
   else {s.curiosity++;if(i<35)s.effort++;if(i>=55&&i<75)s.respect++;if(i===68||i===72)s.care++;a.score=cap(a.score+1);line=t[2];if(i>=95&&i<=98)a.agreed.push(i);if(i===19){a.shared=true;a.book='shared';block(a,'quiz',[['player',player],['satsuki',line]]);return true;}}
-  turn(a,[['player',player],['satsuki',line]]);return true;
+  const pre=['respect','disagree','courtesy','care'].includes(id)?[['player',t[1]],['satsuki',t[2]]]:[];
+  turn(a,[...pre,['player',player],['satsuki',line]]);return true;
  }
  if(a.stage==='quiz'){const i=a.topic,z=QUIZ[i],s=a.signals;if(id==='hint'){a.hint=true;s.effort++;block(a,'quiz',[['player','ヒントを教えて。'],['satsuki',z[4]]]);return true;}
   const correct=Number.isInteger(id)?id===z[2]:null;a.quiz[i]={answer:typeof id==='number'?z[1][id]:null,correct,hint:a.hint,explained:id!=='skip',understood:null};s.effort++;if(correct===true){s.correct++;a.score=cap(a.score+2);}else if(correct===false){s.wrong++;a.score=cap(a.score+1);}
-  const line=id==='skip'?'分かったわ。問題はここまでにしましょう。':(correct===true?'正解ね。':correct===false?'惜しいわ。':'順を追って考えましょう。')+z[3];
+  const line=id==='skip'?'分かったわ。問題はここまでにしましょう。':(correct===true?'正解ね。':correct===false?'惜しいわ。':'順を追って考えましょう。')+z[3]+(a.answers[i]?.kind==='alt'?' 別の見方もあるわ。'+ALT[i]:'');
   if(id==='skip'){turn(a,[['player','問題はここまでにするね。'],['satsuki',line]]);return true;}
   block(a,'understanding',[['player',typeof id==='number'?r.options[pick]:id==='explain'?'解説を教えて。':r.options[pick]],['satsuki',line]]);return true;}
  if(a.stage==='understanding'){a.quiz[a.topic].understood=id==='yes'?true:id==='no'?false:null;a.quiz[a.topic].selfReport=id;a.signals.effort++;turn(a,[['player',r.options[pick]],['satsuki',id==='yes'?'自分でもう一度解けるか確かめてみてね。':id==='no'?'分からない箇所を後で整理してみるといいわ。':'ええ。復習する時間を取ってみましょう。']]);return true;}
@@ -267,6 +281,6 @@ function memory(a){const spoken=a.history.filter(x=>x[0]==='player'),topics=Obje
 ['参考書',{状態:a.book,共同閲覧:a.shared,貸出:false,返却約束:null,書名:'数学Ⅰの参考書',本棚:'library',提案: a.opening===11||talked.includes(19),共同問題:talked.includes(19),本の情報交換:a.agreed.includes(97),所在:a.book==='shelf'?'本棚':'図書室内'}],
 ['約束',{挨拶:a.agreed.includes(95),再学習:a.agreed.includes(96),情報交換:a.agreed.includes(97),学校交流:a.agreed.includes(98),日時:null,場所:null,連絡先:false,合意ID:a.agreed.slice(),終了挨拶:talked.includes(99),具体的な予定:null}],
 ['引継ぎ',{イベント:'0007',タイトル:TITLE,終了ID:a.ending,終了名:END_DATA[a.ending]?.[0]??null,経過分:a.elapsed,理由:a.reason,早期離脱:a.early,回避話題:declined.map(i=>TOPICS[i][0]),再会可能:a.known,後続イベント制作:false}]
-];return {carry:Object.fromEntries(sections),history:a.history.slice(),ending:a.ending,known:a.known,metrics:m,impressions:impressions(a)};}
-root.OBDEvent7={TITLE,PERSON,PLACE,GROUPS,TOPICS,FOLLOW,OPEN,REACTIONS,QUIZ,ENDS:END_DATA,IMP,blank,row,step,metrics,impressions,memory};
+];return {carry:Object.fromEntries(sections),history:a.history.slice(),ending:a.ending,known:a.known,metrics:m,impressions:impressions(a),impressionScores:impressionScores(a)};}
+root.OBDEvent7={TITLE,PERSON,PLACE,GROUPS,TOPICS,FOLLOW,OPEN,REACTIONS,QUIZ,ENDS:END_DATA,IMP,blank,row,step,metrics,impressions,impressionScores,memory};
 })(typeof globalThis==='object'?globalThis:this);
