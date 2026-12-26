@@ -15,7 +15,7 @@ const families=[
 const colors=['#8a8cba','#9698bf','#b8b9da','#9d9fc3','#a69dbc','#8386b2','#b0b2d1','#9294b8','#a8aaca','#777a98'];
 const presets=families.flatMap(([kind,labels],g)=>labels.map((name,i)=>({id:'e8-'+g+'-'+i,kind,name,accent:colors[(i+g)%10]})));
 function choose(a,r,env={},mode='normal'){
- const p=a.psy,t=p['信頼度'],w=p['警戒心'],reaction=root.OBDEvent8.REACTIONS[a.reaction],last=a.history.at(-1);
+ const p=a.psy,t=p['信頼度'],w=p['警戒心'],reaction=(a.schema===2?root.OBDEvent8V2:root.OBDEvent8).REACTIONS[a.reaction],last=a.history.at(-1);
  let face=r.speaker==='title'?0:r.speaker==='result'?(a.ending<15?2:a.ending>=25?4:0):a.stage==='intro'?1:a.stage==='opened'?reaction?.face??0:w>65?4:r.line.includes('恥ずか')||r.line.includes('ふふ')?3:t>=50?2:0;
  if(a.stage==='intro'&&a.cursor<3)face=0;
  const b=r.speaker==='title'?0:mode==='resume'?9:a.stage==='intro'?7:a.stage==='openingGroup'?1:a.stage==='opening'?8:a.stage==='name'?3:a.stage==='work'?5:a.stage==='result'?9:6;
