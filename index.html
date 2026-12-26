@@ -877,6 +877,7 @@ body.low-motion #game.obd-event0008 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0007.js?v=2"></script>
 <script src="data/event-0007-presentation.js?v=2"></script>
 <script src="data/event-0008.js?v=1"></script>
+<script src="data/event-0008-v2.js?v=2"></script>
 <script src="data/event-0008-presentation.js?v=1"></script>
 <script>
 'use strict';
@@ -6193,7 +6194,8 @@ const e7CollectionBase=renderCollection;renderCollection=function(p){
  for(const [speaker,line] of a.history)d.append(node('p',(speaker==='satsuki'?'紗月：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
 };
 /* EVENT 0008 — 素顔のインテルメッツォ */
-const E8=globalThis.OBDEvent8,E8P=globalThis.OBDEvent8Presentation,E8_AT=5*DAY+630;
+const E8Legacy=globalThis.OBDEvent8,E8Raw=globalThis.OBDEvent8V2,E8P=globalThis.OBDEvent8Presentation,E8_AT=5*DAY+630;
+const E8=E8Raw?{...E8Raw,blank(ctx,schema=2){return (schema===1?E8Legacy:E8Raw).blank(ctx)},row(a){return (a.schema===1?E8Legacy:E8Raw).row(a)},step(a,p){return (a.schema===1?E8Legacy:E8Raw).step(a,p)},memory(a){return (a.schema===1?E8Legacy:E8Raw).memory(a)},metrics(a){return (a.schema===1?E8Legacy:E8Raw).metrics(a)},impressions(a){return (a.schema===1?E8Legacy:E8Raw).impressions(a)},impressionScores(a){return (a.schema===1?E8Legacy:E8Raw).impressionScores(a)}}:E8Legacy;
 const e8Active=s=>s?.event0008?.status==='active';
 function e8Ctx(s){return {seed:(Math.floor((s.stats.social||0)/10)+Math.floor((s.mood||0)/20)+Math.floor((s.energy||0)/25)+Math.max(0,Object.keys(WEATHER).indexOf(environment(E8_AT).weather)))%10,social:Math.round(s.stats.social||0),weather:environment(E8_AT).weather}}
 function e8Say(s){const a=s.event0008,r=E8.row(a);if(!r)return;const named=a.history.some(([who,line])=>who==='rena'&&line.includes('一ノ瀬玲奈'));s.speaker=r.speaker==='rena'?(named||r.line.includes('一ノ瀬玲奈')?'一ノ瀬玲奈':'女子生徒'):r.speaker==='player'?s.name:'ナレーション';s.dialogue=playerText(s,r.line)}
@@ -6219,8 +6221,8 @@ function e8Advance(s,pick=null){
 const e8ValidateBase=validate;
 validate=function(s){
  const raw=s.event0008,v=e8ValidateBase(s);if(!raw)return v;
- if(!E8||!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>5000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!Number.isInteger(raw.ctx?.social)||raw.ctx.social<0||raw.ctx.social>100||!Object.hasOwn(WEATHER,raw.ctx.weather)||v.event0007?.status!=='completed')throw Error('玲奈イベントの保存内容が不正です');
- const a=E8.blank(raw.ctx);for(const pick of raw.ops){if(!E8.step(a,pick))throw Error('玲奈イベントの分岐が不正です');a.ops.push(pick)}
+ if(!E8||!introEnabled(v)||![1,2].includes(raw.schema)||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>5000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!Number.isInteger(raw.ctx?.social)||raw.ctx.social<0||raw.ctx.social>100||!Object.hasOwn(WEATHER,raw.ctx.weather)||v.event0007?.status!=='completed')throw Error('玲奈イベントの保存内容が不正です');
+ const a=E8.blank(raw.ctx,raw.schema);for(const pick of raw.ops){if(!E8.step(a,pick))throw Error('玲奈イベントの分岐が不正です');a.ops.push(pick)}
  if(raw.status==='completed'){if(E8.row(a)?.speaker!=='result'||v.elapsed<E8_AT+Math.max(1,a.elapsed))throw Error('玲奈イベントの完了記録が不正です');a.status='completed';a.memory=E8.memory(a);a.reunited=raw.reunited===true;a.recalled=Object.fromEntries(['hobby','school','memory'].filter(k=>raw.recalled?.[k]===true).map(k=>[k,true]));}
  else if(v.elapsed!==E8_AT||v.location!=='library')throw Error('玲奈イベントの時刻が不正です');
  v.event0008=a;introSync(v);if(a.status==='active')e8Say(v);return v;
@@ -6240,7 +6242,7 @@ function e8Draw(){
  if(r.speaker==='title'||r.speaker==='result'){
   const card=node('div',undefined,'card e8-boundary event-boundary-marker');
   card.append(node('small','OUR BLUE DAYS / EVENT 0008'),node('h2',E8.TITLE),node('p',r.speaker==='title'?'2027.04.12 — 10:30｜図書室':$('clock').textContent+'｜'+E8.ENDS[a.ending][0]));
-  const portrait=node('div',undefined,'e8-portrait');const cover=node('img');cover.src='assets/characters/rena.webp';cover.alt='一ノ瀬玲奈';cover.onerror=()=>{cover.onerror=null;cover.src=spritePath('rena',0,false,'uniform')};portrait.append(cover);card.append(portrait);
+  const portrait=node('div',undefined,'e8-portrait');const cover=node('img');cover.src='assets/characters/rena.webp';cover.alt='一ノ瀬玲奈';cover.onerror=()=>{cover.onerror=null;cover.src='assets/characters/free/rena.webp'};portrait.append(cover);card.append(portrait);
   if(r.speaker==='result')card.append(node('small','第一印象：'+E8.impressions(a).slice(0,4).join('・')),node('small','評価：'+E8.ENDS[a.ending][2]+'｜会話 '+a.turn+'往復'));
   p.append(card);controls.append(btn(r.speaker==='title'?'物語を始める':'学校生活へ戻る',()=>act(null),'primary'));
  }else if(r.speaker==='choice'){r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));}
