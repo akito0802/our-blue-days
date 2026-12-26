@@ -222,18 +222,19 @@ else if(a.agreed.includes(98))e=14;
 else if(has(52)||has(45))e=11;
 else if(has(57)||has(58)||a.opening===10)e=12;
 else if(a.opening===16||a.opening===17)e=13;
-else if(t>=40&&a.turn>=3)e=10;
+else if(t>=40&&a.turn>=3&&a.groups[5]>0)e=10;
 else if(has(23)||has(24)||a.opening===15)e=17;
 else if(a.groups[3]>0)e=18;
 else if(a.agreed.includes(95)||a.agreed.includes(96))e=19;
-else if(a.turn>=3)e=15;
-else if(reason==='time')e=21;
+else if(a.turn>=3&&a.groups[1]>0)e=15;
+else if(reason==='time'||reason==='schedule')e=21;
 else if(a.paper)e=22;
+else if(a.book&&a.flags.help)e=16;
 else if(a.book)e=16;
 else if(a.playerKnown)e=23;
 else if(a.opening===21)e=24;
 else e=20;
-a.ending=e;const line=ENDS[e][1];block(a,'result',[...(a.opening===23?[say('narrator','主人公は図書室の別の場所へ移動した。')]:[say('rena',line)]),say('narrator','図書室でのひとときが終わった。'),say('result',ENDS[e][0])]);}
+a.ending=e;const line=e===20&&a.opening!==21?'それでは、失礼するわね。':e===25?'今は少し距離を置かせてもらうわね。':ENDS[e][1];block(a,'result',[...(a.opening===23?[say('narrator','主人公は図書室の別の場所へ移動した。')]:[say('rena',line)]),say('narrator','図書室でのひとときが終わった。'),say('result',ENDS[e][0])]);}
 function openingGroups(a){block(a,'openingGroup',[choice('どうする？',[0,1,2,3,4,5],['礼儀・敬意','手助け・協力','優しさ・気遣い','積極性・知的関心','緊張・不器用さ','消極性・距離感'])])}
 function category(a){if(a.turn>=MAX||a.elapsed>=CAP){finish(a,'time');return}const ids=a.categoryPage===0?[0,1,2,3,4,5,6,7,'page','end']:[8,9,'page','end'];block(a,'category',[choice('次は何を話そう？',ids,ids.map(x=>x==='page'?'別の話題分類':x==='end'?'会話を終える':GROUPS[x]))])}
 function eligible(a,i){return !a.answers[i]||(!a.follow[i]&&['talk','reflect','agree'].includes(a.answers[i].kind))}
@@ -242,23 +243,23 @@ const privateTopic=i=>[38,43,57,58,64,68,69,79,80,81,82,83,84,86,87,88,89].inclu
 function answers(a,i){const t=TOPICS[i],deep=!!a.answers[i],locked=privateTopic(i)&&a.psy['信頼度']<35;let opts;
 if(deep)opts=[['follow','もう少し、そのことを聞いてもいいですか？'],['reflect','先ほどの話を聞いて、考えさせられました。'],['decline','この話はここまでにしましょう。'],['end','そろそろ失礼します。']];
 else if(locked)opts=[['respect','答えにくいことなら、無理に聞きません。'],['push',t[1]],['decline','別の話題にしましょう。'],['end','そろそろ失礼します。']];
-else{opts=[['talk',t[1]],['listen','先輩のお考えを聞かせてください。'],['reflect',i===52?t[1]:'僕も、'+t[0]+'について考えてみたいです。'],['respect','無理に答えなくても大丈夫です。'],['decline','別の話題にしましょう。'],['end','そろそろ失礼します。']];if(a.psy['信頼度']>=45)opts.splice(3,0,['disagree','少し違う考え方もあると思います。']);if(a.psy['信頼度']>=60)opts.splice(4,0,['care','先輩の負担にならない範囲で聞きたいです。']);if(a.ctx.social>=10)opts.splice(2,0,['courtesy','お時間をいただいてありがとうございます。']);if(i>=95&&i<=98&&a.known)opts.splice(1,0,['agree',t[1]]);}
+else{opts=[['talk',t[1]],['listen','先輩のお考えを聞かせてください。'],['reflect',i===52?t[1]:'僕も、'+t[0]+'について考えてみたいです。'],['respect','無理に答えなくても大丈夫です。'],['decline','別の話題にしましょう。'],['end','そろそろ失礼します。']];if(a.psy['信頼度']>=45)opts.splice(3,0,['disagree','少し違う考え方もあると思います。']);if(a.psy['信頼度']>=60)opts.splice(4,0,['care','先輩の負担にならない範囲で聞きたいです。']);if(a.ctx.social>=10)opts.splice(2,0,['courtesy','お時間をいただいてありがとうございます。']);if(i>=95&&i<=98&&a.known)opts[0]=['agree',t[1]];if(i===52)opts=opts.filter(x=>x[0]!=='reflect'&&x[0]!=='listen');}
 block(a,'answer',[choice(t[0],opts.map(x=>x[0]),opts.map(x=>x[1]))]);}
 function step(a,pick){const r=row(a);if(!r||r.speaker==='result')return false;if(r.speaker!=='choice'){if(pick!==null)return false;if(['player','rena','narrator'].includes(r.speaker))a.history.push([r.speaker,r.line]);a.cursor++;if(a.cursor<a.rows.length)return true;switch(a.stage){case'intro':openingGroups(a);break;case'opened':if(a.opening===23){finish(a,'leave');break}if(a.playerKnown){block(a,'work',[choice('本と書類をどう片付ける？',['help','self','end'],['許可を得て残りを手伝う','玲奈に任せて待つ','ここで失礼する'])]);}else block(a,'name',[choice('自己紹介する？',['full','surname','none','end'],['僕は一年の{playerName}です。','僕は一年の{playerSurname}です。','今は名乗らない','ここで失礼する'])]);break;case'named':block(a,'work',[choice('本と書類をどう片付ける？',['help','self','end'],['許可を得て残りを手伝う','玲奈に任せて待つ','ここで失礼する'])]);break;case'worked':category(a);break;case'replied':if(a.turn>=MAX||a.elapsed>=CAP)finish(a,'time');else category(a);break;default:return false}return true}
 if(!Number.isInteger(pick)||pick<0||pick>=r.ids.length)return false;const id=r.ids[pick],line=r.options[pick];
 if(a.stage==='openingGroup'){const ids=[0,1,2,3].map(n=>id*4+n);block(a,'opening',[choice('最初の行動',ids,ids.map(i=>OPEN[i][0]))]);return true}
-if(a.stage==='opening'){a.opening=id;a.reaction=id*10+a.ctx.seed;const o=OPEN[id],z=REACTIONS[a.reaction],k=o[4];a.known=k==='name'||k==='ask';a.playerKnown=k==='name';a.offered=['offer','paper','book'].includes(k);a.permission=k==='paper'&&id!==18;a.book=k==='book';a.paper=k==='paper';a.breach=k==='breach';if(k==='comfort')flag(a,'comfort');if(k==='care')flag(a,'care');if(k==='breach')bump(a,{'信頼度':-12,'礼儀正しさの評価':-20,'警戒心':35,'相互尊重の評価':-20});else bump(a,{'信頼度':o[3]*3,'安心感':o[3]*2,'礼儀正しさの評価':o[3]*3,'誠実さの評価':o[3]*2,'警戒心':-o[3]*2,'親近感':o[3]*2,'後輩からの支援受容度':a.offered?8:0});block(a,'opened',[say('player',o[1]),say('narrator',z.motion),...(z.line?[say('rena',z.line)]:[])]);return true}
+if(a.stage==='opening'){a.opening=id;a.reaction=id*10+a.ctx.seed;const o=OPEN[id],z=REACTIONS[a.reaction],k=o[4];a.known=k==='name'||k==='ask';a.playerKnown=k==='name';a.offered=['offer','paper','book'].includes(k);a.permission=false;a.book=k==='book';a.paper=k==='paper';a.breach=k==='breach';if(k==='comfort')flag(a,'comfort');if(k==='care')flag(a,'care');if(k==='breach')bump(a,{'信頼度':-12,'礼儀正しさの評価':-20,'警戒心':35,'相互尊重の評価':-20});else bump(a,{'信頼度':o[3]*3,'安心感':o[3]*2,'礼儀正しさの評価':o[3]*3,'誠実さの評価':o[3]*2,'警戒心':-o[3]*2,'親近感':o[3]*2,'後輩からの支援受容度':a.offered?8:0});block(a,'opened',[say('player',o[1]),say('narrator',z.motion),...(z.line?[say('rena',z.line)]:[])]);return true}
 if(a.stage==='name'){if(id==='end'){finish(a,'leave');return true}a.playerKnown=id!=='none';a.known=true;block(a,'named',[say('player',id==='none'?'よろしくお願いします。':line),say('rena',a.playerKnown?'私は三年の一ノ瀬玲奈よ。よろしくね。':'私は三年の一ノ瀬玲奈よ。無理に名乗らなくても大丈夫よ。')]);return true}
-if(a.stage==='work'){if(id==='end'){finish(a,'leave');return true}const help=id==='help';a.permission=help||a.permission;a.offered=help||a.offered;a.book=help||a.book;a.paper=help||a.paper;if(help){flag(a,'help');if(a.breach){a.apology=true;flag(a,'apology')}bump(a,{'信頼度':7,'安心感':7,'協調性の評価':12,'警戒心':-8,'感謝の記憶':10});}a.cleaned=true;block(a,'worked',[say('player',help?(a.apology?'先ほどはすみません。許可をいただける範囲でお手伝いします。':'残りも拾っていいですか？'):'分かりました。邪魔にならないようにします。'),say('rena',help?'ええ、書類は表紙を上にして、本は机の端に置いてね。':'ありがとう。残りは私が片付けるわ。'),say('narrator',help?'二人は本と配布資料を机の上にまとめた。':'玲奈は残った本と資料を自分でまとめた。'),say('rena','これで片付いたわ。')]);return true}
-if(a.stage==='category'){if(id==='end'){finish(a,'leave');return true}if(id==='page'){a.categoryPage=1-a.categoryPage;category(a);return true}a.group=id;a.topicPage=0;topics(a,id);return true}
+if(a.stage==='work'){if(id==='end'){finish(a,'leave');return true}const help=id==='help';a.permission=false;a.offered=help||a.offered;a.book=help||a.book;a.paper=help||a.paper;if(help){flag(a,'help');if(a.breach){a.apology=true;flag(a,'apology');bump(a,{'警戒心':-8,'相互尊重の評価':8})}bump(a,{'信頼度':7,'安心感':7,'協調性の評価':12,'警戒心':-8,'感謝の記憶':10});}a.cleaned=true;block(a,'worked',[say('player',help?(a.apology?'先ほどはすみません。許可をいただける範囲でお手伝いします。':'残りも拾っていいですか？'):'分かりました。邪魔にならないようにします。'),say('rena',help?'ええ、書類は表紙を上にして、本は机の端に置いてね。':'ありがとう。残りは私が片付けるわ。'),say('narrator',help?'二人は本と配布資料を机の上にまとめた。':'玲奈は残った本と資料を自分でまとめた。'),say('rena','これで片付いたわ。')]);return true}
+if(a.stage==='category'){if(id==='end'){finish(a,'schedule');return true}if(id==='page'){a.categoryPage=1-a.categoryPage;category(a);return true}a.group=id;a.topicPage=0;topics(a,id);return true}
 if(a.stage==='topics'){if(id==='back'){category(a);return true}if(id==='end'){finish(a,'leave');return true}if(id==='page'){a.topicPage++;topics(a,a.group);return true}a.topic=id;answers(a,id);return true}
 if(a.stage==='answer'){if(id==='end'){finish(a,'leave');return true}const i=a.topic,t=TOPICS[i],deep=!!a.answers[i],agree=id==='agree',talk=['talk','reflect','agree','listen','follow'].includes(id);let response;
 if(id==='push'){flag(a,'push');bump(a,{'信頼度':-5,'警戒心':14,'相互尊重の評価':-12});response='ごめんなさい。そのことは今は話したくないわ。別の話にしましょう。'}
 else if(id==='decline'||id==='respect'){bump(a,id==='respect'?{'信頼度':2,'相互尊重の評価':5,'警戒心':-2}:{});response=id==='respect'?'そう言ってくれると助かるわ。無理に聞かなくても大丈夫よ。':'ええ、別の話にしましょう。'}
 else if(id==='disagree'){bump(a,{'相互理解':3,'判断力の評価':2});response='そういう考え方もあるわね。違いは大切にしたいわ。'}
-else if(id==='care'){flag(a,'care');bump(a,{'安心感':3,'優しさの評価':4,'信頼度':2});response='気遣ってくれてありがとう。話せる範囲で話すわ。'}
+else if(id==='care'){flag(a,'care');bump(a,{'安心感':3,'優しさの評価':4,'信頼度':2});response='気遣ってくれてありがとう。'+(i===52?'無理に話さなくて大丈夫よ。':t[2])}
 else if(id==='courtesy'){bump(a,{'礼儀正しさの評価':3,'信頼度':1});response='丁寧にありがとう。時間には気をつけましょうね。'}
-else{response=deep?t[3]:t[2];const delta={'信頼度':deep?1:3,'親近感':deep?1:2,'安心感':2,'警戒心':-1,'会話への関心':2,'相互理解':2,'誠実さの評価':1};if(i>=35&&i<45)delta['責任感の評価']=3;if(i>=45&&i<55)delta['知性の評価']=2;if(i>=55&&i<65){delta['恥ずかしさ']=2;delta['肩の力の抜け具合']=3;}if(i>=65&&i<75)delta['共感度']=3;bump(a,delta);if(i===52&&['talk','reflect'].includes(id))a.flags.guitar=true;if(agree&&a.psy['信頼度']>=30&&!a.agreed.includes(i))a.agreed.push(i);if(i===62)flag(a,'comfort');if(i===64)flag(a,'face');}
+else{response=deep?t[3]:t[2];const delta={'信頼度':deep?1:3,'親近感':deep?1:2,'安心感':2,'警戒心':-1,'会話への関心':2,'相互理解':2,'誠実さの評価':1};if(i>=35&&i<45)delta['責任感の評価']=3;if(i>=45&&i<55)delta['知性の評価']=2;if(i>=55&&i<65){delta['恥ずかしさ']=2;delta['肩の力の抜け具合']=3;}if(i>=65&&i<75)delta['共感度']=3;bump(a,delta);if(i===52&&['talk','reflect'].includes(id))a.flags.guitar=true;if(i>=95&&i<=98&&['talk','agree'].includes(id)&&a.known&&a.psy['信頼度']>=30&&!a.agreed.includes(i))a.agreed.push(i);if(i===62)flag(a,'comfort');if(i===64)flag(a,'face');}
 if(deep)a.follow[i]=id;else a.answers[i]={kind:id,line,response};if(talk)a.groups[a.group]++;advanceTime(a);block(a,'replied',[say('player',line),say('rena',response)]);return true}
 return false}
 function metrics(a){const p={...a.psy};p['第一印象の強さ']=clamp(Math.abs(a.score-50)*2+20);p['初対面の記憶強度']=clamp(15+a.turn);p['感謝の記憶']=clamp((a.book?15:0)+(a.paper?20:0)+(a.flags.help||0)*10);p['失敗の記憶']=60;p['会話の満足度']=a.score;p['発言への印象']=a.score;p['約束への意識']=clamp(a.agreed.length*20);p['再会への関心']=p['会話への関心'];p['未解決の話題への関心']=clamp(Object.keys(a.answers).filter(k=>eligible(a,+k)).length);p['自然体でいられる度合い']=p['安心感'];p['後輩への親しみ']=p['親近感'];p['恋愛自覚度']=0;p['潜在的恋愛感情']=0;return p}
@@ -276,7 +277,7 @@ const MEM=`初対面の日付|初対面の時刻|初対面の場所|当日の天
 再会時の挨拶変化|呼称の変化|日常会話への記憶反映|生徒会イベントへの連動|信頼関係の継続|関係修復イベントへの連動|卒業イベントへの引き継ぎ|卒業後の記憶参照用データ|回想・イベント収集管理|セーブ・ロード時の記憶復元`.split(/[|\n]/);
 function memory(a){const p=metrics(a),ids=Object.keys(a.answers).map(Number),talked=ids.filter(i=>['talk','reflect','agree','listen','follow'].includes(a.answers[i].kind)),names=xs=>xs.map(i=>TOPICS[i][0]),h=a.history,own=h.filter(x=>x[0]==='player').map(x=>x[1]),her=h.filter(x=>x[0]==='rena').map(x=>x[1]),d=k=>p[k]-initial()[k],ag=names(a.agreed),values=[
 '2027-04-12','10:30',PLACE,a.ctx.weather,'本と資料の落下',true,OPEN[a.opening]?.[0]??null,a.reaction,own[0]??null,'許可された図書室活動',
-a.book,a.paper,a.paper,a.permission,a.offered,a.offered?(a.cleaned?'受入・整理完了':'申し出'):null,a.groups[0]>0,a.offered,a.breach,a.cleaned?{本:a.book,資料:a.paper}:null,
+a.book,a.paper,a.paper,a.permission,a.offered,a.offered?(a.flags.help?'受入・整理完了':'申し出'):null,a.groups[0]>0,a.offered,a.breach,a.cleaned?{本:a.book,資料:a.paper}:null,
 a.playerKnown?'{playerSurname}':null,a.playerKnown&&h.some(x=>x[0]==='player'&&x[1].includes('{playerName}'))?'{playerGivenName}':null,a.playerKnown?'一年':null,a.flags.guitar?'ギター':null,null,null,null,null,null,null,
 names(ids),own,her,a.answers,a.follow,talked.includes(52)?['ギターの話']:[],names(ids.filter(i=>a.answers[i].kind==='disagree')),names(ids.filter(i=>a.answers[i].kind==='decline')),names(ids.filter(i=>['decline','respect','push'].includes(a.answers[i].kind))),names(talked.filter(i=>!a.follow[i])),
 impressionScores(a),p['礼儀正しさの評価'],p['誠実さの評価'],p['責任感の評価'],p['協調性の評価'],p['優しさの評価'],p['知性の評価'],p['相互尊重の評価'],a.breach?'無断閲覧':a.flags.push?'踏み込み':null,a.trace,
