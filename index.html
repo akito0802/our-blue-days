@@ -860,7 +860,8 @@ body.low-motion #game.obd-event0007 #scenePerson .cast-image{transition:none;tra
 </dialog>
 <dialog id="gateBook" aria-labelledby="gateBookTitle"><div class="gb-head"><h2 id="gateBookTitle">全施設 背景図鑑</h2><button id="gateBookClose" aria-label="背景図鑑を閉じる">閉じる</button></div><div id="bgOverview" class="gb-count" role="status"></div><div class="gb-filters"><label for="bgCategory">施設カテゴリ</label><select id="bgCategory"></select><label for="bgSearch">施設名・ID検索</label><input id="bgSearch" type="search" placeholder="教室、図書室など"><label for="bgFacility">施設を選択</label><select id="bgFacility"></select><div id="bgHomePanel" hidden><label for="bgHome">自宅の部屋</label><select id="bgHome"></select></div><div class="gb-controls"><button id="bgPrev">← 前の施設</button><button id="bgNext">次の施設 →</button></div><p id="bgFacilityCount" class="gb-count"></p></div><p class="gb-count" id="gateBookCount" role="status"></p><div class="gb-preview" id="gateBookPreview"><span>背景を選んで確認</span></div><p id="gateBookLabel" class="gb-count" role="status"></p><div class="gb-controls"><button id="gateBookScan">登録画像を一括確認</button><button id="gateBookRetry">選択画像を再確認</button></div><p class="gb-count">専用＝条件別の画像、共用＝v0.36・v0.37のイラストを季節・時間・天候に合わせて表示。48条件は画像48枚という意味ではありません。一括確認は同じファイルを1回だけ読み込みます。</p><div id="gateBookGrid"></div></dialog>
 <script src="data/event-0002.js?v=dialogue172"></script><script src="data/event-0003-content.js"></script><script src="data/event-0003.js?v=dialogue172"></script><script src="data/event-0004-approved.js"></script><script src="data/event-0004-approved-special.js"></script><script src="data/event-0004-detail.js"></script><script src="data/event-0004-content.js"></script><script src="data/event-0004-core.js"></script><script src="data/event-0004-runtime.js"></script><script src="data/event-0004-story-n01-20.js"></script><script src="data/event-0004-story-n21-40.js"></script><script src="data/event-0004-story-n41-60.js"></script><script src="data/event-0004-story-s01-16.js"></script><script src="data/event-0004-polish.js"></script><script src="data/event-0004-story-runtime.js?v=dialogue172"></script><script src="data/event-0004-memory.js"></script><script src="data/event-0004-ui.js?v=dialogue172"></script><script src="data/event-0006.js?v=3"></script><script src="data/event-0006-presentation.js?v=1"></script>
-<script src="data/event-0007.js?v=1"></script>
+<script src="data/event-0007-legacy.js?v=1"></script>
+<script src="data/event-0007.js?v=2"></script>
 <script src="data/event-0007-presentation.js?v=1"></script>
 <script>
 'use strict';
@@ -6100,9 +6101,10 @@ const e6CollectionBase=renderCollection;renderCollection=function(p){
 
 
 /* EVENT 0007 — 指先のプレリュード */
-const E7=globalThis.OBDEvent7,E7P=globalThis.OBDEvent7Presentation,E7_AT=2*DAY+960;
+const E7Raw=globalThis.OBDEvent7,E7Legacy=globalThis.OBDEvent7Legacy,E7P=globalThis.OBDEvent7Presentation,E7_AT=2*DAY+960;
+const E7={...E7Raw,blank(ctx,schema=2){const a=(schema===1?E7Legacy:E7Raw).blank(ctx);a.schema=schema;return a},row(a){return (a.schema===1?E7Legacy:E7Raw).row(a)},step(a,p){return (a.schema===1?E7Legacy:E7Raw).step(a,p)},memory(a){return (a.schema===1?E7Legacy:E7Raw).memory(a)},metrics(a){return (a.schema===1?E7Legacy:E7Raw).metrics(a)},impressions(a){return (a.schema===1?E7Legacy:E7Raw).impressions(a)}};
 const e7Active=s=>s?.event0007?.status==='active';
-function e7Ctx(s){return {seed:[...s.name].reduce((v,c)=>v+c.codePointAt(0),Math.floor(s.stats.social||0))%10,study:Math.round(s.stats.study||0)}}
+function e7Ctx(s){const context=Math.floor((s.stats.social||0)/10)+Math.floor((s.stats.study||0)/20)+Math.floor((s.energy||0)/25)+Math.floor((s.mood||0)/20)+Math.max(0,Object.keys(WEATHER).indexOf(environment(E7_AT).weather));return {seed:context%10,study:Math.round(s.stats.study||0)}}
 function e7Say(s){const a=s.event0007,r=E7.row(a);if(!r)return;const known=a.history.some(([who,line])=>who==='satsuki'&&line.includes('水瀬紗月'));s.speaker=r.speaker==='satsuki'?(known||r.line.includes('水瀬紗月')?'水瀬紗月':'女子生徒'):r.speaker==='player'?s.name:'ナレーション';s.dialogue=playerText(s,r.line)}
 function e7Begin(s){
  if(!E7||!introEnabled(s)||s.event0007||s.elapsed!==E7_AT||introPending(s)?.id!=='0007')return false;
@@ -6113,7 +6115,7 @@ function e7Finish(s){
  a.status='completed';a.memory=E7.memory(a);
  const r=s.relations.satsuki.player,rev=s.relations.player.satsuki;
  if(a.known){r.met=rev.met=true;const delta=a.score>=65?[2,2,1]:a.score>=48?[1,1,0]:[0,0,0];for(const [i,k] of ['affection','friendship','trust'].entries())r[k]=clamp(r[k]+delta[i]);}
- if(Object.values(a.quiz).some(q=>q.understood===true))s.stats.study=clamp(s.stats.study+1);
+ if(Object.values(a.quiz).some(q=>q.understood===true&&q.correct===true))s.stats.study=clamp(s.stats.study+1);
  introSync(s);tick(s,Math.max(1,a.elapsed));s.speaker='ナレーション';s.dialogue='図書室での出会いが終わった。';return true;
 }
 function e7Advance(s,pick=null){
@@ -6125,8 +6127,13 @@ function e7Advance(s,pick=null){
 const e7ValidateBase=validate;
 validate=function(s){
  const raw=s.event0007,v=e7ValidateBase(s);if(!raw)return v;
- if(!E7||!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>4000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!Number.isInteger(raw.ctx?.study)||raw.ctx.study<0||raw.ctx.study>100||v.event0006?.status!=='completed')throw Error('紗月イベントの保存内容が不正です');
- const a=E7.blank(raw.ctx);for(const pick of raw.ops){if(!E7.step(a,pick))throw Error('紗月イベントの分岐が不正です');a.ops.push(pick)}
+ if(!E7||!introEnabled(v)||![1,2].includes(raw.schema)||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>4000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!Number.isInteger(raw.ctx?.study)||raw.ctx.study<0||raw.ctx.study>100||v.event0006?.status!=='completed')throw Error('紗月イベントの保存内容が不正です');
+ function replay(schema){const a=E7.blank(raw.ctx,schema);for(const pick of raw.ops){if(!E7.step(a,pick))return null;a.ops.push(pick)}return a}
+ let a=replay(raw.schema);
+ // A short transition build used schema 1 with expanded choices. Recover only by matching the saved transcript and cursor.
+ const matches=x=>x&&x.stage===raw.stage&&x.cursor===raw.cursor&&x.turn===raw.turn&&JSON.stringify(x.history)===JSON.stringify(raw.history);
+ if(raw.schema===1&&!matches(a)){const alt=replay(2);if(matches(alt))a=alt;}
+ if(!a)throw Error('紗月イベントの分岐が不正です');
  if(raw.status==='completed'){if(E7.row(a)?.speaker!=='result'||v.elapsed<E7_AT+Math.max(1,a.elapsed))throw Error('紗月イベントの完了記録が不正です');a.status='completed';a.memory=E7.memory(a);a.reunited=raw.reunited===true;a.recalled=Object.fromEntries(['hobby','school','memory'].filter(k=>raw.recalled?.[k]===true).map(k=>[k,true]));}
  else if(v.elapsed!==E7_AT||v.location!=='library')throw Error('紗月イベントの時刻が不正です');
  v.event0007=a;introSync(v);if(a.status==='active')e7Say(v);return v;
@@ -6162,7 +6169,7 @@ const e7PanelBase=renderPanel;renderPanel=function(){if(e7Active(state)){e7Draw(
 const e7ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){
  out=e7ReplyBase(s,id,topic,out,rec);const a=s.event0007;if(id!=='satsuki'||a?.status!=='completed'||!out)return out;
  if(!a.reunited&&topic==='greet'){a.reunited=true;out.reply=playerText(s,a.known?'{playerSurname}くん、この前は図書室で会ったわね。':'あ……先日、同じ参考書を手に取った方ね。');}
- else if(a.known&&out.result==='positive'&&['hobby','school','memory'].includes(topic)){a.recalled??={};if(!a.recalled[topic]){const m=a.memory?.carry;let line='';if(topic==='hobby'&&m?.人物?.ギター===true)line='ギターを弾くと言っていたわね。最近も練習しているの？';else if(topic==='school'&&m?.約束?.再学習)line='この前、また一緒に勉強しようと話したわね。都合が合えば考えましょう。';else if(topic==='school'&&m?.数学?.単元?.length)line='先日考えた'+m.数学.単元[0]+'の問題、あとで振り返ってみた？';else if(topic==='memory'&&m?.約束?.情報交換)line='この前は参考書の情報交換について話したわね。';if(line){out.reply=line;a.recalled[topic]=true}}}
+ else if(a.known&&out.result==='positive'&&['hobby','school','memory'].includes(topic)){a.recalled??={};if(!a.recalled[topic]){const m=a.memory?.carry;let line='';if(topic==='hobby'&&m?.人物?.ギター===true)line='ギターを弾くと言っていたわね。最近も練習しているの？';else if(topic==='hobby'&&m?.人物?.個人情報の追加開示?.読書が好き)line='読書が好きだと言っていたわね。最近、何か気になる本はある？';else if(topic==='school'&&m?.約束?.再学習)line='この前、また一緒に勉強しようと話したわね。都合が合えば考えましょう。';else if(topic==='school'&&m?.数学?.単元?.length)line='先日考えた'+m.数学.単元[0]+'の問題、あとで振り返ってみた？';else if(topic==='school'&&m?.学習?.苦手科目の自己申告==='数学')line='前に数学が苦手だと言っていたわね。その後、勉強はどう？';else if(topic==='memory'&&m?.約束?.情報交換)line='この前は参考書の情報交換について話したわね。';if(line){out.reply=line;a.recalled[topic]=true}}}
  return out;
 };
 const e7CollectionBase=renderCollection;renderCollection=function(p){
