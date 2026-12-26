@@ -101,11 +101,12 @@ const TOPICS=[
 ['高校三年間で達成したいこと','三年間で何を達成したい？','学び方を身につけて、自分で選べるようになりたいわね。'],
 ['理想の自分自身','理想の自分ってどんな人？','真面目さを保ちながら、余裕も持てる人かしら。'],
 ['次に会ったときの挨拶','次に会ったら挨拶してもいい？','ええ。学校で会ったら挨拶しましょう。'],
-['再び一緒に勉強すること','また機会があったら一緒に勉強しない？','機会が合えば、また一緒に考えましょう。'],
+['再び一緒に勉強すること','機会があったら一緒に勉強しない？','機会が合えば、一緒に考えましょう。'],
 ['参考書や本についての情報交換','良い参考書があったら情報交換しない？','ええ。見つけた時に教え合うのはいいわね。'],
 ['今後の学校生活での交流','学校でまた話せたらいいね。','そうね。無理のない範囲でお話ししましょう。'],
 ['自然な別れの挨拶','今日は話せてよかったよ。','こちらこそ。そろそろそれぞれの予定に戻りましょうか。']
 ];
+const FOLLOW=["例題だけでなく、巻末の解答も確認しておきたいわね。","説明の順番が自分に合うか、実際に一問読んで確かめたいわ。","答えに至る理由を説明できると、もっと面白くなるわね。","難しい条件には下線を引くと読み落としが減りそうね。","項を移す前後で符号を確認する癖もつけたいわ。","展開して元の式に戻るか確かめると安心ね。","√aの値は非負でも、x²=aの解は二つになる場合があるわ。","不等号の向きは最後にもう一度見直しましょう。","命題の逆がいつも正しいとは限らないことも重要ね。","頂点の座標が分かればグラフの位置も想像しやすいわ。","係数の符号を見て、上に開くか下に開くか判断するの。","頂点が定義域の外にある場合は端点も忘れないようにね。","補助線が必要かどうかも、分かっている条件から考えたいわ。","sinとcosはどの角を基準にするかで対辺・隣辺が変わるわ。","中央値や四分位数も、分布を考える手掛かりになるわね。","公式を使える条件を覚えておくことも大切よ。","別解を比べると、どこで計算が短くなるか見えてくるわ。","最後に簡単な値を代入して検算する方法もあるわね。","日常でも根拠と結論を分ける習慣は役立つと思うわ。","一問解いたら、次は似た形で自力で解けるか試すといいわ。","長さより、終わった内容を記録できると振り返りやすいわ。","予習で分からないところがあっても、授業で確認すればいいわ。","間違えた問題だけ後日もう一度解くのも効果的ね。","ノートをきれいに作ること自体が目的にならないようにしたいわ。","参考書と問題集は使い分けるとよさそうね。","解答を隠して問題を解ける構成だと、自習しやすいわ。","思い出せなかった項目だけ繰り返す方法もあるわ。","集中が切れたら、いったん短い休憩を取るのもいいわね。","始めるまでの負担を小さくすると、取り掛かりやすいわ。","予定に予備時間を設けると気持ちに余裕が生まれるわ。","できる部分から確認すると、苦手な理由を見つけやすいわね。","得意な分野でも説明する練習は役立つわ。","試験直前に全部を詰め込まないようにしたいわね。","休憩の終わりを決めておくと再開しやすいわ。","相手がどこで迷ったか聞いてから説明したいわね。","新しい教室の雰囲気も、これから少しずつ分かるでしょうね。","まだ席の周りの人と挨拶するところからね。","先生ごとの授業の進め方も知っておきたいわ。","名前を覚えたら次は少し話せるといいわね。","生活のリズムを作るのも、新学期の大切な課題ね。","本を探す時間そのものも、落ち着いて過ごせるわ。","施設の利用方法も早めに覚えておきたいわね。","放課後の予定は授業が終わってから調整するの。","見学の時には活動時間も確かめたいわね。","授業で出てきた疑問はノートに残しておきたいわ。","詳しく知りたい内容があれば、目次から本を探せるわ。","読み終えた後に自分の考えを整理すると面白いわね。","印象に残った箇所を短くメモするのもよさそうね。","表紙だけでなく数ページ読んでみると判断しやすいわ。","使いやすい文房具を見つけるのは楽しいわ。","勉強と休憩で聴く音楽を変えるのもいいかもしれないわね。","ギターは指の動きとリズムを同時に考えるのかしら。練習には工夫が要りそうね。","作品を見終わってから感想を考えるのも楽しいわね。","学んだことが別の分野につながると嬉しいものね。","まず少し試して、自分に合うか考えたいわ。","丁寧に取り組むことと無理をすることは違うと思うわ。","小さな進歩を見つけると努力を続けやすいわね。","最初から全部を完璧にするより、見直す時間を取りたいわ。","失敗した時に何ができたかも見ておきたいわね。","長所を誰かの役に立てられたら嬉しいわ。","短所も工夫次第で扱いやすくなることがあるわね。","相手との約束を軽く扱わないことも大切にしたいわ。","感情にも理由があることを忘れないようにしたいわね。","他人を参考にしつつ、自分の目標は自分で決めたいわ。","選んだ理由を自分で説明できると納得しやすいわね。","挨拶を続けるだけでも、少しずつ話しやすくなると思うわ。","無理に話題を広げなくても、礼儀正しく接すればいいわね。","一人の時間もお互いに大切にできるといいわ。","小さな約束を守ることから信頼は始まると思うわ。","答えを急がせないのも配慮の一つね。","考えを整理する時間があると、人とも落ち着いて話せるわ。","相手の都合を聞いた上で頼るようにしたいわね。","手助けを断られた時は、その意思も尊重したいわ。","理由を聞いた上で違いが残ってもいいと思うわ。","互いに自分の目標を持てる関係が理想ね。","栄養やその日の予定も考えながら選びたいわ。","休憩に飲み物を用意しておくと落ち着くわね。","食べる時間と勉強する時間を分けたいわ。","朝は少し余裕を持って準備できるといいわね。","帰宅後は必要なことから片付けるようにしたいわ。","昔のことは無理に思い出さなくてもいいわね。","思い出は話したいときに話せばいいと思うわ。","中学で身につけた基礎も、高校で役立つでしょうね。","理解できた時の感覚を次の学習にも生かしたいわ。","準備しても分からないことはあるから、少しずつ慣れたいわね。","目標は状況に応じて見直してもいいと思うわ。","自力で説明できる範囲を増やすことも目標にしたいわ。","まだ決め切らなくても、考える材料を集められるわね。","気になる分野があれば入門書から読んでみたいわ。","進学先を考える時には、学びたい内容も大切にしたいわ。","職業についても、実際の仕事を知ってから考えたいわね。","尊敬する人から学んで、自分の方法を見つけたいわ。","苦手なことには、少し余裕を持って向き合いたいわね。","三年間を振り返って、できることが増えたと思えたらいいわ。","自分の長所も短所も理解して選べる人になりたいわ。","廊下などで会ったら、自然に挨拶できるといいわね。","お互いの予定を尊重して、都合が合う時にね。","見つけた本の題名や良かったところを伝えられるといいわ。","急いでいなければ、学校で少し話す機会もあるでしょうね。","それぞれの予定も大切にしましょう。"];
 const OPEN=[
 ['すぐに手を引いて丁寧に謝る','ごめんなさい。','こちらこそ。驚かせてしまったわね。',2,'shelf'],
 ['軽く会釈して参考書を譲る',null,'ありがとう。先に見てもいいかしら。',2,'satsuki'],
@@ -132,7 +133,7 @@ const OPEN=[
 ['素っ気なく参考書を譲る','どうぞ。','……ありがとう。',-2,'satsuki'],
 ['参考書を諦めてその場を立ち去る',null,'……失礼しました。',-1,'shelf']
 ];
-const STYLES=[['冷静','小さくうなずく。','',0],['丁寧','静かに会釈する。','',0],['気遣い','相手の様子を確かめる。','慌てなくていいわ。',0],['驚き','一瞬目を見開く。','少し驚いたわ。',2],['緊張','一度息を整える。','',1],['知的関心','参考書に目を向ける。','',0],['安心','肩の力を抜く。','',0],['喜び','小さく微笑む。','',2],['慎重','少し距離を保つ。','',3],['控えめ','静かに視線を戻す。','',3]];
+const STYLES=[['冷静','小さくうなずく。','',0],['丁寧','静かに会釈する。','',0],['気遣い','相手の様子を確かめる。','慌てなくていいわ。',0],['驚き','一瞬目を見開く。','少し驚いたわ。',3],['緊張','一度息を整える。','',1],['知的関心','参考書に目を向ける。','',0],['安心','肩の力を抜く。','',0],['喜び','小さく微笑む。','',2],['慎重','少し距離を保つ。','',1],['控えめ','静かに視線を戻す。','',0]];
 const REACTIONS=OPEN.flatMap((o,i)=>STYLES.map((v,j)=>({id:i*10+j,kind:v[0],gesture:v[1],line:o[2]+(i>=20?'':j===1?' お気遣いなく。':j===2&&i!==4?' 慌てなくていいわ。':j===4?' ……少し緊張したわね。':j===6&&i!==11?' 落ち着いて話しましょう。':j===8?' 図書室だから、静かにね。':''),face:v[3]})));
 const QUIZ={
 4:['3x+2x を整理すると？',['5x','6x','5x²'],0,'同類項の係数3と2を足すと5よ。','xの部分は変えずに係数を足してみて。'],
@@ -186,15 +187,17 @@ function row(a){
   return q('話題を選ぶ',ids.map(i=>i==='page'?'次の候補':i==='back'?'話題分類へ戻る':i>=100?'もう少し話す：'+TOPICS[i-100][0]:TOPICS[i][0]),ids);
  }
  if(a.stage==='answer'){
-  const t=TOPICS[a.topic];if(a.followMode)return q('この話をどう深めよう？',['さっきの話、参考になったよ。','その考え方を大切にしたいね。','この話はここまでにしよう。'],['follow','respect','decline']);
+  const t=TOPICS[a.topic];if(a.followMode)return q('「'+t[0]+'」について、どう話を続けよう？',['もう少し聞いてみたいな。','考え方を大切にしたいね。','この話はここまでにしよう。'],['follow','respect','decline']);
   const pairs=[[t[1],'talk'],['今はこの話題を保留しよう。','listen'],['別の話にしよう。','decline']];
   if(a.topic!==19&&QUIZ[a.topic]){pairs.push(['問題に挑戦する。','quiz']);if(a.ctx.study>=65)pairs.push(['別の解法も考えたい。','alt']);}
+  if(a.topic===3||a.topic===30)pairs.push(['僕は数学が苦手なんだ。','mathWeak']);
+  if(a.topic===45)pairs.push(['僕は読書が好きなんだ。','reader']);
   if(a.topic>=55&&a.topic<75)pairs.push(['その考え方には共感するよ。','respect'],['僕は少し違う考え方かな。','disagree']);
   if(a.topic>=20&&a.topic<35)pairs.push(['まだ自分の方法を見つけられていないんだ。','honest']);
   if(a.topic>=35&&a.topic<55)pairs.push(['話してくれてありがとう。','courtesy']);
   if(a.topic===69||a.topic===72)pairs.push(['無理して話さなくても大丈夫だよ。','care']);
   if(a.topic===70||a.topic===66)pairs.push(['その話、どうでもいいよ。','rude']);
-  return q('どう話す？',pairs.map(x=>x[0]),pairs.map(x=>x[1]));
+  return q('話題：'+t[0]+'。どう話す？',pairs.map(x=>x[0]),pairs.map(x=>x[1]));
  }
  if(a.stage==='quiz'){const z=QUIZ[a.topic];return q(z[0],z[1].concat(a.hint?[]:['ヒントを聞く'],'解説を聞く','問題をやめる'),[0,1,2].concat(a.hint?[]:['hint'],'explain','skip'));}
  if(a.stage==='understanding')return q('解説を聞いて、どう感じた？',['理解できたと思う。','まだ少し分からない。','後で自分で復習したい。'],['yes','no','later']);
@@ -216,7 +219,7 @@ function ending(a){const s=a.signals,n=a.turn,g=a.groups,has=i=>a.answers[i]?.ki
  if(a.agreed.length)return 24;if(a.book==='shared')return 20;if(a.book==='satsuki'||a.book==='player')return 22;if(n<3)return 23;return a.known?21:20;
 }
 function finish(a,reason,rows=[]){a.reason=reason;a.early=reason==='early';a.ending=ending(a);let last=[...rows];if(a.book==='shared'){last.push(['narrator','共同閲覧を終え、参考書を本棚に戻した。']);a.book='shelf';}else if(a.book==='satsuki'||a.book==='player'){last.push(['narrator','参考書はまだ図書室内にある。貸出の約束はしていない。']);}if(a.opening!==23)last.push(['satsuki',END_DATA[a.ending][1]]);last.push(['narrator','静かな放課後の出会いが終わった。']);block(a,'result',last);}
-function turn(a,rows){a.turn++;a.elapsed=Math.min(60,Math.max(1,Math.ceil(a.turn*0.4)));a.trace.push(metricBases(a));a.page=0;a.hint=false;if(a.turn>=150||a.elapsed>=60||a.topic===99&&a.answers[99]?.kind==='talk'||unanswered(a).length===0&&(a.followCount>=50||!follows(a).length)){finish(a,'complete',rows);}else block(a,'category',rows);}
+function turn(a,rows){a.turn++;a.elapsed=Math.min(60,Math.max(1,Math.floor(a.turn*0.4)));a.trace.push(metricBases(a));a.page=0;a.hint=false;if(a.turn>=150||a.elapsed>=60||a.topic===99&&a.answers[99]?.kind==='talk'||unanswered(a).length===0&&(a.followCount>=50||!follows(a).length)){finish(a,'complete',rows);}else block(a,'category',rows);}
 function step(a,pick){
  const r=row(a);if(!r||r.speaker==='result')return false;
  if(r.speaker!=='choice'){if(pick!==null)return false;if(r.speaker==='title'){block(a,'openingGroup',[['narrator','四月九日、午後四時。放課後の静かな図書室。'],['narrator','数学Ⅰの参考書に手を伸ばした瞬間、隣の女子生徒の指先と軽く触れた。'],['satsuki','あっ……失礼しました。あなたも、この本を？']]);return true;}a.history.push([r.speaker,r.line]);a.cursor++;return true;}
@@ -229,17 +232,19 @@ function step(a,pick){
  if(a.stage==='topics'){if(id==='back'){a.page=0;block(a,'category');return true;}if(id==='page'){a.page=(a.page+1)%Math.ceil(available(a,a.group).length/8);return true;}a.topic=id%100;a.followMode=id>=100;block(a,'answer');return true;}
  if(a.stage==='answer'){
   const i=a.topic,t=TOPICS[i],s=a.signals;let line='',player=r.options[pick];
-  if(a.followMode){a.follow[i]=id;a.followCount++;if(id==='decline'){line='ええ、この話はここまでにしましょう。';s.quiet++;}else if(id==='respect'){line='考え方を尊重してくれてありがとう。';s.respect++;a.score=cap(a.score+2);}else{line='そう言ってもらえるなら、話した甲斐があったわ。';s.curiosity++;a.score=cap(a.score+1);}turn(a,[['player',player],['satsuki',line]]);return true;}
-  a.answers[i]={kind:id,player};a.groups[groupOf(i)]++;a.counts[id==='talk'?0:id==='listen'?1:id==='decline'?2:3]++;
+  if(a.followMode){a.follow[i]=id;a.followCount++;if(id==='decline'){line='ええ、この話はここまでにしましょう。';s.quiet++;}else if(id==='respect'){line='考え方を尊重してくれてありがとう。 '+FOLLOW[i];s.respect++;a.score=cap(a.score+2);}else{line=FOLLOW[i];s.curiosity++;a.score=cap(a.score+1);}turn(a,[['player',player],['satsuki',line]]);return true;}
+  a.answers[i]={kind:id,player};a.groups[groupOf(i)]++;a.counts[id==='listen'?1:id==='decline'?2:id==='quiz'||id==='alt'?3:0]++;
   if(id==='decline'){s.declined++;a.score=cap(a.score-1);line=['ええ、別の単元にしましょう。','分かったわ。ほかの勉強方法でもいいわね。','そうね、別の話にしましょう。','無理に趣味の話を続けなくてもいいわ。','考え方の話はここまでにしましょう。','分かったわ。答えにくいことは聞かないから。','ええ、日常の話はまた機会があれば。','昔の話はここまでにしましょう。','将来については、まだ考える時間があるわね。','ええ。今後のことは急がなくていいわ。'][groupOf(i)];}
   else if(id==='listen'){s.quiet++;line=['今すぐ考えなくても大丈夫よ。','あとで自分の勉強方法を振り返ってみてもいいわね。','ええ、まだ新学期だからね。','それなら、この話はひとまず置いておきましょう。','すぐに答えが出ることばかりではないわね。','無理に話す必要はないわ。','分かったわ。','今はここまでにしましょう。','まだ決めなくてもいいと思うわ。','そうね。予定は無理に決めなくていいわ。'][groupOf(i)];}
   else if(id==='quiz'||id==='alt'){s.effort++;if(id==='alt')s.respect++;block(a,'quiz',[['player',player],['satsuki',id==='alt'?'いいわね。まず一つ解いて、考え方も確かめましょう。':'では、一問考えてみましょう。']]);return true;}
+  else if(id==='mathWeak'){s.honest++;s.effort++;a.score=cap(a.score+2);line='そうなのね。苦手だと素直に言えることも大切だと思うわ。無理なく基礎を確認してみましょう。';}
+  else if(id==='reader'){s.curiosity++;a.score=cap(a.score+1);line='読書が好きなのね。図書室で気になる本に出会えるといいわね。';}
   else if(id==='respect'){s.respect++;a.score=cap(a.score+2);line='考え方を受け止めてくれてありがとう。 '+t[2];}
   else if(id==='disagree'){s.disagree++;a.score=cap(a.score-1);line='そうなのね。違う考え方があることも覚えておきたいわ。';}
   else if(id==='honest'){s.honest++;s.effort++;a.score=cap(a.score+2);line='無理に得意だと言う必要はないわ。 '+t[2];}
   else if(id==='courtesy'){s.courtesy++;a.score=cap(a.score+2);line='こちらこそ。丁寧に聞いてくれてありがとう。';}
   else if(id==='care'){s.care++;a.score=cap(a.score+3);line='そう言ってくれると安心するわ。ありがとう。';}
-  else if(id==='rude'){s.rude++;a.score=cap(a.score-12);line='……その言い方は少し残念ね。';if(s.rude>=2){a.turn++;a.elapsed=Math.max(1,Math.ceil(a.turn*.4));finish(a,'early',[['player',player],['satsuki',line]]);return true;}}
+  else if(id==='rude'){s.rude++;a.score=cap(a.score-12);line='……その言い方は少し残念ね。';if(s.rude>=2){a.turn++;a.elapsed=Math.max(1,Math.floor(a.turn*.4));finish(a,'early',[['player',player],['satsuki',line]]);return true;}}
   else {s.curiosity++;if(i<35)s.effort++;if(i>=55&&i<75)s.respect++;if(i===68||i===72)s.care++;a.score=cap(a.score+1);line=t[2];if(i>=95&&i<=98)a.agreed.push(i);if(i===19){a.shared=true;a.book='shared';block(a,'quiz',[['player',player],['satsuki',line]]);return true;}}
   turn(a,[['player',player],['satsuki',line]]);return true;
  }
@@ -255,13 +260,13 @@ function memory(a){const spoken=a.history.filter(x=>x[0]==='player'),topics=Obje
 ['初対面',{人物:'satsuki',場所:'library',日付:'2027-04-09',時刻:'16:00',初期行動:OPEN[a.opening]?.[0]??null,反応ID:a.reaction,反応:REACTIONS[a.reaction]?.kind??null,参考書:'数学Ⅰ',名前交換:a.known,初回発言:spoken[0]?.[1]??null}],
 ['会話',{往復:a.turn,履歴:a.history.slice(),話題回答:{...a.answers},話題一覧:topics.map(i=>TOPICS[i][0]),肯定話題:talked.map(i=>TOPICS[i][0]),辞退話題:declined.map(i=>TOPICS[i][0]),深掘り:{...a.follow},最後の発言:spoken.at(-1)?.[1]??null,分類回数:a.groups.slice(),選択回数:a.counts.slice()}],
 ['数学',{問題履歴:{...a.quiz},問題数:Object.keys(a.quiz).length,正解数:a.signals.correct,誤答数:a.signals.wrong,ヒント数:Object.values(a.quiz).filter(x=>x.hint).length,解説数:Object.values(a.quiz).filter(x=>x.explained).length,理解度確認:Object.fromEntries(Object.entries(a.quiz).map(([i,z])=>[i,z.understood])),単元: Object.keys(a.quiz).map(i=>TOPICS[i][0]),問題中止:Object.values(a.quiz).filter(x=>!x.explained).length,数学話題:talked.filter(i=>i<20).map(i=>TOPICS[i][0])}],
-['学習',{開始学力:a.ctx.study,努力:a.signals.effort,知的関心:a.signals.curiosity,学習姿勢:m['努力・現在'],学習方法:talked.filter(i=>i>=20&&i<35).map(i=>TOPICS[i][0]),共同学習:a.shared,得意科目の自己申告:null,苦手科目の自己申告:null,計画の会話:talked.includes(29),学力への評価:m['知性・現在']}],
-['人物',{ギター:talked.includes(51)?true:null,趣味の話:talked.filter(i=>i>=45&&i<55).map(i=>TOPICS[i][0]),価値観の話:talked.filter(i=>i>=55&&i<65).map(i=>TOPICS[i][0]),人間関係の話:talked.filter(i=>i>=65&&i<75).map(i=>TOPICS[i][0]),食事の話:talked.filter(i=>i>=75&&i<80).map(i=>TOPICS[i][0]),過去の話:talked.filter(i=>i>=80&&i<85).map(i=>TOPICS[i][0]),目標の話:talked.filter(i=>i>=85&&i<95).map(i=>TOPICS[i][0]),名前:a.known?'{playerSurname}':null,個人情報の追加開示:null,共通点:talked.filter(i=>[53,55,56,69,74].includes(i)).map(i=>TOPICS[i][0])}],
+['学習',{開始学力:a.ctx.study,努力:a.signals.effort,知的関心:a.signals.curiosity,学習姿勢:m['努力・現在'],学習方法:talked.filter(i=>i>=20&&i<35).map(i=>TOPICS[i][0]),共同学習:a.shared,得意科目の自己申告:null,苦手科目の自己申告:[3,30].some(i=>a.answers[i]?.kind==='mathWeak')?'数学':null,計画の会話:talked.includes(29),学力への評価:m['知性・現在']}],
+['人物',{ギター:talked.includes(51)?true:null,趣味の話:talked.filter(i=>i>=45&&i<55).map(i=>TOPICS[i][0]),価値観の話:talked.filter(i=>i>=55&&i<65).map(i=>TOPICS[i][0]),人間関係の話:talked.filter(i=>i>=65&&i<75).map(i=>TOPICS[i][0]),食事の話:talked.filter(i=>i>=75&&i<80).map(i=>TOPICS[i][0]),過去の話:talked.filter(i=>i>=80&&i<85).map(i=>TOPICS[i][0]),目標の話:talked.filter(i=>i>=85&&i<95).map(i=>TOPICS[i][0]),名前:a.known?'{playerSurname}':null,個人情報の追加開示:a.answers[45]?.kind==='reader'?{読書が好き:true}:null,共通点:talked.filter(i=>[53,55,56,69,74].includes(i)).map(i=>TOPICS[i][0])}],
 ['第一印象',{一覧:impressions(a),初期評価:50+(OPEN[a.opening]?.[3]||0)*3,終了評価:a.score,礼儀:a.signals.courtesy,配慮:a.signals.care,尊重:a.signals.respect,静けさ:a.signals.quiet,警戒:m['警戒・現在'],信頼:m['信頼・現在'],好感:a.score}],
 ['心理',{全指標:m,推移:a.trace.slice(),安心:m['安心・現在'],感情:m['感情・現在'],共感:m['共感・現在'],潜在関心:m['潜在関心・現在'],再会意欲:m['再会意欲・現在'],知性:m['知性・現在'],努力:m['努力・現在'],警戒:m['警戒・現在']}],
 ['参考書',{状態:a.book,共同閲覧:a.shared,貸出:false,返却約束:null,書名:'数学Ⅰの参考書',本棚:'library',提案: a.opening===11||talked.includes(19),共同問題:talked.includes(19),本の情報交換:a.agreed.includes(97),所在:a.book==='shelf'?'本棚':'図書室内'}],
 ['約束',{挨拶:a.agreed.includes(95),再学習:a.agreed.includes(96),情報交換:a.agreed.includes(97),学校交流:a.agreed.includes(98),日時:null,場所:null,連絡先:false,合意ID:a.agreed.slice(),終了挨拶:talked.includes(99),具体的な予定:null}],
 ['引継ぎ',{イベント:'0007',タイトル:TITLE,終了ID:a.ending,終了名:END_DATA[a.ending]?.[0]??null,経過分:a.elapsed,理由:a.reason,早期離脱:a.early,回避話題:declined.map(i=>TOPICS[i][0]),再会可能:a.known,後続イベント制作:false}]
 ];return {carry:Object.fromEntries(sections),history:a.history.slice(),ending:a.ending,known:a.known,metrics:m,impressions:impressions(a)};}
-root.OBDEvent7={TITLE,PERSON,PLACE,GROUPS,TOPICS,OPEN,REACTIONS,QUIZ,ENDS:END_DATA,IMP,blank,row,step,metrics,impressions,memory};
+root.OBDEvent7={TITLE,PERSON,PLACE,GROUPS,TOPICS,FOLLOW,OPEN,REACTIONS,QUIZ,ENDS:END_DATA,IMP,blank,row,step,metrics,impressions,memory};
 })(typeof globalThis==='object'?globalThis:this);
