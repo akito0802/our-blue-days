@@ -766,7 +766,7 @@ body.low-motion #game.obd-event0006 #scenePerson .cast-image{transition:none;tra
 #game.obd-event0007 .e7-time{border-left:3px solid #9db6d1;padding:2px 8px;font-size:.8rem}
 #game.obd-event0007 .e7-boundary{background:linear-gradient(150deg,#eef3fa,#e4e9f3)!important;color:#253d58!important;border:1px solid #9fb6cc;text-align:center;box-shadow:inset 0 -3px #93aec9}
 #game.obd-event0007 .e7-cover{display:block;max-width:100%;width:100%;height:clamp(58px,12dvh,118px);object-fit:cover;border-radius:8px;margin:6px auto}
-#game.obd-event0007 .e7-math{font-size:clamp(16px,4vw,22px);line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+#game.obd-event0007:is([data-e7-stage=quiz],[data-e7-stage=understanding]) #dialogue{font-size:clamp(16px,4vw,22px);line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 #game.obd-event0007 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 #game.obd-event0007 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){#game.obd-event0007 #scenePerson .cast-image{transition:none;transform:none}}
@@ -862,7 +862,7 @@ body.low-motion #game.obd-event0007 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0002.js?v=dialogue172"></script><script src="data/event-0003-content.js"></script><script src="data/event-0003.js?v=dialogue172"></script><script src="data/event-0004-approved.js"></script><script src="data/event-0004-approved-special.js"></script><script src="data/event-0004-detail.js"></script><script src="data/event-0004-content.js"></script><script src="data/event-0004-core.js"></script><script src="data/event-0004-runtime.js"></script><script src="data/event-0004-story-n01-20.js"></script><script src="data/event-0004-story-n21-40.js"></script><script src="data/event-0004-story-n41-60.js"></script><script src="data/event-0004-story-s01-16.js"></script><script src="data/event-0004-polish.js"></script><script src="data/event-0004-story-runtime.js?v=dialogue172"></script><script src="data/event-0004-memory.js"></script><script src="data/event-0004-ui.js?v=dialogue172"></script><script src="data/event-0006.js?v=3"></script><script src="data/event-0006-presentation.js?v=1"></script>
 <script src="data/event-0007-legacy.js?v=1"></script>
 <script src="data/event-0007.js?v=2"></script>
-<script src="data/event-0007-presentation.js?v=1"></script>
+<script src="data/event-0007-presentation.js?v=2"></script>
 <script>
 'use strict';
 const VERSION='0.45.26', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
@@ -6138,31 +6138,31 @@ validate=function(s){
  else if(v.elapsed!==E7_AT||v.location!=='library')throw Error('紗月イベントの時刻が不正です');
  v.event0007=a;introSync(v);if(a.status==='active')e7Say(v);return v;
 };
-let e7Rendered=false,e7ArtKey='',e7SpriteKey='';
+let e7Rendered=false,e7ArtKey='',e7SpriteKey='',e7LastState=null;
 function e7Draw(){
  const s=state,a=s.event0007,r=E7.row(a),p=$('panel'),art=$('sceneArt'),sprite=$('scenePerson');
- cancelCut();showGame();audioStop();tab='action';e7Rendered=true;$('nav').hidden=true;$('game').classList.add('obd-event0001','obd-event0007');$('game').dataset.panel='action';
+ const mode=e7LastState!==s&&a.ops.length?'resume':'normal';e7LastState=s;cancelCut();showGame();updateAudio();tab='action';e7Rendered=true;$('nav').hidden=true;$('game').classList.add('obd-event0001','obd-event0007');$('game').dataset.panel='action';$('game').dataset.e7Stage=a.stage;
  const m=960+a.elapsed;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent='2027年4月9日（金）';$('grade').textContent='高校1年';$('place').textContent='図書室';
- const env=environment(E7_AT+a.elapsed),cue=E7P.choose(a,r,env);E7P.apply($('game'),cue,s.settings.effects&&!s.settings.lowMotion);document.body.classList.toggle('low-motion',s.settings.lowMotion);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';document.body.classList.toggle('large',s.settings.largeText);
+ const env=environment(E7_AT+a.elapsed),cue=E7P.choose(a,r,env,mode);E7P.apply($('game'),cue,s.settings.effects&&!s.settings.lowMotion);document.body.classList.toggle('low-motion',s.settings.lowMotion);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';document.body.classList.toggle('large',s.settings.largeText);
  const url=roomArt('library',E7_AT+a.elapsed),keyArt=[url,env.weather,env.light,s.settings.effects].join(':');
  if(e7ArtKey!==keyArt){paintScene(art,'library',E7_AT+a.elapsed,s.settings.effects,url);e7ArtKey=keyArt;for(const i of [0,1,2,3,4])bufferArt(spritePath('satsuki',i,false,'uniform'))}
  const face=cue.face,key=String(face);
  if(e7SpriteKey!==key){sprite.replaceChildren(castImage(PEOPLE.find(x=>x.id==='satsuki'),face,false,false,'uniform',true));e7SpriteKey=key}
  p.replaceChildren();head(p,E7.TITLE,'EVENT 0007'+(a.known?'｜水瀬紗月':''));if(r.speaker!=='title'&&r.speaker!=='result')p.append(node('small',$('clock').textContent+'｜図書室・残り'+(60-a.elapsed)+'分｜'+a.turn+'往復','e7-time'));e7Say(s);$('speaker').textContent=s.speaker;$('dialogue').textContent=s.dialogue;$('dialogue').onclick=null;
- const cursor=a.ops.length,controls=node('div',undefined,'choices'),act=pick=>{if(state!==s||a!==s.event0007||a.ops.length!==cursor||!e7Active(s)||!p.contains(controls)||storageBusy||pendingCut)return;if(e7Advance(s,pick)){save(true);render()}};
+ const cursor=a.ops.length,controls=node('div',undefined,'choices'),act=pick=>{if(state!==s||a!==s.event0007||a.ops.length!==cursor||!e7Active(s)||!p.contains(controls)||storageBusy||pendingCut)return;if(e7Advance(s,pick)){playSfx();save(true);render()}};
  if(r.speaker==='title'||r.speaker==='result'){
   const card=node('div',undefined,'card e7-boundary event-boundary-marker');card.style.padding='24px 16px';
   card.append(node('small','OUR BLUE DAYS / EVENT 0007'),node('h2',E7.TITLE),node('p',r.speaker==='title'?'2027.04.09 — 16:00｜図書室':$('clock').textContent+'｜'+E7.ENDS[a.ending][0]));
   if(url){const cover=node('img',undefined,'e7-cover');cover.src=url;cover.alt='放課後の図書室';card.append(cover);}
   if(r.speaker==='result')card.append(node('small','第一印象：'+E7.impressions(a).slice(0,4).join('・')),node('small','数学：'+a.signals.correct+'問正解｜理解自己申告：'+Object.values(a.quiz).filter(q=>q.understood===true).length+'件'));
   p.append(card);controls.append(btn(r.speaker==='title'?'物語を始める':'放課後へ戻る',()=>act(null),'primary'));
- }else if(r.speaker==='choice'){if(a.stage==='quiz'||a.stage==='understanding')p.append(node('p',r.line,'e7-math'));r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));}
+ }else if(r.speaker==='choice'){r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));}
  else{controls.append(btn('次へ',()=>act(null),'primary'));$('dialogue').onclick=()=>act(null)}
- p.append(controls,btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));p.scrollTop=0;
+ p.append(controls,btn('途中セーブ',()=>{E7P.apply($('game'),E7P.choose(a,r,env,'save'),s.settings.effects&&!s.settings.lowMotion);return save(true)}),btn('タイトルへ（保存）',async()=>{await save(true);e7LastState=null;show('title')}));p.scrollTop=0;
 }
 const e7RenderBase=render;render=function(){
  if(state&&e7Begin(state))save(true);if(e7Active(state)){e7Draw();return}
- if(e7Rendered){e7Rendered=false;e7ArtKey=e7SpriteKey='';E7P.clear($('game'));$('game').classList.remove('obd-event0001','obd-event0007');$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}
+ if(e7Rendered){e7Rendered=false;e7LastState=null;e7ArtKey=e7SpriteKey='';delete $('game').dataset.e7Stage;E7P.clear($('game'));$('game').classList.remove('obd-event0001','obd-event0007');$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}
  e7RenderBase();
 };
 const e7PanelBase=renderPanel;renderPanel=function(){if(e7Active(state)){e7Draw();return}return e7PanelBase()};
