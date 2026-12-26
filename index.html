@@ -771,6 +771,19 @@ body.low-motion #game.obd-event0006 #scenePerson .cast-image{transition:none;tra
 #game.obd-event0007 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){#game.obd-event0007 #scenePerson .cast-image{transition:none;transform:none}}
 body.low-motion #game.obd-event0007 #scenePerson .cast-image{transition:none;transform:none}
+#game.obd-event0008 #sceneArt::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(150deg,var(--e8-light,transparent),transparent 70%),linear-gradient(0deg,var(--e8-weather,transparent),transparent 60%);z-index:1}
+#game.obd-event0008 #scenePerson .cast-image{transform:translateX(var(--e8-shift,0px));transition:transform .15s ease}
+#game.obd-event0008 .dialogue{border-color:var(--e8-accent,#8a8cba)!important}
+#game.obd-event0008 .e8-time{border-left:3px solid #8a8cba;padding:2px 8px;font-size:.8rem}
+#game.obd-event0008 .e8-boundary{background:linear-gradient(150deg,#f2f0fa,#e6e6f2)!important;color:#373951!important;border:1px solid #8a8cba;text-align:center;box-shadow:inset 0 -3px #888ab6}
+#game.obd-event0008 .e8-cover{display:block;max-width:100%;width:100%;height:clamp(58px,12dvh,118px);object-fit:cover;border-radius:8px;margin:6px auto}
+#game.obd-event0008:is([data-e8-stage=quiz],[data-e8-stage=understanding]) #dialogue{font-size:clamp(16px,4vw,22px);line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+#game.obd-event0008 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#game.obd-event0008 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#game.obd-event0008 #scenePerson .cast-image{transition:none;transform:none}}
+body.low-motion #game.obd-event0008 #scenePerson .cast-image{transition:none;transform:none}
+
+#game.obd-event0008 .e8-boundary{padding:16px!important}#game.obd-event0008 .e8-boundary .e8-portrait{display:block;position:relative;width:100%;height:clamp(95px,22dvh,190px);overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#eeedf8,#c8c9e2);margin:8px 0}#game.obd-event0008 .e8-boundary .e8-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top}#game.obd-event0008 #dialogue{overflow-wrap:anywhere;white-space:normal}#game.obd-event0008 .choices{overflow:visible}#game.obd-event0008 .e8-portrait img{object-fit:contain}
 </style>
 </head><body><main class="shell">
 <section id="title" class="screen title">
@@ -863,6 +876,8 @@ body.low-motion #game.obd-event0007 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0007-legacy.js?v=1"></script>
 <script src="data/event-0007.js?v=2"></script>
 <script src="data/event-0007-presentation.js?v=2"></script>
+<script src="data/event-0008.js?v=1"></script>
+<script src="data/event-0008-presentation.js?v=1"></script>
 <script>
 'use strict';
 const VERSION='0.45.26', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
@@ -6176,6 +6191,78 @@ const e7CollectionBase=renderCollection;renderCollection=function(p){
  e7CollectionBase(p);const a=state.event0007;if(a?.status!=='completed')return;
  const d=node('details',undefined,'card');d.append(node('summary','EVENT 0007｜'+E7.TITLE),node('small','2027年4月9日 16:00・図書室・水瀬紗月・'+E7.ENDS[a.ending][0]));
  for(const [speaker,line] of a.history)d.append(node('p',(speaker==='satsuki'?'紗月：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
+};
+/* EVENT 0008 — 素顔のインテルメッツォ */
+const E8=globalThis.OBDEvent8,E8P=globalThis.OBDEvent8Presentation,E8_AT=5*DAY+630;
+const e8Active=s=>s?.event0008?.status==='active';
+function e8Ctx(s){return {seed:(Math.floor((s.stats.social||0)/10)+Math.floor((s.mood||0)/20)+Math.floor((s.energy||0)/25)+Math.max(0,Object.keys(WEATHER).indexOf(environment(E8_AT).weather)))%10,social:Math.round(s.stats.social||0),weather:environment(E8_AT).weather}}
+function e8Say(s){const a=s.event0008,r=E8.row(a);if(!r)return;const named=a.history.some(([who,line])=>who==='rena'&&line.includes('一ノ瀬玲奈'));s.speaker=r.speaker==='rena'?(named||r.line.includes('一ノ瀬玲奈')?'一ノ瀬玲奈':'女子生徒'):r.speaker==='player'?s.name:'ナレーション';s.dialogue=playerText(s,r.line)}
+function e8Begin(s){
+ if(!E8||!E8P||!introEnabled(s)||s.event0008||s.elapsed!==E8_AT||introPending(s)?.id!=='0008')return false;
+ s.event0008=E8.blank(e8Ctx(s));s.location='library';s.visited=[...new Set([...s.visited,'library'])];tab='action';e8Say(s);return true;
+}
+function e8Finish(s){
+ const a=s.event0008;if(!e8Active(s)||E8.row(a)?.speaker!=='result'||s.elapsed!==E8_AT)return false;
+ a.status='completed';a.memory=E8.memory(a);
+ const r=s.relations.rena.player,rev=s.relations.player.rena;
+ if(a.opening!==23&&a.known){r.met=rev.met=true;const t=a.psy['信頼度'],delta=a.breach&&!a.apology?[0,0,-1]:t>=50?[2,2,1]:t>=30?[1,1,0]:[0,0,0];for(const [i,k] of ['affection','friendship','trust'].entries())r[k]=clamp(r[k]+delta[i])}
+ // Scheduled, teacher-approved library activity replaces only this one class.
+ const l=lessons(E8_AT).find(x=>x.start===E8_AT);if(l&&!s.school.marks[l.key]){s.school.marks[l.key]='present';s.school.attendance.present++}
+ introSync(s);tick(s,Math.max(1,a.elapsed));s.speaker='ナレーション';s.dialogue='図書室でのひとときが終わった。';return true;
+}
+function e8Advance(s,pick=null){
+ const a=s.event0008;if(!e8Active(s)||s.elapsed!==E8_AT)return false;
+ if(E8.row(a)?.speaker==='result')return pick===null&&e8Finish(s);
+ if(a.ops.length>=5000||!E8.step(a,pick))return false;
+ a.ops.push(pick);e8Say(s);return true;
+}
+const e8ValidateBase=validate;
+validate=function(s){
+ const raw=s.event0008,v=e8ValidateBase(s);if(!raw)return v;
+ if(!E8||!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>5000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!Number.isInteger(raw.ctx?.social)||raw.ctx.social<0||raw.ctx.social>100||!Object.hasOwn(WEATHER,raw.ctx.weather)||v.event0007?.status!=='completed')throw Error('玲奈イベントの保存内容が不正です');
+ const a=E8.blank(raw.ctx);for(const pick of raw.ops){if(!E8.step(a,pick))throw Error('玲奈イベントの分岐が不正です');a.ops.push(pick)}
+ if(raw.status==='completed'){if(E8.row(a)?.speaker!=='result'||v.elapsed<E8_AT+Math.max(1,a.elapsed))throw Error('玲奈イベントの完了記録が不正です');a.status='completed';a.memory=E8.memory(a);a.reunited=raw.reunited===true;a.recalled=Object.fromEntries(['hobby','school','memory'].filter(k=>raw.recalled?.[k]===true).map(k=>[k,true]));}
+ else if(v.elapsed!==E8_AT||v.location!=='library')throw Error('玲奈イベントの時刻が不正です');
+ v.event0008=a;introSync(v);if(a.status==='active')e8Say(v);return v;
+};
+let e8Rendered=false,e8ArtKey='',e8SpriteKey='',e8LastState=null;
+function e8Draw(){
+ const s=state,a=s.event0008,r=E8.row(a),p=$('panel'),art=$('sceneArt'),sprite=$('scenePerson');
+ const mode=e8LastState!==s&&a.ops.length?'resume':'normal';e8LastState=s;cancelCut();showGame();updateAudio();tab='action';e8Rendered=true;$('nav').hidden=true;$('game').classList.add('obd-event0001','obd-event0008');$('game').dataset.panel='action';$('game').dataset.e8Stage=a.stage;
+ const m=630+a.elapsed;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent='2027年4月12日（月）';$('grade').textContent='高校1年';$('place').textContent='図書室';
+ const env=environment(E8_AT+a.elapsed),cue=E8P.choose(a,r,env,mode);E8P.apply($('game'),cue,s.settings.effects&&!s.settings.lowMotion);document.body.classList.toggle('low-motion',s.settings.lowMotion);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';document.body.classList.toggle('large',s.settings.largeText);
+ const url=roomArt('library',E8_AT+a.elapsed),keyArt=[url,env.weather,env.light,s.settings.effects].join(':');
+ if(e8ArtKey!==keyArt){paintScene(art,'library',E8_AT+a.elapsed,s.settings.effects,url);e8ArtKey=keyArt;for(const i of [0,1,2,3,4])bufferArt(spritePath('rena',i,false,'uniform'))}
+ const face=cue.face,key=String(face);
+ if(e8SpriteKey!==key){sprite.replaceChildren(castImage(PEOPLE.find(x=>x.id==='rena'),face,false,false,'uniform',true));e8SpriteKey=key}
+ p.replaceChildren();head(p,E8.TITLE,'EVENT 0008'+(a.known?'｜一ノ瀬玲奈':''));if(r.speaker!=='title'&&r.speaker!=='result')p.append(node('small',$('clock').textContent+'｜図書室・残り'+(50-a.elapsed)+'分｜'+a.turn+'往復','e8-time'));e8Say(s);$('speaker').textContent=s.speaker;$('dialogue').textContent=s.dialogue;$('dialogue').onclick=null;
+ const cursor=a.ops.length,controls=node('div',undefined,'choices'),act=pick=>{if(state!==s||a!==s.event0008||a.ops.length!==cursor||!e8Active(s)||!p.contains(controls)||storageBusy||pendingCut)return;if(e8Advance(s,pick)){playSfx();save(true);render()}};
+ if(r.speaker==='title'||r.speaker==='result'){
+  const card=node('div',undefined,'card e8-boundary event-boundary-marker');
+  card.append(node('small','OUR BLUE DAYS / EVENT 0008'),node('h2',E8.TITLE),node('p',r.speaker==='title'?'2027.04.12 — 10:30｜図書室':$('clock').textContent+'｜'+E8.ENDS[a.ending][0]));
+  const portrait=node('div',undefined,'e8-portrait');const cover=node('img');cover.src='assets/characters/rena.webp';cover.alt='一ノ瀬玲奈';cover.onerror=()=>{cover.onerror=null;cover.src=spritePath('rena',0,false,'uniform')};portrait.append(cover);card.append(portrait);
+  if(r.speaker==='result')card.append(node('small','第一印象：'+E8.impressions(a).slice(0,4).join('・')),node('small','評価：'+E8.ENDS[a.ending][2]+'｜会話 '+a.turn+'往復'));
+  p.append(card);controls.append(btn(r.speaker==='title'?'物語を始める':'学校生活へ戻る',()=>act(null),'primary'));
+ }else if(r.speaker==='choice'){r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));}
+ else{controls.append(btn('次へ',()=>act(null),'primary'));$('dialogue').onclick=()=>act(null)}
+ p.append(controls,btn('途中セーブ',()=>{E8P.apply($('game'),E8P.choose(a,r,env,'save'),s.settings.effects&&!s.settings.lowMotion);return save(true)}),btn('タイトルへ（保存）',async()=>{await save(true);e8LastState=null;show('title')}));p.scrollTop=0;
+}
+const e8RenderBase=render;render=function(){
+ if(state&&e8Begin(state))save(true);if(e8Active(state)){e8Draw();return}
+ if(e8Rendered){e8Rendered=false;e8LastState=null;e8ArtKey=e8SpriteKey='';delete $('game').dataset.e8Stage;E8P.clear($('game'));$('game').classList.remove('obd-event0001','obd-event0008');$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}
+ e8RenderBase();
+};
+const e8PanelBase=renderPanel;renderPanel=function(){if(e8Active(state)){e8Draw();return}return e8PanelBase()};
+const e8ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){
+ out=e8ReplyBase(s,id,topic,out,rec);const a=s.event0008;if(id!=='rena'||a?.status!=='completed'||a.opening===23||!out)return out;
+ if(!a.reunited&&topic==='greet'){a.reunited=true;out.reply=playerText(s,(a.playerKnown?'{playerSurname}くん、':'')+(a.breach&&!a.apology?'こんにちは。今日は何か用事かしら？':a.book||a.paper?'先日は図書室で手を貸してくれてありがとう。':'この前、図書室で会ったわね。'));}
+ else if(a.known&&out.result==='positive'&&['hobby','school','memory'].includes(topic)){a.recalled??={};if(!a.recalled[topic]){let line='';if(topic==='hobby'&&a.flags.guitar)line='ギターを弾くと言っていたわね。最近も練習しているの？';else if(topic==='school'&&a.agreed.includes(96))line='先日話していた学校生活の相談ね。今なら少し時間があるけれど、どうかしら？';else if(topic==='school'&&a.agreed.includes(97))line='生徒会について質問したい時は、公開できる範囲で答えるわね。';else if(topic==='memory'&&a.flags.comfort)line='前に失敗を責めずに接してくれたこと、覚えているわ。ありがとう。';else if(topic==='memory'&&a.paper)line='この前は図書室で資料を拾ってくれたわね。';if(line){out.reply=line;a.recalled[topic]=true}}}
+ return out;
+};
+const e8CollectionBase=renderCollection;renderCollection=function(p){
+ e8CollectionBase(p);const a=state.event0008;if(a?.status!=='completed')return;
+ const d=node('details',undefined,'card');d.append(node('summary','EVENT 0008｜'+E8.TITLE),node('small','2027年4月12日 10:30・図書室・一ノ瀬玲奈・'+E8.ENDS[a.ending][0]));
+ for(const [speaker,line] of a.history)d.append(node('p',(speaker==='rena'?'玲奈：':speaker==='player'?state.name+'：':'')+playerText(state,line)));p.append(d);
 };
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
 </script></body></html>
