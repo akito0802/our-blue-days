@@ -878,7 +878,7 @@ body.low-motion #game.obd-event0008 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0007-presentation.js?v=2"></script>
 <script src="data/event-0008.js?v=1"></script>
 <script src="data/event-0008-v2.js?v=2"></script>
-<script src="data/event-0008-presentation.js?v=1"></script>
+<script src="data/event-0008-presentation.js?v=2"></script>
 <script>
 'use strict';
 const VERSION='0.45.26', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
@@ -6228,6 +6228,13 @@ validate=function(s){
  v.event0008=a;introSync(v);if(a.status==='active')e8Say(v);return v;
 };
 let e8Rendered=false,e8ArtKey='',e8SpriteKey='',e8LastState=null;
+// Keep replay state untouched: the dialogue log is a read-only projection of the actual transcript.
+function e8History(s,a){
+ const d=node('details',undefined,'card e8-history');d.append(node('summary','会話履歴（直近20件）'));
+ const log=node('div');log.style.maxHeight='180px';log.style.overflowY='auto';log.style.overflowWrap='anywhere';let named=false;
+ for(const [i,[who,line]] of a.history.entries()){if(who==='rena'&&line.includes('一ノ瀬玲奈'))named=true;if(i<a.history.length-20)continue;const speaker=who==='rena'?(named?'一ノ瀬玲奈':'女子生徒'):who==='player'?s.name:'ナレーション';log.append(node('p',speaker+'：'+playerText(s,line)));}
+ d.append(log);return d;
+}
 function e8Draw(){
  const s=state,a=s.event0008,r=E8.row(a),p=$('panel'),art=$('sceneArt'),sprite=$('scenePerson');
  const mode=e8LastState!==s&&a.ops.length?'resume':'normal';e8LastState=s;cancelCut();showGame();updateAudio();tab='action';e8Rendered=true;$('nav').hidden=true;$('game').classList.add('obd-event0001','obd-event0008');$('game').dataset.panel='action';$('game').dataset.e8Stage=a.stage;
@@ -6242,12 +6249,12 @@ function e8Draw(){
  if(r.speaker==='title'||r.speaker==='result'){
   const card=node('div',undefined,'card e8-boundary event-boundary-marker');
   card.append(node('small','OUR BLUE DAYS / EVENT 0008'),node('h2',E8.TITLE),node('p',r.speaker==='title'?'2027.04.12 — 10:30｜図書室':$('clock').textContent+'｜'+E8.ENDS[a.ending][0]));
-  const portrait=node('div',undefined,'e8-portrait');const cover=node('img');cover.src='assets/characters/rena.webp';cover.alt='一ノ瀬玲奈';cover.onerror=()=>{cover.onerror=null;cover.src='assets/characters/free/rena.webp'};portrait.append(cover);card.append(portrait);
+  const portrait=node('div',undefined,'e8-portrait');const cover=node('img');cover.src=spritePath('rena',face,false,'uniform');cover.alt='一ノ瀬玲奈';cover.onerror=()=>{cover.onerror=null;cover.src='assets/characters/rena.webp'};portrait.append(cover);card.append(portrait);
   if(r.speaker==='result')card.append(node('small','第一印象：'+E8.impressions(a).slice(0,4).join('・')),node('small','評価：'+E8.ENDS[a.ending][2]+'｜会話 '+a.turn+'往復'));
   p.append(card);controls.append(btn(r.speaker==='title'?'物語を始める':'学校生活へ戻る',()=>act(null),'primary'));
  }else if(r.speaker==='choice'){r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')));}
  else{controls.append(btn('次へ',()=>act(null),'primary'));$('dialogue').onclick=()=>act(null)}
- p.append(controls,btn('途中セーブ',()=>{E8P.apply($('game'),E8P.choose(a,r,env,'save'),s.settings.effects&&!s.settings.lowMotion);return save(true)}),btn('タイトルへ（保存）',async()=>{await save(true);e8LastState=null;show('title')}));p.scrollTop=0;
+ p.append(controls);if(a.history.length)p.append(e8History(s,a));p.append(btn('途中セーブ',()=>{E8P.apply($('game'),E8P.choose(a,r,env,'save'),s.settings.effects&&!s.settings.lowMotion);return save(true)}),btn('タイトルへ（保存）',async()=>{await save(true);e8LastState=null;show('title')}));p.scrollTop=0;
 }
 const e8RenderBase=render;render=function(){
  if(state&&e8Begin(state))save(true);if(e8Active(state)){e8Draw();return}

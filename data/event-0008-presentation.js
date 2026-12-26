@@ -29,7 +29,21 @@ function choose(a,r,env={},mode='normal'){
  const dialog=r.speaker==='player'?1:r.speaker==='rena'?0:r.speaker==='choice'?5:r.speaker==='result'?7:a.turn%10;
  const time=mode==='save'?7:mode==='resume'?8:r.speaker==='title'?0:r.speaker==='result'?9:a.elapsed>=45?4:a.elapsed===0?2:Math.min(6,Math.floor(a.elapsed/8)+1);
  const end=a.ending===null?6:r.speaker==='result'?7:a.ending%10;
+ // Concurrent cues describe the actual scene instead of hiding weather or boundary details behind one cue per family.
  const ids=[b,bg,encounter,fs,gaze,psy,sound,dialog,time,end].map((i,g)=>presets[g*10+i].id);
+ const add=(g,...indices)=>indices.forEach(i=>{const id=presets[g*10+i].id;if(!ids.includes(id))ids.push(id)});
+ add(1,0,4,8,weather);add(7,8,9);
+ if(r.speaker==='title'){add(0,1,2,3,4,5,6,8);add(6,0);add(3,0);add(1,2);}
+ if(a.history.length)add(7,7);
+ if(r.speaker==='result'){add(0,2);add(9,0,1,2,3,4,5,6,7,8);add(8,9);}
+ if(mode==='return'){add(8,9);add(9,9);}
+ if(r.speaker==='narrator'&&/考え|迷い|戸惑/.test(r.line))add(3,4,9);
+ if(r.speaker==='rena'&&/考え|思う|かしら/.test(r.line)&&face===0)add(3,9);
+ if(w>=65)add(3,6,7);
+ if(a.psy['親近感']>=35)add(5,7);
+ if(r.speaker==='narrator'&&/間を置|静か|沈黙/.test(r.line))add(5,9);
+ if(r.speaker==='rena'&&r.line.startsWith('……'))add(5,8);
+
  return {ids,face,accent:colors[psy],shift:(gaze%3-1)*1.5,light:'rgba(232,224,251,.08)',weather:env.weather==='rain'?'rgba(106,137,170,.15)':env.weather==='cloud'?'rgba(135,140,160,.10)':'transparent',mode,sound};
 }
 function apply(game,cue,enabled){game.dataset.e8Cues=cue.ids.join(' ');game.dataset.e8Mode=cue.mode;game.style.setProperty('--e8-accent',cue.accent);game.style.setProperty('--e8-shift',enabled?cue.shift+'px':'0px');game.style.setProperty('--e8-light',enabled?cue.light:'transparent');game.style.setProperty('--e8-weather',enabled?cue.weather:'transparent')}
