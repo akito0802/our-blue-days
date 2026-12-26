@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
    },i),id+look+i);
   };
   const poses=new Set();
-  for(const id of ['rion','shino']){
+  for(const id of ['rion','shino','anon']){
    await p.goto(base+'?test='+id+'#uniform/'+id+'/2');
    await frame(id,'uniform',1);
    await p.locator('#bookZoom').click();
@@ -65,7 +65,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('#bookStage .motion-frame').count(),0);
    await p.emulateMedia({reducedMotion:'no-preference'});
   }
-  assert.equal(poses.size,36);
+  assert.equal(poses.size,54);
   // Automatic reply gestures release the sprite. A new reply cancels the previous one.
   await p.evaluate(async()=>{
    const stage=document.createElement('div'),person=PEOPLE.find(p=>p.id==='rion');
@@ -81,9 +81,11 @@ const {chromium}=require('playwright');
   await p.locator('#bookMoves button').first().click();
   await p.waitForSelector('#bookStage [data-move="0"]');
   await p.locator('#bookPrev').click();
+  assert.equal(await p.locator('#bookName').innerText(),'黒瀬愛音');
+  await p.locator('#bookPrev').click();
   assert.equal(await p.locator('#bookName').innerText(),'九条詩乃');
   assert.equal(await p.locator('#bookStage .motion-frame').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('36 distinct outfit gestures, direct links, rapid switches, reduced motion and responsive layouts passed');
+  console.log('54 distinct outfit gestures, direct links, rapid switches, reduced motion and responsive layouts passed');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
