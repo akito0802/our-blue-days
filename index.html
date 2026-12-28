@@ -707,6 +707,25 @@ details[data-sister=sisterYounger] .sister-art{background:linear-gradient(145deg
 body.low-motion #game.obd-event0009 #scenePerson .cast-image{transition:none}
 @media(prefers-reduced-motion:reduce){#game.obd-event0009 #scenePerson .cast-image{transition:none}}
 
+#game.obd-event0010 #sceneArt::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(150deg,var(--e10-light,transparent),transparent 70%);z-index:1}
+#game.obd-event0010 .dialogue{border-color:#a58fc0!important}
+#game.obd-event0010 #dialogue{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#game.obd-event0010 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;overflow:visible}
+#game.obd-event0010 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#game.obd-event0010 .e10-time{border-left:3px solid #a58fc0;padding:2px 8px;font-size:.8rem}
+#game.obd-event0010 .e10-boundary{background:linear-gradient(140deg,#fff5ed,#e5d9f4)!important;color:#302a3b!important;border:1px solid #a58fc0;text-align:center;padding:12px!important}
+#game.obd-event0010 .e10-keyboard{width:36px;height:36px;margin:8px auto;background:radial-gradient(circle,#d5b56c 0 14%,transparent 16%),radial-gradient(ellipse at 50% 24%,#a58fc0 0 22%,transparent 24%),radial-gradient(ellipse at 23% 57%,#a58fc0 0 22%,transparent 24%),radial-gradient(ellipse at 77% 57%,#a58fc0 0 22%,transparent 24%);border:1px solid #c7b3dd;border-radius:50%}
+#game.obd-event0010[data-e10-mood=shy] #scenePerson{filter:saturate(1.08)}
+
+#game.obd-event0010 .e10-portrait{height:clamp(90px,20dvh,175px);overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#faf5e9,#c7b3dd);border-radius:9px;margin:6px 0}
+#game.obd-event0010 .e10-portrait .cast-image{height:100%;max-height:100%;max-width:100%}
+#game.obd-event0010 .e10-portrait img{object-fit:contain}
+#game.obd-event0010 .e10-expression{font-size:.82rem;opacity:.8;overflow-wrap:anywhere}
+#game.obd-event0010[data-e10-mood=joy] #scenePerson{filter:brightness(1.03)}
+#game.obd-event0010[data-e10-mood=quiet] #scenePerson{filter:saturate(.92)}
+#game.obd-event0010 #scenePerson .cast-image{transition:opacity .12s ease}
+body.low-motion #game.obd-event0010 #scenePerson .cast-image{transition:none}
+@media(prefers-reduced-motion:reduce){#game.obd-event0010 #scenePerson .cast-image{transition:none}}
 </style><style>
 .rion-face{position:absolute;left:42.578125%;top:7.94270833%;width:15.625%;height:8.33333333%;background-size:500% 400%;background-repeat:no-repeat;pointer-events:none}
 .rion-book #bookLooks{grid-template-columns:repeat(3,1fr)}
@@ -903,6 +922,8 @@ body.low-motion #game.obd-event0008 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0008-presentation.js?v=2"></script>
 <script src="data/event-0009.js?v=1"></script>
 <script src="data/event-0009-presentation.js?v=1"></script>
+<script src="data/event-0010.js?v=1"></script>
+<script src="data/event-0010-presentation.js?v=1"></script>
 <script>
 'use strict';
 const VERSION='0.45.26', DAY=1440, START=Date.UTC(2027,3,7), MAX=Date.UTC(2042,3,7), clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)), copy=x=>JSON.parse(JSON.stringify(x));
@@ -6349,6 +6370,58 @@ const e9ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){out=e
  if(!a.reunited&&topic==='greet'&&out.result==='positive'){a.reunited=true;out.reply=playerText(s,(a.named?'{playerSurname}くん、':'')+'この前、体育館で会ったよね！ こんにちは！')}
  else if(out.result==='positive'&&['hobby','school','memory'].includes(topic)){a.recalled??={};if(!a.recalled[topic]){let line='';if(topic==='hobby'&&a.guitar)line='ギター弾いてるって言ってたよね！ 最近も練習してる？';else if(topic==='school'&&a.agreements.trial&&a.club!=='declined'&&!s.school.clubs.includes('music'))line='この前、体験入部の話をしたよね。予定は部の案内で確認してね！';else if(topic==='memory'&&a.disclosed.length)line='この前は話を聞いてくれてありがとね。';else if(topic==='memory'&&a.agreements.play)line='いつか一緒に演奏するって話、覚えてるよ！';if(line){out.reply=line;a.recalled[topic]=true}}}return out};
 const e9CollectionBase=renderCollection;renderCollection=function(p){e9CollectionBase(p);const a=state.event0009;if(a?.status!=='completed')return;const d=node('details',undefined,'card');d.append(node('summary','EVENT 0009｜'+E9.TITLE),node('small','2027年4月12日 16:00・体育館・園田恋曲・'+E9.ENDS[a.ending][0]));for(const [who,line] of a.history)d.append(node('p',(who==='koko'?'恋曲：':who==='player'?state.name+'：':'')+playerText(state,line)));p.append(d)};
+
+const E10=globalThis.OBDEvent10,E10P=globalThis.OBDEvent10Presentation,E10_AT=6*DAY+740;
+const e10Active=s=>s?.event0010?.status==='active';
+function e10Ctx(s){return {seed:(Math.floor((s.stats.social||0)/10)+Math.floor((s.mood||0)/20)+Math.floor((s.energy||0)/25)+Math.max(0,Object.keys(WEATHER).indexOf(environment(E10_AT).weather)))%10,social:Math.round(s.stats.social||0),music:Math.round(clamp(Math.max(s.stats.creativity||0,s.school.clubSkill.music||0))),weather:environment(E10_AT).weather}}
+function e10Named(a,r){return a.history.some(([who,line])=>who==='kotoha'&&line.includes('西園寺琴葉'))||(r?.speaker==='kotoha'&&r.line.includes('西園寺琴葉'))}
+function e10Say(s){const a=s.event0010,r=E10.row(a);s.speaker=r.speaker==='kotoha'?(e10Named(a,r)?'西園寺 琴葉':'女子生徒'):r.speaker==='player'?s.name:'ナレーション';s.dialogue=playerText(s,r.line)}
+function e10Begin(s){if(!E10||!E10P||!introEnabled(s)||s.event0010||s.elapsed!==E10_AT||introPending(s)?.id!=='0010'||s.event0009?.status!=='completed')return false;s.event0010=E10.blank(e10Ctx(s));s.location='courtyard';s.visited=[...new Set([...s.visited,'courtyard'])];tab='action';e10Say(s);return true}
+function e10Finish(s){const a=s.event0010;if(!e10Active(s)||E10.row(a)?.speaker!=='result'||s.elapsed!==E10_AT)return false;a.status='completed';a.memory=E10.memory(a);
+ if(a.met){const r=s.relations.kotoha.player,rev=s.relations.player.kotoha;r.met=rev.met=true;const p=E10.metrics(a),negative=a.ending>=25;const delta=negative?[0,0,-1]:p['信頼度']>=50?[2,2,1]:p['信頼度']>=30?[1,1,0]:[0,0,0];for(const [i,k] of ['affection','friendship','trust'].entries())r[k]=clamp(r[k]+delta[i])}
+ // No contact grant, club registration, or appointment is created by an introductory conversation.
+ introSync(s);tick(s,Math.max(1,a.elapsed));s.speaker='ナレーション';s.dialogue='中庭でのひとときが終わった。';return true}
+function e10Advance(s,pick=null){const a=s.event0010;if(!e10Active(s)||s.elapsed!==E10_AT)return false;if(E10.row(a)?.speaker==='result')return pick===null&&e10Finish(s);if(a.ops.length>=6000||!E10.step(a,pick))return false;a.ops.push(pick);e10Say(s);return true}
+const e10ValidateBase=validate;
+validate=function(s){const raw=s.event0010,v=e10ValidateBase(s);if(!raw)return v;
+ if(!E10||!introEnabled(v)||raw.schema!==1||!['active','completed'].includes(raw.status)||!Array.isArray(raw.ops)||raw.ops.length>6000||!Number.isInteger(raw.ctx?.seed)||raw.ctx.seed<0||raw.ctx.seed>9||!['social','music'].every(k=>Number.isInteger(raw.ctx[k])&&raw.ctx[k]>=0&&raw.ctx[k]<=100)||!Object.hasOwn(WEATHER,raw.ctx.weather)||v.event0009?.status!=='completed')throw Error('琴葉イベントの保存内容が不正です');
+ const a=E10.blank(raw.ctx);for(const pick of raw.ops){if(!E10.step(a,pick))throw Error('琴葉イベントの分岐が不正です');a.ops.push(pick)}
+ if(raw.status==='completed'){if(E10.row(a)?.speaker!=='result'||v.elapsed<E10_AT+Math.max(1,a.elapsed))throw Error('琴葉イベントの完了記録が不正です');a.status='completed';a.memory=E10.memory(a);a.reunited=raw.reunited===true;a.recalled=Object.fromEntries(['hobby','school','memory'].filter(k=>raw.recalled?.[k]===true).map(k=>[k,true]));}
+ else if(v.elapsed!==E10_AT||v.location!=='courtyard')throw Error('琴葉イベントの時刻が不正です');
+ v.event0010=a;introSync(v);if(a.status==='active')e10Say(v);return v;
+};
+let e10Rendered=false,e10ArtKey='',e10SpriteKey='';
+function e10Face(a,r){return [0,2,4,3,0][r.speaker==='kotoha'||r.speaker==='result'?(r.face||0):(a.lastFace||0)]??0}
+function e10History(s,a){const d=node('details',undefined,'card e10-history');d.append(node('summary','会話履歴（直近20件）'));const log=node('div');log.style.maxHeight='180px';log.style.overflowY='auto';log.style.overflowWrap='anywhere';let named=false;for(const [i,[who,line]] of a.history.entries()){if(who==='kotoha'&&line.includes('西園寺琴葉'))named=true;if(i<a.history.length-20)continue;log.append(node('p',(who==='kotoha'?(named?'西園寺琴葉':'女子生徒'):who==='player'?s.name:'ナレーション')+'：'+playerText(s,line)))}d.append(log);return d}
+function e10Draw(){const s=state,a=s.event0010,r=E10.row(a),p=$('panel'),art=$('sceneArt'),sprite=$('scenePerson'),game=$('game');
+ cancelCut();showGame();updateAudio();tab='action';e10Rendered=true;$('nav').hidden=true;game.classList.add('obd-event0001','obd-event0010');game.dataset.panel='action';game.dataset.e10Stage=a.stage;
+ const m=740+a.elapsed;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent='2027年4月13日（火）';$('grade').textContent='高校1年';$('place').textContent='中庭';
+ const env=environment(E10_AT+a.elapsed),url=roomArt('courtyard',E10_AT+a.elapsed),keyArt=[url,env.weather,env.light,s.settings.effects].join(':');document.body.classList.toggle('low-motion',s.settings.lowMotion);document.body.classList.toggle('large',s.settings.largeText);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';
+ if(e10ArtKey!==keyArt){paintScene(art,'courtyard',E10_AT+a.elapsed,s.settings.effects,url);e10ArtKey=keyArt;for(const i of [0,1,2,3,4])bufferArt(spritePath('kotoha',i,false,'uniform'))}
+ const person=PEOPLE.find(x=>x.id==='kotoha'),face=e10Face(a,r),key=String(face);
+ if(e10SpriteKey!==key){sprite.replaceChildren(castImage(person,face,false,false,'uniform',true));e10SpriteKey=key}
+ const cue=E10P.choose(a,r,env,'normal',s.settings);game.dataset.e10Mood=s.settings.effects?cue.mood:'neutral';game.dataset.e10Cues=cue.ids.join(' ');game.style.setProperty('--e10-light',s.settings.effects?cue.light:'transparent');
+ p.replaceChildren();head(p,E10.TITLE,'EVENT 0010'+(e10Named(a,r)?'｜西園寺琴葉':''));if(r.speaker!=='title'&&r.speaker!=='result')p.append(node('small',$('clock').textContent+'｜中庭・残り'+(30-a.elapsed)+'分｜'+a.turn+'往復','e10-time'));
+ e10Say(s);$('speaker').textContent=s.speaker;$('dialogue').textContent=s.dialogue;$('dialogue').onclick=null;
+ if(r.speaker==='kotoha'&&Number.isInteger(r.expression)&&r.expression!==0)p.append(node('small',E10.EXP[r.expression],'e10-expression'));
+ const cursor=a.ops.length,controls=node('div',undefined,'choices'),act=pick=>{if(state!==s||a!==s.event0010||a.ops.length!==cursor||!e10Active(s)||!p.contains(controls)||storageBusy||pendingCut)return;if(e10Advance(s,pick)){playSfx();save(true);render()}};
+ if(r.speaker==='title'||r.speaker==='result'){const card=node('div',undefined,'card e10-boundary event-boundary-marker');card.append(node('small','OUR BLUE DAYS / EVENT 0010'),node('h2',E10.TITLE),node('div',undefined,'e10-keyboard'),node('p',r.speaker==='title'?'2027.04.13 — 12:20｜中庭':$('clock').textContent+'｜'+E10.ENDS[a.ending][0]));
+ const portrait=node('div',undefined,'e10-portrait');portrait.append(castImage(person,face,false,false,'uniform',false));card.append(portrait);
+ if(r.speaker==='result')card.append(node('small','第一印象：'+E10.impressions(a).join('・')),node('small','評価：'+E10.ENDS[a.ending][2]+'｜会話 '+a.turn+'往復'),node('p','相席：'+({pending:'保留',seated:'相席',separate:'別々',declined:'辞退'})[a.seat]),node('small','信頼 '+E10.metrics(a)['信頼度']+'｜親近感 '+E10.metrics(a)['親近感']+'｜安心 '+E10.metrics(a)['安心感']));
+ p.append(card);controls.append(btn(r.speaker==='title'?'物語を始める':'学校生活へ戻る',()=>act(null),'primary'));
+ }else if(r.speaker==='choice'){r.options.forEach((x,i)=>controls.append(btn(playerText(s,x),()=>act(i),'choice')))}
+ else{controls.append(btn('次へ',()=>act(null),'primary'));$('dialogue').onclick=()=>act(null)}
+ p.append(controls);if(a.history.length)p.append(e10History(s,a));p.append(btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));p.scrollTop=0;
+}
+const e10RenderBase=render;render=function(){if(state&&e10Begin(state))save(true);if(e10Active(state)){e10Draw();return}
+ if(e10Rendered){e10Rendered=false;e10ArtKey=e10SpriteKey='';const game=$('game');delete game.dataset.e10Stage;delete game.dataset.e10Mood;delete game.dataset.e10Cues;game.style.removeProperty('--e10-light');game.classList.remove('obd-event0001','obd-event0010');$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}
+ return e10RenderBase()};
+const e10PanelBase=renderPanel;renderPanel=function(){if(e10Active(state)){e10Draw();return}return e10PanelBase()};
+const e10ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){out=e10ReplyBase(s,id,topic,out,rec);const a=s.event0010;if(id!=='kotoha'||a?.status!=='completed'||!a.met||!out)return out;
+ if(!a.reunited&&topic==='greet'&&out.result==='positive'){a.reunited=true;out.reply=playerText(s,(a.named?'{playerSurname}さん、':'')+'先日は中庭でお会いしましたね。こんにちは。')}
+ else if(out.result==='positive'&&['hobby','school','memory'].includes(topic)){a.recalled??={};if(!a.recalled[topic]){let line='';if(topic==='hobby'&&a.guitar)line='以前、楽器を演奏なさるとおっしゃっていましたね。最近も練習されているのですか？';else if(topic==='memory'&&a.agreements.lunch)line='またお互いの都合が合えば昼食をご一緒するお話をしましたね。';else if(topic==='memory'&&a.seat==='seated')line='先日は中庭でご一緒できましたね。';if(line){out.reply=line;a.recalled[topic]=true}}}return out};
+const e10CollectionBase=renderCollection;renderCollection=function(p){e10CollectionBase(p);const a=state.event0010;if(a?.status!=='completed')return;const d=node('details',undefined,'card');d.append(node('summary','EVENT 0010｜'+E10.TITLE),node('small','2027年4月13日 12:20・中庭・西園寺琴葉・'+E10.ENDS[a.ending][0]));for(const [who,line] of a.history)d.append(node('p',(who==='kotoha'?'琴葉：':who==='player'?state.name+'：':'')+playerText(state,line)));p.append(d)};
+
 
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
 </script></body></html>
