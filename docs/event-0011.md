@@ -1,9 +1,7 @@
-# EVENT 0011 光彩のアラベスク — development draft
+# EVENT 0011 光彩のアラベスク — integration development
 
-All 21 meeting decisions accepted. First encounter only, 2027-04-14 16:00, art room, Iroha Nanase. No reunion agreement and no contact exchange. Existing sprites/background only; no new CG. Original dedicated BGM remains required.
+Q001–Q021 approved. Automatic 2027-04-14 16:00 artroom encounter, existing portrait/background, no reunion promise or contact exchange, no new CG. Main runtime connected, deterministic save replay, collection and greeting callback, basic boundary screens, and a 90-bar 180-second original synthesized WebAudio score (not sampled instruments). CI #48 and mobile QA #8 passed before latest changes.
 
-This commit introduces an isolated engine and deterministic replay tests. It is NOT wired into index.html or the game scheduler yet. 24 opening choices, 240 template-composed reactions, 100 topic definitions, 30 ending labels and preliminary branch logic exist. Reaction wording, deep dialogue, all 30 ending reachability, first-impression 50, psychological/evaluation/memory 100 each, relationship-dependent addressing, original BGM, save migration, full mobile browser integration and regression remain incomplete. No main merge until full acceptance.
+24 opening choices, 240 template reactions, 100 topic definitions, 30 individual ending lines, 50 impression scores, 100 psychology fields, 100 evaluation fields, 100 memory fields. All 30 endings and 100 topic access verified in isolated simulation. The 100-field schemas are partial derived models; null means unobserved or not yet implemented. Dedicated per-item mechanics, deep dialogue quality, decay, full recall/addressing, and new-commit CI remain outstanding. No main merge until acceptance.
 
-ED12 retains the adopted name 音楽と絵画の約束 but must not record or imply a concrete agreement; further wording review required.
-
-Run: node tests/event-0011.cjs. Existing workflow tests are not changed by this commit.
+ED12 preserves approved title 音楽と絵画の約束 as metaphor; no actual appointment or promise is recorded. Browser fixture earlier events marked complete only for UI test; existing sequence test now extends into EVENT 0011 for actual progression and replay. CI required.
