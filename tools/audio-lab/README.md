@@ -1,0 +1,1 @@
+Howler.jsの独立音響ラボ。npm install / npm test / npm run build / npx vite。合成試験音は本編専用BGMではない。音量・停止・ミュート・非表示時の停止を確認し、既存音響エンジンとの接続は別PRで検討する。
