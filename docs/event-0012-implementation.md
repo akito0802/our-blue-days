@@ -11,3 +11,30 @@ Stage 2B: 50 impression scores, 100 psychology projections, 100 evaluation field
 Stage 2C: game integration candidate: schedule, event screens, existing background and expression selection, game state/replay validation, collection, later recall, original 60-bar B minor/D major 3/4 score and six synthesized timbres via existing synth. Added browser/audio smoke tests. Source syntax, score length and scheduling checked in JS isolate; browser CI and full regression pending. Instrumental models are synth approximations, not recorded performances. Do not merge until all prior remaining acceptance items and new CI pass.
 
 Stage 2D: 30 deterministic ending routes replayed, rank bands verified. For no or one spoken exchange with no push/ignored refusal, evaluation is explicitly unobserved (null), neutral D-band story ending, not an automatic bad result. Browser display labels this as unevaluated. Full CI pending.
+
+## Stage 3 acceptance audit (Q001–Q021)
+Prior head 7cce0a4: GitHub Actions core #70 and mobile #21 passed; core job log explicitly contains EVENT 0012 browser UI/clock/60-bar synth/early exit/no contact pass. Stage 3 changes need a fresh CI run.
+| Agenda | Implementation and remaining review |
+|---|---|
+| Q001 | Scheduled Saturday 2027-04-17 19:00, viewpark, Shizuku, astronomy/music/silence. Integration test extends actual preceding route. |
+| Q002 | Wind/chart and quiet encounter, ability to leave. Weather-aware opening improved; remaining contextual dialogue editorial review. |
+| Q003 | 100 topic entries in ten categories; general 100-item composition acceptance still needs full item-by-item semantic verification. |
+| Q004 | 24 actions, all exercised. |
+| Q005 | 240 individual authored lines, all exercised, deterministic seed with social/mood/energy/weather context; individual conditional/ability calibration not exhaustive. |
+| Q006 | 50 scored impressions, max four, none without encounter; calibration remaining. |
+| Q007 | 100 topics and 100 follow-ups; fixed repetitive naming reply; manual dialogue read-through remaining. |
+| Q008 | 100 derived psychology fields; 12 base variables, some null without evidence. Independent behavior of each field not fully verified. |
+| Q009 | 20–100 normal conversation, explicit early end, 100 maximum route and time bound, category/topic navigation, refusal. |
+| Q010 | 30 distinct titles/closings; deterministic 30 routes, rank bands. |
+| Q011 | 8 weighted categories/100 evaluation fields; no observation handled as null, explicit ignored refusal cap. Field-level semantic validation not exhaustive. |
+| Q012 | Existing assets, clock/weather, face, boundary screens, player line and mobile layout; extended viewport checks. Visual review of all assets/states pending. |
+| Q013 | Relationship base and conditional romance, no dating on first encounter. |
+| Q014 | Shizuku-specific restrained speech; editorial QA pending. |
+| Q015 | Name split and consent; self-introduction and follow-up continuity. |
+| Q016 | No appointment, full-route integration assertion. |
+| Q017 | No contact, full-route integration assertion. |
+| Q018 | 100 memory fields, evidence-only entries, S–D weighted importance, decay, recall, same-day repeat guard, restored update metadata; field-level validation remains. |
+| Q019 | Existing assets only, no new CG. |
+| Q020 | Original score, 60 bars/180 sec, six synth timbres and offline section/loop sampling; subjective listening review pending. |
+| Q021 | Full regression, PR only until all acceptance gates including semantic and visual/audio review are satisfied. |
+This audit does not certify the unverified checklist items. Stage 3 adds extended engine and full route integration tests, weather-aware opening, recall persistence, and result transcript layout. No merge until new CI and remaining acceptance gaps addressed.
