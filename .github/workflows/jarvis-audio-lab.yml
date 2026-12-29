@@ -1,7 +1,7 @@
 name: JARVIS audio lab
 on:
   pull_request:
-    paths: ['tools/audio-lab/**', '.github/workflows/jarvis-audio-lab.yml']
+    paths: ['tools/audio-lab/**', 'lab-public/audio-lab/**', '.github/workflows/jarvis-audio-lab.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,8 +16,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps webkit
       - run: npm run test:browser
+      - name: Verify committed bundle and license files reproduce exactly
+        run: |
+          bash stage-public.sh
+          git diff --exit-code -- package.json package-lock.json ../../lab-public/audio-lab
+          test -z "$(git status --porcelain --untracked-files=all -- ../../lab-public/audio-lab)"
