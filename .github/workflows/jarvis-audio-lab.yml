@@ -1,0 +1,21 @@
+name: JARVIS audio lab
+on:
+  pull_request:
+    paths: ['tools/audio-lab/**', '.github/workflows/jarvis-audio-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: tools/audio-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
