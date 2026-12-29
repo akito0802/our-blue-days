@@ -11,6 +11,8 @@ el('ambience').onchange=()=>{release(ambient);ambient=undefined;status.textConte
 el('ambientPlay').onclick=()=>{const kind=el('ambience').value;if(kind==='off'){status.textContent='環境音を選択してください';return;}ambient??=sound(makeAmbientWav(kind),true,'ambientVolume','環境音再生中：'+(kind==='rain'?'雨':'風'));if(!ambient.playing())ambient.play();};
 el('ambientStop').onclick=()=>{ambient?.stop();status.textContent='環境音停止';};
 el('music').oninput=e=>bgm?.volume(volume(e.target.value));el('sfx').oninput=e=>sfx?.volume(volume(e.target.value));el('ambientVolume').oninput=e=>ambient?.volume(volume(e.target.value));
+el('master').oninput=e=>Howler.volume(volume(e.target.value));
+el('resetMix').onclick=()=>{for(const [id,value] of [['music',25],['sfx',40],['ambientVolume',20],['master',100]]){el(id).value=String(value);el(id).dispatchEvent(new Event('input'));}status.textContent='音量を初期値に戻しました';};
 el('mute').onclick=()=>{muted=!muted;Howler.mute(muted);el('mute').setAttribute('aria-pressed',String(muted));el('mute').textContent=muted?'ミュート解除':'ミュート';};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm?.pause();ambient?.pause();sfx?.stop();status.textContent='バックグラウンドで一時停止';}});
 addEventListener('pagehide',()=>{for(const h of [...urls.keys()])release(h);bgm=sfx=ambient=undefined;});
