@@ -1,8 +1,16 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.45.26
+学園恋愛・人生シミュレーション / v0.45.28
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
+
+## v0.45.28　早瀬律音（CHARACTER 019）
+
+[冬制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.28#uniform/ritsune) ／ [夏制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.28#summer/ritsune) ／ [私服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.28#casual/ritsune) ／ [ベース演奏](https://akito0802.github.io/our-blue-days/index.html?v=0.45.28#uniform/ritsune/1)
+
+- 公式設定書 v1.0 の3衣装・40表情、各衣装6種類の仕草。図鑑の「イベントイラストを見る」に開始・終了用の2枚を収録。
+- 高校1年、5月18日生まれ。軽音楽部でベースを担当し、広報委員としても活動する。初期能力120項目と感情状態20項目を設定データに登録。初対面前の個別関係値20項目はすべて0。
+- 新規プレイでは初対面まで未紹介。初対面のシナリオ・正式番号・楽曲は別途制作予定。20歳の設定は身長162cmのみ。
 
 ## v0.45.26　20歳の私服と仕草を再調整
 
