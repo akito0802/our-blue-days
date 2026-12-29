@@ -1,8 +1,16 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.45.28
+学園恋愛・人生シミュレーション / v0.45.29
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
+
+## v0.45.29　月詠緋音（CHARACTER 020）
+
+[冬制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.29#uniform/akane) ／ [夏制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.29#summer/akane) ／ [和モダン私服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.29#casual/akane) ／ [篠笛の演奏](https://akito0802.github.io/our-blue-days/index.html?v=0.45.29#uniform/akane/1)
+
+- 公式設定書 Q020-20 の全40表情に対応。3衣装に各6種類の仕草を用意。図鑑下部でプロフィールと春の中庭・渡り廊下のイラストを確認できます。
+- 2012年1月1日生まれ。月水金は写真部、火曜は図書委員、木曜は篠笛の個人練習。初期能力120項目、初期感情20項目、初対面前の関係値20項目を登録。
+- 本編では初対面まで未紹介。仮題「花影のノクターン」のイベント本編・専用音源は未収録。
 
 ## v0.45.28　早瀬律音（CHARACTER 019）
 
