@@ -1,4 +1,4 @@
-import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile} from './audio.js';
+import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile,mixDefaults,parseMix} from './audio.js';
 const el=id=>document.getElementById(id),status=el('status');let bgm,sfx,ambient,muted=false;const urls=new Map();
 function sound(buffer,loop,id,label){const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));const h=new Howl({src:[url],format:['wav'],loop,volume:volume(el(id).value),onplay:()=>status.textContent=label,onloaderror:()=>status.textContent='音源を読み込めません',onplayerror:()=>status.textContent='音声再生に失敗。再生ボタンを押し直してください。'});urls.set(h,url);return h;}
 function release(h){if(!h)return;h.unload();const url=urls.get(h);if(url)URL.revokeObjectURL(url);urls.delete(h);}
@@ -12,7 +12,7 @@ el('ambientPlay').onclick=()=>{const kind=el('ambience').value;if(kind==='off'){
 el('ambientStop').onclick=()=>{ambient?.stop();status.textContent='環境音停止';};
 el('music').oninput=e=>bgm?.volume(volume(e.target.value));el('sfx').oninput=e=>sfx?.volume(volume(e.target.value));el('ambientVolume').oninput=e=>ambient?.volume(volume(e.target.value));
 el('master').oninput=e=>Howler.volume(volume(e.target.value));
-el('resetMix').onclick=()=>{for(const [id,value] of [['music',25],['sfx',40],['ambientVolume',20],['master',100]]){el(id).value=String(value);el(id).dispatchEvent(new Event('input'));}status.textContent='音量を初期値に戻しました';};
+const mixKey='our-blue-days-audio-lab-mix-v1';function applyMix(values){for(const [id,value] of Object.entries(values)){el(id).value=String(value);el(id).dispatchEvent(new Event('input'));}}el('saveMix').onclick=()=>{try{const volumes=Object.fromEntries(Object.keys(mixDefaults).map(k=>[k,Number(el(k).value)]));const raw=JSON.stringify({version:1,volumes});parseMix(raw);localStorage.setItem(mixKey,raw);status.textContent='音量設定を保存しました';}catch{status.textContent='音量設定を保存できません';}};el('loadMix').onclick=()=>{try{const raw=localStorage.getItem(mixKey);if(raw===null){status.textContent='保存された音量設定はありません';return;}const values=parseMix(raw);applyMix(values);status.textContent='保存した音量設定を読み込みました';}catch{status.textContent='音量設定を読み込めません。現在の音量は変更していません。';}};el('resetMix').onclick=()=>{applyMix(mixDefaults);status.textContent='音量を初期値に戻しました';};
 el('mute').onclick=()=>{muted=!muted;Howler.mute(muted);el('mute').setAttribute('aria-pressed',String(muted));el('mute').textContent=muted?'ミュート解除':'ミュート';};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm?.pause();ambient?.pause();sfx?.stop();status.textContent='バックグラウンドで一時停止';}});
 addEventListener('pagehide',()=>{for(const h of [...urls.keys()])release(h);bgm=sfx=ambient=undefined;});
