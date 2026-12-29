@@ -1,4 +1,16 @@
-import {Howl,Howler} from 'howler';import {volume,makeWav} from './audio.js';
-const el=id=>document.getElementById(id),status=el('status');let bgm,sfx,muted=false,urls=[];
-function sound(notes,sec,loop,id){const url=URL.createObjectURL(new Blob([makeWav(notes,sec)],{type:'audio/wav'}));urls.push(url);return new Howl({src:[url],format:['wav'],loop,volume:volume(el(id).value),onplay:()=>status.textContent=loop?'BGM再生中':'効果音再生',onloaderror:()=>status.textContent='音源を読み込めません',onplayerror:()=>status.textContent='音声再生に失敗。再生ボタンを押し直してください。'});}
-el('play').onclick=()=>{bgm??=sound([261.63,329.63,392,440,392,329.63,293.66,261.63],.5,true,'music');if(!bgm.playing())bgm.play();};el('stop').onclick=()=>{bgm?.stop();sfx?.stop();status.textContent='停止中';};el('effect').onclick=()=>{sfx??=sound([523.25,783.99],.13,false,'sfx');sfx.stop();sfx.play();};el('music').oninput=e=>bgm?.volume(volume(e.target.value));el('sfx').oninput=e=>sfx?.volume(volume(e.target.value));el('mute').onclick=()=>{muted=!muted;Howler.mute(muted);el('mute').setAttribute('aria-pressed',String(muted));el('mute').textContent=muted?'ミュート解除':'ミュート';};document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm?.pause();sfx?.stop();status.textContent='バックグラウンドで一時停止';}});addEventListener('pagehide',()=>{bgm?.unload();sfx?.unload();urls.forEach(u=>URL.revokeObjectURL(u));bgm=sfx=undefined;urls=[];});
+import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile} from './audio.js';
+const el=id=>document.getElementById(id),status=el('status');let bgm,sfx,ambient,muted=false;const urls=new Map();
+function sound(buffer,loop,id,label){const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));const h=new Howl({src:[url],format:['wav'],loop,volume:volume(el(id).value),onplay:()=>status.textContent=label,onloaderror:()=>status.textContent='音源を読み込めません',onplayerror:()=>status.textContent='音声再生に失敗。再生ボタンを押し直してください。'});urls.set(h,url);return h;}
+function release(h){if(!h)return;h.unload();const url=urls.get(h);if(url)URL.revokeObjectURL(url);urls.delete(h);}
+function stop(){bgm?.stop();sfx?.stop();ambient?.stop();status.textContent='停止中';}
+el('profile').onchange=()=>{release(bgm);bgm=undefined;status.textContent='テーマ選択：'+audioProfile(el('profile').value).label+'（再生ボタンで開始）';};
+el('play').onclick=()=>{const p=audioProfile(el('profile').value);bgm??=sound(makeWav(p.notes,p.seconds),true,'music','BGM再生中：'+p.label);if(!bgm.playing())bgm.play();};
+el('stop').onclick=stop;
+el('effect').onclick=()=>{sfx??=sound(makeWav([523.25,783.99],.13),false,'sfx','効果音再生');sfx.stop();sfx.play();};
+el('ambience').onchange=()=>{release(ambient);ambient=undefined;status.textContent='環境音を選択しました';};
+el('ambientPlay').onclick=()=>{const kind=el('ambience').value;if(kind==='off'){status.textContent='環境音を選択してください';return;}ambient??=sound(makeAmbientWav(kind),true,'ambientVolume','環境音再生中：'+(kind==='rain'?'雨':'風'));if(!ambient.playing())ambient.play();};
+el('ambientStop').onclick=()=>{ambient?.stop();status.textContent='環境音停止';};
+el('music').oninput=e=>bgm?.volume(volume(e.target.value));el('sfx').oninput=e=>sfx?.volume(volume(e.target.value));el('ambientVolume').oninput=e=>ambient?.volume(volume(e.target.value));
+el('mute').onclick=()=>{muted=!muted;Howler.mute(muted);el('mute').setAttribute('aria-pressed',String(muted));el('mute').textContent=muted?'ミュート解除':'ミュート';};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm?.pause();ambient?.pause();sfx?.stop();status.textContent='バックグラウンドで一時停止';}});
+addEventListener('pagehide',()=>{for(const h of [...urls.keys()])release(h);bgm=sfx=ambient=undefined;});
