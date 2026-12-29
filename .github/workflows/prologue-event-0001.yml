@@ -43,3 +43,4 @@ jobs:
           python3 -m http.server 8765 > /tmp/obd-http.log 2>&1 &
           node tests/prologue-event-0001-browser.cjs
           node tests/event-0011-browser.cjs
+          node tests/event-0012-browser.cjs
