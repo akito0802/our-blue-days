@@ -6570,7 +6570,26 @@ const E11_BASS=[51,53,51,58,48,56,58,51,48,58,56,53,55,56,51,58,51,48,58,58,51,5
 const E11_SCORE=Array.from({length:90},(_,i)=>{const section=Math.floor(i/15),phrase=i%15,j=([0,8,12,4,16,20][section]+phrase)%24;return {notes:E11_MELODY[j],bass:E11_BASS[j],density:[.65,.8,.9,1,.8,.55][section]}});
 THEMES.iroha0011={name:'光彩のアラベスク',bpm:180,notes:E11_SCORE.flatMap(b=>b.notes),bass:E11_SCORE.map(b=>b.bass)};
 const e11ThemeBase=themeFor;themeFor=function(s){return e11Active(s)?'iroha0011':e11ThemeBase(s)};
-const e11BeatBase=audioBeat;audioBeat=function(){if(audioTheme!=='iroha0011')return e11BeatBase();if(!audioCtx||audioCtx.state!=='running'||!state?.settings.bgm||document.hidden)return;const i=audioIndex++%540,b=E11_SCORE[Math.floor(i/6)],k=i%6,t=audioCtx.currentTime+.025,d=b.density;tone(b.notes[k],t,.30,.085*d,'triangle');tone(b.notes[k]+12,t,.26,.008*d,'sine');tone(b.bass+[0,7,12,7,3,7][k],t,.60,.022*d,'sine');if(k===0){tone(b.bass,t,1.94,.035*d,'triangle');tone(b.bass+19,t,1.85,.012*d,'sine')}if(k===3){tone(b.notes[2]-12,t,.90,.018*d,'sine');tone(b.notes[3],t,.85,.013*d,'sine')}};
+// Six synthesized instrument models, each with its own amplitude envelope and partial spectrum.
+// All oscillators are registered with the existing global audio shutdown mechanism.
+const E11_TIMBRES={
+ piano:{attack:.009,release:.24,partials:[1,.33,.12,.045],wave:'sine'},
+ violin:{attack:.09,release:.16,partials:[1,.42,.19,.09],wave:'sine'},
+ cello:{attack:.075,release:.18,partials:[1,.48,.16],wave:'sine'},
+ harp:{attack:.006,release:.38,partials:[1,.22,.065],wave:'sine'},
+ flute:{attack:.075,release:.13,partials:[1,.10,.025],wave:'sine'},
+ celesta:{attack:.005,release:.28,partials:[1,.14,.09],wave:'sine'}
+};
+function e11Instrument(ctx,destination,register,name,note,at,duration,volume){const spec=E11_TIMBRES[name],freq=440*Math.pow(2,(note-69)/12),gain=ctx.createGain();const peak=Math.max(.0002,volume),attack=Math.min(spec.attack,duration*.35),release=Math.min(spec.release,duration*.5),end=at+duration+release;gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(peak,at+attack);gain.gain.exponentialRampToValueAtTime(peak*(name==='piano'||name==='harp'||name==='celesta'?.19:.62),at+duration);gain.gain.exponentialRampToValueAtTime(.0001,end);gain.connect(destination);let left=spec.partials.length;spec.partials.forEach((weight,h)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=spec.wave;o.frequency.value=freq*(h+1)*(name==='celesta'&&h>0?1.003:1);g.gain.value=weight/spec.partials.reduce((s,x)=>s+x,0);o.connect(g);g.connect(gain);const remove=register?register(o):null;o.onended=()=>{if(remove)remove();o.disconnect();g.disconnect();if(--left===0)gain.disconnect()};o.start(at);o.stop(end+.01)})}
+function e11ScheduleBeat(ctx,destination,i,at,register=null){i=((i%540)+540)%540;const bar=Math.floor(i/6),b=E11_SCORE[bar],k=i%6,d=b.density,section=Math.floor(bar/15),note=b.notes[k],third=[0,5,7].includes(b.bass%12)?3:4,arp=[0,7,12,7,third,7][k];const accent=k===0?1:k===3?.88:.66;
+e11Instrument(ctx,destination,register,'piano',note,at,.28,.095*d*accent);
+e11Instrument(ctx,destination,register,'harp',b.bass+12+arp,at,.46,.025*d);
+if(k===0){e11Instrument(ctx,destination,register,'cello',b.bass,at,1.62,.048*d);e11Instrument(ctx,destination,register,'violin',b.bass+24+third,at,1.68,.022*d)}
+if(k===3&&section>=1&&section<=4)e11Instrument(ctx,destination,register,'flute',b.notes[2]-12,at,.82,.024*d);
+if((k===2||k===5)&&[0,3,5].includes(section))e11Instrument(ctx,destination,register,'celesta',note+12,at,.23,.012*d);
+}
+const e11BeatBase=audioBeat;audioBeat=function(){if(audioTheme!=='iroha0011')return e11BeatBase();if(!audioCtx||audioCtx.state!=='running'||!state?.settings.bgm||document.hidden)return;e11ScheduleBeat(audioCtx,musicGain,audioIndex++,audioCtx.currentTime+.025,o=>{audioNodes.push(o);return ()=>{audioNodes=audioNodes.filter(x=>x!==o)}})};
+
 
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
 </script></body></html>
