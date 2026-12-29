@@ -1,0 +1,50 @@
+name: Stage updated static lab
+on:
+  push:
+    branches: ['feat/audio-character-environment']
+    paths: ['.github/workflows/jarvis-stage-update.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: tools/audio-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: bash stage-public.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-lab
+          path: lab-public/audio-lab/
+          if-no-files-found: error
+  stage:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - run: rm -rf lab-public/audio-lab
+      - uses: actions/download-artifact@v4
+        with:
+          name: compiled-lab
+          path: lab-public/audio-lab
+      - run: |
+          test -f lab-public/audio-lab/index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- lab-public/audio-lab
+          git diff --cached --quiet && exit 0
+          git commit -m 'Stage regenerated public lab'
+          git push origin HEAD:refs/heads/feat/audio-character-environment
