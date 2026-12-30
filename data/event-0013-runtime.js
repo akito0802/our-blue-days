@@ -1,0 +1,5435 @@
+/* Generated from EVENT 0013 development modules. No external dependencies. */
+(function(root){'use strict';const factories=Object.create(null),cache=Object.create(null);
+factories["./event-0013-foundation.js"]=function(module,exports,require){
+/* EVENT 0013 foundation only; not connected to the production renderer.
+ * Exact approved early lists Q003/005/006/007/008 require reconciliation.
+ * Opening draft lines are new authoring, not the 240 approved reaction definitions. */
+(function(root){
+"use strict";
+const data={
+  "id": "0013",
+  "character": "mashiro",
+  "title": "琥珀のカンタービレ",
+  "day": 17,
+  "minute": 840,
+  "location": "cafe",
+  "date": "2027-04-24",
+  "actions": [
+    "丁寧に挨拶する",
+    "明るく挨拶する",
+    "自分から自己紹介する",
+    "真白の接客に感謝する",
+    "おすすめのメニューを尋ねる",
+    "コーヒーについて尋ねる",
+    "スイーツについて尋ねる",
+    "店内の雰囲気を褒める",
+    "得意料理について尋ねる",
+    "自分の料理経験を語る",
+    "カフェ巡りについて話す",
+    "料理に対する価値観を語る",
+    "アルバイトについて尋ねる",
+    "仕事への責任感を褒める",
+    "自分のアルバイト経験を語る",
+    "状況に応じて業務への協力を申し出る",
+    "忙しそうな真白を気遣う",
+    "真白の優しさを褒める",
+    "相手の話を丁寧に聞く",
+    "混雑状況を考慮して会話を控える",
+    "緊張して言葉に詰まる",
+    "親しみやすく冗談を言う",
+    "積極的に距離を縮めようとする",
+    "挨拶だけして交流を終える"
+  ],
+  "openingDrafts": [
+    "こんにちは！　ゆっくりしていってくださいね。",
+    "こんにちは！　明るい挨拶、嬉しいです。",
+    "私は橘真白です。よろしくお願いしますね。",
+    "そう言ってもらえると嬉しいです。ありがとうございます！",
+    "甘いものと飲み物、どちらからご案内しましょうか？",
+    "香りや苦みのお好みはありますか？",
+    "甘さの好みを聞いてもいいですか？",
+    "落ち着いて過ごせる場所っていいですよね。",
+    "料理は好きなんです。どんな料理が気になりますか？",
+    "料理をするんですね！　どんなものを作りますか？",
+    "カフェ巡り、楽しいですよね。どんなお店が好きですか？",
+    "食べる人のことを考えながら作るのも楽しいですよね。",
+    "仕事の話なら、落ち着いたときに少しお話しできますよ。",
+    "ありがとうございます。目の前の仕事を丁寧にしたいんです。",
+    "アルバイトの経験があるんですね。どんな仕事でしたか？",
+    "ありがとうございます。お仕事は担当の範囲で確認しましょうね。",
+    "気にかけてくださってありがとうございます。",
+    "えへへ、そんなふうに言ってもらえると嬉しいです。",
+    "丁寧に聞いてくださってありがとうございます。",
+    "お気遣いありがとうございます。ゆっくりお過ごしくださいね。",
+    "大丈夫ですよ。慌てなくてもいいですからね。",
+    "ふふっ、面白いですね。",
+    "ごめんなさい。まだ会ったばかりなので、少しずつお話しできたら嬉しいです。",
+    "ありがとうございました。また機会があればお会いしましょうね。"
+  ],
+  "endings": [
+    "心を満たす一杯",
+    "優しさが織りなす時間",
+    "二人で紡ぐ温かな日常",
+    "心に灯るカフェの明かり",
+    "微笑みの向こうにある絆",
+    "午後のカフェラテ",
+    "心ほどけるひととき",
+    "笑顔に込めたありがとう",
+    "香りに残る思い出",
+    "また会いたくなる午後",
+    "温かな自己紹介",
+    "カップ越しの会話",
+    "小さな協力、大きな笑顔",
+    "いつもの場所、新しい出会い",
+    "優しい午後の始まり",
+    "木漏れ日のテーブル",
+    "一杯のコーヒーと挨拶",
+    "午後二時の出会い",
+    "忙しさの合間に",
+    "ささやかなありがとう",
+    "通りすがりのカフェ",
+    "まだ知らない君のこと",
+    "小さな会釈",
+    "仕事に戻る背中",
+    "次の一杯はいつか",
+    "冷めてしまったコーヒー",
+    "届かなかった気遣い",
+    "噛み合わない言葉",
+    "曇った微笑み",
+    "閉じられた心の扉"
+  ],
+  "initial": {
+    "好感度": 10,
+    "信頼度": 10,
+    "親密度": 0,
+    "友情度": 0,
+    "恋愛感情": 0,
+    "主人公への興味": 15,
+    "安心感": 20,
+    "警戒心": 25,
+    "業務上の信頼": 0,
+    "協力への意欲": 20,
+    "価値観への共鳴": 0,
+    "料理・趣味への共鳴": 0,
+    "再会への期待": 0,
+    "特別感": 0
+  },
+  "priorities": {
+    "思いやり": 100,
+    "誠実さ": 98,
+    "責任感": 98,
+    "協調性": 96,
+    "気配り": 95,
+    "優しさ": 95,
+    "相手の意思の尊重": 94,
+    "努力する姿勢": 92,
+    "礼儀正しさ": 90,
+    "信頼できる行動": 90,
+    "生活能力": 88,
+    "料理への関心": 85,
+    "対人能力": 85,
+    "自立心": 83,
+    "仕事の能力": 80,
+    "共通の趣味": 78,
+    "知性": 70,
+    "ユーモア": 65,
+    "恋愛への積極性": 45,
+    "外見": 40
+  },
+  "weights": {
+    "思いやり・気遣い": 25,
+    "誠実さ・信頼": 20,
+    "仕事への理解・協調性": 15,
+    "心理的安心・境界尊重": 15,
+    "料理・カフェ・生活交流": 10,
+    "会話品質・価値観": 5,
+    "友情・恋愛的関心": 5,
+    "再会・将来への期待": 5
+  },
+  "stages": [
+    "認識",
+    "興味",
+    "親近感",
+    "安心・信頼",
+    "特別な存在",
+    "淡い恋心",
+    "恋愛感情の確立"
+  ],
+  "reactionCategories": [
+    "親しみ・喜び",
+    "安心・信頼",
+    "興味・好奇心",
+    "感謝・好感",
+    "協調・共感",
+    "照れ・戸惑い",
+    "中立・通常対応",
+    "驚き・意外性",
+    "多忙・業務優先",
+    "警戒・境界尊重"
+  ],
+  "music": {
+    "key": "Eb major",
+    "bpm": 82,
+    "bars": 60,
+    "meter": [
+      4,
+      4
+    ],
+    "instruments": [
+      "piano",
+      "wood bass",
+      "brush drums",
+      "strings"
+    ]
+  }
+};
+const freeze=o=>{if(o&&typeof o==="object"){Object.values(o).forEach(freeze);Object.freeze(o)}return o};
+const clamp=n=>Math.max(0,Math.min(100,n));
+function rank(n){return n===null?"保留":n>=90?"S":n>=75?"A":n>=60?"B":n>=40?"C":n>=20?"D":"E"}
+function evaluate(observed,opts={}){
+ let sum=0,weight=0;
+ for(const [key,w] of Object.entries(data.weights)){
+   const v=observed?.[key]; if(typeof v!=="number"||!Number.isFinite(v)||v<0||v>100)continue;
+   sum+=w*v;weight+=w;
+ }
+ // Sufficiency must be explicitly established by the final 100-item evaluator.
+ // An ignored refusal caps a computed score; it does not fabricate evidence.
+ if(opts.sufficient!==true||!weight)return {score:null,rank:"保留",weight};
+ const raw=sum/weight;
+ const score=Math.min(opts.ignoredRefusal===true?19:100,Math.floor(raw*10)/10);
+ return {score,rank:rank(score),weight};
+}
+function blank(ctx={}){
+ const role=["customer","new","staff"].includes(ctx.role)?ctx.role:"customer";
+ return {schema:1,status:"ready",role,working:ctx.working!==false,crowded:ctx.crowded===true,relationship:{...data.initial},turn:0,history:[],knownName:false,knownHerName:false,personalContact:false,appointment:null,observed:{},ignoredRefusal:false};
+}
+function change(s,key,amount){if(!Object.hasOwn(data.initial,key)||!Number.isFinite(amount))return false;s.relationship[key]=clamp(s.relationship[key]+amount);return true}
+function openingAllowed(s,i){return Number.isInteger(i)&&i>=0&&i<data.actions.length&&s.status==="ready"&&(i!==15||s.role!=="customer");}
+function openDraft(s,i){
+ if(!openingAllowed(s,i))return false;
+ const busy=s.working&&s.crowded;
+ let line=data.openingDrafts[i];
+ if(busy&&![0,1,2,3,4,5,6,16,19,23].includes(i))line="ごめんなさい、今は注文が立て込んでいるので、仕事に戻りますね。";
+ s.history.push({speaker:"player",actionId:i+1,line:data.actions[i]},{speaker:"mashiro",line});
+ s.status=i===23||busy?"ended":"draft-opened";s.turn=1;
+ if(i===2&&!busy)s.knownName=s.knownHerName=true;
+ if(i===16||i===19){change(s,"信頼度",2);change(s,"安心感",2)}
+ if(i===22){change(s,"警戒心",4);s.boundary=true}
+ return true;
+}
+const api=freeze({data,rank,evaluate,blank,change,openingAllowed,openDraft});
+root.OBDEvent13Foundation=api;
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(globalThis);
+
+};
+factories["./event-0013-stage2-reactions.json"]=function(module,exports,require){
+module.exports={
+  "status": "draft-unreconciled",
+  "Q003Recovered": [
+    "自然な初対面の挨拶",
+    "主人公の自己紹介",
+    "真白の自己紹介",
+    "お互いの名前の認識",
+    "呼び方の確認",
+    "学年についての交流",
+    "初対面の緊張感",
+    "来店目的の確認",
+    "主人公の勤務状況の認識",
+    "お互いの第一印象",
+    "店内の雰囲気についての交流",
+    "メニューの紹介",
+    "おすすめ商品の紹介",
+    "飲み物の好み",
+    "コーヒーについての交流",
+    "紅茶についての交流",
+    "スイーツについての交流",
+    "注文時の会話",
+    "接客への感謝",
+    "カフェ文化への関心",
+    "得意料理",
+    "好きな料理",
+    "苦手な食べ物",
+    "家庭料理への関心",
+    "お菓子作り",
+    "料理の経験",
+    "食材へのこだわり",
+    "料理の失敗談",
+    "料理を通じた気遣い",
+    "食事に対する価値観",
+    "アルバイト経験",
+    "仕事を始めた理由",
+    "接客業務への理解",
+    "新人スタッフへの配慮",
+    "業務上の協力",
+    "清掃・片付けへの姿勢"
+  ],
+  "impressions": [
+    {
+      "id": "I01",
+      "name": "明るく親しみやすい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I02",
+      "name": "礼儀正しい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I03",
+      "name": "自然体で話せる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I04",
+      "name": "話しかけやすい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I05",
+      "name": "穏やかで落ち着いた人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I06",
+      "name": "思いやりのある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I07",
+      "name": "周囲に気を配れる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I08",
+      "name": "相手の負担を理解できる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I09",
+      "name": "優しさを自然に示せる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I10",
+      "name": "相手の時間を尊重する人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I11",
+      "name": "誠実な人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I12",
+      "name": "信頼できそうな人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I13",
+      "name": "責任感のある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I14",
+      "name": "約束を大切にする人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I15",
+      "name": "言動に一貫性がある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I16",
+      "name": "仕事に理解がある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I17",
+      "name": "協力しやすい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I18",
+      "name": "努力を惜しまない人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I19",
+      "name": "状況判断ができる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I20",
+      "name": "周囲と協調できる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I21",
+      "name": "料理への関心が高い人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I22",
+      "name": "料理の経験が豊富な人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I23",
+      "name": "食事を大切にする人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I24",
+      "name": "生活力がある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I25",
+      "name": "自立している人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I26",
+      "name": "カフェの趣味が合う人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I27",
+      "name": "食文化への感性が似ている人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I28",
+      "name": "価値観が合う人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I29",
+      "name": "異なる考えを尊重できる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I30",
+      "name": "趣味を共有しやすい人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I31",
+      "name": "話を丁寧に聞く人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I32",
+      "name": "会話が自然な人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I33",
+      "name": "質問が上手な人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I34",
+      "name": "ユーモアのある人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I35",
+      "name": "安心して話せる人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I36",
+      "name": "友人になれそうな人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I37",
+      "name": "もっと知りたい人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I38",
+      "name": "個人的に気になる人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I39",
+      "name": "特別な印象が残る人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I40",
+      "name": "また話してみたい人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I41",
+      "name": "まだよく知らない人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I42",
+      "name": "緊張している人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I43",
+      "name": "控えめな人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I44",
+      "name": "接客で会った人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I45",
+      "name": "判断材料が少ない人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I46",
+      "name": "距離を急ぐ人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I47",
+      "name": "仕事への配慮が不足する人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I48",
+      "name": "考えを押しつける人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I49",
+      "name": "警戒が必要な人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I50",
+      "name": "距離を置きたい人",
+      "approval": "draft-unreconciled"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "R001",
+      "action": 1,
+      "category": "親しみ・喜び",
+      "line": "こんにちは！ お会いできて嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R002",
+      "action": 1,
+      "category": "安心・信頼",
+      "line": "丁寧に声をかけてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R003",
+      "action": 1,
+      "category": "興味・好奇心",
+      "line": "今日はどんな飲み物をお探しですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R004",
+      "action": 1,
+      "category": "感謝・好感",
+      "line": "ご挨拶ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R005",
+      "action": 1,
+      "category": "協調・共感",
+      "line": "ゆっくり過ごせるようにご案内しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R006",
+      "action": 1,
+      "category": "照れ・戸惑い",
+      "line": "あっ、こちらこそ、こんにちは。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R007",
+      "action": 1,
+      "category": "中立・通常対応",
+      "line": "いらっしゃいませ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R008",
+      "action": 1,
+      "category": "驚き・意外性",
+      "line": "あ、気づくのが遅くなってすみません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R009",
+      "action": 1,
+      "category": "多忙・業務優先",
+      "line": "こんにちは。少々お待ちくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R010",
+      "action": 1,
+      "category": "警戒・境界尊重",
+      "line": "こんにちは。ご用件だけ伺ってもよろしいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R011",
+      "action": 2,
+      "category": "親しみ・喜び",
+      "line": "こんにちは！ 明るい声ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R012",
+      "action": 2,
+      "category": "安心・信頼",
+      "line": "元気な挨拶って気持ちがいいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R013",
+      "action": 2,
+      "category": "興味・好奇心",
+      "line": "何かいいことがあったんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R014",
+      "action": 2,
+      "category": "感謝・好感",
+      "line": "明るく声をかけてくれてありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R015",
+      "action": 2,
+      "category": "協調・共感",
+      "line": "店内でも心地よく過ごせるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R016",
+      "action": 2,
+      "category": "照れ・戸惑い",
+      "line": "ふふっ、ちょっとびっくりしちゃいました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R017",
+      "action": 2,
+      "category": "中立・通常対応",
+      "line": "こんにちは、どうぞ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R018",
+      "action": 2,
+      "category": "驚き・意外性",
+      "line": "わっ、元気ですね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R019",
+      "action": 2,
+      "category": "多忙・業務優先",
+      "line": "お待たせしないよう注文を確認しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R020",
+      "action": 2,
+      "category": "警戒・境界尊重",
+      "line": "すみません、店内では少し声を落としていただけると助かります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R021",
+      "action": 3,
+      "category": "親しみ・喜び",
+      "line": "私は橘真白です。お話しできて嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R022",
+      "action": 3,
+      "category": "安心・信頼",
+      "line": "橘真白と申します。丁寧に名乗ってくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R023",
+      "action": 3,
+      "category": "興味・好奇心",
+      "line": "私は橘真白です。今日はどうしてこちらへ？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R024",
+      "action": 3,
+      "category": "感謝・好感",
+      "line": "名乗ってくださってありがとう。私は橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R025",
+      "action": 3,
+      "category": "協調・共感",
+      "line": "橘真白です。無理のない範囲でお話ししましょうね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R026",
+      "action": 3,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、改まると少し照れますね。私は橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R027",
+      "action": 3,
+      "category": "中立・通常対応",
+      "line": "橘真白です。よろしくお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R028",
+      "action": 3,
+      "category": "驚き・意外性",
+      "line": "あ、自己紹介ですね。橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R029",
+      "action": 3,
+      "category": "多忙・業務優先",
+      "line": "今は仕事中なので短く失礼します。橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R030",
+      "action": 3,
+      "category": "警戒・境界尊重",
+      "line": "私は橘真白です。個人的なことはまだ少しずつでお願いしますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R031",
+      "action": 4,
+      "category": "親しみ・喜び",
+      "line": "こちらこそ！ 喜んでもらえて嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R032",
+      "action": 4,
+      "category": "安心・信頼",
+      "line": "そう言っていただけると安心します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R033",
+      "action": 4,
+      "category": "興味・好奇心",
+      "line": "何かお役に立てましたか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R034",
+      "action": 4,
+      "category": "感謝・好感",
+      "line": "ありがとうございます。その言葉が励みになります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R035",
+      "action": 4,
+      "category": "協調・共感",
+      "line": "気持ちよく過ごせるようにしたいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R036",
+      "action": 4,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、そんなに丁寧にお礼を言われると照れます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R037",
+      "action": 4,
+      "category": "中立・通常対応",
+      "line": "どういたしまして。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R038",
+      "action": 4,
+      "category": "驚き・意外性",
+      "line": "あ、ありがとうございます。そんなふうに言ってもらえるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R039",
+      "action": 4,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。次の注文を確認してきますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R040",
+      "action": 4,
+      "category": "警戒・境界尊重",
+      "line": "お気遣いは嬉しいです。仕事の一環なのでどうぞお気になさらず。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R041",
+      "action": 5,
+      "category": "親しみ・喜び",
+      "line": "おすすめをご案内するの、好きなんです！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R042",
+      "action": 5,
+      "category": "安心・信頼",
+      "line": "お好みに合うものを一緒に探しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R043",
+      "action": 5,
+      "category": "興味・好奇心",
+      "line": "甘いものと苦みのあるもの、どちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R044",
+      "action": 5,
+      "category": "感謝・好感",
+      "line": "聞いてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R045",
+      "action": 5,
+      "category": "協調・共感",
+      "line": "メニューを見ながら選びましょうか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R046",
+      "action": 5,
+      "category": "照れ・戸惑い",
+      "line": "あ、少し迷いますね。どれも良さがありますから。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R047",
+      "action": 5,
+      "category": "中立・通常対応",
+      "line": "本日のメニューからご案内します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R048",
+      "action": 5,
+      "category": "驚き・意外性",
+      "line": "おすすめですか？ まずお好みを聞かせてください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R049",
+      "action": 5,
+      "category": "多忙・業務優先",
+      "line": "メニューをご覧になって少々お待ちください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R050",
+      "action": 5,
+      "category": "警戒・境界尊重",
+      "line": "アレルギーがあれば先に教えてくださいね。確認できる範囲でご案内します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R051",
+      "action": 6,
+      "category": "親しみ・喜び",
+      "line": "コーヒーの香りって落ち着きますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R052",
+      "action": 6,
+      "category": "安心・信頼",
+      "line": "苦みが苦手でも無理しなくて大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R053",
+      "action": 6,
+      "category": "興味・好奇心",
+      "line": "酸味と苦みならどちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R054",
+      "action": 6,
+      "category": "感謝・好感",
+      "line": "コーヒーに興味を持ってくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R055",
+      "action": 6,
+      "category": "協調・共感",
+      "line": "飲みやすいものを一緒に考えましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R056",
+      "action": 6,
+      "category": "照れ・戸惑い",
+      "line": "私もまだ勉強中なんですけどね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R057",
+      "action": 6,
+      "category": "中立・通常対応",
+      "line": "コーヒーについてはメニューをご覧ください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R058",
+      "action": 6,
+      "category": "驚き・意外性",
+      "line": "豆の話ですか？ どんなところが気になります？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R059",
+      "action": 6,
+      "category": "多忙・業務優先",
+      "line": "詳しい説明は少し落ち着いてからでもいいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R060",
+      "action": 6,
+      "category": "警戒・境界尊重",
+      "line": "分からないことは確認してからお答えしますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R061",
+      "action": 7,
+      "category": "親しみ・喜び",
+      "line": "甘いものって、ちょっと幸せになりますよね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R062",
+      "action": 7,
+      "category": "安心・信頼",
+      "line": "お好きな甘さに合わせて選びましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R063",
+      "action": 7,
+      "category": "興味・好奇心",
+      "line": "焼き菓子と冷たいデザート、どちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R064",
+      "action": 7,
+      "category": "感謝・好感",
+      "line": "スイーツに興味を持ってくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R065",
+      "action": 7,
+      "category": "協調・共感",
+      "line": "飲み物との組み合わせも考えてみましょうか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R066",
+      "action": 7,
+      "category": "照れ・戸惑い",
+      "line": "ふふっ、話していると食べたくなっちゃいますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R067",
+      "action": 7,
+      "category": "中立・通常対応",
+      "line": "スイーツはこちらの欄です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R068",
+      "action": 7,
+      "category": "驚き・意外性",
+      "line": "デザートから選ぶんですね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R069",
+      "action": 7,
+      "category": "多忙・業務優先",
+      "line": "在庫を確認しますので少しお待ちください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R070",
+      "action": 7,
+      "category": "警戒・境界尊重",
+      "line": "食材の確認が必要なら遠慮なく言ってくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R071",
+      "action": 8,
+      "category": "親しみ・喜び",
+      "line": "この雰囲気、私も好きなんです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R072",
+      "action": 8,
+      "category": "安心・信頼",
+      "line": "落ち着けるって言ってもらえると安心します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R073",
+      "action": 8,
+      "category": "興味・好奇心",
+      "line": "どんな雰囲気のお店が好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R074",
+      "action": 8,
+      "category": "感謝・好感",
+      "line": "お店を褒めてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R075",
+      "action": 8,
+      "category": "協調・共感",
+      "line": "他のお客様も気持ちよく過ごせるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R076",
+      "action": 8,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、私まで嬉しくなっちゃいます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R077",
+      "action": 8,
+      "category": "中立・通常対応",
+      "line": "ありがとうございます。ごゆっくりどうぞ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R078",
+      "action": 8,
+      "category": "驚き・意外性",
+      "line": "内装に気づいてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R079",
+      "action": 8,
+      "category": "多忙・業務優先",
+      "line": "ゆっくり見ていってくださいね。私は注文を確認します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R080",
+      "action": 8,
+      "category": "警戒・境界尊重",
+      "line": "店内の撮影などはルールを確認してくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R081",
+      "action": 9,
+      "category": "親しみ・喜び",
+      "line": "料理の話なら楽しくなっちゃいます！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R082",
+      "action": 9,
+      "category": "安心・信頼",
+      "line": "得意なものだけでなく、作りやすいものも大事ですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R083",
+      "action": 9,
+      "category": "興味・好奇心",
+      "line": "どんな料理を作るのが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R084",
+      "action": 9,
+      "category": "感謝・好感",
+      "line": "料理に興味を持ってくれてありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R085",
+      "action": 9,
+      "category": "協調・共感",
+      "line": "食べる人に合わせた献立を考えるのも好きです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R086",
+      "action": 9,
+      "category": "照れ・戸惑い",
+      "line": "得意って言えるほどかは分かりませんけど、料理は好きです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R087",
+      "action": 9,
+      "category": "中立・通常対応",
+      "line": "料理は趣味の一つです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R088",
+      "action": 9,
+      "category": "驚き・意外性",
+      "line": "いきなり料理の話になるとは思いませんでした。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R089",
+      "action": 9,
+      "category": "多忙・業務優先",
+      "line": "料理の話は休憩のときにできたらいいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R090",
+      "action": 9,
+      "category": "警戒・境界尊重",
+      "line": "家での詳しいことは、もう少し知り合ってからでお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R091",
+      "action": 10,
+      "category": "親しみ・喜び",
+      "line": "料理するんですね！ いいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R092",
+      "action": 10,
+      "category": "安心・信頼",
+      "line": "経験の多さより、楽しめることが大事ですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R093",
+      "action": 10,
+      "category": "興味・好奇心",
+      "line": "どんな料理を作ったことがありますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R094",
+      "action": 10,
+      "category": "感謝・好感",
+      "line": "経験を話してくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R095",
+      "action": 10,
+      "category": "協調・共感",
+      "line": "お互いに工夫を教え合えたら楽しそうですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R096",
+      "action": 10,
+      "category": "照れ・戸惑い",
+      "line": "わあ、聞いているだけでお腹が空きそう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R097",
+      "action": 10,
+      "category": "中立・通常対応",
+      "line": "そうなんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R098",
+      "action": 10,
+      "category": "驚き・意外性",
+      "line": "料理経験があるんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R099",
+      "action": 10,
+      "category": "多忙・業務優先",
+      "line": "続きは手が空いたときに聞きたいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R100",
+      "action": 10,
+      "category": "警戒・境界尊重",
+      "line": "経験のこと、話せる範囲で大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R101",
+      "action": 11,
+      "category": "親しみ・喜び",
+      "line": "カフェ巡り、私も好きです！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R102",
+      "action": 11,
+      "category": "安心・信頼",
+      "line": "お気に入りのお店があるとほっとしますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R103",
+      "action": 11,
+      "category": "興味・好奇心",
+      "line": "静かなお店と賑やかなお店、どちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R104",
+      "action": 11,
+      "category": "感謝・好感",
+      "line": "好きなことを話してくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R105",
+      "action": 11,
+      "category": "協調・共感",
+      "line": "雰囲気やメニューを比べるのも楽しいですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R106",
+      "action": 11,
+      "category": "照れ・戸惑い",
+      "line": "ふふ、話し始めると長くなっちゃいそう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R107",
+      "action": 11,
+      "category": "中立・通常対応",
+      "line": "カフェ巡りをするんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R108",
+      "action": 11,
+      "category": "驚き・意外性",
+      "line": "共通の趣味があるとは思いませんでした。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R109",
+      "action": 11,
+      "category": "多忙・業務優先",
+      "line": "今は接客中なので、また落ち着いたときに。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R110",
+      "action": 11,
+      "category": "警戒・境界尊重",
+      "line": "個人的なお出かけの約束はまだ控えたいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R111",
+      "action": 12,
+      "category": "親しみ・喜び",
+      "line": "食事を大切にする考え方、素敵ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R112",
+      "action": 12,
+      "category": "安心・信頼",
+      "line": "無理せず続けられるのがいいと思います。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R113",
+      "action": 12,
+      "category": "興味・好奇心",
+      "line": "料理するとき、何を大切にしていますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R114",
+      "action": 12,
+      "category": "感謝・好感",
+      "line": "考えを聞かせてくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R115",
+      "action": 12,
+      "category": "協調・共感",
+      "line": "人によって大切にすることは違いますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R116",
+      "action": 12,
+      "category": "照れ・戸惑い",
+      "line": "少し真面目な話になりましたね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R117",
+      "action": 12,
+      "category": "中立・通常対応",
+      "line": "そういう考え方もありますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R118",
+      "action": 12,
+      "category": "驚き・意外性",
+      "line": "料理から価値観の話になるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R119",
+      "action": 12,
+      "category": "多忙・業務優先",
+      "line": "続きは時間に余裕があるときにしましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R120",
+      "action": 12,
+      "category": "警戒・境界尊重",
+      "line": "食事の考え方を押しつけ合わないでいたいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R121",
+      "action": 13,
+      "category": "親しみ・喜び",
+      "line": "仕事に興味があるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R122",
+      "action": 13,
+      "category": "安心・信頼",
+      "line": "初めてだと分からないこともありますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R123",
+      "action": 13,
+      "category": "興味・好奇心",
+      "line": "接客のどんなところが気になりますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R124",
+      "action": 13,
+      "category": "感謝・好感",
+      "line": "仕事に関心を持ってくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R125",
+      "action": 13,
+      "category": "協調・共感",
+      "line": "担当や決まりを確認しながら働くのが大切ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R126",
+      "action": 13,
+      "category": "照れ・戸惑い",
+      "line": "仕事の話って少し緊張しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R127",
+      "action": 13,
+      "category": "中立・通常対応",
+      "line": "アルバイトについてはお店の案内をご確認ください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R128",
+      "action": 13,
+      "category": "驚き・意外性",
+      "line": "仕事について聞かれるとは思いませんでした。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R129",
+      "action": 13,
+      "category": "多忙・業務優先",
+      "line": "すみません、今は勤務中なので詳しくは話せません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R130",
+      "action": 13,
+      "category": "警戒・境界尊重",
+      "line": "個人のシフトや内部事情はお答えできないことがあります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R131",
+      "action": 14,
+      "category": "親しみ・喜び",
+      "line": "そう言っていただけると嬉しいです！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R132",
+      "action": 14,
+      "category": "安心・信頼",
+      "line": "丁寧に仕事をしたいと思っています。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R133",
+      "action": 14,
+      "category": "興味・好奇心",
+      "line": "仕事で大切にしていることってありますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R134",
+      "action": 14,
+      "category": "感謝・好感",
+      "line": "頑張っているところを見てくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R135",
+      "action": 14,
+      "category": "協調・共感",
+      "line": "一人だけでなく、みんなで支え合うことが大事ですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R136",
+      "action": 14,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、ちょっと照れますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R137",
+      "action": 14,
+      "category": "中立・通常対応",
+      "line": "ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R138",
+      "action": 14,
+      "category": "驚き・意外性",
+      "line": "そんなところまで見ていたんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R139",
+      "action": 14,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。次の作業に戻りますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R140",
+      "action": 14,
+      "category": "警戒・境界尊重",
+      "line": "仕事ぶりを褒めてくださるのは嬉しいですが、個人的な評価とは別ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R141",
+      "action": 15,
+      "category": "親しみ・喜び",
+      "line": "経験があるんですね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R142",
+      "action": 15,
+      "category": "安心・信頼",
+      "line": "仕事で困ることもありますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R143",
+      "action": 15,
+      "category": "興味・好奇心",
+      "line": "差し支えなければどんな経験か聞いてもいいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R144",
+      "action": 15,
+      "category": "感謝・好感",
+      "line": "お話ししてくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R145",
+      "action": 15,
+      "category": "協調・共感",
+      "line": "経験を生かすにも、お店ごとのルールが大切ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R146",
+      "action": 15,
+      "category": "照れ・戸惑い",
+      "line": "私もまだ学ぶことはたくさんあります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R147",
+      "action": 15,
+      "category": "中立・通常対応",
+      "line": "お仕事を経験されたんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R148",
+      "action": 15,
+      "category": "驚き・意外性",
+      "line": "アルバイト経験のお話ですか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R149",
+      "action": 15,
+      "category": "多忙・業務優先",
+      "line": "詳しい話はまた手が空いたときにお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R150",
+      "action": 15,
+      "category": "警戒・境界尊重",
+      "line": "前の職場の内部情報は無理に話さなくていいですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R151",
+      "action": 16,
+      "category": "親しみ・喜び",
+      "line": "助かります！ 担当を確認して一緒に進めましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R152",
+      "action": 16,
+      "category": "安心・信頼",
+      "line": "声をかけてくれて安心しました。まず担当を確認しようね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R153",
+      "action": 16,
+      "category": "興味・好奇心",
+      "line": "どの作業なら担当できそうですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R154",
+      "action": 16,
+      "category": "感謝・好感",
+      "line": "協力の申し出、ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R155",
+      "action": 16,
+      "category": "協調・共感",
+      "line": "担当の範囲で連携しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R156",
+      "action": 16,
+      "category": "照れ・戸惑い",
+      "line": "あっ、ありがとう。でも先に確認しないとね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R157",
+      "action": 16,
+      "category": "中立・通常対応",
+      "line": "責任者に確認してからお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R158",
+      "action": 16,
+      "category": "驚き・意外性",
+      "line": "手伝ってくれるんですね。まず役割を確認しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R159",
+      "action": 16,
+      "category": "多忙・業務優先",
+      "line": "今は忙しいので指示が出るまで待ってください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R160",
+      "action": 16,
+      "category": "警戒・境界尊重",
+      "line": "許可されていない作業はしないでくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R161",
+      "action": 17,
+      "category": "親しみ・喜び",
+      "line": "気にかけてくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R162",
+      "action": 17,
+      "category": "安心・信頼",
+      "line": "そう言ってもらえると少しほっとします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R163",
+      "action": 17,
+      "category": "興味・好奇心",
+      "line": "お待ちいただけるということですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R164",
+      "action": 17,
+      "category": "感謝・好感",
+      "line": "ありがとうございます。助かります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R165",
+      "action": 17,
+      "category": "協調・共感",
+      "line": "周りにも気を配ってくださっているんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R166",
+      "action": 17,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、忙しそうに見えましたか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R167",
+      "action": 17,
+      "category": "中立・通常対応",
+      "line": "お気遣いありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R168",
+      "action": 17,
+      "category": "驚き・意外性",
+      "line": "気づいてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R169",
+      "action": 17,
+      "category": "多忙・業務優先",
+      "line": "では先に注文を確認してきますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R170",
+      "action": 17,
+      "category": "警戒・境界尊重",
+      "line": "大丈夫です。無理に手伝わなくていいですからね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R171",
+      "action": 18,
+      "category": "親しみ・喜び",
+      "line": "そんなふうに思ってもらえると嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R172",
+      "action": 18,
+      "category": "安心・信頼",
+      "line": "安心して過ごしてもらえたならよかったです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R173",
+      "action": 18,
+      "category": "興味・好奇心",
+      "line": "どんなところでそう感じたんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R174",
+      "action": 18,
+      "category": "感謝・好感",
+      "line": "優しい言葉をありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R175",
+      "action": 18,
+      "category": "協調・共感",
+      "line": "お互いに気遣えるといいですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R176",
+      "action": 18,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、照れちゃいますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R177",
+      "action": 18,
+      "category": "中立・通常対応",
+      "line": "ありがとうございます。お気になさらず。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R178",
+      "action": 18,
+      "category": "驚き・意外性",
+      "line": "あ、急に褒められてびっくりしました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R179",
+      "action": 18,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。仕事に戻りますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R180",
+      "action": 18,
+      "category": "警戒・境界尊重",
+      "line": "親切にするのは仕事でも大切なことなので、気にしないでくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R181",
+      "action": 19,
+      "category": "親しみ・喜び",
+      "line": "ゆっくり聞いてくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R182",
+      "action": 19,
+      "category": "安心・信頼",
+      "line": "無理に話さなくていいと感じます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R183",
+      "action": 19,
+      "category": "興味・好奇心",
+      "line": "どんなところが気になりましたか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R184",
+      "action": 19,
+      "category": "感謝・好感",
+      "line": "最後まで聞いてくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R185",
+      "action": 19,
+      "category": "協調・共感",
+      "line": "お互いに話を聞けるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R186",
+      "action": 19,
+      "category": "照れ・戸惑い",
+      "line": "あ、私ばかり話していませんでしたか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R187",
+      "action": 19,
+      "category": "中立・通常対応",
+      "line": "最後まで耳を傾けてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R188",
+      "action": 19,
+      "category": "驚き・意外性",
+      "line": "静かに聞いてくださるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R189",
+      "action": 19,
+      "category": "多忙・業務優先",
+      "line": "そろそろ仕事に戻りますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R190",
+      "action": 19,
+      "category": "警戒・境界尊重",
+      "line": "詳しいことは話せる範囲だけにしますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R191",
+      "action": 20,
+      "category": "親しみ・喜び",
+      "line": "気を遣ってくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R192",
+      "action": 20,
+      "category": "安心・信頼",
+      "line": "待ってもらえると安心して仕事に戻れます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R193",
+      "action": 20,
+      "category": "興味・好奇心",
+      "line": "お時間は大丈夫ですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R194",
+      "action": 20,
+      "category": "感謝・好感",
+      "line": "ご協力ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R195",
+      "action": 20,
+      "category": "協調・共感",
+      "line": "他のお客様への配慮も助かります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R196",
+      "action": 20,
+      "category": "照れ・戸惑い",
+      "line": "すみません、少し慌ただしくて。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R197",
+      "action": 20,
+      "category": "中立・通常対応",
+      "line": "少々お待ちください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R198",
+      "action": 20,
+      "category": "驚き・意外性",
+      "line": "混雑に気づいてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R199",
+      "action": 20,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。順番に対応しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R200",
+      "action": 20,
+      "category": "警戒・境界尊重",
+      "line": "無理に待たなくても大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R201",
+      "action": 21,
+      "category": "親しみ・喜び",
+      "line": "ふふっ、ゆっくりで大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R202",
+      "action": 21,
+      "category": "安心・信頼",
+      "line": "急がなくても大丈夫です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R203",
+      "action": 21,
+      "category": "興味・好奇心",
+      "line": "何か伝えたいことがあるんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R204",
+      "action": 21,
+      "category": "感謝・好感",
+      "line": "声をかけてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R205",
+      "action": 21,
+      "category": "協調・共感",
+      "line": "言葉が出ないときは無理しなくていいですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R206",
+      "action": 21,
+      "category": "照れ・戸惑い",
+      "line": "私も最初は緊張することがあります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R207",
+      "action": 21,
+      "category": "中立・通常対応",
+      "line": "お決まりになったらお声掛けください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R208",
+      "action": 21,
+      "category": "驚き・意外性",
+      "line": "あ、大丈夫ですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R209",
+      "action": 21,
+      "category": "多忙・業務優先",
+      "line": "少し時間を置いてから伺いますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R210",
+      "action": 21,
+      "category": "警戒・境界尊重",
+      "line": "話したくなければ無理に話さなくて大丈夫です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R211",
+      "action": 22,
+      "category": "親しみ・喜び",
+      "line": "ふふっ、ちょっと笑っちゃいました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R212",
+      "action": 22,
+      "category": "安心・信頼",
+      "line": "気楽に話してもらえるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R213",
+      "action": 22,
+      "category": "興味・好奇心",
+      "line": "普段から冗談を言うのが好きなんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R214",
+      "action": 22,
+      "category": "感謝・好感",
+      "line": "和ませようとしてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R215",
+      "action": 22,
+      "category": "協調・共感",
+      "line": "みんなが笑える冗談っていいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R216",
+      "action": 22,
+      "category": "照れ・戸惑い",
+      "line": "あはは、少し返事に迷っちゃいました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R217",
+      "action": 22,
+      "category": "中立・通常対応",
+      "line": "そんな冗談もあるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R218",
+      "action": 22,
+      "category": "驚き・意外性",
+      "line": "急な冗談でびっくりしました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R219",
+      "action": 22,
+      "category": "多忙・業務優先",
+      "line": "ごめんなさい、今は注文を確認しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R220",
+      "action": 22,
+      "category": "警戒・境界尊重",
+      "line": "人を傷つける冗談は控えてもらえると嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R221",
+      "action": 23,
+      "category": "親しみ・喜び",
+      "line": "お話ししたい気持ちは嬉しいです。まずはゆっくりね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R222",
+      "action": 23,
+      "category": "安心・信頼",
+      "line": "安心できる距離で話しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R223",
+      "action": 23,
+      "category": "興味・好奇心",
+      "line": "何についてお話ししたいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R224",
+      "action": 23,
+      "category": "感謝・好感",
+      "line": "関心を持ってくださってありがとう。でも急がなくていいですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R225",
+      "action": 23,
+      "category": "協調・共感",
+      "line": "お互いに無理のない距離を大切にしましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R226",
+      "action": 23,
+      "category": "照れ・戸惑い",
+      "line": "あっ、少し近いかもしれません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R227",
+      "action": 23,
+      "category": "中立・通常対応",
+      "line": "まだ初対面なので、普通にお話ししましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R228",
+      "action": 23,
+      "category": "驚き・意外性",
+      "line": "わっ、急に距離を縮められると驚きます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R229",
+      "action": 23,
+      "category": "多忙・業務優先",
+      "line": "今は仕事中なので個人的なお話はできません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R230",
+      "action": 23,
+      "category": "警戒・境界尊重",
+      "line": "ごめんなさい。これ以上距離を詰めないでください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R231",
+      "action": 24,
+      "category": "親しみ・喜び",
+      "line": "ありがとうございました！ また機会があれば。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R232",
+      "action": 24,
+      "category": "安心・信頼",
+      "line": "お気をつけてお帰りくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R233",
+      "action": 24,
+      "category": "興味・好奇心",
+      "line": "またお店に来られる機会があれば嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R234",
+      "action": 24,
+      "category": "感謝・好感",
+      "line": "ご挨拶ありがとうございました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R235",
+      "action": 24,
+      "category": "協調・共感",
+      "line": "お互いにいい一日になりますように。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R236",
+      "action": 24,
+      "category": "照れ・戸惑い",
+      "line": "あ、もうお帰りなんですね。お気をつけて。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R237",
+      "action": 24,
+      "category": "中立・通常対応",
+      "line": "ありがとうございました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R238",
+      "action": 24,
+      "category": "驚き・意外性",
+      "line": "あ、失礼しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R239",
+      "action": 24,
+      "category": "多忙・業務優先",
+      "line": "またのご来店をお待ちしています。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R240",
+      "action": 24,
+      "category": "警戒・境界尊重",
+      "line": "ご挨拶だけで大丈夫ですよ。お気をつけて。",
+      "approval": "draft-unreconciled"
+    }
+  ]
+};
+};
+factories["./event-0013-stage2-topics.json"]=function(module,exports,require){
+module.exports={
+  "status": "draft-unreconciled",
+  "topics": [
+    {
+      "id": "T001",
+      "group": "基本・自己紹介",
+      "name": "来店目的",
+      "question": "今日はどんな目的で来たんですか？",
+      "reply": "目的に合わせて過ごせるといいですね。",
+      "followup": "ゆっくりする時間はありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T002",
+      "group": "基本・自己紹介",
+      "name": "名前",
+      "question": "何て呼んだらいいですか？",
+      "reply": "教えてくださってありがとう。",
+      "followup": "苗字でお呼びしてもいいですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T003",
+      "group": "基本・自己紹介",
+      "name": "学年",
+      "question": "学校では何年生ですか？",
+      "reply": "学校生活も忙しい時期ですよね。",
+      "followup": "最近の学校生活はどうですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T004",
+      "group": "基本・自己紹介",
+      "name": "挨拶",
+      "question": "こんにちは。今日はお話しできますか？",
+      "reply": "手が空いている間なら大丈夫ですよ。",
+      "followup": "何からお話ししましょうか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T005",
+      "group": "基本・自己紹介",
+      "name": "初対面の印象",
+      "question": "初対面って緊張しますか？",
+      "reply": "ゆっくり話せば大丈夫だと思います。",
+      "followup": "話しやすい話題はありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T006",
+      "group": "基本・自己紹介",
+      "name": "店内",
+      "question": "この店の雰囲気はどうですか？",
+      "reply": "落ち着ける場所っていいですよね。",
+      "followup": "どんな場所が落ち着きますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T007",
+      "group": "基本・自己紹介",
+      "name": "時間",
+      "question": "今はお時間ありますか？",
+      "reply": "お互いの時間を大切にしましょうね。",
+      "followup": "無理のない範囲で話しましょうか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T008",
+      "group": "基本・自己紹介",
+      "name": "注文",
+      "question": "何を注文するか迷っています。",
+      "reply": "好みに合わせてご案内しますね。",
+      "followup": "飲み物と食べ物、どちらから選びますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T009",
+      "group": "基本・自己紹介",
+      "name": "接客",
+      "question": "接客してくれてありがとう。",
+      "reply": "こちらこそ、ご来店ありがとうございます。",
+      "followup": "何か困ったことはありませんでしたか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T010",
+      "group": "基本・自己紹介",
+      "name": "会話の希望",
+      "question": "どんな話が好きですか？",
+      "reply": "料理やカフェの話は楽しいですね。",
+      "followup": "あなたは何について話すのが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T011",
+      "group": "カフェ・飲み物",
+      "name": "おすすめ",
+      "question": "おすすめは何ですか？",
+      "reply": "実際のメニューを見ながら選びましょう。",
+      "followup": "甘いものとさっぱりしたものならどちらですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T012",
+      "group": "カフェ・飲み物",
+      "name": "コーヒー",
+      "question": "コーヒーのどんなところが好きですか？",
+      "reply": "香りを楽しめるところがいいですね。",
+      "followup": "苦みは得意ですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T013",
+      "group": "カフェ・飲み物",
+      "name": "紅茶",
+      "question": "紅茶について話しませんか？",
+      "reply": "香りや温度によって印象が変わりますよね。",
+      "followup": "どんな香りが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T014",
+      "group": "カフェ・飲み物",
+      "name": "ミルク",
+      "question": "ミルク入りの飲み物はどうですか？",
+      "reply": "まろやかな味になるのがいいですね。",
+      "followup": "すっきりした味とどちらが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T015",
+      "group": "カフェ・飲み物",
+      "name": "甘さ",
+      "question": "飲み物は甘いほうが好きですか？",
+      "reply": "その日の気分でも変わりますよね。",
+      "followup": "普段はどのくらい甘くしますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T016",
+      "group": "カフェ・飲み物",
+      "name": "スイーツ",
+      "question": "スイーツの好みを聞いてもいいですか？",
+      "reply": "甘いものは選ぶ時間も楽しいですね。",
+      "followup": "焼き菓子と冷たいデザートならどちらですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T017",
+      "group": "カフェ・飲み物",
+      "name": "組み合わせ",
+      "question": "飲み物とお菓子はどう合わせますか？",
+      "reply": "風味が引き立つ組み合わせを考えるのも楽しいです。",
+      "followup": "好きな組み合わせはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T018",
+      "group": "カフェ・飲み物",
+      "name": "カップ",
+      "question": "カップの形で印象が変わりますね。",
+      "reply": "手に持ったときの感じも違いますね。",
+      "followup": "どんな器が好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T019",
+      "group": "カフェ・飲み物",
+      "name": "カフェ巡り",
+      "question": "カフェ巡りの楽しみは何ですか？",
+      "reply": "お店ごとの雰囲気や料理を見つけることですね。",
+      "followup": "どんなお店が気になりますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T020",
+      "group": "カフェ・飲み物",
+      "name": "季節の飲み物",
+      "question": "季節によって飲み物を変えますか？",
+      "reply": "暑さや寒さで欲しくなる味が変わりますね。",
+      "followup": "今日は温かいものと冷たいものどちらがいいですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T021",
+      "group": "料理",
+      "name": "得意料理",
+      "question": "得意な料理について聞いてもいいですか？",
+      "reply": "料理すること自体が好きなんです。",
+      "followup": "あなたは何を作るのが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T022",
+      "group": "料理",
+      "name": "好きな料理",
+      "question": "好きな料理はありますか？",
+      "reply": "いろいろな料理を楽しみたいですね。",
+      "followup": "最近おいしかった料理は何ですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T023",
+      "group": "料理",
+      "name": "苦手な食材",
+      "question": "苦手な食べ物ってありますか？",
+      "reply": "無理に食べる必要はないと思います。",
+      "followup": "苦手なものはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T024",
+      "group": "料理",
+      "name": "家庭料理",
+      "question": "家庭料理の魅力は何だと思いますか？",
+      "reply": "身近な食材で工夫できるところですね。",
+      "followup": "よく作るものはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T025",
+      "group": "料理",
+      "name": "お菓子作り",
+      "question": "お菓子作りは好きですか？",
+      "reply": "作り方を考える時間も楽しいですよね。",
+      "followup": "作ったことのあるお菓子はありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T026",
+      "group": "料理",
+      "name": "料理経験",
+      "question": "料理を始めたきっかけは何ですか？",
+      "reply": "料理のきっかけは人それぞれですね。",
+      "followup": "あなたはいつから料理に興味がありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T027",
+      "group": "料理",
+      "name": "食材",
+      "question": "食材を選ぶとき何を見ますか？",
+      "reply": "鮮度や使い切れる量を考えたいですね。",
+      "followup": "買い物で気をつけることはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T028",
+      "group": "料理",
+      "name": "失敗",
+      "question": "料理で失敗したらどうしますか？",
+      "reply": "原因を考えて次に生かしたいですね。",
+      "followup": "工夫して直したことはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T029",
+      "group": "料理",
+      "name": "気遣い",
+      "question": "誰かに料理を作るとき大事なことは？",
+      "reply": "相手の好みや食べられないものを確認することですね。",
+      "followup": "誰かに料理を作ったことはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T030",
+      "group": "料理",
+      "name": "食事の価値観",
+      "question": "食事で大切にすることは何ですか？",
+      "reply": "無理なく、おいしく食べられることが大切だと思います。",
+      "followup": "あなたは何を大切にしていますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T031",
+      "group": "仕事",
+      "name": "アルバイト経験",
+      "question": "アルバイトについて話せますか？",
+      "reply": "役割やお店の決まりを大事にしたいですね。",
+      "followup": "仕事の経験はありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T032",
+      "group": "仕事",
+      "name": "きっかけ",
+      "question": "仕事を始める理由って人それぞれですね。",
+      "reply": "自分で納得して選べるといいですね。",
+      "followup": "働くならどんな仕事に興味がありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T033",
+      "group": "仕事",
+      "name": "接客の工夫",
+      "question": "接客で心がけることは何ですか？",
+      "reply": "相手に合わせて丁寧に対応することですね。",
+      "followup": "気持ちのよい接客ってどんなものですか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T034",
+      "group": "仕事",
+      "name": "新人",
+      "question": "新人のときは何が大切ですか？",
+      "reply": "分からないことを確認することだと思います。",
+      "followup": "初めての仕事で不安なことはありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T035",
+      "group": "仕事",
+      "name": "協力",
+      "question": "仕事仲間との協力で大事なことは？",
+      "reply": "自分の担当を確認して声を掛け合うことですね。",
+      "followup": "協力するとき意識することはありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T036",
+      "group": "仕事",
+      "name": "片付け",
+      "question": "片付けも仕事の一つですね。",
+      "reply": "次の人が使いやすいようにしたいですね。",
+      "followup": "整理整頓は得意ですか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T037",
+      "group": "仕事",
+      "name": "混雑",
+      "question": "忙しい時間はどう対応しますか？",
+      "reply": "優先順位を確認して落ち着いて進めたいです。",
+      "followup": "忙しいときにどう気持ちを整えますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T038",
+      "group": "仕事",
+      "name": "責任感",
+      "question": "責任を持つことって何だと思いますか？",
+      "reply": "できないことを無理に引き受けないのも大事ですね。",
+      "followup": "任されたことをどう進めますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T039",
+      "group": "仕事",
+      "name": "休憩",
+      "question": "休憩時間は大切ですね。",
+      "reply": "少し休むとまた落ち着いて働けますね。",
+      "followup": "休むときは何をしますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T040",
+      "group": "仕事",
+      "name": "仕事の感謝",
+      "question": "協力してもらったらどう伝えますか？",
+      "reply": "ありがとうって言葉にすることが大事ですね。",
+      "followup": "感謝を伝えられて嬉しかったことはありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T041",
+      "group": "趣味・日常",
+      "name": "休日",
+      "question": "休日はどう過ごすのが好きですか？",
+      "reply": "好きなことを楽しむ時間も大切ですね。",
+      "followup": "あなたは休日に何をしますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T042",
+      "group": "趣味・日常",
+      "name": "朝の過ごし方",
+      "question": "朝はどう過ごすのがいいと思いますか？",
+      "reply": "慌てず準備できると気持ちがいいですね。",
+      "followup": "朝は得意ですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T043",
+      "group": "趣味・日常",
+      "name": "散歩",
+      "question": "散歩するのは好きですか？",
+      "reply": "気分を変えたいときにいいですよね。",
+      "followup": "どんな道を歩くのが好きですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T044",
+      "group": "趣味・日常",
+      "name": "買い物",
+      "question": "買い物のとき何を考えますか？",
+      "reply": "必要なものを選んで大切に使いたいですね。",
+      "followup": "計画して買うほうですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T045",
+      "group": "趣味・日常",
+      "name": "音楽",
+      "question": "音楽を聴く時間は好きですか？",
+      "reply": "お店の雰囲気にも音楽は大切ですね。",
+      "followup": "どんな曲が落ち着きますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T046",
+      "group": "趣味・日常",
+      "name": "読書",
+      "question": "本を読むのは好きですか？",
+      "reply": "知らないことに出会えるのがいいですね。",
+      "followup": "最近気になる本はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T047",
+      "group": "趣味・日常",
+      "name": "季節",
+      "question": "好きな季節はありますか？",
+      "reply": "季節ごとの楽しみがありますよね。",
+      "followup": "どの季節の食べ物が好きですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T048",
+      "group": "趣味・日常",
+      "name": "生活習慣",
+      "question": "生活のリズムを整えるのは大切ですね。",
+      "reply": "無理のないリズムがいいと思います。",
+      "followup": "普段心がけていることはありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T049",
+      "group": "趣味・日常",
+      "name": "家事",
+      "question": "家事をするのはどう思いますか？",
+      "reply": "少しずつ続けると楽になりますね。",
+      "followup": "得意な家事はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T050",
+      "group": "趣味・日常",
+      "name": "自分の時間",
+      "question": "一人の時間も必要だと思いますか？",
+      "reply": "自分のための時間は大切ですね。",
+      "followup": "一人のときに何をすると落ち着きますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T051",
+      "group": "学校",
+      "name": "学校生活",
+      "question": "学校生活はどうですか？",
+      "reply": "勉強も友人との時間も大事ですよね。",
+      "followup": "最近楽しかったことはありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T052",
+      "group": "学校",
+      "name": "好きな科目",
+      "question": "好きな科目について話しませんか？",
+      "reply": "興味があると学ぶのも楽しいですね。",
+      "followup": "どの科目が好きですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T053",
+      "group": "学校",
+      "name": "苦手な科目",
+      "question": "苦手な科目はどう勉強しますか？",
+      "reply": "少しずつ分かるところを増やせるといいですね。",
+      "followup": "どんな方法が合っていますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T054",
+      "group": "学校",
+      "name": "勉強習慣",
+      "question": "勉強の時間はどう作りますか？",
+      "reply": "生活とのバランスを考えたいですね。",
+      "followup": "集中しやすい時間はいつですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T055",
+      "group": "学校",
+      "name": "行事",
+      "question": "学校行事は楽しみですか？",
+      "reply": "みんなで協力する行事もいいですね。",
+      "followup": "好きな行事はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T056",
+      "group": "学校",
+      "name": "友人",
+      "question": "学校で友人と話すのは楽しいですね。",
+      "reply": "気を遣いすぎない関係がいいですね。",
+      "followup": "友人とは何を話しますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T057",
+      "group": "学校",
+      "name": "部活動",
+      "question": "部活動には興味がありますか？",
+      "reply": "好きなことに取り組めるのは素敵ですね。",
+      "followup": "どんな活動が気になりますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T058",
+      "group": "学校",
+      "name": "両立",
+      "question": "勉強と趣味の両立はどうしますか？",
+      "reply": "予定を無理に詰めすぎないことかな。",
+      "followup": "今は何を優先していますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T059",
+      "group": "学校",
+      "name": "試験",
+      "question": "試験前はどう過ごしますか？",
+      "reply": "睡眠も大切にしたいですね。",
+      "followup": "自分なりの勉強法はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T060",
+      "group": "学校",
+      "name": "将来の勉強",
+      "question": "これから何を学びたいですか？",
+      "reply": "興味があるものを少しずつ探すのもいいですね。",
+      "followup": "挑戦してみたいことはありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T061",
+      "group": "価値観",
+      "name": "誠実さ",
+      "question": "誠実な人ってどんな人だと思いますか？",
+      "reply": "できることとできないことを正直に言える人かな。",
+      "followup": "あなたが大切にする誠実さは何ですか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T062",
+      "group": "価値観",
+      "name": "優しさ",
+      "question": "優しさってどういうものだと思いますか？",
+      "reply": "相手が望むことを考えることも大切ですね。",
+      "followup": "優しさを感じたことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T063",
+      "group": "価値観",
+      "name": "責任",
+      "question": "責任感と無理をすることは違いますね。",
+      "reply": "助けを求めることも責任の一つだと思います。",
+      "followup": "困ったときはどうしますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T064",
+      "group": "価値観",
+      "name": "約束",
+      "question": "約束で大切なことは何ですか？",
+      "reply": "守れないときは早めに伝えることですね。",
+      "followup": "約束するとき気をつけることはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T065",
+      "group": "価値観",
+      "name": "違い",
+      "question": "価値観が違う人とはどうしますか？",
+      "reply": "違いを知って尊重できるといいですね。",
+      "followup": "違う考えに触れたことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T066",
+      "group": "価値観",
+      "name": "自立",
+      "question": "自立するってどういうことですか？",
+      "reply": "自分で考えながら必要な助けも借りることかな。",
+      "followup": "自分でできるようになりたいことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T067",
+      "group": "価値観",
+      "name": "努力",
+      "question": "努力が報われないときはどうしますか？",
+      "reply": "休んで方法を見直すことも大切ですね。",
+      "followup": "頑張っていることはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T068",
+      "group": "価値観",
+      "name": "時間",
+      "question": "相手の時間を尊重するって大切ですね。",
+      "reply": "自分の都合ばかり押しつけないようにしたいです。",
+      "followup": "予定を合わせるとき何を意識しますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T069",
+      "group": "価値観",
+      "name": "感謝",
+      "question": "感謝はどう伝えるのが好きですか？",
+      "reply": "小さなことでも言葉にできるといいですね。",
+      "followup": "最近ありがとうと言ったことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T070",
+      "group": "価値観",
+      "name": "協調",
+      "question": "協調するために必要なことは？",
+      "reply": "相手の話を聞き、自分の意見も伝えることかな。",
+      "followup": "意見が違ったときどうしますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T071",
+      "group": "内面",
+      "name": "緊張",
+      "question": "緊張したときはどうしていますか？",
+      "reply": "急がず一つずつ考えると落ち着くことがあります。",
+      "followup": "落ち着く方法はありますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T072",
+      "group": "内面",
+      "name": "疲労",
+      "question": "疲れたときはどう休みますか？",
+      "reply": "無理をせず休める時間を作りたいですね。",
+      "followup": "最近ちゃんと休めていますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T073",
+      "group": "内面",
+      "name": "悩み",
+      "question": "悩みは誰かに話したくなることがありますか？",
+      "reply": "話したいときだけ話せばいいと思います。",
+      "followup": "無理に答えなくて大丈夫ですよ。",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T074",
+      "group": "内面",
+      "name": "安心",
+      "question": "安心できる相手ってどんな人ですか？",
+      "reply": "こちらの気持ちも大切にしてくれる人かな。",
+      "followup": "安心できる時間はどんなときですか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T075",
+      "group": "内面",
+      "name": "失敗の気持ち",
+      "question": "失敗したあとどう気持ちを切り替えますか？",
+      "reply": "自分を責めすぎないようにしたいですね。",
+      "followup": "切り替える方法はありますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T076",
+      "group": "内面",
+      "name": "不安",
+      "question": "不安なときに何をしてほしいですか？",
+      "reply": "まず話を聞いてもらえるといいこともありますね。",
+      "followup": "あなたはどうしてほしいですか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T077",
+      "group": "内面",
+      "name": "嬉しいこと",
+      "question": "小さな嬉しいことってありますよね。",
+      "reply": "ありがとうと言われると温かい気持ちになります。",
+      "followup": "最近嬉しかったことはありますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T078",
+      "group": "内面",
+      "name": "自己開示",
+      "question": "自分の話をするのは得意ですか？",
+      "reply": "相手と状況によって変わりますよね。",
+      "followup": "話しやすい話題から始めましょうか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T079",
+      "group": "内面",
+      "name": "距離",
+      "question": "心地よい距離感はどんなものですか？",
+      "reply": "お互いが無理をしなくていい距離かな。",
+      "followup": "近すぎると感じたときは伝えられますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T080",
+      "group": "内面",
+      "name": "気持ちの尊重",
+      "question": "嫌なことを伝えるのは大切ですね。",
+      "reply": "優しくてもはっきり伝えることは必要ですね。",
+      "followup": "相手の気持ちを聞くとき何を意識しますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T081",
+      "group": "友情・恋愛",
+      "name": "友人",
+      "question": "友人として大切にしたいことは？",
+      "reply": "互いに自然体でいられることですね。",
+      "followup": "どんな友人関係が好きですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T082",
+      "group": "友情・恋愛",
+      "name": "信頼",
+      "question": "信頼関係はどう育つと思いますか？",
+      "reply": "小さな誠実さの積み重ねかな。",
+      "followup": "信頼できると感じるのはどんなときですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T083",
+      "group": "友情・恋愛",
+      "name": "友情と恋愛",
+      "question": "友情と恋愛は違うと思いますか？",
+      "reply": "どちらも大切ですが、同じではないと思います。",
+      "followup": "どういう違いを感じますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T084",
+      "group": "友情・恋愛",
+      "name": "好意",
+      "question": "好意を伝えるとき何を大事にしますか？",
+      "reply": "相手の気持ちやタイミングを尊重したいですね。",
+      "followup": "伝えるときに気をつけることはありますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T085",
+      "group": "友情・恋愛",
+      "name": "特別感",
+      "question": "特別な人ってどんな存在ですか？",
+      "reply": "時間をかけて知っていくものだと思います。",
+      "followup": "人との関係で大切にしていることは何ですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T086",
+      "group": "友情・恋愛",
+      "name": "恋愛観",
+      "question": "恋愛はゆっくり進めたいですか？",
+      "reply": "相手のことを知ってから考えたいですね。",
+      "followup": "お互いのペースを大切にできますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T087",
+      "group": "友情・恋愛",
+      "name": "照れ",
+      "question": "褒められると照れますか？",
+      "reply": "ふふっ、素直にありがとうと言いたいですね。",
+      "followup": "褒められて嬉しいのはどんなことですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T088",
+      "group": "友情・恋愛",
+      "name": "相互尊重",
+      "question": "親しくなっても自分の時間は大切ですか？",
+      "reply": "もちろん、お互いの生活も尊重したいです。",
+      "followup": "一緒の時間と一人の時間はどう考えますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T089",
+      "group": "友情・恋愛",
+      "name": "拒否",
+      "question": "断られたときはどう受け止めますか？",
+      "reply": "相手の意思は尊重するものだと思います。",
+      "followup": "無理のない関係ってどんなものですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T090",
+      "group": "友情・恋愛",
+      "name": "関係の成長",
+      "question": "仲良くなるには時間が必要ですね。",
+      "reply": "急がず少しずつ知り合いたいです。",
+      "followup": "友達と仲良くなるきっかけは何でしたか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T091",
+      "group": "未来・再会",
+      "name": "将来",
+      "question": "これからの目標はありますか？",
+      "reply": "自分に合う道を考えられるといいですね。",
+      "followup": "あなたはどんなことに挑戦したいですか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T092",
+      "group": "未来・再会",
+      "name": "料理の続き",
+      "question": "また料理の話ができたらいいですね。",
+      "reply": "自然に会える機会があれば話しましょう。",
+      "followup": "次に話したい料理はありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T093",
+      "group": "未来・再会",
+      "name": "カフェの再会",
+      "question": "また来店してもいいですか？",
+      "reply": "もちろん、ご来店をお待ちしています。",
+      "followup": "今日の過ごし方はいかがでしたか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T094",
+      "group": "未来・再会",
+      "name": "仕事の再会",
+      "question": "仕事でまた会う機会があればよろしくね。",
+      "reply": "勤務が重なる場合は担当を確認しましょう。",
+      "followup": "仕事で大切にしたいことはありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T095",
+      "group": "未来・再会",
+      "name": "趣味の共有",
+      "question": "趣味についてまた話せたら嬉しいです。",
+      "reply": "無理のない機会にお話ししましょう。",
+      "followup": "話してみたい趣味はありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T096",
+      "group": "未来・再会",
+      "name": "予定の尊重",
+      "question": "予定を決めるときは無理しないほうがいいですね。",
+      "reply": "学校や勤務の予定も大切にしたいですね。",
+      "followup": "予定を確認してから考えるのがよさそうですね。",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T097",
+      "group": "未来・再会",
+      "name": "自然な再会",
+      "question": "また偶然会えたら嬉しいです。",
+      "reply": "そうですね、機会があれば。",
+      "followup": "今日の会話で印象に残ったことはありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T098",
+      "group": "未来・再会",
+      "name": "学び",
+      "question": "今日話して新しいことを知れました。",
+      "reply": "お互いに知れることがあると楽しいですね。",
+      "followup": "何が印象に残りましたか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T099",
+      "group": "未来・再会",
+      "name": "感謝と終了",
+      "question": "今日はありがとう。",
+      "reply": "こちらこそ、ありがとうございました。",
+      "followup": "お気をつけてお帰りくださいね。",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T100",
+      "group": "未来・再会",
+      "name": "余韻",
+      "question": "今日の時間を大切にしたいです。",
+      "reply": "無理なく話せる時間があるといいですね。",
+      "followup": "また機会があればお話ししましょう。",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    }
+  ],
+  "psychology": [
+    {
+      "id": "P001",
+      "group": "基本感情",
+      "name": "喜び",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P002",
+      "group": "基本感情",
+      "name": "楽しさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P003",
+      "group": "基本感情",
+      "name": "嬉しさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P004",
+      "group": "基本感情",
+      "name": "落ち着き",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P005",
+      "group": "基本感情",
+      "name": "緊張",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P006",
+      "group": "基本感情",
+      "name": "驚き",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P007",
+      "group": "基本感情",
+      "name": "戸惑い",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P008",
+      "group": "基本感情",
+      "name": "悲しさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P009",
+      "group": "基本感情",
+      "name": "不安",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P010",
+      "group": "基本感情",
+      "name": "安心感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P011",
+      "group": "気遣い・共感",
+      "name": "思いやりへの反応",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P012",
+      "group": "気遣い・共感",
+      "name": "優しさへの反応",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P013",
+      "group": "気遣い・共感",
+      "name": "感謝",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P014",
+      "group": "気遣い・共感",
+      "name": "共感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P015",
+      "group": "気遣い・共感",
+      "name": "相手への配慮",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P016",
+      "group": "気遣い・共感",
+      "name": "傾聴への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P017",
+      "group": "気遣い・共感",
+      "name": "負担への理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P018",
+      "group": "気遣い・共感",
+      "name": "時間尊重への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P019",
+      "group": "気遣い・共感",
+      "name": "相互尊重",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P020",
+      "group": "気遣い・共感",
+      "name": "気遣いへの満足",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P021",
+      "group": "仕事",
+      "name": "仕事への集中",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P022",
+      "group": "仕事",
+      "name": "責任感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P023",
+      "group": "仕事",
+      "name": "協力への意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P024",
+      "group": "仕事",
+      "name": "業務上の信頼",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P025",
+      "group": "仕事",
+      "name": "業務への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P026",
+      "group": "仕事",
+      "name": "混雑時の負担",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P027",
+      "group": "仕事",
+      "name": "新人への配慮",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P028",
+      "group": "仕事",
+      "name": "同僚への親近感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P029",
+      "group": "仕事",
+      "name": "業務優先意識",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P030",
+      "group": "仕事",
+      "name": "勤務上の境界",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P031",
+      "group": "料理・趣味",
+      "name": "料理への関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P032",
+      "group": "料理・趣味",
+      "name": "カフェへの関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P033",
+      "group": "料理・趣味",
+      "name": "食事への価値観",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P034",
+      "group": "料理・趣味",
+      "name": "料理・趣味への共鳴",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P035",
+      "group": "料理・趣味",
+      "name": "共通の趣味への喜び",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P036",
+      "group": "料理・趣味",
+      "name": "料理談義の満足",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P037",
+      "group": "料理・趣味",
+      "name": "食材への好奇心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P038",
+      "group": "料理・趣味",
+      "name": "生活への共感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P039",
+      "group": "料理・趣味",
+      "name": "趣味の共有意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P040",
+      "group": "料理・趣味",
+      "name": "料理経験への興味",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P041",
+      "group": "対人関係",
+      "name": "好感度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P042",
+      "group": "対人関係",
+      "name": "信頼度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P043",
+      "group": "対人関係",
+      "name": "親密度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P044",
+      "group": "対人関係",
+      "name": "友情度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P045",
+      "group": "対人関係",
+      "name": "主人公への興味",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P046",
+      "group": "対人関係",
+      "name": "人物理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P047",
+      "group": "対人関係",
+      "name": "親近感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P048",
+      "group": "対人関係",
+      "name": "心理的距離",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P049",
+      "group": "対人関係",
+      "name": "協調への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P050",
+      "group": "対人関係",
+      "name": "交流への期待",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P051",
+      "group": "内面・価値観",
+      "name": "価値観への共鳴",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P052",
+      "group": "内面・価値観",
+      "name": "誠実さへの評価",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P053",
+      "group": "内面・価値観",
+      "name": "責任感への評価",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P054",
+      "group": "内面・価値観",
+      "name": "自己開示意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P055",
+      "group": "内面・価値観",
+      "name": "自立性の尊重",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P056",
+      "group": "内面・価値観",
+      "name": "努力への共感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P057",
+      "group": "内面・価値観",
+      "name": "価値観相違への理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P058",
+      "group": "内面・価値観",
+      "name": "約束への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P059",
+      "group": "内面・価値観",
+      "name": "内面的理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P060",
+      "group": "内面・価値観",
+      "name": "感情の安定",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P061",
+      "group": "恋愛",
+      "name": "恋愛感情",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P062",
+      "group": "恋愛",
+      "name": "特別感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P063",
+      "group": "恋愛",
+      "name": "個人的な好意",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P064",
+      "group": "恋愛",
+      "name": "恋愛への慎重さ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P065",
+      "group": "恋愛",
+      "name": "照れ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P066",
+      "group": "恋愛",
+      "name": "恋愛的関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P067",
+      "group": "恋愛",
+      "name": "個人的交流意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P068",
+      "group": "恋愛",
+      "name": "友情と恋愛の識別",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P069",
+      "group": "恋愛",
+      "name": "接客と好意の識別",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P070",
+      "group": "恋愛",
+      "name": "本人意思の尊重",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P071",
+      "group": "会話",
+      "name": "会話意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P072",
+      "group": "会話",
+      "name": "話しやすさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P073",
+      "group": "会話",
+      "name": "会話満足",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P074",
+      "group": "会話",
+      "name": "質問への関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P075",
+      "group": "会話",
+      "name": "話題への興味",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P076",
+      "group": "会話",
+      "name": "自己紹介への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P077",
+      "group": "会話",
+      "name": "会話の相互性",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P078",
+      "group": "会話",
+      "name": "深掘り意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P079",
+      "group": "会話",
+      "name": "話題転換への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P080",
+      "group": "会話",
+      "name": "会話終了への納得",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P081",
+      "group": "疲労・境界",
+      "name": "疲労",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P082",
+      "group": "疲労・境界",
+      "name": "警戒心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P083",
+      "group": "疲労・境界",
+      "name": "心理的負担",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P084",
+      "group": "疲労・境界",
+      "name": "休息意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P085",
+      "group": "疲労・境界",
+      "name": "不快感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P086",
+      "group": "疲労・境界",
+      "name": "拒否意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P087",
+      "group": "疲労・境界",
+      "name": "過干渉への警戒",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P088",
+      "group": "疲労・境界",
+      "name": "距離尊重への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P089",
+      "group": "疲労・境界",
+      "name": "業務妨害への負担",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P090",
+      "group": "疲労・境界",
+      "name": "心理回復",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P091",
+      "group": "動的管理",
+      "name": "再会への期待",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P092",
+      "group": "動的管理",
+      "name": "現在の心理理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P093",
+      "group": "動的管理",
+      "name": "初期心理記録",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P094",
+      "group": "動的管理",
+      "name": "心理変化の記録",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P095",
+      "group": "動的管理",
+      "name": "心理の確信度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P096",
+      "group": "動的管理",
+      "name": "未観測状態",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P097",
+      "group": "動的管理",
+      "name": "勤務状況補正",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P098",
+      "group": "動的管理",
+      "name": "混雑状況補正",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P099",
+      "group": "動的管理",
+      "name": "関係性補正",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P100",
+      "group": "動的管理",
+      "name": "後続心理連携",
+      "approval": "draft-unreconciled",
+      "initial": null
+    }
+  ]
+};
+};
+factories["./event-0013-stage2.cjs"]=function(module,exports,require){
+/* Isolated development harness. Not loaded by index.html.
+ * Draft content is not an approved substitute for missing original lists. */
+'use strict';
+const F=require('./event-0013-foundation.js');
+const R=require('./event-0013-stage2-reactions.json');
+const T=require('./event-0013-stage2-topics.json');
+const byName=new Map(T.psychology.map(p=>[p.name,p]));
+const bounds=n=>Math.max(0,Math.min(100,n));
+const clamp=n=>Number.isFinite(n)?bounds(n):null;
+function create(ctx={}){
+ const s=F.blank(ctx);
+ return {...s,phase:'opening',used:[],psychology:Object.fromEntries(T.psychology.map(p=>[p.name,null])),impressions:[],observations:[],pending:null,openingReaction:null,stopReason:null,minutes:0};
+}
+function observe(s,name,value,source){
+ if(!byName.has(name)||!Number.isFinite(value)||typeof source!=='string'||!source.trim())return false;
+ s.psychology[name]=clamp(value);
+ s.observations.push({name,value:s.psychology[name],source});
+ return true;
+}
+function relation(s,name,delta,source){
+ if(!F.change(s,name,delta))return false;
+ if(byName.has(name))observe(s,name,s.relationship[name],source);
+ return true;
+}
+function addImpression(s,id,source){
+ const item=R.impressions.find(x=>x.id===id);
+ if(!item||!source||s.impressions.some(x=>x.id===id))return false;
+ s.impressions.push({id,name:item.name,approval:item.approval,source});
+ return true;
+}
+function getReaction(action,category){
+ return Number.isInteger(action)&&action>=1&&action<=24&&Number.isInteger(category)&&category>=0&&category<10?R.reactions[(action-1)*10+category]:null;
+}
+function chooseCategory(s,action){
+ if(action===23)return 9;
+ if(s.working&&s.crowded)return 8;
+ if(action===17||action===20)return 1;
+ if(action===4||action===14||action===18)return 3;
+ if(action===16||action===19)return 4;
+ if(action===21)return 5;
+ if(action===2||action===22)return 0;
+ if(action>=5&&action<=13)return 2;
+ return 6;
+}
+function open(s,action){
+ if(s.phase!=='opening'||!F.openingAllowed(s,action-1))return false;
+ const reaction=getReaction(action,chooseCategory(s,action));
+ if(!reaction)return false;
+ s.history.push({speaker:'player',actionId:action,line:F.data.actions[action-1],kind:'action-label'},{speaker:'mashiro',reactionId:reaction.id,line:reaction.line});
+ s.openingReaction=reaction.id;s.status='draft-opened';s.turn=1;
+ if(action===3){s.knownName=true;s.knownHerName=true;}
+ if(action===1||action===3)addImpression(s,'I02',reaction.id);
+ if(action===17||action===20){relation(s,'信頼度',2,reaction.id);relation(s,'安心感',2,reaction.id);addImpression(s,'I06',reaction.id);addImpression(s,'I10',reaction.id)}
+ if(action===23){relation(s,'警戒心',4,reaction.id);s.boundary=true;s.phase='boundary';return true}
+ if(action===24)return finish(s,'greeting-only');
+ if(s.working&&s.crowded){s.phase='paused';return true}
+ s.phase='conversation';return true;
+}
+function allowed(s,t){
+ if(!t||s.phase!=='conversation'||s.turn>=100||s.used.includes(t.id)||s.pending)return false;
+ if(s.relationship.信頼度<t.trustMin)return false;
+ if(s.working&&(s.crowded||t.personal))return false;
+ if(t.name==='仕事の再会'&&s.role==='customer')return false;
+ return true;
+}
+function choices(s){return T.topics.filter(t=>allowed(s,t)).slice(0,10)}
+function talk(s,id){
+ const t=T.topics.find(x=>x.id===id);
+ if(!allowed(s,t))return false;
+ s.used.push(id);s.turn++;s.minutes++;
+ s.history.push({speaker:'player',topicId:id,line:t.question},{speaker:'mashiro',topicId:id,line:t.reply+' '+t.followup});
+ // Talking about a subject is evidence of topic selection, not a claim of skill, preference or affection.
+ observe(s,'話題への興味',Math.min(100,10+s.used.length),id);
+ s.pending=id;
+ if(s.turn>=100){s.pending=null;finish(s,'turn-limit')}
+ return true;
+}
+function respond(s,line){
+ if(s.phase!=='conversation'||!s.pending||typeof line!=='string'||!line.trim()||line.length>400||s.turn>=100)return false;
+ const id=s.pending;s.pending=null;s.turn++;s.minutes++;
+ s.history.push({speaker:'player',topicId:id,line:line.trim()},{speaker:'mashiro',topicId:id,line:'話してくださってありがとう。無理のない範囲でお話ししましょうね。'});
+ if(s.turn>=100)finish(s,'turn-limit');
+ return true;
+}
+function resume(s,ctx={}){
+ if(s.phase!=='paused'||ctx.willing!==true||ctx.crowded!==false||ctx.timeAvailable!==true)return false;
+ s.crowded=false;s.working=ctx.working!==false;s.phase='conversation';return true;
+}
+function respectBoundary(s,respect){
+ if(s.phase!=='boundary'||typeof respect!=='boolean')return false;
+ if(respect){s.history.push({speaker:'player',line:'ごめんなさい。距離を保ちます。'});return finish(s,'boundary-respected')}
+ s.ignoredRefusal=true;s.history.push({speaker:'mashiro',line:'これ以上はお話しできません。'});return finish(s,'boundary-ignored');
+}
+function finish(s,reason='voluntary'){
+ if(s.phase==='ended'||!['opening','conversation','paused','boundary'].includes(s.phase))return false;
+ s.stopReason=reason;s.phase='ended';s.status='ended';s.pending=null;return true;
+}
+module.exports={create,observe,addImpression,getReaction,open,choices,talk,respond,resume,respectBoundary,finish};
+
+};
+factories["./event-0013-stage3-followups.json"]=function(module,exports,require){
+module.exports={
+  "status": "draft-unreconciled",
+  "responses": [
+    {
+      "topicId": "T001",
+      "reply": "来店の理由を聞かせてくださってありがとう。今日は心地よく過ごせるといいですね。"
+    },
+    {
+      "topicId": "T002",
+      "reply": "希望する呼び方は大切にしますね。無理に名前を聞くことはしません。"
+    },
+    {
+      "topicId": "T003",
+      "reply": "学年が違っても、学校で頑張ることはありますよね。"
+    },
+    {
+      "topicId": "T004",
+      "reply": "声をかけてくださってありがとう。時間があるときにお話ししましょう。"
+    },
+    {
+      "topicId": "T005",
+      "reply": "初対面ですから、少しずつ知り合えたらいいですね。"
+    },
+    {
+      "topicId": "T006",
+      "reply": "落ち着ける空間は人それぞれですね。"
+    },
+    {
+      "topicId": "T007",
+      "reply": "時間のことを考えてくださると助かります。"
+    },
+    {
+      "topicId": "T008",
+      "reply": "注文は急いで決めなくても大丈夫ですよ。"
+    },
+    {
+      "topicId": "T009",
+      "reply": "接客についてのお話、参考になります。"
+    },
+    {
+      "topicId": "T010",
+      "reply": "話題は無理に広げなくても大丈夫ですよ。"
+    },
+    {
+      "topicId": "T011",
+      "reply": "お好みを聞けると、メニューを案内しやすくなりますね。"
+    },
+    {
+      "topicId": "T012",
+      "reply": "コーヒーは味だけでなく香りも楽しめますね。"
+    },
+    {
+      "topicId": "T013",
+      "reply": "紅茶は淹れ方によっても香りが違って面白いですね。"
+    },
+    {
+      "topicId": "T014",
+      "reply": "ミルクの量でも口当たりが変わりますよね。"
+    },
+    {
+      "topicId": "T015",
+      "reply": "甘さはその日の気分に合わせられるといいですね。"
+    },
+    {
+      "topicId": "T016",
+      "reply": "スイーツを選ぶ時間も楽しみの一つですね。"
+    },
+    {
+      "topicId": "T017",
+      "reply": "飲み物とお菓子の組み合わせは奥が深いですね。"
+    },
+    {
+      "topicId": "T018",
+      "reply": "器を選ぶと食卓の雰囲気まで変わりますね。"
+    },
+    {
+      "topicId": "T019",
+      "reply": "カフェはそれぞれ違った魅力がありますよね。"
+    },
+    {
+      "topicId": "T020",
+      "reply": "季節に合った飲み物でほっとできるといいですね。"
+    },
+    {
+      "topicId": "T021",
+      "reply": "得意かどうかに関係なく、料理を楽しめるのがいいですね。"
+    },
+    {
+      "topicId": "T022",
+      "reply": "好きな味について話すと楽しいですね。"
+    },
+    {
+      "topicId": "T023",
+      "reply": "苦手な食材は無理をせず、必要なら確認しましょう。"
+    },
+    {
+      "topicId": "T024",
+      "reply": "家庭料理は身近な材料で工夫できるのが魅力ですね。"
+    },
+    {
+      "topicId": "T025",
+      "reply": "お菓子は材料の量や温度も大事ですよね。"
+    },
+    {
+      "topicId": "T026",
+      "reply": "料理の経験は少しずつ積めばいいと思います。"
+    },
+    {
+      "topicId": "T027",
+      "reply": "食材は使い切れる量で選びたいですね。"
+    },
+    {
+      "topicId": "T028",
+      "reply": "失敗したときの工夫も経験になりますね。"
+    },
+    {
+      "topicId": "T029",
+      "reply": "相手が食べられるものを確認するのは大切ですね。"
+    },
+    {
+      "topicId": "T030",
+      "reply": "食事の楽しみ方は押しつけ合わないでいたいですね。"
+    },
+    {
+      "topicId": "T031",
+      "reply": "仕事の経験は、あるかどうかだけで人を判断できないですよね。"
+    },
+    {
+      "topicId": "T032",
+      "reply": "仕事を選ぶ理由にはいろいろな事情がありますね。"
+    },
+    {
+      "topicId": "T033",
+      "reply": "お客様に合わせた丁寧さを大事にしたいです。"
+    },
+    {
+      "topicId": "T034",
+      "reply": "新人のときは質問できる環境があると安心ですね。"
+    },
+    {
+      "topicId": "T035",
+      "reply": "協力するときは担当と許可を確認するのが大切です。"
+    },
+    {
+      "topicId": "T036",
+      "reply": "片付けは次に使う人のことも考えたいですね。"
+    },
+    {
+      "topicId": "T037",
+      "reply": "混雑時は無理に会話を続けず、業務を優先しますね。"
+    },
+    {
+      "topicId": "T038",
+      "reply": "責任を持つことと無理をすることは別ですよね。"
+    },
+    {
+      "topicId": "T039",
+      "reply": "休憩は仕事に戻るためにも大事な時間ですね。"
+    },
+    {
+      "topicId": "T040",
+      "reply": "協力への感謝は言葉で伝えたいですね。"
+    },
+    {
+      "topicId": "T041",
+      "reply": "休日は予定を詰め込みすぎないのもいいですね。"
+    },
+    {
+      "topicId": "T042",
+      "reply": "朝の支度は自分のペースを見つけたいですね。"
+    },
+    {
+      "topicId": "T043",
+      "reply": "散歩は身近な景色を見直すきっかけになりますね。"
+    },
+    {
+      "topicId": "T044",
+      "reply": "買い物では本当に必要か考えるのも楽しいですね。"
+    },
+    {
+      "topicId": "T045",
+      "reply": "音楽の感じ方は人それぞれで面白いですね。"
+    },
+    {
+      "topicId": "T046",
+      "reply": "本は好きなときに少しずつ読めるのがいいですね。"
+    },
+    {
+      "topicId": "T047",
+      "reply": "季節ごとに楽しみを見つけられると素敵ですね。"
+    },
+    {
+      "topicId": "T048",
+      "reply": "生活のリズムは無理なく続けるのが大切ですね。"
+    },
+    {
+      "topicId": "T049",
+      "reply": "家事は一度に全部やろうとしなくてもいいですね。"
+    },
+    {
+      "topicId": "T050",
+      "reply": "自分のための時間はお互いに大事にしたいですね。"
+    },
+    {
+      "topicId": "T051",
+      "reply": "学校では勉強以外にもいろいろな経験がありますね。"
+    },
+    {
+      "topicId": "T052",
+      "reply": "科目の面白さは人によって違いますよね。"
+    },
+    {
+      "topicId": "T053",
+      "reply": "苦手なことはできるところから進めたいですね。"
+    },
+    {
+      "topicId": "T054",
+      "reply": "勉強法は自分に合うものを探せるといいですね。"
+    },
+    {
+      "topicId": "T055",
+      "reply": "学校行事ではそれぞれの役割を大切にしたいですね。"
+    },
+    {
+      "topicId": "T056",
+      "reply": "友人とは無理なく話せる関係でいたいですね。"
+    },
+    {
+      "topicId": "T057",
+      "reply": "部活動は自分が興味を持てるものがいいですね。"
+    },
+    {
+      "topicId": "T058",
+      "reply": "両立するときには休息も予定に入れたいですね。"
+    },
+    {
+      "topicId": "T059",
+      "reply": "試験前でも睡眠を削りすぎないようにしたいですね。"
+    },
+    {
+      "topicId": "T060",
+      "reply": "これから学びたいことが見つかると嬉しいですね。"
+    },
+    {
+      "topicId": "T061",
+      "reply": "誠実さは小さな行動の積み重ねに表れると思います。"
+    },
+    {
+      "topicId": "T062",
+      "reply": "優しさは相手の希望を聞くことから始まるのかもしれませんね。"
+    },
+    {
+      "topicId": "T063",
+      "reply": "困ったときに助けを求めるのも大切な判断ですね。"
+    },
+    {
+      "topicId": "T064",
+      "reply": "約束は無理に成立させず、守れる内容にしたいですね。"
+    },
+    {
+      "topicId": "T065",
+      "reply": "違う意見を知っても、すぐに否定しないでいたいです。"
+    },
+    {
+      "topicId": "T066",
+      "reply": "自立していても人に頼れることは大切ですね。"
+    },
+    {
+      "topicId": "T067",
+      "reply": "努力には休む時間も必要だと思います。"
+    },
+    {
+      "topicId": "T068",
+      "reply": "時間を尊重することは相手を大切にすることですね。"
+    },
+    {
+      "topicId": "T069",
+      "reply": "感謝を伝えると気持ちが温かくなりますね。"
+    },
+    {
+      "topicId": "T070",
+      "reply": "協調するにはお互いの意見を聞く余裕がほしいですね。"
+    },
+    {
+      "topicId": "T071",
+      "reply": "緊張しているなら、急がずゆっくりで大丈夫ですよ。"
+    },
+    {
+      "topicId": "T072",
+      "reply": "疲れているときは話を続けずに休んでも大丈夫です。"
+    },
+    {
+      "topicId": "T073",
+      "reply": "悩みは話したい範囲だけで構いませんよ。"
+    },
+    {
+      "topicId": "T074",
+      "reply": "安心できる関係は無理に作るものではないですよね。"
+    },
+    {
+      "topicId": "T075",
+      "reply": "失敗しても、その経験から学べることがありますね。"
+    },
+    {
+      "topicId": "T076",
+      "reply": "不安な気持ちを言葉にできないときもありますよね。"
+    },
+    {
+      "topicId": "T077",
+      "reply": "小さな嬉しいことも大切にしたいですね。"
+    },
+    {
+      "topicId": "T078",
+      "reply": "自分の話はしたくなったときに話せばいいですよ。"
+    },
+    {
+      "topicId": "T079",
+      "reply": "距離感はお互いに安心できることが大切ですね。"
+    },
+    {
+      "topicId": "T080",
+      "reply": "嫌なことは遠慮せず伝えていいと思います。"
+    },
+    {
+      "topicId": "T081",
+      "reply": "友人関係は自然体でいられるといいですね。"
+    },
+    {
+      "topicId": "T082",
+      "reply": "信頼は急がず育てるものだと思います。"
+    },
+    {
+      "topicId": "T083",
+      "reply": "友情も恋愛もそれぞれ大事にしたいですね。"
+    },
+    {
+      "topicId": "T084",
+      "reply": "好意を伝えるときは相手の意思も確認したいですね。"
+    },
+    {
+      "topicId": "T085",
+      "reply": "特別な存在かどうかは時間をかけて分かることですね。"
+    },
+    {
+      "topicId": "T086",
+      "reply": "恋愛はお互いが望むときに考えたいです。"
+    },
+    {
+      "topicId": "T087",
+      "reply": "褒め言葉は嬉しくても、無理に受け答えしなくていいですね。"
+    },
+    {
+      "topicId": "T088",
+      "reply": "親しくなっても一人の時間は尊重したいですね。"
+    },
+    {
+      "topicId": "T089",
+      "reply": "断られたときはその気持ちを大切にしましょうね。"
+    },
+    {
+      "topicId": "T090",
+      "reply": "仲良くなるペースは人それぞれですからね。"
+    },
+    {
+      "topicId": "T091",
+      "reply": "将来の目標は今すぐ決まっていなくても大丈夫ですね。"
+    },
+    {
+      "topicId": "T092",
+      "reply": "料理の話はまた自然に会えたときにできるといいですね。"
+    },
+    {
+      "topicId": "T093",
+      "reply": "ご来店を歓迎しますが、日時の約束ではありませんからね。"
+    },
+    {
+      "topicId": "T094",
+      "reply": "勤務が重なるときは店のルールに従いましょう。"
+    },
+    {
+      "topicId": "T095",
+      "reply": "共通の趣味があれば自然に会話が広がりますね。"
+    },
+    {
+      "topicId": "T096",
+      "reply": "予定はお互いに確認してから決めたいですね。"
+    },
+    {
+      "topicId": "T097",
+      "reply": "また会えたときには今日の話を思い出せるといいですね。"
+    },
+    {
+      "topicId": "T098",
+      "reply": "新しいことを知れる会話は楽しいですね。"
+    },
+    {
+      "topicId": "T099",
+      "reply": "こちらこそ、今日はありがとうございました。"
+    },
+    {
+      "topicId": "T100",
+      "reply": "無理に引き止めず、気持ちよく別れたいですね。"
+    }
+  ]
+};
+};
+factories["./event-0013-stage3.cjs"]=function(module,exports,require){
+/* Stage 3 draft engine. Isolated Node harness; no production hookup or approved-list substitution. */
+'use strict';
+const F=require('./event-0013-foundation.js');
+const S2=require('./event-0013-stage2.cjs');
+const R=require('./event-0013-stage2-reactions.json');
+const T=require('./event-0013-stage2-topics.json');
+const D=require('./event-0013-stage3-followups.json');
+const clamp=v=>Math.max(0,Math.min(100,v));
+const num=(v,def=0)=>Number.isFinite(v)?clamp(v):def;
+const metrics=T.psychology.map(p=>p.name);
+const impressionSignals=[
+'bright','polite','natural','approachable','calm','care','awareness','burden','kindness','time','honest','reliable','responsibility','promiseKept','consistent','workUnderstanding','cooperation','effort','judgment','teamwork','cookingInterest','cookingVerified','foodValues','lifeVerified','independent','cafeShared','foodCulture','valuesShared','differenceRespect','hobbyShared','listening','naturalTalk','goodQuestion','humor','safeTalk','friendInterest','curiosity','personalInterest','specialInterest','reunionInterest','unknownPerson','nervous','reserved','customerMeeting','lowEvidence','rushing','workDisruption','valuePressure','guard','distanceRequest'];
+const impressionRules=R.impressions.map((x,i)=>({...x,signal:impressionSignals[i],min:i>=45?1:2}));
+const profileKeys=['joy','safety','curiosity','gratitude','cooperation','shyness','neutral','surprise','busy','guard'];
+const actionBase=[6,0,6,3,2,2,2,0,2,2,2,4,2,3,2,4,1,5,4,1,5,7,9,6];
+const actionLines=[
+'こんにちは。','こんにちは！','僕の名前は、{playerFull}です。よろしくお願いします。','接客してくださってありがとうございます。','おすすめのメニューを教えてください。','コーヒーについて聞いてもいいですか？','スイーツについて聞いてもいいですか？','落ち着く雰囲気のお店ですね。','得意な料理について聞いてもいいですか？','料理の経験について話してもいいですか？','カフェ巡りについて話したいな。','食事で大切にしていることについて話したいです。','アルバイトについて聞いてもいいですか？','丁寧に仕事をしているんですね。','アルバイト経験について話してもいいですか？','担当の範囲で何か協力できることはありますか？','忙しそうですね。無理に話さなくて大丈夫です。','優しい対応ですね。','（相手の話に耳を傾ける。）','今は仕事を優先してくださいね。','あの……こんにちは。','ちょっと緊張して、注文まで忘れそうです。','もう少し仲良くなりたいです。','こんにちは。それでは失礼します。'];
+const openingSignals=[
+['polite'],['bright','approachable'],['polite','natural'],['kindness'],['goodQuestion'],['goodQuestion'],['goodQuestion'],['curiosity'],['cookingInterest'],['cookingInterest'],['curiosity'],['foodValues'],['workUnderstanding'],['kindness'],[],['cooperation','workUnderstanding'],['care','awareness','burden','time'],['kindness'],['listening'],['time','judgment','workUnderstanding'],['nervous'],['humor'],['rushing'],['reserved']];
+const categorySignals=[[],[],[],[],[],[],[],[],[],[]];
+const categoryMetric=['喜び','安心感','質問への関心','感謝','共感','照れ','落ち着き','驚き','業務優先意識','警戒心'];
+// Draft topic-specific psychological observation channels. A topic is not evidence of player skill or agreement.
+const topicMetrics=[
+'話題への興味','自己紹介への安心','人物理解','話しやすさ','緊張','落ち着き','時間尊重への安心','会話意欲','感謝','話題転換への安心',
+'カフェへの関心','食材への好奇心','カフェへの関心','食材への好奇心','質問への関心','楽しさ','料理談義の満足','食材への好奇心','カフェへの関心','話題への興味',
+'料理への関心','料理談義の満足','相互尊重','生活への共感','料理への関心','料理経験への興味','食材への好奇心','努力への共感','思いやりへの反応','食事への価値観',
+'仕事への集中','質問への関心','責任感','新人への配慮','協力への意欲','業務への安心','混雑時の負担','責任感への評価','休息意欲','感謝',
+'趣味の共有意欲','生活への共感','楽しさ','生活への共感','話題への興味','質問への関心','喜び','感情の安定','生活への共感','自立性の尊重',
+'人物理解','質問への関心','努力への共感','努力への共感','協調への安心','親近感','趣味の共有意欲','自立性の尊重','休息意欲','話題への興味',
+'誠実さへの評価','優しさへの反応','責任感への評価','約束への安心','価値観相違への理解','自立性の尊重','努力への共感','時間尊重への安心','感謝','協調への安心',
+'緊張','疲労','自己開示意欲','安心感','心理回復','不安','嬉しさ','自己開示意欲','心理的距離','本人意思の尊重',
+'友情度','信頼度','友情と恋愛の識別','本人意思の尊重','特別感','恋愛への慎重さ','照れ','相互尊重','距離尊重への安心','交流への期待',
+'内面的理解','料理への関心','接客と好意の識別','勤務上の境界','趣味の共有意欲','相手への配慮','再会への期待','会話満足','会話終了への納得','交流への期待'];
+// These channels index relevance only: actual state is updated by specific observations, not by every question.
+function create(ctx={}){
+ const s=S2.create(ctx);
+ const abilities={};for(const k of ['cooking','work','social','life','study'])abilities[k]=Number.isFinite(ctx.abilities?.[k])?num(ctx.abilities[k]):null;
+ return {...s,ctx:{abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
+}
+function observe(s,name,value,source){
+ if(!metrics.includes(name)||!Number.isFinite(value)||!source)return false;
+ s.psychology[name]=clamp(value);
+ s.observations.push({name,value:s.psychology[name],source});
+ return true;
+}
+function rel(s,name,delta,source){
+ if(!F.change(s,name,delta))return false;
+ if(metrics.includes(name))observe(s,name,s.relationship[name],source);
+ return true;
+}
+function evidence(s,signal,source,amount=1){
+ if(!impressionSignals.includes(signal)||typeof source!=='string'||!source||s.evidence.some(e=>e.signal===signal&&e.source===source))return false;
+ s.evidence.push({signal,source,amount});s.signals[signal]=(s.signals[signal]||0)+amount;
+ const rule=impressionRules.find(r=>r.signal===signal);
+ if(rule&&s.signals[signal]>=rule.min&&!s.impressions.some(i=>i.id===rule.id))s.impressions.push({id:rule.id,name:rule.name,approval:rule.approval,source});
+ return true;
+}
+// Explicit event evidence bridge for the future game adapter. These are developer-side
+// event identifiers, not player text, personality declarations or unverified ability scores.
+const verifiedKinds=[
+'friendlyGreeting','politeGreeting','naturalExchange','approachableExchange','calmExchange','considerateAction','noticedOthers','respectedBurden','kindAction','respectedTime',
+'honestAction','reliableAction','responsibleAction','keptPromise','consistentAction','understoodWork','authorizedHelp','observedEffort','soundJudgment','coordinatedTask',
+'cookingQuestion','verifiedCooking','foodValueStatement','verifiedLifeSkill','independentAction','confirmedCafeCommonality','foodCultureExchange','confirmedValueCommonality','respectedDifference','confirmedHobbyCommonality',
+'listened','naturalDialogue','appropriateQuestion','appropriateHumor','safeExchange','mutualFriendInterest','expressedCuriosity','mashiroPersonalInterest','mashiroSpecialInterest','mashiroReunionInterest',
+'unknownIdentity','observedNervousness','reservedGreeting','customerEncounter','insufficientEvidence','rushedApproach','disruptedWork','imposedValues','observedGuard','explicitDistanceRequest'];
+const verifiedMetrics=[
+'喜び','自己紹介への安心','話しやすさ','親近感','落ち着き','思いやりへの反応','相手への配慮','負担への理解','優しさへの反応','時間尊重への安心',
+'誠実さへの評価','信頼度','責任感への評価','約束への安心','感情の安定','業務への安心','業務上の信頼','努力への共感','業務優先意識','協調への安心',
+'料理への関心','料理経験への興味','食事への価値観','生活への共感','自立性の尊重','カフェへの関心','食材への好奇心','価値観への共鳴','価値観相違への理解','共通の趣味への喜び',
+'傾聴への安心','会話の相互性','質問への関心','楽しさ','安心感','友情度','主人公への興味','個人的な好意','特別感','再会への期待',
+'未観測状態','緊張','心理的距離','接客と好意の識別','心理の確信度','過干渉への警戒','業務妨害への負担','不快感','警戒心','拒否意欲'];
+function recordVerifiedEvent(s,event){
+ if(s.phase==='ended'||!event||typeof event.id!=='string'||!event.id.trim()||s.evidence.some(e=>e.eventId===event.id))return false;
+ const i=verifiedKinds.indexOf(event.kind);
+ if(i<0||!Number.isFinite(event.value)||event.value<0||event.value>100)return false;
+ if([16,19].includes(i)&&(s.role==='customer'||!s.working||!s.ctx.authorized))return false;
+ if([35,37,38,39].includes(i)&&(s.working||s.ctx.personalInterest!==true||event.actor!=='mashiro'))return false;
+ if([21,23].includes(i)&&event.demonstrated!==true)return false;
+ if(i===13&&event.fulfilled!==true)return false;
+ if([25,27,29].includes(i)&&event.mutual!==true)return false;
+ if(i===43&&s.role!=='customer')return false;
+ const source='verified:'+event.id;
+ const metric=verifiedMetrics[i];
+ s.evidence.push({eventId:event.id,kind:event.kind,source});
+ evidence(s,impressionSignals[i],source,2);
+ // Relationship fields retain the existing measured value unless an explicit
+ // relationship transition has been computed. All other values are source-tagged.
+ observe(s,metric,Object.hasOwn(s.relationship,metric)?s.relationship[metric]:event.value,source);
+ return true;
+}
+function recordMeasuredPsychology(s,measurement){
+ // Called only by trusted game simulation after it measures a named metric.
+ // This does not generate observations for absent evidence or overwrite relationships.
+ if(s.phase==='ended'||!measurement||typeof measurement.id!=='string'||!measurement.id.trim()||!metrics.includes(measurement.name)||!Number.isFinite(measurement.value)||measurement.value<0||measurement.value>100||s.evidence.some(e=>e.measurementId===measurement.id))return false;
+ if(Object.hasOwn(s.relationship,measurement.name)&&s.relationship[measurement.name]!==measurement.value)return false;
+ s.evidence.push({measurementId:measurement.id,source:'measured:'+measurement.id});
+ return observe(s,measurement.name,measurement.value,'measured:'+measurement.id);
+}
+function psychologySnapshot(s){return T.psychology.map(p=>({...p,value:s.psychology[p.name],observed:s.psychology[p.name]!==null,source:s.observations.findLast(o=>o.name===p.name)?.source??null}));}
+function majorImpressions(s){return [...s.impressions].sort((a,b)=>(s.signals[impressionRules.find(x=>x.id===b.id).signal]||0)-(s.signals[impressionRules.find(x=>x.id===a.id).signal]||0)||a.id.localeCompare(b.id)).slice(0,4)}
+function canOpen(s,a){
+ if(s.phase!=='opening'||!Number.isInteger(a)||a<1||a>24)return false;
+ if(a===16&&(s.role==='customer'||!s.ctx.authorized||!s.working))return false;
+ return true;
+}
+function category(s,a){
+ if(s.working&&s.crowded)return 8;
+ const p=s.ctx.profile;
+ if(p.guard>=80||s.relationship.警戒心>=70)return 9;
+ const scores=profileKeys.map(k=>p[k]);
+ scores[8]=-1;
+ scores[actionBase[a-1]]+=12;
+ if(a===16&&s.ctx.abilities.work!==null)scores[4]+=s.ctx.abilities.work*.15;
+ if([9,10,11,12].includes(a)&&s.ctx.abilities.cooking!==null)scores[2]+=s.ctx.abilities.cooking*.1;
+ if(a===23&&Math.max(...scores)<40)return 9;
+ return scores.indexOf(Math.max(...scores));
+}
+function finish(s,reason='voluntary'){
+ if(s.phase==='ended')return false;
+ s.phase='ended';s.status='ended';s.pending=null;s.stopReason=reason;
+ if(reason==='voluntary'||reason==='greeting-only')observe(s,'会話終了への納得',60,'end:'+reason);
+ if(s.turn<=2)evidence(s,'lowEvidence','end:'+reason,2);
+ return true;
+}
+function checkTime(s){return s.ctx.availableMinutes!==null&&s.minutes>=s.ctx.availableMinutes}
+function stage(s){
+ const r=s.relationship;
+ s.stage=r.信頼度>=50&&r.安心感>=60?'安心・信頼':r.友情度>=15?'親近感':r.主人公への興味>=20?'興味':'認識';
+ // Initial encounter never establishes a romance or relationship merely from service.
+}
+function open(s,a){
+ if(!canOpen(s,a))return false;
+ const c=category(s,a),r=S2.getReaction(a,c);
+ s.openingReaction=r.id;s.turn=1;s.status='draft-opened';
+ const name=a===3?'僕の名前は、{playerFull}です。よろしくお願いします。':actionLines[a-1];
+ s.history.push({speaker:'player',line:name,actionId:a},{speaker:'mashiro',line:r.line,reactionId:r.id});
+ if(a===3){s.knownName=true;s.knownHerName=r.line.includes('橘真白');}
+ if(s.role==='customer')evidence(s,'customerMeeting',r.id,2);
+ for(const key of openingSignals[a-1])evidence(s,key,r.id,2);
+ for(const key of categorySignals[c])evidence(s,key,r.id+':reaction',1);
+ const metric=categoryMetric[c]; if(Object.hasOwn(s.relationship,metric))observe(s,metric,s.relationship[metric],r.id);else observe(s,metric,Math.max(10,s.ctx.profile[profileKeys[c]]),r.id);
+ if(c!==9&&[1,3,4,17,19,20].includes(a)){rel(s,'信頼度',3,r.id);rel(s,'安心感',3,r.id);}
+ if(a===16&&s.ctx.authorized&&c!==9){rel(s,'業務上の信頼',3,r.id);}
+ if(a===24)return finish(s,'greeting-only');
+ if(a===23||c===9){s.boundary=true;s.phase='boundary';s.history.push({speaker:'mashiro',line:'今はこれ以上距離を縮めないでくださいね。',source:r.id});rel(s,'警戒心',4,r.id);observe(s,'拒否意欲',60,r.id);return true;}
+ if(checkTime(s))return finish(s,'time-limit');
+ s.phase=s.working&&s.crowded?'paused':'conversation';stage(s);return true;
+}
+function allowed(s,t){
+ if(!t||s.phase!=='conversation'||s.pending||s.turn>=100||s.used.includes(t.id)||checkTime(s))return false;
+ if(s.relationship.信頼度<t.trustMin)return false;
+ if(s.working&&(s.crowded||t.personal))return false;
+ if(t.id==='T094'&&s.role==='customer')return false;
+ if(t.id==='T002'&&s.knownName)return false;
+ return true;
+}
+function choices(s,group=null){
+ const all=T.topics.filter(t=>allowed(s,t)&&(!group||t.group===group));
+ return all.slice(0,10);
+}
+function groups(s){return [...new Set(T.topics.filter(t=>allowed(s,t)).map(t=>t.group))]}
+function tick(s){s.turn++;s.minutes++;if(s.turn>=100)return finish(s,'turn-limit');if(checkTime(s))return finish(s,'time-limit');return false}
+function talk(s,id){
+ const t=T.topics.find(x=>x.id===id);
+ if(!allowed(s,t))return false;
+ s.used.push(id);s.pending=id;
+ const question=['T001','T002','T003'].includes(id)?({T001:'来店した目的について話してもいいですか？',T002:'お互いの呼び方について話しませんか？',T003:'学校の話をしてもいいですか？'}[id]):t.question;
+ s.history.push({speaker:'player',line:question,topicId:id},{speaker:'mashiro',line:t.reply+' '+t.followup,topicId:id});
+ observe(s,'話題への興味',Math.min(100,10+s.used.length),id);
+ // Topic channels are relevance metadata, not scores inferred from the player's questions.
+ s.evidence.push({signal:'topic-relevance',source:id,metric:topicMetrics[Number(id.slice(1))-1]});
+ tick(s);return true;
+}
+function respond(s,op){
+ if(s.phase!=='conversation'||!s.pending||!op||!['answer','listen','skip','respect','pressure'].includes(op.kind)||checkTime(s))return false;
+ const id=s.pending;
+ if(op.kind==='answer'&&(typeof op.line!=='string'||!op.line.trim()||op.line.length>400))return false;
+ const idx=Number(id.slice(1))-1;
+ const t=T.topics[idx];
+ let line,reply;
+ if(op.kind==='answer'){line=op.line.trim();reply=D.responses[idx].reply; /* Unclassified free text never awards personality or affection points. */}
+ if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+D.responses[idx].reply;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
+ if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+D.responses[idx].reply;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
+ if(op.kind==='skip'){line='この話題はここまでにしよう。';reply='はい、無理に続けなくて大丈夫ですよ。';}
+ if(op.kind==='pressure'){line='答えたくなくても答えてほしい。';reply='ごめんなさい。答えたくないことは聞かないでください。';evidence(s,'guard',id,2);evidence(s,'valuePressure',id,2);rel(s,'警戒心',8,id);rel(s,'信頼度',-4,id);s.boundary=true;}
+ s.pending=null;s.history.push({speaker:'player',line,topicId:id},{speaker:'mashiro',line:reply,topicId:id});
+ if(op.kind==='answer'||op.kind==='listen'||op.kind==='respect'){
+   if(!s.working&&s.relationship.信頼度>=20&&op.kind==='respect')rel(s,'友情度',1,id);
+ }
+ if(!tick(s)&&op.kind==='pressure')s.phase='boundary';
+ stage(s);return true;
+}
+function updateWork(s,ctx){
+ if(s.phase==='ended'||!ctx||typeof ctx.working!=='boolean'||typeof ctx.crowded!=='boolean')return false;
+ s.working=ctx.working;s.crowded=ctx.crowded;
+ if(Number.isInteger(ctx.availableMinutes))s.ctx.availableMinutes=s.minutes+Math.max(0,ctx.availableMinutes);
+ if(checkTime(s))return finish(s,'time-limit');
+ if(s.phase==='conversation'&&s.working&&(s.crowded||T.topics.find(t=>t.id===s.pending)?.personal)){s.phase='paused';if(s.crowded)observe(s,'混雑時の負担',60,'work:'+s.turn)}
+ return true;
+}
+function resume(s,ctx){
+ if(s.phase!=='paused'||ctx?.willing!==true||ctx.crowded!==false||ctx.timeAvailable!==true)return false;
+ if(!updateWork(s,{working:ctx.working!==false,crowded:false,availableMinutes:ctx.availableMinutes}))return false;
+ if(s.phase==='ended'||(s.working&&T.topics.find(t=>t.id===s.pending)?.personal))return false;
+ s.phase='conversation';return true;
+}
+function boundary(s,respect){
+ if(s.phase!=='boundary'||typeof respect!=='boolean')return false;
+ if(respect){s.history.push({speaker:'player',line:'ごめんなさい。これ以上は聞きません。'});observe(s,'距離尊重への安心',50,'boundary-respected');return finish(s,'boundary-respected')}
+ s.ignoredRefusal=true;rel(s,'警戒心',15,'boundary-ignored');s.history.push({speaker:'mashiro',line:'これ以上はお話しできません。'});return finish(s,'boundary-ignored')
+}
+module.exports={create,canOpen,category,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,psychologySnapshot,recordVerifiedEvent,recordMeasuredPsychology,verifiedKinds,verifiedMetrics,impressionRules,topicMetrics,metrics};
+
+};
+factories["./event-0013-approved-ledger.json"]=function(module,exports,require){
+module.exports={
+  "event": "0013",
+  "status": "foundation-only",
+  "approved": {
+    "Q011": [
+      "好感度評価",
+      "信頼度評価",
+      "親密度評価",
+      "友情形成評価",
+      "安心感評価",
+      "警戒心評価",
+      "心理的距離評価",
+      "主人公への関心評価",
+      "人物理解度評価",
+      "総合関係形成評価",
+      "思いやり評価",
+      "優しさ評価",
+      "周囲への配慮評価",
+      "相手の負担への理解",
+      "感謝の表現評価",
+      "時間を尊重する姿勢",
+      "相手の意思への理解",
+      "自然な気遣い評価",
+      "共感能力評価",
+      "相互尊重評価",
+      "仕事への理解度",
+      "責任感評価",
+      "業務協力評価",
+      "役割・権限の尊重",
+      "混雑時の状況判断",
+      "接客業務への配慮",
+      "新人としての学習姿勢",
+      "仕事仲間との協調性",
+      "業務妨害の有無",
+      "仕事上の信頼形成",
+      "料理への関心評価",
+      "料理経験評価",
+      "食文化への理解",
+      "食事への価値観",
+      "食材への理解",
+      "料理を通じた共感",
+      "生活能力評価",
+      "自立心評価",
+      "日常生活への理解",
+      "料理・生活交流の満足度",
+      "礼儀正しさ評価",
+      "誠実さ評価",
+      "言動の一貫性",
+      "努力する姿勢",
+      "責任感への共感",
+      "価値観の一致度",
+      "異なる価値観への尊重",
+      "約束への価値観",
+      "他者への理解",
+      "人生観の共有度",
+      "会話の自然さ",
+      "話題の多様性",
+      "質問内容の適切さ",
+      "傾聴姿勢評価",
+      "話題転換の自然さ",
+      "深掘り会話の質",
+      "自己紹介の適切さ",
+      "ユーモアの適切さ",
+      "会話の相互性",
+      "会話終了の自然さ",
+      "心理的安心の形成",
+      "緊張緩和への貢献",
+      "疲労への配慮",
+      "本人の拒否の尊重",
+      "休憩時間への配慮",
+      "適切な距離感",
+      "過干渉の有無",
+      "心理的負担の抑制",
+      "感情への理解",
+      "心理的回復への貢献",
+      "カフェ趣味の共有度",
+      "日常生活への共感",
+      "共通の趣味への関心",
+      "個人的な話題への理解",
+      "悩みへの共感",
+      "内面的価値観への理解",
+      "自己開示への配慮",
+      "会話による充足感",
+      "印象的な交流の形成",
+      "相互理解の深化",
+      "友情への期待",
+      "個人的な好意",
+      "恋愛的関心",
+      "特別感の形成",
+      "友情と恋愛の区別",
+      "接客と個人的好意の区別",
+      "再会への期待",
+      "将来の交流への意欲",
+      "自然な関係発展の可能性",
+      "双方の意思の尊重",
+      "総合評価点",
+      "最終評価ランク",
+      "個別エンディング判定",
+      "主要第一印象の記録",
+      "最終心理状態の記録",
+      "能力・経験の反映状況",
+      "勤務・時間の整合性",
+      "短時間終了の公平性",
+      "長期記憶への反映状況",
+      "後続イベントへの関係値連携"
+    ],
+    "Q018": [
+      "初対面の日付",
+      "初対面の時刻",
+      "初対面の場所",
+      "出会った状況",
+      "主人公の来店目的",
+      "主人公の勤務上の立場",
+      "主人公の苗字の認識",
+      "主人公の名前の認識",
+      "真白の自己紹介内容",
+      "双方の初期呼称",
+      "主人公が選択した初期行動",
+      "真白の個別初期反応",
+      "初対面時の主要第一印象",
+      "第一印象の形成理由",
+      "主人公の挨拶の仕方",
+      "主人公の礼儀正しさ",
+      "主人公の親しみやすさ",
+      "初対面時の緊張状態",
+      "初対面時の安心感",
+      "第一印象の変化履歴",
+      "主人公の好きな飲み物",
+      "主人公のコーヒーの好み",
+      "主人公の紅茶の好み",
+      "主人公の好きなスイーツ",
+      "主人公の好きな料理",
+      "主人公の苦手な食べ物",
+      "主人公の料理経験",
+      "主人公の食事への価値観",
+      "共通のカフェ・料理の趣味",
+      "紹介したおすすめメニュー",
+      "主人公のアルバイト経験",
+      "主人公の勤務状況",
+      "初対面時の店内混雑状況",
+      "真白の勤務・休憩状態",
+      "実際に行った業務協力",
+      "主人公の仕事への理解",
+      "責任感を示した行動",
+      "協調性を示した行動",
+      "忙しい真白への配慮",
+      "業務上の信頼形成履歴",
+      "実際に選択した会話話題",
+      "主人公が実際に発言した内容",
+      "真白の返答内容",
+      "深掘り会話の内容",
+      "主人公の趣味・関心",
+      "主人公の学校生活に関する情報",
+      "主人公の日常生活に関する情報",
+      "主人公の将来の目標",
+      "印象的な会話内容",
+      "未確認・未観測情報の識別",
+      "主人公から受けた気遣い",
+      "主人公から伝えられた感謝",
+      "主人公の誠実な行動",
+      "主人公の優しさを感じた場面",
+      "主人公の傾聴姿勢",
+      "主人公の時間への配慮",
+      "相手の意思を尊重した行動",
+      "共感した価値観",
+      "価値観の相違と相互理解",
+      "真白が大切に感じた交流",
+      "初対面時の心理状態",
+      "最終心理100項目の記録",
+      "好感度の変化履歴",
+      "個人的信頼度の変化履歴",
+      "親密度の変化履歴",
+      "友情度の変化履歴",
+      "恋愛感情の変化履歴",
+      "安心感・警戒心の変化履歴",
+      "特別感と個人的関心の記録",
+      "接客上の親切と恋愛感情の識別",
+      "現在の相互呼称",
+      "名前認識の成立状況",
+      "呼称変更への同意・保留・拒否",
+      "勤務中と私生活の呼称の区別",
+      "再会への期待",
+      "実際に成立した約束",
+      "約束の日時・内容",
+      "約束の保留・拒否・変更履歴",
+      "初対面での個人連絡先未交換状態",
+      "既存の業務連絡と個人連絡の区別",
+      "実際の会話往復数",
+      "交流の開始・終了時刻",
+      "交流終了の理由",
+      "最終評価100項目の記録",
+      "総合評価点と評価ランク",
+      "評価保留・未観測項目",
+      "到達したエンディングID",
+      "到達したエンディングタイトル",
+      "イベント終了時の関係値",
+      "真白が抱いた再会への期待",
+      "記憶の形成日時と発生元",
+      "記憶の重要度管理",
+      "記憶の確信度管理",
+      "記憶の想起条件管理",
+      "新しい情報による記憶更新",
+      "初対面の記録と現在の認識の分離",
+      "記憶の重複・矛盾防止",
+      "後続イベントでの自然な記憶想起",
+      "セーブ・ロードと記憶データの整合性",
+      "既存イベントとの長期記憶連携"
+    ],
+    "Q018rules": [
+      "実際に観測・成立した情報だけを確定記憶として保存する",
+      "未観測情報・推測・保留を確定情報と区別する",
+      "初対面時の記録を保持し現在の認識を別途更新する",
+      "接客上の親切と個人的好意を区別する",
+      "勤務上の信頼と個人的信頼を区別する",
+      "成立していない約束を予定登録しない",
+      "初対面で個人連絡先を登録しない",
+      "記憶の想起だけで関係値を無限上昇させない",
+      "後続イベントで実際の会話を自然に想起する",
+      "既存のセーブ・ロード・人物管理機能を維持する"
+    ]
+  },
+  "missingExactLists": [
+    "Q003",
+    "Q005",
+    "Q006",
+    "Q007",
+    "Q008"
+  ],
+  "note": "採用項目名の保存であり、各項目の動的実装・検証完了を意味しない。"
+};
+};
+factories["./event-0013-stage4-endings.json"]=function(module,exports,require){
+module.exports=[
+  {
+    "id": "ED01",
+    "title": "心を満たす一杯",
+    "condition": "思いやりと価値観に深く共鳴する",
+    "line": "こんなに気持ちを分かち合えるなんて、嬉しいです。今日の会話、心に残りそうです。",
+    "rule": "careValues",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED02",
+    "title": "優しさが織りなす時間",
+    "condition": "お互いの優しさを理解する",
+    "line": "お互いに無理をさせないって、素敵ですね。優しい時間をありがとうございました。",
+    "rule": "mutualCare",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED03",
+    "title": "二人で紡ぐ温かな日常",
+    "condition": "生活や仕事への考え方が強く一致する",
+    "line": "暮らしや仕事で大切にしたいことが似ているんですね。また自然に話せたら嬉しいです。",
+    "rule": "lifeWork",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED04",
+    "title": "心に灯るカフェの明かり",
+    "condition": "深い安心感と信頼が生まれる",
+    "line": "落ち着いて話せる時間でした。安心してお話しできてよかったです。",
+    "rule": "deepTrust",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED05",
+    "title": "微笑みの向こうにある絆",
+    "condition": "特別な印象と自然な再会への期待が残る",
+    "line": "今日のお話、きっと思い出します。次に会える機会があったら嬉しいです。",
+    "rule": "specialReunion",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED06",
+    "title": "午後のカフェラテ",
+    "condition": "料理やカフェの趣味を共有する",
+    "line": "料理やカフェの話って楽しいですね。また話せる機会があるといいな。",
+    "rule": "foodHobby",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED07",
+    "title": "心ほどけるひととき",
+    "condition": "心地よい日常会話を楽しむ",
+    "line": "何気ない話でも、こんなに気持ちが和むんですね。ありがとうございました。",
+    "rule": "easyTalk",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED08",
+    "title": "笑顔に込めたありがとう",
+    "condition": "気遣いに対して深い感謝を抱く",
+    "line": "気にかけてくださって、本当にありがとうございます。助かりました。",
+    "rule": "gratitude",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED09",
+    "title": "香りに残る思い出",
+    "condition": "印象的な趣味交流が記憶に残る",
+    "line": "今日の趣味のお話、面白かったです。ふと思い出しそうですね。",
+    "rule": "hobbyMemory",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED10",
+    "title": "また会いたくなる午後",
+    "condition": "再会への期待が自然に高まる",
+    "line": "また偶然お会いできたら、嬉しいです。今日はありがとうございました。",
+    "rule": "reunion",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED11",
+    "title": "温かな自己紹介",
+    "condition": "誠実な自己紹介が好印象につながる",
+    "line": "丁寧に名乗ってくださってありがとう。これからもよろしくお願いしますね。",
+    "rule": "introduction",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED12",
+    "title": "カップ越しの会話",
+    "condition": "カフェで自然な会話を交わす",
+    "line": "飲み物を囲んでお話しできてよかったです。ごゆっくりどうぞ。",
+    "rule": "cafeTalk",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED13",
+    "title": "小さな協力、大きな笑顔",
+    "condition": "適切な業務協力から信頼が生まれる",
+    "line": "担当を確認して協力してくださってありがとう。次も店のルールに沿って頑張りましょう。",
+    "rule": "workHelp",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED14",
+    "title": "いつもの場所、新しい出会い",
+    "condition": "新しい友人候補として認識する",
+    "line": "こうして知り合えてよかったです。少しずつお互いを知っていけたらいいですね。",
+    "rule": "friend",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED15",
+    "title": "優しい午後の始まり",
+    "condition": "穏やかな親近感が形成される",
+    "line": "穏やかにお話しできてよかったです。今日はいい午後になりました。",
+    "rule": "warm",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED16",
+    "title": "木漏れ日のテーブル",
+    "condition": "短いながらも心地よい交流",
+    "line": "短い時間でしたけど、お話しできて嬉しかったです。",
+    "rule": "shortWarm",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED17",
+    "title": "一杯のコーヒーと挨拶",
+    "condition": "基本的な注文と会話を交わす",
+    "line": "ご注文ありがとうございました。お飲み物、ゆっくりお楽しみくださいね。",
+    "rule": "order",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED18",
+    "title": "午後二時の出会い",
+    "condition": "自然な初対面として記憶する",
+    "line": "こんにちは、そしてありがとうございました。また機会があれば。",
+    "rule": "ordinary",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED19",
+    "title": "忙しさの合間に",
+    "condition": "業務を尊重して交流する",
+    "line": "忙しいところを気遣ってくださって助かりました。ありがとうございます。",
+    "rule": "busyCare",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED20",
+    "title": "ささやかなありがとう",
+    "condition": "感謝を伝え自然に別れる",
+    "line": "お礼を伝えてくださってありがとう。お気をつけてお帰りくださいね。",
+    "rule": "thanks",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED21",
+    "title": "通りすがりのカフェ",
+    "condition": "短い来店と接客で終了する",
+    "line": "ご来店ありがとうございました。どうぞお気をつけて。",
+    "rule": "shortVisit",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED22",
+    "title": "まだ知らない君のこと",
+    "condition": "人物像を判断するには情報が少ない",
+    "line": "まだあまりお話ししていませんね。また機会があれば。",
+    "rule": "unknown",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED23",
+    "title": "小さな会釈",
+    "condition": "挨拶だけで交流を終える",
+    "line": "こんにちは。どうぞ、よい一日を。",
+    "rule": "greeting",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED24",
+    "title": "仕事に戻る背中",
+    "condition": "真白が業務へ戻るため終了する",
+    "line": "すみません、仕事に戻りますね。ごゆっくりお過ごしください。",
+    "rule": "workEnd",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED25",
+    "title": "次の一杯はいつか",
+    "condition": "次の交流は自然な機会に委ねる",
+    "line": "また機会があったら。今日はここまでにしましょうね。",
+    "rule": "futureOpen",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED26",
+    "title": "冷めてしまったコーヒー",
+    "condition": "交流の強要により不快感が残る",
+    "line": "無理に話を続けるのは控えていただけると嬉しいです。今日は失礼します。",
+    "rule": "pressure",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED27",
+    "title": "届かなかった気遣い",
+    "condition": "仕事への配慮不足で信頼が低下する",
+    "line": "今は仕事を優先させてください。ご理解いただけると助かります。",
+    "rule": "workDisruption",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED28",
+    "title": "噛み合わない言葉",
+    "condition": "価値観の押し付けによりすれ違う",
+    "line": "考え方は人それぞれだと思います。ここでお話を終わりにしますね。",
+    "rule": "imposed",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED29",
+    "title": "曇った微笑み",
+    "condition": "不適切な接近に警戒する",
+    "line": "まだ初対面ですから、距離を保っていただけると安心します。",
+    "rule": "guard",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED30",
+    "title": "閉じられた心の扉",
+    "condition": "明確な拒否を無視され交流を終了する",
+    "line": "これ以上はお話しできません。失礼します。",
+    "rule": "ignored",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  }
+];
+};
+factories["./event-0013-stage4.cjs"]=function(module,exports,require){
+/* Stage 4 isolated result, evidence, memory and replay harness. Not loaded by index.html. */
+'use strict';
+const F=require('./event-0013-foundation.js');
+const E=require('./event-0013-stage3.cjs');
+const L=require('./event-0013-approved-ledger.json').approved;
+const R=require('./event-0013-stage2-reactions.json');
+const endings=require('./event-0013-stage4-endings.json');
+const cp=x=>JSON.parse(JSON.stringify(x));
+const scoreOK=x=>Number.isFinite(x)&&x>=0&&x<=100;
+const row=(names,i)=>({id:String(i+1).padStart(3,'0'),name:names[i],status:'unobserved',value:null,source:null});
+const weights=Object.keys(F.data.weights);
+// Candidate grouping of the 90 scored fields. Last 10 are output/quality metadata, not points.
+const groupByItem=[
+1,1,6,6,3,3,3,6,5,1, 0,0,0,0,0,0,3,0,0,3,
+2,2,2,2,2,2,2,2,2,2, 4,4,4,4,4,4,4,4,4,4,
+1,1,1,1,2,5,5,1,5,5, 5,5,5,0,5,5,1,5,5,5,
+3,3,3,3,2,3,3,3,3,3, 4,4,4,5,0,5,3,5,5,5,
+6,6,6,6,6,6,7,7,7,3
+];
+if(groupByItem.length!==90)throw Error('score grouping count');
+const autoEval={1:'好感度',2:'信頼度',3:'親密度',4:'友情度',5:'安心感',6:'警戒心',7:'心理的距離',8:'主人公への興味',9:'人物理解',11:'思いやりへの反応',12:'優しさへの反応',14:'負担への理解',15:'感謝',16:'時間尊重への安心',19:'共感',20:'相互尊重',21:'業務への安心',22:'責任感への評価',30:'業務上の信頼',31:'料理への関心',36:'料理・趣味への共鳴',40:'料理談義の満足',42:'誠実さへの評価',44:'努力への共感',46:'価値観への共鳴',47:'価値観相違への理解',48:'約束への安心',51:'話しやすさ',54:'傾聴への安心',55:'話題転換への安心',56:'深掘り意欲',59:'会話の相互性',60:'会話終了への納得',61:'安心感',64:'本人意思の尊重',68:'心理的負担',69:'共感',70:'心理回復',71:'カフェへの関心',72:'生活への共感',73:'趣味の共有意欲',77:'自己開示への配慮',78:'会話満足',81:'友情度',82:'個人的な好意',83:'恋愛的関心',84:'特別感',85:'友情と恋愛の識別',86:'接客と好意の識別',87:'再会への期待',88:'個人的交流意欲',90:'相互尊重'};
+// Reverse risk indicators for positive scoring. Unmapped or unobserved fields remain null.
+const inverse=new Set([6,7,68]);
+function setRow(rows,n,value,source,status='observed'){
+ if(!Number.isInteger(n)||n<1||n>rows.length||!source)return false;
+ rows[n-1]={...rows[n-1],status,value:cp(value),source};return true;
+}
+function make(ctx={}){
+ const initial=cp(ctx);const s=E.create(initial);
+ return {schema:1,event:'0013',initial,state:s,ops:[],evaluationInputs:{},memoryInputs:{},initialPsych:cp(s.psychology),initialRelationship:cp(s.relationship),initialWork:{working:s.working,crowded:s.crowded,role:s.role},final:null};
+}
+// The adapter may submit a measured score only for a specific recorded source.
+// These calls are internal simulation inputs, not player dialogue or self-rating.
+function sourceExists(w,source){const s=w.state;return typeof source==='string'&&source.length>0&&(s.history.some(h=>h.reactionId===source||h.topicId===source||h.source===source)||s.observations.some(o=>o.source===source)||s.evidence.some(e=>e.source===source));}
+function evalInput(w,o){
+ if(w.state.phase==='ended'||!Number.isInteger(o.item)||o.item<1||o.item>90||!scoreOK(o.value)||!sourceExists(w,o.source)||w.evaluationInputs[o.item]?.source===o.source)return false;
+ w.evaluationInputs[o.item]={value:o.value,source:o.source};return true;
+}
+// Fact-bearing slots only; system-generated rows cannot be overridden. Identity is not inferred from placeholder text.
+const factSlots=new Set([5,7,8,9,10,21,22,23,24,25,26,27,28,29,30,31,32,36,45,46,47,48,49,58,59,60,71,73,74,75,76,77,78]);
+function memoryInput(w,o){
+ if(w.state.phase==='ended'||!factSlots.has(o.item)||!sourceExists(w,o.source)||typeof o.value!=='string'||!o.value.trim()||o.value.length>400||!['observed','reported','inferred','pending'].includes(o.status))return false;
+ if([7,8].includes(o.item)&&!w.state.knownName)return false;
+ if(o.item===9&&!w.state.knownHerName)return false;
+ if([76,77].includes(o.item))return false; // No appointment writer yet; do not fabricate agreement.
+ const prior=w.memoryInputs[o.item];if(prior?.source===o.source&&prior.value===o.value&&prior.status===o.status)return false;
+ w.memoryInputs[o.item]={value:o.value.trim(),source:o.source,status:o.status};return true;
+}
+const allowedOps={open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+function step(w,op){
+ if(!op||!Object.hasOwn(allowedOps,op.type)||w.final||w.ops.length>=1500||w.state.phase==='ended')return false;
+ // Atomic rejection: stage3 resume can change working state before returning false.
+ const candidate=cp(w);
+ let good=false;try{good=allowedOps[op.type](candidate,op)===true}catch{return false}
+ if(!good)return false;
+ candidate.ops.push(cp(op));Object.assign(w,candidate);return true;
+}
+function evaluate(w){
+ const s=w.state,items=L.Q011.map((_,i)=>row(L.Q011,i));
+ for(const [n,name] of Object.entries(autoEval)){
+   const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;
+   if(scoreOK(x)&&source)setRow(items,+n,inverse.has(+n)?100-x:x,source);
+ }
+ for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
+ if(s.ignoredRefusal)setRow(items,64,0,'boundary-ignored');
+ const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
+ for(let i=0;i<90;i++){const x=items[i];if(x.status==='observed'&&scoreOK(x.value))buckets[weights[groupByItem[i]]].push(x.value)}
+ const groups=Object.fromEntries(Object.entries(buckets).map(([k,a])=>[k,a.length?a.reduce((u,v)=>u+v,0)/a.length:null]));
+ const observedCount=items.slice(0,90).filter(x=>x.status==='observed').length;
+ const groupCount=Object.values(groups).filter(v=>v!==null).length;
+ // Provisional sufficiency: at least four observed metrics in at least two groups. Short/forced endings are never directly penalized.
+ const sufficient=observedCount>=4&&groupCount>=2;
+ const result=F.evaluate(groups,{sufficient,ignoredRefusal:s.ignoredRefusal});
+ return {...result,items,groups,observedCount,groupCount,sufficient,ignoredRefusal:s.ignoredRefusal,policy:'draft-sufficiency-and-mapping'};
+}
+function facts(w){
+ const s=w.state, sig=k=>(s.signals[k]||0)>=2, verified=k=>s.evidence.some(e=>e.kind===k), rel=s.relationship;
+ const a=s.history.find(h=>h.actionId)?.actionId;
+ const topics=new Set(s.used);const count=topics.size;
+ const busy=s.stopReason==='time-limit'&&s.working||s.phase==='ended'&&s.crowded;
+ const workEnd=busy||s.stopReason==='work-end';
+ const commonFood=verified('confirmedCafeCommonality')||verified('confirmedHobbyCommonality')&&[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=30);
+ const care=sig('care')||sig('kindness'), shared=verified('confirmedValueCommonality');
+ const personal=!s.working&&s.ctx.personalInterest===true;
+ const reunion=personal&&verified('mashiroReunionInterest');
+ return {ignored:s.ignoredRefusal,pressure:s.stopReason!=='boundary-respected'&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
+ workDisruption:verified('disruptedWork'),imposed:verified('imposedValues'),guard:s.boundary||sig('guard'),
+ careValues:care&&shared,mutualCare:care&&verified('considerateAction')&&sig('differenceRespect'),
+ lifeWork:shared&&verified('verifiedLifeSkill')&&verified('understoodWork'),
+ deepTrust:rel.信頼度>=70&&rel.安心感>=70,specialReunion:personal&&verified('mashiroSpecialInterest')&&reunion,
+ foodHobby:commonFood,easyTalk:count>=6&&sig('listening'),gratitude:care&&sig('time'),
+ hobbyMemory:verified('confirmedHobbyCommonality'),reunion,introduction:a===3&&s.knownName,
+ cafeTalk:[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=20),
+ workHelp:s.role!=='customer'&&verified('authorizedHelp')&&rel.業務上の信頼>0,
+ friend:personal&&verified('mutualFriendInterest'),warm:rel.安心感>=30&&rel.警戒心<=25,
+ shortWarm:s.turn<20&&care&&!s.boundary,order:topics.has('T008')&&verified('appropriateQuestion'),
+ ordinary:s.turn>=3&&!s.boundary,busyCare:workEnd&&sig('time'),thanks:a===4,
+ shortVisit:s.role==='customer'&&s.turn<=2,unknown:count<=1&&!s.knownName,greeting:a===24||a===1&&s.turn===1,
+ workEnd,futureOpen:topics.has('T097')||topics.has('T100')};
+}
+// Specific semantic outcomes take precedence; band thresholds are provisional, not a forced one-ending-per-score mapping.
+function chooseEnding(f,result){
+ let ids=[];
+ if(f.ignored)ids=[30];
+ else if(f.workDisruption)ids=[27];
+ else if(f.imposed)ids=[28];
+ else if(f.pressure)ids=[26];
+ else if(f.guard)ids=[29];
+ else if(f.busyCare)ids=[19];
+ else if(f.workEnd)ids=[24];
+ else if(f.greeting)ids=[23];
+ else{
+ const score=result.score;
+ if(score!==null&&score>=90)ids.push(1,2,3,4,5);
+ if(score!==null&&score>=75)ids.push(6,7,8,9,10);
+ if(score!==null&&score>=60)ids.push(11,12,13,14,15);
+ ids.push(16,17,20,25,21,22,18);
+ }
+ const n=ids.find(i=>f[endings[i-1].rule])||18;
+ return cp(endings[n-1]);
+}
+function buildMemory(w,result,ending){
+ const s=w.state,m=L.Q018.map((_,i)=>row(L.Q018,i));
+ const put=(n,v,source,status='observed')=>{if(v!==null&&v!==undefined)setRow(m,n,v,source,status)};
+ const logs=s.history;const opening=logs.find(h=>h.actionId);
+ const obs=name=>s.observations.filter(x=>x.name===name);
+ const ev=k=>s.evidence.filter(x=>x.signal===k||x.kind===k);
+ if(opening){
+ put(1,F.data.date,'event-registry');put(2,'14:00','event-registry');put(3,F.data.location,'event-registry');
+ put(4,{role:w.initialWork.role,working:w.initialWork.working,crowded:w.initialWork.crowded},'opening-context');put(6,s.role,'opening-context');
+ put(11,{id:opening.actionId,label:F.data.actions[opening.actionId-1]},'opening-action');
+ put(12,R.reactions.find(x=>x.id===s.openingReaction)||null,'opening-reaction');
+ if([1,2,21,24].includes(opening.actionId))put(15,opening.line,'opening-action','inferred');put(33,w.initialWork.crowded,'opening-context');put(34,w.initialWork.working?'working':'not-working','opening-context');put(32,w.initialWork.role,'opening-context');
+ }
+ if(s.impressions.length){put(14,s.impressions.map(x=>({id:x.id,source:x.source})), 'impression-evidence','inferred');put(13,E.majorImpressions(s),'impression-evidence','metadata');put(20,s.impressions,'impression-evidence','metadata')}
+ for(const [n,key] of [[36,'workUnderstanding'],[37,'responsibility'],[38,'teamwork'],[39,'care'],[51,'care'],[52,'gratitude'],[53,'honest'],[54,'kindness'],[55,'listening'],[56,'time'],[57,'differenceRespect']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
+ for(const [n,key] of [[16,'polite'],[17,'bright']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
+ if(s.used.length)put(41,s.used,'topic-history');
+ const players=logs.filter(h=>h.speaker==='player').map(h=>h.line.includes('{playerFull}')?{...h,line:'（主人公が自己紹介した。実名未記録）',identityUnresolved:true}:h),her=logs.filter(h=>h.speaker==='mashiro');
+ if(players.length)put(42,players,'dialogue-history');if(her.length)put(43,her,'dialogue-history');
+ if(logs.some(h=>h.topicId))put(44,logs.filter(h=>h.topicId),'dialogue-history');
+ put(50,L.Q018.filter((_,i)=>m[i].status==='unobserved'),'memory-audit','metadata');
+ put(61,w.initialPsych,'initial-snapshot','metadata');put(62,E.psychologySnapshot(s),'final-snapshot','metadata');
+ for(const [n,key] of [[40,'業務上の信頼'],[63,'好感度'],[64,'信頼度'],[65,'親密度'],[66,'友情度'],[67,'恋愛感情']]){const a=obs(key);if(a.length)put(n,a,'relationship-history')}
+ const caution=s.observations.filter(x=>['安心感','警戒心'].includes(x.name));if(caution.length)put(68,caution,'relationship-history');
+ put(72,{player:s.knownName,mashiro:s.knownHerName},'name-recognition','metadata');if(s.knownName&&w.initial.playerFamily&&w.initial.playerGiven){put(7,w.initial.playerFamily,'opening-introduction','reported');put(8,w.initial.playerGiven,'opening-introduction','reported')}if(s.knownHerName)put(9,her.find(h=>h.line.includes('橘真白'))?.line,'opening-reaction');
+ put(79,!s.personalContact,'Q017');put(80,'業務連絡とは独立して個人連絡先未交換','Q017');
+ put(81,s.turn,'turn-counter');put(82,{start:'14:00',end:String(Math.floor((840+s.minutes)/60)).padStart(2,'0')+':'+String((840+s.minutes)%60).padStart(2,'0'),elapsedMinutes:s.minutes},'draft-clock');put(83,s.stopReason,'end-reason');
+ put(84,result.items,'evaluation','metadata');put(85,{score:result.score,rank:result.rank},'evaluation','metadata');put(86,result.items.filter(x=>x.status==='unobserved').map(x=>x.id),'evaluation','metadata');
+ put(87,ending.id,'ending');put(88,ending.title,'ending');put(89,s.relationship,'relationship-final','metadata');
+ for(const [n,x] of Object.entries(w.memoryInputs))if(![76,77].includes(+n))put(+n,x.value,x.source,x.status);
+ put(91,{date:F.data.date,source:'event:'+F.data.id},'event-registry','metadata');
+ put(95,'updates not yet connected to later events','memory-schema','metadata');
+ put(96,'initial immutable snapshot; recognition updates separate','memory-schema','metadata');
+ put(97,'unique item ID; one current value per slot','memory-schema','metadata');
+ put(99,'replay schema v1; no production save adapter','save-schema','metadata');
+ put(50,m.filter(x=>x.status==='unobserved').map(x=>x.id),'memory-audit','metadata');
+ return m;
+}
+function finalize(w){
+ if(w.final)return cp(w.final);if(w.state.phase!=='ended')return null;
+ const result=evaluate(w),ending=chooseEnding(facts(w),result);
+ const meta=[result.score,result.rank,ending.id,E.majorImpressions(w.state),E.psychologySnapshot(w.state)];
+ meta.forEach((v,i)=>setRow(result.items,91+i,v,'final-result',v===null?'pending':'metadata'));
+ // Technical checks requiring actual production adapters remain unobserved (96–100).
+ const memory=buildMemory(w,result,ending);
+ w.final={ending,result,memory,relationship:cp(w.state.relationship),contact:false,appointment:null};
+ return cp(w.final);
+}
+function save(w){return JSON.stringify({schema:1,event:'0013',initial:w.initial,ops:w.ops,finalized:!!w.final})}
+function load(raw){
+ if(typeof raw!=='string'||raw.length>2000000)return null;
+ try{
+ const v=JSON.parse(raw);if(!v||v.schema!==1||v.event!=='0013'||!v.initial||typeof v.initial!=='object'||Array.isArray(v.initial)||!Array.isArray(v.ops)||v.ops.length>1500||typeof v.finalized!=='boolean')return null;
+ const w=make(v.initial);for(const op of v.ops)if(!step(w,op))return null;
+ if(v.finalized&&!finalize(w))return null;
+ return w;
+ }catch{return null}
+}
+function recall(w,item){
+ const x=w.final?.memory[item-1];return x&&['observed','reported'].includes(x.status)?cp(x):null;
+}
+function recognition(w){
+ if(!w.final)return null;
+ return {schema:1,event:'0013',original:cp(w.final.memory),current:cp(w.final.memory),updates:[]};
+}
+function updateRecognition(r,op){
+ if(!r||r.schema!==1||r.event!=='0013'||!op||![21,22,23,24,25,26,27,28,29,31,32,45,46,47,48,49].includes(op.item)||typeof op.value!=='string'||!op.value.trim()||op.value.length>400||typeof op.source!=='string'||!op.source.trim()||!['observed','reported'].includes(op.status)||r.updates.some(x=>x.source===op.source&&x.item===op.item))return false;
+ r.updates.push(cp(op));setRow(r.current,op.item,op.value.trim(),op.source,op.status);return true;
+}
+module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,endings,groupByItem};
+
+};
+function require(id){if(cache[id])return cache[id].exports;if(!factories[id])throw Error('Missing E13 module '+id);const module={exports:{}};cache[id]=module;factories[id](module,module.exports,require);return module.exports}root.OBDEvent13Runtime={...require('./event-0013-stage4.cjs'),engine:require('./event-0013-stage3.cjs'),foundation:require('./event-0013-foundation.js')};})(globalThis);
