@@ -16,8 +16,8 @@ const actionBase=[6,0,6,3,2,2,2,0,2,2,2,4,2,3,2,4,1,5,4,1,5,7,9,6];
 const actionLines=[
 'こんにちは。','こんにちは！','僕の名前は、{playerFull}です。よろしくお願いします。','接客してくださってありがとうございます。','おすすめのメニューを教えてください。','コーヒーについて聞いてもいいですか？','スイーツについて聞いてもいいですか？','落ち着く雰囲気のお店ですね。','得意な料理について聞いてもいいですか？','料理の経験について話してもいいですか？','カフェ巡りについて話したいな。','食事で大切にしていることについて話したいです。','アルバイトについて聞いてもいいですか？','丁寧に仕事をしているんですね。','アルバイト経験について話してもいいですか？','担当の範囲で何か協力できることはありますか？','忙しそうですね。無理に話さなくて大丈夫です。','優しい対応ですね。','（相手の話に耳を傾ける。）','今は仕事を優先してくださいね。','あの……こんにちは。','ちょっと緊張して、注文まで忘れそうです。','もう少し仲良くなりたいです。','こんにちは。それでは失礼します。'];
 const openingSignals=[
-['polite'],['bright','approachable'],['polite','natural'],['kindness'],['goodQuestion'],['goodQuestion'],['goodQuestion'],['cafeShared'],['cookingInterest'],['cookingInterest'],['curiosity'],['foodValues'],['workUnderstanding'],['responsibility'],[],['cooperation','workUnderstanding'],['care','awareness','burden','time'],['kindness'],['listening'],['time','judgment','workUnderstanding'],['nervous'],['humor'],['rushing'],['reserved']];
-const categorySignals=[['bright'],['safeTalk'],['curiosity'],['kindness'],['naturalTalk'],[],[],[],[],['guard']];
+['polite'],['bright','approachable'],['polite','natural'],['kindness'],['goodQuestion'],['goodQuestion'],['goodQuestion'],['curiosity'],['cookingInterest'],['cookingInterest'],['curiosity'],['foodValues'],['workUnderstanding'],['kindness'],[],['cooperation','workUnderstanding'],['care','awareness','burden','time'],['kindness'],['listening'],['time','judgment','workUnderstanding'],['nervous'],['humor'],['rushing'],['reserved']];
+const categorySignals=[[],[],[],[],[],[],[],[],[],[]];
 const categoryMetric=['喜び','安心感','質問への関心','感謝','共感','照れ','落ち着き','驚き','業務優先意識','警戒心'];
 // Draft topic-specific psychological observation channels. A topic is not evidence of player skill or agreement.
 const topicMetrics=[
@@ -55,6 +55,7 @@ function evidence(s,signal,source,amount=1){
  if(rule&&s.signals[signal]>=rule.min&&!s.impressions.some(i=>i.id===rule.id))s.impressions.push({id:rule.id,name:rule.name,approval:rule.approval,source});
  return true;
 }
+function psychologySnapshot(s){return T.psychology.map(p=>({...p,value:s.psychology[p.name],observed:s.psychology[p.name]!==null,source:s.observations.findLast(o=>o.name===p.name)?.source??null}));}
 function majorImpressions(s){return [...s.impressions].sort((a,b)=>(s.signals[impressionRules.find(x=>x.id===b.id).signal]||0)-(s.signals[impressionRules.find(x=>x.id===a.id).signal]||0)||a.id.localeCompare(b.id)).slice(0,4)}
 function canOpen(s,a){
  if(s.phase!=='opening'||!Number.isInteger(a)||a<1||a>24)return false;
@@ -66,7 +67,7 @@ function category(s,a){
  const p=s.ctx.profile;
  if(p.guard>=80||s.relationship.警戒心>=70)return 9;
  const scores=profileKeys.map(k=>p[k]);
- scores[8]=s.working?scores[8]:-1;
+ scores[8]=-1;
  scores[actionBase[a-1]]+=12;
  if(a===16&&s.ctx.abilities.work!==null)scores[4]+=s.ctx.abilities.work*.15;
  if([9,10,11,12].includes(a)&&s.ctx.abilities.cooking!==null)scores[2]+=s.ctx.abilities.cooking*.1;
@@ -96,11 +97,11 @@ function open(s,a){
  if(s.role==='customer')evidence(s,'customerMeeting',r.id,2);
  for(const key of openingSignals[a-1])evidence(s,key,r.id,2);
  for(const key of categorySignals[c])evidence(s,key,r.id+':reaction',1);
- observe(s,categoryMetric[c],c===9?Math.max(25,s.ctx.profile.guard):Math.max(10,s.ctx.profile[profileKeys[c]]),r.id);
- if([1,3,4,17,19,20].includes(a)){rel(s,'信頼度',3,r.id);rel(s,'安心感',3,r.id);}
+ const metric=categoryMetric[c]; if(Object.hasOwn(s.relationship,metric))observe(s,metric,s.relationship[metric],r.id);else observe(s,metric,Math.max(10,s.ctx.profile[profileKeys[c]]),r.id);
+ if(c!==9&&[1,3,4,17,19,20].includes(a)){rel(s,'信頼度',3,r.id);rel(s,'安心感',3,r.id);}
  if(a===16&&s.ctx.authorized&&c!==9){rel(s,'業務上の信頼',3,r.id);}
- if(a===23||c===9){s.boundary=true;s.phase='boundary';observe(s,'拒否意欲',60,r.id);return true;}
  if(a===24)return finish(s,'greeting-only');
+ if(a===23||c===9){s.boundary=true;s.phase='boundary';s.history.push({speaker:'mashiro',line:'今はこれ以上距離を縮めないでくださいね。',source:r.id});rel(s,'警戒心',4,r.id);observe(s,'拒否意欲',60,r.id);return true;}
  if(checkTime(s))return finish(s,'time-limit');
  s.phase=s.working&&s.crowded?'paused':'conversation';stage(s);return true;
 }
@@ -122,7 +123,8 @@ function talk(s,id){
  const t=T.topics.find(x=>x.id===id);
  if(!allowed(s,t))return false;
  s.used.push(id);s.pending=id;
- s.history.push({speaker:'player',line:t.question,topicId:id},{speaker:'mashiro',line:t.reply+' '+t.followup,topicId:id});
+ const question=['T001','T002','T003'].includes(id)?({T001:'来店した目的について話してもいいですか？',T002:'お互いの呼び方について話しませんか？',T003:'学校の話をしてもいいですか？'}[id]):t.question;
+ s.history.push({speaker:'player',line:question,topicId:id},{speaker:'mashiro',line:t.reply+' '+t.followup,topicId:id});
  observe(s,'話題への興味',Math.min(100,10+s.used.length),id);
  // Topic channels are relevance metadata, not scores inferred from the player's questions.
  s.evidence.push({signal:'topic-relevance',source:id,metric:topicMetrics[Number(id.slice(1))-1]});
@@ -135,7 +137,7 @@ function respond(s,op){
  const idx=Number(id.slice(1))-1;
  const t=T.topics[idx];
  let line,reply;
- if(op.kind==='answer'){line=op.line.trim();reply=D.responses[idx].reply;evidence(s,'naturalTalk',id,1);rel(s,'主人公への興味',1,id);}
+ if(op.kind==='answer'){line=op.line.trim();reply=D.responses[idx].reply; /* Unclassified free text never awards personality or affection points. */}
  if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+D.responses[idx].reply;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
  if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+D.responses[idx].reply;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
  if(op.kind==='skip'){line='この話題はここまでにしよう。';reply='はい、無理に続けなくて大丈夫ですよ。';}
@@ -152,13 +154,13 @@ function updateWork(s,ctx){
  s.working=ctx.working;s.crowded=ctx.crowded;
  if(Number.isInteger(ctx.availableMinutes))s.ctx.availableMinutes=s.minutes+Math.max(0,ctx.availableMinutes);
  if(checkTime(s))return finish(s,'time-limit');
- if(s.phase==='conversation'&&s.working&&s.crowded){s.phase='paused';observe(s,'混雑時の負担',60,'work:'+s.turn)}
+ if(s.phase==='conversation'&&s.working&&(s.crowded||T.topics.find(t=>t.id===s.pending)?.personal)){s.phase='paused';if(s.crowded)observe(s,'混雑時の負担',60,'work:'+s.turn)}
  return true;
 }
 function resume(s,ctx){
  if(s.phase!=='paused'||ctx?.willing!==true||ctx.crowded!==false||ctx.timeAvailable!==true)return false;
  if(!updateWork(s,{working:ctx.working!==false,crowded:false,availableMinutes:ctx.availableMinutes}))return false;
- if(s.phase==='ended')return false;
+ if(s.phase==='ended'||(s.working&&T.topics.find(t=>t.id===s.pending)?.personal))return false;
  s.phase='conversation';return true;
 }
 function boundary(s,respect){
@@ -166,4 +168,4 @@ function boundary(s,respect){
  if(respect){s.history.push({speaker:'player',line:'ごめんなさい。これ以上は聞きません。'});observe(s,'距離尊重への安心',50,'boundary-respected');return finish(s,'boundary-respected')}
  s.ignoredRefusal=true;rel(s,'警戒心',15,'boundary-ignored');s.history.push({speaker:'mashiro',line:'これ以上はお話しできません。'});return finish(s,'boundary-ignored')
 }
-module.exports={create,canOpen,category,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,impressionRules,topicMetrics,metrics};
+module.exports={create,canOpen,category,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,psychologySnapshot,impressionRules,topicMetrics,metrics};
