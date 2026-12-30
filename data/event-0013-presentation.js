@@ -42,7 +42,7 @@ function render(container,model,handlers={}){
  const content=node(doc,'div','e13-content');
  if(ending){content.append(node(doc,'p','e13-kicker',ending.id+' · ENDING'),node(doc,'h2','e13-ending',ending.title));const rank=node(doc,'p','e13-rank',ending.score===null?'総合評価：保留':'総合評価：'+ending.score+'点 / '+ending.rank);content.append(rank,node(doc,'p','e13-speaker','橘 真白'),node(doc,'p','e13-line',ending.line));}
  else if(model.phase==='title'){content.append(node(doc,'p','e13-kicker','FIRST ENCOUNTER'),node(doc,'h2','e13-ending','午後のカフェ、新しい出会い。'),node(doc,'p','e13-line','料理と仕事、そして思いやり。何気ない一杯から、少しずつ始まる物語。'));}
- else{if(model.playerLine){content.append(node(doc,'p','e13-speaker','主人公'),node(doc,'p','e13-player-line',model.playerLine));}if(model.line){content.append(node(doc,'p','e13-speaker','橘 真白'),node(doc,'p','e13-line',model.line));}}
+ else{if(model.playerLine){content.append(node(doc,'p','e13-speaker',model.playerName||'主人公'),node(doc,'p','e13-player-line',model.playerLine));}if(model.line){content.append(node(doc,'p','e13-speaker',model.speakerName||'橘 真白'),node(doc,'p','e13-line',model.line));}}
  const actions=node(doc,'div','e13-actions');
  const add=(label,fn)=>{if(typeof fn!=='function')return;const b=node(doc,'button','e13-button',label);b.type='button';b.addEventListener('click',fn);actions.append(b)};
  if(model.phase==='title')add('イベントを開始',handlers.start);
