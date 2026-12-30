@@ -4555,7 +4555,7 @@ const topicMetrics=[
 function create(ctx={}){
  const s=S2.create(ctx);
  const abilities={};for(const k of ['cooking','work','social','life','study'])abilities[k]=Number.isFinite(ctx.abilities?.[k])?num(ctx.abilities[k]):null;
- return {...s,ctx:{abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
+ return {...s,ctx:{playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
 }
 function observe(s,name,value,source){
  if(!metrics.includes(name)||!Number.isFinite(value)||!source)return false;
@@ -4652,7 +4652,7 @@ function open(s,a){
  if(!canOpen(s,a))return false;
  const c=category(s,a),r=S2.getReaction(a,c);
  s.openingReaction=r.id;s.turn=1;s.status='draft-opened';
- const name=a===3?'僕の名前は、{playerFull}です。よろしくお願いします。':actionLines[a-1];
+ const name=a===3&&s.ctx.playerName?'僕の名前は、'+s.ctx.playerName+'です。よろしくお願いします。':actionLines[a-1];
  s.history.push({speaker:'player',line:name,actionId:a},{speaker:'mashiro',line:r.line,reactionId:r.id});
  if(a===3){s.knownName=true;s.knownHerName=r.line.includes('橘真白');}
  if(s.role==='customer')evidence(s,'customerMeeting',r.id,2);
@@ -5287,7 +5287,17 @@ function memoryInput(w,o){
  const prior=w.memoryInputs[o.item];if(prior?.source===o.source&&prior.value===o.value&&prior.status===o.status)return false;
  w.memoryInputs[o.item]={value:o.value.trim(),source:o.source,status:o.status};return true;
 }
-const allowedOps={open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+// Provisional event-authored break, not a shift completion or promise. Mashiro may offer it
+// only once to a customer, after demonstrated trust and with time left.
+function canBreak(w){
+ const s=w.state;return s.phase==='conversation'&&!s.pending&&s.role==='customer'&&s.working&&!s.crowded&&s.relationship.信頼度>=35&&s.ctx.availableMinutes!==null&&s.ctx.availableMinutes-s.minutes>=6&&!w.ops.some(o=>o.type==='break');
+}
+function takeBreak(w){
+ if(!canBreak(w))return false;
+ const s=w.state;s.history.push({speaker:'mashiro',line:'少し休憩に入るので、よかったら、もう少しお話ししましょうか。',source:'break-offer'});
+ return E.updateWork(s,{working:false,crowded:false,availableMinutes:Math.min(10,s.ctx.availableMinutes-s.minutes)});
+}
+const allowedOps={break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
 function step(w,op){
  if(!op||!Object.hasOwn(allowedOps,op.type)||w.final||w.ops.length>=1500||w.state.phase==='ended')return false;
  // Atomic rejection: stage3 resume can change working state before returning false.
@@ -5429,7 +5439,7 @@ function updateRecognition(r,op){
  if(!r||r.schema!==1||r.event!=='0013'||!op||![21,22,23,24,25,26,27,28,29,31,32,45,46,47,48,49].includes(op.item)||typeof op.value!=='string'||!op.value.trim()||op.value.length>400||typeof op.source!=='string'||!op.source.trim()||!['observed','reported'].includes(op.status)||r.updates.some(x=>x.source===op.source&&x.item===op.item))return false;
  r.updates.push(cp(op));setRow(r.current,op.item,op.value.trim(),op.source,op.status);return true;
 }
-module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,endings,groupByItem};
+module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,canBreak,endings,groupByItem};
 
 };
 function require(id){if(cache[id])return cache[id].exports;if(!factories[id])throw Error('Missing E13 module '+id);const module={exports:{}};cache[id]=module;factories[id](module,module.exports,require);return module.exports}root.OBDEvent13Runtime={...require('./event-0013-stage4.cjs'),engine:require('./event-0013-stage3.cjs'),foundation:require('./event-0013-foundation.js')};})(globalThis);
