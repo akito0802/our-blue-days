@@ -1,4 +1,4 @@
-import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile,mixDefaults,parseMix} from './audio.js';
+import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile,mixDefaults,parseMix,scenePreset} from './audio.js';
 const el=id=>document.getElementById(id),status=el('status');let bgm,sfx,ambient,muted=false;const urls=new Map();
 function sound(buffer,loop,id,label){const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));const h=new Howl({src:[url],format:['wav'],loop,volume:volume(el(id).value),onplay:()=>status.textContent=label,onloaderror:()=>status.textContent='音源を読み込めません',onplayerror:()=>status.textContent='音声再生に失敗。再生ボタンを押し直してください。'});urls.set(h,url);return h;}
 function release(h){if(!h)return;h.unload();const url=urls.get(h);if(url)URL.revokeObjectURL(url);urls.delete(h);}
@@ -6,6 +6,7 @@ function stop(){bgm?.stop();sfx?.stop();ambient?.stop();status.textContent='停�
 el('profile').onchange=()=>{release(bgm);bgm=undefined;status.textContent='テーマ選択：'+audioProfile(el('profile').value).label+'（再生ボタンで開始）';};
 el('play').onclick=()=>{const p=audioProfile(el('profile').value);bgm??=sound(makeWav(p.notes,p.seconds),true,'music','BGM再生中：'+p.label);if(!bgm.playing())bgm.play();};
 el('stop').onclick=stop;
+el('applyScene').onclick=()=>{const preset=scenePreset(el('scenePreset').value);if(!preset){status.textContent='場面設定が不正です';return;}stop();release(bgm);release(ambient);bgm=ambient=undefined;el('profile').value=preset.profile;el('ambience').value=preset.ambience;status.textContent=preset.label+'を適用しました（再生ボタンで開始）';};
 el('effect').onclick=()=>{sfx??=sound(makeWav([523.25,783.99],.13),false,'sfx','効果音再生');sfx.stop();sfx.play();};
 el('ambience').onchange=()=>{release(ambient);ambient=undefined;status.textContent='環境音を選択しました';};
 el('ambientPlay').onclick=()=>{const kind=el('ambience').value;if(kind==='off'){status.textContent='環境音を選択してください';return;}ambient??=sound(makeAmbientWav(kind),true,'ambientVolume','環境音再生中：'+(kind==='rain'?'雨':'風'));if(!ambient.playing())ambient.play();};
