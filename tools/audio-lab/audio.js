@@ -7,3 +7,6 @@ export function makeAmbientWav(kind){const a=makeWav([220],4),v=new DataView(a),
 export const mixDefaults=Object.freeze({music:25,sfx:40,ambientVolume:20,master:100});export function parseMix(raw){const m=JSON.parse(raw);if(!m||m.version!==1||!m.volumes||Object.keys(mixDefaults).some(k=>!Number.isInteger(m.volumes[k])||m.volumes[k]<0||m.volumes[k]>100))throw Error('音量設定の形式が不正');return Object.fromEntries(Object.keys(mixDefaults).map(k=>[k,m.volumes[k]]));}
 
 export const scenePresets=Object.freeze({classroom:Object.freeze({label:'教室・試作',profile:'default',ambience:'off'}),musicRoom:Object.freeze({label:'放課後の音楽室・試作',profile:'rion',ambience:'wind'}),rainyDay:Object.freeze({label:'雨の日・試作',profile:'shino',ambience:'rain'}),clubRoom:Object.freeze({label:'軽音楽部・試作',profile:'anon',ambience:'off'})});export function scenePreset(id){return typeof id==='string'&&Object.hasOwn(scenePresets,id)?scenePresets[id]:null;}
+
+export function portableMix(values){const volumes=parseMix(JSON.stringify({version:1,volumes:values}));return {format:'our-blue-days-audio-mix',version:1,volumes};}
+export function parsePortableMix(raw){const data=JSON.parse(raw);if(!data||data.format!=='our-blue-days-audio-mix')throw Error('対応する音量設定ファイルではありません');return parseMix(raw);}
