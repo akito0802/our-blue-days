@@ -6843,7 +6843,9 @@ function e13Context(s){
  const employed=s.economy?.job==='cafe',sessions=s.market?.work?.cafe?.sessions||0;
  const role=employed&&shift?(sessions?'staff':'new'):'customer',n=s.npcs.mashiro,parts=playerParts(s);
  // Saturday café duty is part of this authored encounter; no wages or actual task completion are invented.
- const availableMinutes=shift?Math.max(1,Math.min(15,shift.start+29-E13_AT)):30;
+ const nextObligations=[...s.economy.shifts.filter(x=>x.status==='planned'&&x!==shift).map(x=>x.start),...s.phone.appointments.filter(x=>['accepted','active'].includes(x.status)).map(x=>x.start)].filter(t=>Number.isInteger(t)&&t>=E13_AT);
+ const next=nextObligations.length?Math.min(...nextObligations)-E13_AT:30;
+ const availableMinutes=Math.max(1,Math.min(next,shift?Math.max(1,Math.min(15,shift.start+29-E13_AT)):30));
  return {role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:{joy:n.emotions.happiness*.35,neutral:35,guard:n.emotions.stress*.3,shyness:20}};
 }
 function e13Begin(s){
@@ -6904,7 +6906,7 @@ function e13Draw(){
   else{const groups=E13.engine.groups(a);if(E13.addressOptions(w.engine).length||E13.promiseOptions(w.engine).length)add('呼び方・今後の交流',()=>menu(()=>{e13Group='@relationship';e13Page=0}));if(E13.canBreak(w.engine))add('真白の休憩中の会話の申し出を受ける',()=>act({type:'break'}));for(const g of groups.slice(e13Page*5,e13Page*5+5))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*5<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
  }
  E13P.render(p,model,{start:()=>act({type:'start'}),finish:()=>act({type:'finish'})});
- p.append(node('small','開発検証中｜'+$('clock').textContent+'｜'+a.turn+'往復｜'+({customer:'一般客',new:'新人スタッフ',staff:'同僚'})[a.role]+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));p.scrollTop=0;
+ p.append(node('small','開発検証中｜'+$('clock').textContent+'｜'+a.turn+'往復｜'+({customer:'一般客',new:'新人スタッフ',staff:'同僚'})[a.role]+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));const volume=node('input');volume.type='range';volume.min='0';volume.max='100';volume.value=String(s.settings.volume);volume.setAttribute('aria-label','BGM音量');volume.addEventListener('input',()=>{if(!valid())return;s.settings.volume=Number(volume.value);updateAudio()});volume.addEventListener('change',()=>{if(valid())save(true)});const volumeLabel=node('label','BGM音量');volumeLabel.append(volume);p.append(volumeLabel);p.scrollTop=0;
  updateAudio();
 }
 const e13RenderBase=render;
@@ -6923,7 +6925,7 @@ updateAudio=function(){
  const settings=state.settings,bgm=settings.bgm;settings.bgm=false;try{e13AudioBase()}finally{settings.bgm=bgm}
  if(!bgm||!audioCtx||audioCtx.state!=='running'){e13StopMusic();return}
  if(e13Music&&e13MusicCtx!==audioCtx)e13StopMusic();
- if(!e13Music){const p=E13A.createPlayer(audioCtx,audioCtx.destination,{volume:settings.volume/100});e13Music=p;e13MusicCtx=audioCtx;p.start().then(ok=>{if(!ok||e13Music!==p)p.dispose()}).catch(()=>{p.dispose();if(e13Music===p){e13Music=null;e13MusicCtx=null}})}else e13Music.setVolume(settings.volume/100);
+ if(!e13Music){const p=E13A.createPlayer(audioCtx,audioCtx.destination,{volume:settings.volume/100});e13Music=p;e13MusicCtx=audioCtx;p.start().then(ok=>{if(!ok||e13Music!==p){p.dispose();if(e13Music===p){e13Music=null;e13MusicCtx=null}}}).catch(()=>{p.dispose();if(e13Music===p){e13Music=null;e13MusicCtx=null}})}else e13Music.setVolume(settings.volume/100);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)e13StopMusic()});
 
