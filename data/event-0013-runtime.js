@@ -5297,7 +5297,64 @@ function takeBreak(w){
  const s=w.state;s.history.push({speaker:'mashiro',line:'少し休憩に入るので、よかったら、もう少しお話ししましょうか。',source:'break-offer'});
  return E.updateWork(s,{working:false,crowded:false,availableMinutes:Math.min(10,s.ctx.availableMinutes-s.minutes)});
 }
-const allowedOps={break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+// Provisional authored player choices. Only the actual selected statement becomes a fact.
+const statements={
+ T012:{line:'僕もコーヒーの香りが好きです。',reply:'香りが好きなんですね。私も楽しんでいます。',slot:22,value:'コーヒーの香りが好き',kind:'confirmedCafeCommonality'},
+ T019:{line:'僕もカフェ巡りが好きです。',reply:'同じ趣味なんですね。お店ごとの違いを見つけるのは楽しいです。',slot:29,value:'カフェ巡りが共通の趣味',kind:'confirmedCafeCommonality'},
+ T021:{line:'僕も料理を楽しむことが好きです。',reply:'料理が好きなんですね。共通の話題があって嬉しいです。',slot:29,value:'料理を楽しむことが共通の趣味',kind:'confirmedHobbyCommonality'},
+ T030:{line:'僕も無理なくおいしく食べることを大切にしたいです。',reply:'同じ考え方なんですね。食事の時間を楽しみたいです。',slot:28,value:'無理なくおいしく食べる',kind:'confirmedValueCommonality'},
+ T035:{line:'担当を確認してから協力することが大事ですね。',reply:'そうですね。確認してくださると安心できます。',slot:36,value:'担当確認と声掛けを尊重',kind:'understoodWork'},
+ T061:{line:'僕もできることとできないことを正直に伝えたいです。',reply:'その考え方、私も大切にしたいです。',slot:58,value:'できることとできないことを正直に伝える',kind:'confirmedValueCommonality'},
+ T062:{line:'僕も相手が望むことを先に聞くようにしたいです。',reply:'お互いに気持ちを確かめるって大切ですね。',slot:58,value:'相手が望むことを確かめる',kind:'confirmedValueCommonality'},
+ T065:{line:'意見が違っても、まず相手の話を聞きたいです。',reply:'私もそう思います。違いを尊重できると安心します。',slot:59,value:'違いを尊重して話を聞く',kind:'respectedDifference'},
+ T068:{line:'僕も相手の時間を大切にしたいです。',reply:'ありがとうございます。無理なく話せると嬉しいです。',slot:58,value:'相手の時間を尊重する',kind:'confirmedValueCommonality'}
+};
+function statementFor(w){return statements[w.state.pending]||null}
+function express(w){
+ const s=w.state,id=s.pending,t=statementFor(w);if(!t||s.phase!=='conversation')return false;
+ // Let the normal conversation engine advance its clock and enforce limits.
+ if(!E.respond(s,{kind:'answer',line:t.line}))return false;
+ s.history[s.history.length-1].line=t.reply;
+ const source=id+':statement';s.history.at(-1).source=source;
+ w.memoryInputs[t.slot]={value:t.value,source,status:'reported'};
+ // Shared opinions/hobbies follow the two explicit statements; they never establish practical ability.
+ const event={id:source,kind:t.kind,value:75,mutual:true};
+ if(s.phase!=='ended')E.recordVerifiedEvent(s,event);
+ else s.evidence.push({kind:t.kind,source,eventId:source});
+ const metric=t.kind==='confirmedValueCommonality'?'価値観への共鳴':t.kind==='confirmedCafeCommonality'||t.kind==='confirmedHobbyCommonality'?'料理・趣味への共鳴':null;
+ if(metric){F.change(s,metric,8);s.psychology[metric]=s.relationship[metric];s.observations.push({name:metric,value:s.relationship[metric],source})}
+ return true;
+}
+function addressOptions(w){
+ const s=w.state;if(s.phase!=='conversation'||s.pending||!s.knownName||!w.initial.playerFamily||!w.initial.playerGiven)return [];
+ if(!w.address)return ['surname'];
+ if(w.address==='surname'&&!s.working&&s.relationship.信頼度>=45&&!w.addressDecided)return ['given','keep'];
+ return [];
+}
+function address(w,o){
+ if(!addressOptions(w).includes(o.value))return false;
+ const s=w.state,source='address:'+o.value;
+ if(o.value==='surname'){w.address='surname';s.history.push({speaker:'player',line:'苗字で呼んでください。',source},{speaker:'mashiro',line:w.initial.playerFamily+'さんですね。よろしくお願いします。',source});}
+ else{w.addressDecided=true;if(o.value==='given'){w.address='given';s.history.push({speaker:'player',line:'名前で呼んでもらえると嬉しいです。',source},{speaker:'mashiro',line:'では、'+w.initial.playerGiven+'さんと呼びますね。',source})}else{s.history.push({speaker:'player',line:'苗字のままでお願いします。',source},{speaker:'mashiro',line:'分かりました。今までの呼び方にしますね。',source})}}
+ w.memoryInputs[71]={value:w.address==='given'?w.initial.playerGiven+'さん':w.initial.playerFamily+'さん',source,status:'observed'};
+ w.memoryInputs[73]={value:o.value==='keep'?'名前呼びを保留':'双方が了承',source,status:'observed'};
+ return advanceSocialMinute(s);
+}
+function advanceSocialMinute(s){s.minutes++;s.turn++;if(s.turn>=100)return E.finish(s,'turn-limit');if(s.ctx.availableMinutes!==null&&s.minutes>=s.ctx.availableMinutes)return E.finish(s,'time-limit');return true}
+function promiseOptions(w){
+ const s=w.state;if(s.phase!=='conversation'||s.pending||s.working||s.relationship.信頼度<40||w.promiseDecision)return [];
+ return ['accept','hold','decline'];
+}
+function promise(w,o){
+ if(!promiseOptions(w).includes(o.value))return false;
+ const s=w.state,source='promise:'+o.value;w.promiseDecision=o.value;
+ // A non-scheduled intention is not a concrete appointment. Keep calendar untouched.
+ s.history.push({speaker:'mashiro',line:'また自然に会えたら、今日の話の続きをしてもいいですか？',source},{speaker:'player',line:({accept:'はい、自然に会えたときに。',hold:'今は決めずにおきたいです。',decline:'今は遠慮しておきます。'})[o.value],source});
+ w.memoryInputs[78]={value:({accept:'再会の意向に同意（日時未確定）',hold:'保留',decline:'拒否'})[o.value],source,status:'observed'};
+ if(o.value==='accept')w.memoryInputs[75]={value:'自然な再会への希望',source,status:'reported'};
+ return advanceSocialMinute(s);
+}
+const allowedOps={express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
 function step(w,op){
  if(!op||!Object.hasOwn(allowedOps,op.type)||w.final||w.ops.length>=1500||w.state.phase==='ended')return false;
  // Atomic rejection: stage3 resume can change working state before returning false.
@@ -5312,8 +5369,25 @@ function evaluate(w){
    const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;
    if(scoreOK(x)&&source)setRow(items,+n,inverse.has(+n)?100-x:x,source);
  }
+ // Behavior scores are bounded draft rubrics, separate from the strength of an initial relationship.
+ const responses=w.ops.filter(o=>o.type==='respond'),positive=responses.filter(o=>['respect','listen'].includes(o.kind)),pressure=responses.filter(o=>o.kind==='pressure');
+ const record=(ns,value,source)=>{for(const n of ns)setRow(items,n,value,source)};
+ if(positive.length||pressure.length){
+  const quality=Math.round(100*positive.length/(positive.length+pressure.length));
+  record([11,17,20,54,77,90],quality,'observed-response-choices');
+ }
+ const opening=w.ops.find(o=>o.type==='open')?.action;
+ if([1,2,3,4,17,19,20,24].includes(opening))record([41],90,'observed-polite-opening');
+ if(opening===3)record([57],90,'observed-self-introduction');
+ if([17,20].includes(opening))record([13,16,25,26],90,'observed-work-consideration');
+ if(opening===4)record([15],90,'observed-thanks');
+ if(s.evidence.some(e=>e.kind==='confirmedCafeCommonality'||e.kind==='confirmedHobbyCommonality'))record([71,73],85,'mutual-hobby-statement');
+ if(s.evidence.some(e=>e.kind==='confirmedValueCommonality'))record([46,76],85,'mutual-value-statement');
+ if(s.evidence.some(e=>e.kind==='understoodWork'))record([21,24],85,'explicit-role-respect');
+ if(w.ops.some(o=>o.type==='boundary'&&o.respect===true))record([64,66,67],100,'observed-boundary-respect');
+ if(w.promiseDecision)record([48],85,'observed-reunion-decision');
  for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
- if(s.ignoredRefusal)setRow(items,64,0,'boundary-ignored');
+ if(s.ignoredRefusal){setRow(items,64,0,'boundary-ignored');setRow(items,90,0,'boundary-ignored');}
  const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
  for(let i=0;i<90;i++){const x=items[i];if(x.status==='observed'&&scoreOK(x.value))buckets[weights[groupByItem[i]]].push(x.value)}
  const groups=Object.fromEntries(Object.entries(buckets).map(([k,a])=>[k,a.length?a.reduce((u,v)=>u+v,0)/a.length:null]));
@@ -5439,7 +5513,7 @@ function updateRecognition(r,op){
  if(!r||r.schema!==1||r.event!=='0013'||!op||![21,22,23,24,25,26,27,28,29,31,32,45,46,47,48,49].includes(op.item)||typeof op.value!=='string'||!op.value.trim()||op.value.length>400||typeof op.source!=='string'||!op.source.trim()||!['observed','reported'].includes(op.status)||r.updates.some(x=>x.source===op.source&&x.item===op.item))return false;
  r.updates.push(cp(op));setRow(r.current,op.item,op.value.trim(),op.source,op.status);return true;
 }
-module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,canBreak,endings,groupByItem};
+module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,canBreak,statementFor,addressOptions,promiseOptions,endings,groupByItem};
 
 };
 function require(id){if(cache[id])return cache[id].exports;if(!factories[id])throw Error('Missing E13 module '+id);const module={exports:{}};cache[id]=module;factories[id](module,module.exports,require);return module.exports}root.OBDEvent13Runtime={...require('./event-0013-stage4.cjs'),engine:require('./event-0013-stage3.cjs'),foundation:require('./event-0013-foundation.js')};})(globalThis);
