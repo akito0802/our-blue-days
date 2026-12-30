@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVENT 0013 開発プレビュー</title><link rel="stylesheet" href="data/event-0013-presentation.css"><script src="data/event-0013-audio.js"></script><script src="data/event-0013-presentation.js"></script></head>
+<body class="e13-preview"><main><p class="e13-note">開発プレビュー · 本編未接続 · 結末/音量は検証用設定</p><div class="e13-tools"><button type="button" id="title">開始画面</button><label for="ending">結末確認</label><select id="ending" disabled></select><label><input type="checkbox" id="working" checked>勤務中</label></div><div id="event" aria-live="polite"></div><div class="e13-tools"><button type="button" id="music">BGM再生</button><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="65"><label><input id="enabled" type="checkbox" checked>BGM有効</label></div><p id="status" class="e13-note" role="status">音声は操作後に再生されます。</p></main>
+<script>
+'use strict';
+const P=OBDEvent13Presentation,A=OBDEvent13Audio,$=id=>document.getElementById(id);
+let ends=[],phase='title',player=null,ctx=null,starting=false;
+function stopMusic(){if(player?.playing)player.stop(.45);$('music').textContent='BGM再生';}
+function showTitle(){phase='title';$('ending').value='';P.render($('event'),{phase,working:$('working').checked},{start:showDialogue})}
+function showDialogue(){phase='dialogue';P.render($('event'),{phase,working:$('working').checked,playerLine:'こんにちは。おすすめの飲み物を教えてください。',line:'こんにちは！ お好みに合うものを一緒に探しましょう。',reaction:0,choices:[{label:'会話を終える（プレビュー）',onClick:()=>showEnding(ends[17])}]});}
+function showEnding(e){if(!e)return;phase='result';$('ending').value=e.id;P.render($('event'),{phase,ending:e,result:{score:null},working:$('working').checked},{finish:()=>{stopMusic();showTitle()}})}
+$('title').onclick=()=>{stopMusic();showTitle()};$('ending').onchange=()=>{const e=ends.find(x=>x.id===$('ending').value);if(e)showEnding(e);else showTitle()};
+$('working').onchange=()=>{if(phase==='title')showTitle();else if(phase==='dialogue')showDialogue();else showEnding(ends.find(x=>x.id===$('ending').value))};
+$('volume').oninput=()=>player?.setVolume(Number($('volume').value)/100);$('enabled').onchange=()=>player?.setEnabled($('enabled').checked);
+$('music').onclick=async()=>{if(starting)return;if(player?.playing){stopMusic();$('status').textContent='フェードアウト';return}starting=true;try{if(!player){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('AudioContext unavailable');ctx=new C();player=A.createPlayer(ctx,ctx.destination,{volume:Number($('volume').value)/100})}player.setEnabled($('enabled').checked);if(await player.start()){$('music').textContent='BGM停止';$('status').textContent='再生中 · 60小節ループ'}else $('status').textContent='停止処理中。もう一度お試しください。'}catch(e){$('status').textContent='音声再生エラー：'+e.message}finally{starting=false}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic()});
+window.addEventListener('pagehide',()=>{player?.dispose();ctx?.close()},{once:true});
+showTitle();
+fetch('data/event-0013-stage4-endings.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(v=>{ends=v;$('ending').append(new Option('開始画面',''));for(const e of ends)$('ending').append(new Option(e.id+' '+e.title,e.id));$('ending').disabled=false;$('ending').value='';}).catch(e=>{$('status').textContent='結末データ読込エラー：'+e.message});
+</script></body></html>
