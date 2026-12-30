@@ -34,6 +34,7 @@ jobs:
       - run: node tests/event-0009.cjs
       - run: node tests/event-0010.cjs
       - run: node tests/event-0011.cjs
+      - run: node tests/event-0012.cjs
       - run: node tests/dialogue-continuity.cjs
       - run: node tests/prologue-event-0001-integration.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
@@ -42,3 +43,4 @@ jobs:
           python3 -m http.server 8765 > /tmp/obd-http.log 2>&1 &
           node tests/prologue-event-0001-browser.cjs
           node tests/event-0011-browser.cjs
+          node tests/event-0012-browser.cjs
