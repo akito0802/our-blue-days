@@ -6864,7 +6864,7 @@ function e13Advance(s,op){
  const w=s.event0013;if(!e13Active(s)||s.elapsed!==E13_AT||!op)return false;
  if(w.phase==='title'){if(op.type!=='start')return false;w.phase='interaction';return true}
  if(w.phase==='result')return op.type==='finish'&&e13Complete(s);
- if(!['open','talk','respond','boundary','finish','resume'].includes(op.type))return false;
+ if(!['open','talk','respond','boundary','finish','resume','break'].includes(op.type))return false;
  if(op.type==='respond'&&op.kind==='answer')return false; // No invented free-text interpretation.
  // Resume is offered only as an authored short interval; no fabricated off-duty permission.
  if(op.type==='resume'&&(!w.engine.state.crowded||w.engine.state.phase!=='paused'||op.ctx?.working!==true||op.ctx?.willing!==true))return false;
@@ -6877,7 +6877,7 @@ validate=function(s){
  if(!E13||!introEnabled(v)||v.event0012?.status!=='completed'||raw.schema!==1||!['active','completed'].includes(raw.status)||!['title','interaction','result'].includes(raw.phase)||!raw.engine||!Array.isArray(raw.engine.ops)||raw.engine.ops.length>1500)throw Error('真白イベントの保存内容が不正です');
  const init=raw.engine.initial;if(!init||!['customer','new','staff'].includes(init.role)||init.working!==true||typeof init.crowded!=='boolean'||typeof init.authorized!=='boolean'||!Number.isInteger(init.availableMinutes)||init.availableMinutes<1||init.availableMinutes>30||typeof init.playerName!=='string'||init.playerName!==v.name||init.role==='customer'&&init.authorized)throw Error('真白イベントの初期条件が不正です');
  // Only operations issued by the game adapter are allowed in browser save replay.
- if(raw.engine.ops.some(o=>!o||!['open','talk','respond','boundary','finish','resume'].includes(o.type)||o.type==='respond'&&o.kind==='answer'||o.type==='resume'&&(o.ctx?.working!==true||o.ctx?.willing!==true||o.ctx?.crowded!==false||o.ctx?.timeAvailable!==true||o.ctx?.availableMinutes!==undefined)))throw Error('真白イベントの操作履歴が不正です');
+ if(raw.engine.ops.some(o=>!o||!['open','talk','respond','boundary','finish','resume','break'].includes(o.type)||o.type==='respond'&&o.kind==='answer'||o.type==='resume'&&(o.ctx?.working!==true||o.ctx?.willing!==true||o.ctx?.crowded!==false||o.ctx?.timeAvailable!==true||o.ctx?.availableMinutes!==undefined)))throw Error('真白イベントの操作履歴が不正です');
  const engine=E13.load(JSON.stringify({schema:1,event:'0013',initial:init,ops:raw.engine.ops,finalized:raw.phase==='result'}));
  if(!engine||raw.phase==='title'&&engine.ops.length||raw.phase==='interaction'&&engine.state.phase==='ended'||raw.phase==='result'&&!engine.final||raw.status==='completed'&&(raw.phase!=='result'||v.elapsed<E13_AT+Math.max(1,engine.state.minutes))||raw.status==='active'&&(v.elapsed!==E13_AT||v.location!=='cafe'||v.phone.contacts.includes('mashiro')))throw Error('真白イベントの進行状態が不正です');
  v.event0013={schema:1,status:raw.status,phase:raw.phase,engine,reunited:raw.reunited===true};introSync(v);return v;
@@ -6899,8 +6899,8 @@ function e13Draw(){
   else if(a.phase==='boundary'){add('真白の意思を尊重して交流を終える',()=>act({type:'boundary',respect:true}));add('拒否を無視して話を続ける',()=>act({type:'boundary',respect:false}))}
   else if(a.phase==='paused'){add('仕事が落ち着くまで待つ（本人の了承）',()=>act({type:'resume',ctx:{willing:true,crowded:false,timeAvailable:true,working:true}}));add('仕事を優先して交流を終える',()=>act({type:'finish'}))}
   else if(a.pending){for(const [kind,label] of [['listen','相手の話を丁寧に聞く'],['respect','無理に答えなくても大丈夫と伝える'],['skip','別の話題にする'],['pressure','答えたくないことを強く求める']])add(label,()=>act({type:'respond',kind}));add('交流を終える',()=>act({type:'finish'}))}
-  else if(e13Group){const opts=E13.engine.choices(a,e13Group);for(const t of opts.slice(e13Page*7,e13Page*7+7))add(t.question,()=>act({type:'talk',id:t.id}));if(e13Page>0)add('前の話題',()=>menu(()=>e13Page--));if((e13Page+1)*7<opts.length)add('次の話題',()=>menu(()=>e13Page++));add('分類に戻る',()=>menu(e13Reset));add('交流を終える',()=>act({type:'finish'}))}
-  else{const groups=E13.engine.groups(a);for(const g of groups.slice(e13Page*7,e13Page*7+7))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*7<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
+  else if(e13Group){const opts=E13.engine.choices(a,e13Group);for(const t of opts.slice(e13Page*6,e13Page*6+6))add(({T001:'来店した目的について話してもいいですか？',T002:'お互いの呼び方について話しませんか？',T003:'学校の話をしてもいいですか？'})[t.id]||t.question,()=>act({type:'talk',id:t.id}));if(e13Page>0)add('前の話題',()=>menu(()=>e13Page--));if((e13Page+1)*6<opts.length)add('次の話題',()=>menu(()=>e13Page++));add('分類に戻る',()=>menu(e13Reset));add('交流を終える',()=>act({type:'finish'}))}
+  else{const groups=E13.engine.groups(a);if(E13.canBreak(w.engine))add('真白の休憩中の会話の申し出を受ける',()=>act({type:'break'}));for(const g of groups.slice(e13Page*6,e13Page*6+6))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*6<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
  }
  E13P.render(p,model,{start:()=>act({type:'start'}),finish:()=>act({type:'finish'})});
  p.append(node('small','開発検証中｜'+a.turn+'往復｜'+a.role+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));p.scrollTop=0;
