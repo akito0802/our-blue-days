@@ -1,0 +1,183 @@
+/* Stage 4 isolated result, evidence, memory and replay harness. Not loaded by index.html. */
+'use strict';
+const F=require('./event-0013-foundation.js');
+const E=require('./event-0013-stage3.cjs');
+const L=require('./event-0013-approved-ledger.json').approved;
+const R=require('./event-0013-stage2-reactions.json');
+const endings=require('./event-0013-stage4-endings.json');
+const cp=x=>JSON.parse(JSON.stringify(x));
+const scoreOK=x=>Number.isFinite(x)&&x>=0&&x<=100;
+const row=(names,i)=>({id:String(i+1).padStart(3,'0'),name:names[i],status:'unobserved',value:null,source:null});
+const weights=Object.keys(F.data.weights);
+// Candidate grouping of the 90 scored fields. Last 10 are output/quality metadata, not points.
+const groupByItem=[
+1,1,6,6,3,3,3,6,5,1, 0,0,0,0,0,0,3,0,0,3,
+2,2,2,2,2,2,2,2,2,2, 4,4,4,4,4,4,4,4,4,4,
+1,1,1,1,2,5,5,1,5,5, 5,5,5,0,5,5,1,5,5,5,
+3,3,3,3,2,3,3,3,3,3, 4,4,4,5,0,5,3,5,5,5,
+6,6,6,6,6,6,7,7,7,3
+];
+if(groupByItem.length!==90)throw Error('score grouping count');
+const autoEval={1:'好感度',2:'信頼度',3:'親密度',4:'友情度',5:'安心感',6:'警戒心',7:'心理的距離',8:'主人公への興味',9:'人物理解',11:'思いやりへの反応',12:'優しさへの反応',14:'負担への理解',15:'感謝',16:'時間尊重への安心',19:'共感',20:'相互尊重',21:'業務への安心',22:'責任感への評価',30:'業務上の信頼',31:'料理への関心',36:'料理・趣味への共鳴',40:'料理談義の満足',42:'誠実さへの評価',44:'努力への共感',46:'価値観への共鳴',47:'価値観相違への理解',48:'約束への安心',51:'話しやすさ',54:'傾聴への安心',55:'話題転換への安心',56:'深掘り意欲',59:'会話の相互性',60:'会話終了への納得',61:'安心感',64:'本人意思の尊重',68:'心理的負担',69:'共感',70:'心理回復',71:'カフェへの関心',72:'生活への共感',73:'趣味の共有意欲',77:'自己開示への配慮',78:'会話満足',81:'友情度',82:'個人的な好意',83:'恋愛的関心',84:'特別感',85:'友情と恋愛の識別',86:'接客と好意の識別',87:'再会への期待',88:'個人的交流意欲',90:'相互尊重'};
+// Reverse risk indicators for positive scoring. Unmapped or unobserved fields remain null.
+const inverse=new Set([6,7,68]);
+function setRow(rows,n,value,source,status='observed'){
+ if(!Number.isInteger(n)||n<1||n>rows.length||!source)return false;
+ rows[n-1]={...rows[n-1],status,value:cp(value),source};return true;
+}
+function make(ctx={}){
+ const initial=cp(ctx);const s=E.create(initial);
+ return {schema:1,event:'0013',initial,state:s,ops:[],evaluationInputs:{},memoryInputs:{},initialPsych:cp(s.psychology),initialRelationship:cp(s.relationship),initialWork:{working:s.working,crowded:s.crowded,role:s.role},final:null};
+}
+// The adapter may submit a measured score only for a specific recorded source.
+// These calls are internal simulation inputs, not player dialogue or self-rating.
+function sourceExists(w,source){const s=w.state;return typeof source==='string'&&source.length>0&&(s.history.some(h=>h.reactionId===source||h.topicId===source||h.source===source)||s.observations.some(o=>o.source===source)||s.evidence.some(e=>e.source===source));}
+function evalInput(w,o){
+ if(w.state.phase==='ended'||!Number.isInteger(o.item)||o.item<1||o.item>90||!scoreOK(o.value)||!sourceExists(w,o.source)||w.evaluationInputs[o.item]?.source===o.source)return false;
+ w.evaluationInputs[o.item]={value:o.value,source:o.source};return true;
+}
+// Fact-bearing slots only; system-generated rows cannot be overridden. Identity is not inferred from placeholder text.
+const factSlots=new Set([5,7,8,9,10,22,23,24,25,26,27,28,29,30,31,32,36,45,46,47,48,49,58,59,60,71,73,74,75,76,77,78]);
+function memoryInput(w,o){
+ if(w.state.phase==='ended'||!factSlots.has(o.item)||!sourceExists(w,o.source)||typeof o.value!=='string'||!o.value.trim()||o.value.length>400||!['observed','reported','inferred','pending'].includes(o.status))return false;
+ if([7,8].includes(o.item)&&!w.state.knownName)return false;
+ if(o.item===9&&!w.state.knownHerName)return false;
+ if([76,77].includes(o.item))return false; // No appointment writer yet; do not fabricate agreement.
+ const prior=w.memoryInputs[o.item];if(prior?.source===o.source&&prior.value===o.value&&prior.status===o.status)return false;
+ w.memoryInputs[o.item]={value:o.value.trim(),source:o.source,status:o.status};return true;
+}
+const allowedOps={open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+function step(w,op){
+ if(!op||!Object.hasOwn(allowedOps,op.type)||w.final||w.ops.length>=1500||w.state.phase==='ended')return false;
+ // Atomic rejection: stage3 resume can change working state before returning false.
+ const candidate=cp(w);
+ let good=false;try{good=allowedOps[op.type](candidate,op)===true}catch{return false}
+ if(!good)return false;
+ candidate.ops.push(cp(op));Object.assign(w,candidate);return true;
+}
+function evaluate(w){
+ const s=w.state,items=L.Q011.map((_,i)=>row(L.Q011,i));
+ for(const [n,name] of Object.entries(autoEval)){
+   const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;
+   if(scoreOK(x)&&source)setRow(items,+n,inverse.has(+n)?100-x:x,source);
+ }
+ for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
+ if(s.ignoredRefusal)setRow(items,64,0,'boundary-ignored');
+ const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
+ for(let i=0;i<90;i++){const x=items[i];if(x.status==='observed'&&scoreOK(x.value))buckets[weights[groupByItem[i]]].push(x.value)}
+ const groups=Object.fromEntries(Object.entries(buckets).map(([k,a])=>[k,a.length?a.reduce((u,v)=>u+v,0)/a.length:null]));
+ const observedCount=items.slice(0,90).filter(x=>x.status==='observed').length;
+ const groupCount=Object.values(groups).filter(v=>v!==null).length;
+ // Provisional sufficiency: at least four observed metrics in at least two groups. Short/forced endings are never directly penalized.
+ const sufficient=observedCount>=4&&groupCount>=2;
+ const result=F.evaluate(groups,{sufficient,ignoredRefusal:s.ignoredRefusal});
+ return {...result,items,groups,observedCount,groupCount,sufficient,ignoredRefusal:s.ignoredRefusal,policy:'draft-sufficiency-and-mapping'};
+}
+function facts(w){
+ const s=w.state, sig=k=>(s.signals[k]||0)>=2, verified=k=>s.evidence.some(e=>e.kind===k), rel=s.relationship;
+ const a=s.history.find(h=>h.actionId)?.actionId;
+ const topics=new Set(s.used);const count=topics.size;
+ const busy=s.stopReason==='time-limit'&&s.working||s.phase==='ended'&&s.crowded;
+ const workEnd=busy||s.stopReason==='work-end';
+ const commonFood=verified('confirmedCafeCommonality')||verified('confirmedHobbyCommonality')&&[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=30);
+ const care=sig('care')||sig('kindness'), shared=verified('confirmedValueCommonality');
+ const personal=!s.working&&s.ctx.personalInterest===true;
+ const reunion=personal&&verified('mashiroReunionInterest');
+ return {ignored:s.ignoredRefusal,pressure:s.stopReason!=='boundary-respected'&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
+ workDisruption:verified('disruptedWork'),imposed:verified('imposedValues'),guard:s.boundary||sig('guard'),
+ careValues:care&&shared,mutualCare:care&&verified('considerateAction')&&sig('differenceRespect'),
+ lifeWork:shared&&verified('verifiedLifeSkill')&&verified('understoodWork'),
+ deepTrust:rel.信頼度>=70&&rel.安心感>=70,specialReunion:personal&&verified('mashiroSpecialInterest')&&reunion,
+ foodHobby:commonFood,easyTalk:count>=6&&sig('listening'),gratitude:care&&sig('time'),
+ hobbyMemory:verified('confirmedHobbyCommonality'),reunion,introduction:a===3&&s.knownName,
+ cafeTalk:[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=20),
+ workHelp:s.role!=='customer'&&verified('authorizedHelp')&&rel.業務上の信頼>0,
+ friend:personal&&verified('mutualFriendInterest'),warm:rel.安心感>=30&&rel.警戒心<=25,
+ shortWarm:s.turn<20&&care&&!s.boundary,order:topics.has('T008')&&verified('appropriateQuestion'),
+ ordinary:s.turn>=3&&!s.boundary,busyCare:workEnd&&sig('time'),thanks:a===4,
+ shortVisit:s.role==='customer'&&s.turn<=2,unknown:count<=1&&!s.knownName,greeting:a===24||a===1&&s.turn===1,
+ workEnd,futureOpen:topics.has('T097')||topics.has('T100')};
+}
+// Specific semantic outcomes take precedence; band thresholds are provisional, not a forced one-ending-per-score mapping.
+function chooseEnding(f,result){
+ let ids=[];
+ if(f.ignored)ids=[30];
+ else if(f.workDisruption)ids=[27];
+ else if(f.imposed)ids=[28];
+ else if(f.pressure)ids=[26];
+ else if(f.guard)ids=[29];
+ else if(f.busyCare)ids=[19];
+ else if(f.workEnd)ids=[24];
+ else if(f.greeting)ids=[23];
+ else{
+ const score=result.score;
+ if(score!==null&&score>=90)ids.push(1,2,3,4,5);
+ if(score!==null&&score>=75)ids.push(6,7,8,9,10);
+ if(score!==null&&score>=60)ids.push(11,12,13,14,15);
+ ids.push(16,17,20,25,21,22,18);
+ }
+ const n=ids.find(i=>f[endings[i-1].rule])||18;
+ return cp(endings[n-1]);
+}
+function buildMemory(w,result,ending){
+ const s=w.state,m=L.Q018.map((_,i)=>row(L.Q018,i));
+ const put=(n,v,source,status='observed')=>{if(v!==null&&v!==undefined)setRow(m,n,v,source,status)};
+ const logs=s.history;const opening=logs.find(h=>h.actionId);
+ const obs=name=>s.observations.filter(x=>x.name===name);
+ const ev=k=>s.evidence.filter(x=>x.signal===k||x.kind===k);
+ if(opening){
+ put(1,F.data.date,'event-registry');put(2,'14:00','event-registry');put(3,F.data.location,'event-registry');
+ put(4,{role:w.initialWork.role,working:w.initialWork.working,crowded:w.initialWork.crowded},'opening-context');put(6,s.role,'opening-context');
+ put(11,{id:opening.actionId,label:F.data.actions[opening.actionId-1]},'opening-action');
+ put(12,R.reactions.find(x=>x.id===s.openingReaction)||null,'opening-reaction');
+ put(15,opening.line,'opening-action');put(33,w.initialWork.working,'opening-context');put(34,w.initialWork.crowded,'opening-context');put(35,w.initialWork.working?'working':'not-working','opening-context');
+ }
+ if(s.impressions.length){put(14,s.impressions.map(x=>({id:x.id,source:x.source})), 'impression-evidence');put(21,s.impressions,'impression-evidence')}
+ for(const [n,key] of [[37,'workUnderstanding'],[38,'responsibility'],[39,'teamwork'],[40,'care'],[51,'care'],[52,'kindness'],[53,'honest'],[54,'kindness'],[55,'listening'],[56,'time'],[57,'differenceRespect']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
+ for(const [n,key] of [[16,'polite'],[17,'bright']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
+ if(s.used.length)put(42,s.used,'topic-history');
+ const players=logs.filter(h=>h.speaker==='player'),her=logs.filter(h=>h.speaker==='mashiro');
+ if(players.length)put(43,players,'dialogue-history');if(her.length)put(44,her,'dialogue-history');
+ if(logs.some(h=>h.topicId))put(45,logs.filter(h=>h.topicId),'dialogue-history');
+ put(50,L.Q018.filter((_,i)=>m[i].status==='unobserved'),'memory-audit','metadata');
+ put(61,w.initialPsych,'initial-snapshot','metadata');put(62,E.psychologySnapshot(s),'final-snapshot','metadata');
+ for(const [n,key] of [[41,'業務上の信頼'],[63,'好感度'],[64,'信頼度'],[65,'親密度'],[66,'友情度'],[67,'恋愛感情']]){const a=obs(key);if(a.length)put(n,a,'relationship-history')}
+ const caution=[...obs('安心感'),...obs('警戒心')];if(caution.length)put(68,caution,'relationship-history');
+ put(72,{player:s.knownName,mashiro:s.knownHerName},'name-recognition');
+ put(79,!s.personalContact,'Q017');put(80,'業務連絡とは独立して個人連絡先未交換','Q017');
+ put(81,s.turn,'turn-counter');put(82,{start:'14:00',elapsedMinutes:s.minutes},'draft-clock');put(83,s.stopReason,'end-reason');
+ put(84,result.items,'evaluation','metadata');put(85,{score:result.score,rank:result.rank},'evaluation','metadata');put(86,result.items.filter(x=>x.status==='unobserved').map(x=>x.id),'evaluation','metadata');
+ put(87,ending.id,'ending');put(88,ending.title,'ending');put(89,s.relationship,'relationship-final','metadata');
+ for(const [n,x] of Object.entries(w.memoryInputs))if(![76,77].includes(+n))put(+n,x.value,x.source,x.status);
+ put(91,{date:F.data.date,source:'event:'+F.data.id},'event-registry','metadata');
+ put(95,'separate current recognition; initial snapshot retained','memory-schema','metadata');
+ put(96,'initial immutable snapshot; recognition updates separate','memory-schema','metadata');
+ put(97,'unique item ID; one current value per slot','memory-schema','metadata');
+ put(99,'replay schema v1; no production save adapter','save-schema','metadata');
+ put(50,m.filter(x=>x.status==='unobserved').map(x=>x.id),'memory-audit','metadata');
+ return m;
+}
+function finalize(w){
+ if(w.final)return cp(w.final);if(w.state.phase!=='ended')return null;
+ const result=evaluate(w),ending=chooseEnding(facts(w),result);
+ const meta=[result.score,result.rank,ending.id,E.majorImpressions(w.state),E.psychologySnapshot(w.state)];
+ meta.forEach((v,i)=>setRow(result.items,91+i,v,'final-result',v===null?'pending':'metadata'));
+ // Technical checks requiring actual production adapters remain unobserved (96–100).
+ const memory=buildMemory(w,result,ending);
+ w.final={ending,result,memory,relationship:cp(w.state.relationship),contact:false,appointment:null};
+ return cp(w.final);
+}
+function save(w){return JSON.stringify({schema:1,event:'0013',initial:w.initial,ops:w.ops,finalized:!!w.final})}
+function load(raw){
+ if(typeof raw!=='string'||raw.length>2000000)return null;
+ try{
+ const v=JSON.parse(raw);if(!v||v.schema!==1||v.event!=='0013'||!v.initial||typeof v.initial!=='object'||Array.isArray(v.initial)||!Array.isArray(v.ops)||v.ops.length>1500||typeof v.finalized!=='boolean')return null;
+ const w=make(v.initial);for(const op of v.ops)if(!step(w,op))return null;
+ if(v.finalized&&!finalize(w))return null;
+ return w;
+ }catch{return null}
+}
+function recall(w,item){
+ const x=w.final?.memory[item-1];return x&&['observed','reported'].includes(x.status)?cp(x):null;
+}
+module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,endings,groupByItem};
