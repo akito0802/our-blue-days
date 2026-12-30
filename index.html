@@ -6903,7 +6903,7 @@ function e13Draw(){
   else{const groups=E13.engine.groups(a);if(E13.canBreak(w.engine))add('真白の休憩中の会話の申し出を受ける',()=>act({type:'break'}));for(const g of groups.slice(e13Page*6,e13Page*6+6))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*6<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
  }
  E13P.render(p,model,{start:()=>act({type:'start'}),finish:()=>act({type:'finish'})});
- p.append(node('small','開発検証中｜'+a.turn+'往復｜'+a.role+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));p.scrollTop=0;
+ p.append(node('small','開発検証中｜'+$('clock').textContent+'｜'+a.turn+'往復｜'+({customer:'一般客',new:'新人スタッフ',staff:'同僚'})[a.role]+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));p.scrollTop=0;
  updateAudio();
 }
 const e13RenderBase=render;
@@ -6913,6 +6913,7 @@ const e13CollectionBase=renderCollection;renderCollection=function(p){e13Collect
 const e13ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){out=e13ReplyBase(s,id,topic,out,rec);const w=s.event0013;if(id==='mashiro'&&w?.status==='completed'&&w.engine.final&&out?.result==='positive'&&topic==='greet'&&!w.reunited&&w.engine.state.openingReaction){w.reunited=true;out.reply='以前、カフェでお会いしましたね。こんにちは！'}return out};
 function e13StopMusic(){const old=e13Music;if(!old)return;e13Music=null;e13MusicCtx=null;old.stop(.45);setTimeout(()=>old.dispose(),520)}
 const e13ShowBase=show;show=function(id){if(id!=='game')e13StopMusic();return e13ShowBase(id)};
+if(E13A)THEMES.mashiro0013={name:E13A.title,bpm:E13A.bpm,notes:E13A.score.flatMap(b=>b.notes),bass:E13A.score.map(b=>b.bass)};
 const e13ThemeBase=themeFor;themeFor=function(s){return E13A&&e13Active(s)?'mashiro0013':e13ThemeBase(s)};
 const e13AudioBase=updateAudio;
 updateAudio=function(){
