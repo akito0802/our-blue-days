@@ -55,6 +55,47 @@ function evidence(s,signal,source,amount=1){
  if(rule&&s.signals[signal]>=rule.min&&!s.impressions.some(i=>i.id===rule.id))s.impressions.push({id:rule.id,name:rule.name,approval:rule.approval,source});
  return true;
 }
+// Explicit event evidence bridge for the future game adapter. These are developer-side
+// event identifiers, not player text, personality declarations or unverified ability scores.
+const verifiedKinds=[
+'friendlyGreeting','politeGreeting','naturalExchange','approachableExchange','calmExchange','considerateAction','noticedOthers','respectedBurden','kindAction','respectedTime',
+'honestAction','reliableAction','responsibleAction','keptPromise','consistentAction','understoodWork','authorizedHelp','observedEffort','soundJudgment','coordinatedTask',
+'cookingQuestion','verifiedCooking','foodValueStatement','verifiedLifeSkill','independentAction','confirmedCafeCommonality','foodCultureExchange','confirmedValueCommonality','respectedDifference','confirmedHobbyCommonality',
+'listened','naturalDialogue','appropriateQuestion','appropriateHumor','safeExchange','mutualFriendInterest','expressedCuriosity','mashiroPersonalInterest','mashiroSpecialInterest','mashiroReunionInterest',
+'unknownIdentity','observedNervousness','reservedGreeting','customerEncounter','insufficientEvidence','rushedApproach','disruptedWork','imposedValues','observedGuard','explicitDistanceRequest'];
+const verifiedMetrics=[
+'喜び','自己紹介への安心','話しやすさ','親近感','落ち着き','思いやりへの反応','相手への配慮','負担への理解','優しさへの反応','時間尊重への安心',
+'誠実さへの評価','信頼度','責任感への評価','約束への安心','感情の安定','業務への安心','業務上の信頼','努力への共感','業務優先意識','協調への安心',
+'料理への関心','料理経験への興味','食事への価値観','生活への共感','自立性の尊重','カフェへの関心','食材への好奇心','価値観への共鳴','価値観相違への理解','共通の趣味への喜び',
+'傾聴への安心','会話の相互性','質問への関心','楽しさ','安心感','友情度','主人公への興味','個人的な好意','特別感','再会への期待',
+'未観測状態','緊張','心理的距離','接客と好意の識別','心理の確信度','過干渉への警戒','業務妨害への負担','不快感','警戒心','拒否意欲'];
+function recordVerifiedEvent(s,event){
+ if(s.phase==='ended'||!event||typeof event.id!=='string'||!event.id.trim()||s.evidence.some(e=>e.eventId===event.id))return false;
+ const i=verifiedKinds.indexOf(event.kind);
+ if(i<0||!Number.isFinite(event.value)||event.value<0||event.value>100)return false;
+ if([16,19].includes(i)&&(s.role==='customer'||!s.working||!s.ctx.authorized))return false;
+ if([35,37,38,39].includes(i)&&(s.working||s.ctx.personalInterest!==true||event.actor!=='mashiro'))return false;
+ if([21,23].includes(i)&&event.demonstrated!==true)return false;
+ if(i===13&&event.fulfilled!==true)return false;
+ if([25,27,29].includes(i)&&event.mutual!==true)return false;
+ if(i===43&&s.role!=='customer')return false;
+ const source='verified:'+event.id;
+ const metric=verifiedMetrics[i];
+ s.evidence.push({eventId:event.id,kind:event.kind,source});
+ evidence(s,impressionSignals[i],source,2);
+ // Relationship fields retain the existing measured value unless an explicit
+ // relationship transition has been computed. All other values are source-tagged.
+ observe(s,metric,Object.hasOwn(s.relationship,metric)?s.relationship[metric]:event.value,source);
+ return true;
+}
+function recordMeasuredPsychology(s,measurement){
+ // Called only by trusted game simulation after it measures a named metric.
+ // This does not generate observations for absent evidence or overwrite relationships.
+ if(s.phase==='ended'||!measurement||typeof measurement.id!=='string'||!measurement.id.trim()||!metrics.includes(measurement.name)||!Number.isFinite(measurement.value)||measurement.value<0||measurement.value>100||s.evidence.some(e=>e.measurementId===measurement.id))return false;
+ if(Object.hasOwn(s.relationship,measurement.name)&&s.relationship[measurement.name]!==measurement.value)return false;
+ s.evidence.push({measurementId:measurement.id,source:'measured:'+measurement.id});
+ return observe(s,measurement.name,measurement.value,'measured:'+measurement.id);
+}
 function psychologySnapshot(s){return T.psychology.map(p=>({...p,value:s.psychology[p.name],observed:s.psychology[p.name]!==null,source:s.observations.findLast(o=>o.name===p.name)?.source??null}));}
 function majorImpressions(s){return [...s.impressions].sort((a,b)=>(s.signals[impressionRules.find(x=>x.id===b.id).signal]||0)-(s.signals[impressionRules.find(x=>x.id===a.id).signal]||0)||a.id.localeCompare(b.id)).slice(0,4)}
 function canOpen(s,a){
@@ -168,4 +209,4 @@ function boundary(s,respect){
  if(respect){s.history.push({speaker:'player',line:'ごめんなさい。これ以上は聞きません。'});observe(s,'距離尊重への安心',50,'boundary-respected');return finish(s,'boundary-respected')}
  s.ignoredRefusal=true;rel(s,'警戒心',15,'boundary-ignored');s.history.push({speaker:'mashiro',line:'これ以上はお話しできません。'});return finish(s,'boundary-ignored')
 }
-module.exports={create,canOpen,category,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,psychologySnapshot,impressionRules,topicMetrics,metrics};
+module.exports={create,canOpen,category,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,psychologySnapshot,recordVerifiedEvent,recordMeasuredPsychology,verifiedKinds,verifiedMetrics,impressionRules,topicMetrics,metrics};
