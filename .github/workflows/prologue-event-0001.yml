@@ -38,6 +38,7 @@ jobs:
       - run: node tests/event-0013-foundation.cjs
       - run: node tests/event-0013-stage2.cjs
       - run: node tests/event-0013-stage3.cjs
+      - run: node tests/event-0013-stage4.cjs
       - run: node tests/dialogue-continuity.cjs
       - run: node tests/prologue-event-0001-integration.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
