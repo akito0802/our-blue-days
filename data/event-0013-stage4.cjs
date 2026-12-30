@@ -37,7 +37,7 @@ function evalInput(w,o){
  w.evaluationInputs[o.item]={value:o.value,source:o.source};return true;
 }
 // Fact-bearing slots only; system-generated rows cannot be overridden. Identity is not inferred from placeholder text.
-const factSlots=new Set([5,7,8,9,10,22,23,24,25,26,27,28,29,30,31,32,36,46,47,48,49,58,59,60,71,73,74,75,76,77,78]);
+const factSlots=new Set([5,7,8,9,10,21,22,23,24,25,26,27,28,29,30,31,32,36,45,46,47,48,49,58,59,60,71,73,74,75,76,77,78]);
 function memoryInput(w,o){
  if(w.state.phase==='ended'||!factSlots.has(o.item)||!sourceExists(w,o.source)||typeof o.value!=='string'||!o.value.trim()||o.value.length>400||!['observed','reported','inferred','pending'].includes(o.status))return false;
  if([7,8].includes(o.item)&&!w.state.knownName)return false;
@@ -130,22 +130,22 @@ function buildMemory(w,result,ending){
  put(4,{role:w.initialWork.role,working:w.initialWork.working,crowded:w.initialWork.crowded},'opening-context');put(6,s.role,'opening-context');
  put(11,{id:opening.actionId,label:F.data.actions[opening.actionId-1]},'opening-action');
  put(12,R.reactions.find(x=>x.id===s.openingReaction)||null,'opening-reaction');
- put(15,opening.line,'opening-action','inferred');put(33,w.initialWork.role,'opening-context');put(34,w.initialWork.crowded,'opening-context');put(35,w.initialWork.working?'working':'not-working','opening-context');
+ if([1,2,21,24].includes(opening.actionId))put(15,opening.line,'opening-action','inferred');put(33,w.initialWork.crowded,'opening-context');put(34,w.initialWork.working?'working':'not-working','opening-context');put(32,w.initialWork.role,'opening-context');
  }
- if(s.impressions.length){put(14,s.impressions.map(x=>({id:x.id,source:x.source})), 'impression-evidence','inferred');put(21,s.impressions,'impression-evidence','metadata')}
- for(const [n,key] of [[37,'workUnderstanding'],[38,'responsibility'],[39,'teamwork'],[40,'care'],[51,'care'],[52,'kindness'],[53,'honest'],[54,'kindness'],[55,'listening'],[56,'time'],[57,'differenceRespect']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
+ if(s.impressions.length){put(14,s.impressions.map(x=>({id:x.id,source:x.source})), 'impression-evidence','inferred');put(13,E.majorImpressions(s),'impression-evidence','metadata');put(20,s.impressions,'impression-evidence','metadata')}
+ for(const [n,key] of [[36,'workUnderstanding'],[37,'responsibility'],[38,'teamwork'],[39,'care'],[51,'care'],[52,'gratitude'],[53,'honest'],[54,'kindness'],[55,'listening'],[56,'time'],[57,'differenceRespect']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
  for(const [n,key] of [[16,'polite'],[17,'bright']]){const a=ev(key);if(a.length)put(n,a,'evidence:'+key,'inferred')}
- if(s.used.length)put(42,s.used,'topic-history');
+ if(s.used.length)put(41,s.used,'topic-history');
  const players=logs.filter(h=>h.speaker==='player').map(h=>h.line.includes('{playerFull}')?{...h,line:'（主人公が自己紹介した。実名未記録）',identityUnresolved:true}:h),her=logs.filter(h=>h.speaker==='mashiro');
- if(players.length)put(43,players,'dialogue-history');if(her.length)put(44,her,'dialogue-history');
- if(logs.some(h=>h.topicId))put(45,logs.filter(h=>h.topicId),'dialogue-history');
+ if(players.length)put(42,players,'dialogue-history');if(her.length)put(43,her,'dialogue-history');
+ if(logs.some(h=>h.topicId))put(44,logs.filter(h=>h.topicId),'dialogue-history');
  put(50,L.Q018.filter((_,i)=>m[i].status==='unobserved'),'memory-audit','metadata');
  put(61,w.initialPsych,'initial-snapshot','metadata');put(62,E.psychologySnapshot(s),'final-snapshot','metadata');
- for(const [n,key] of [[41,'業務上の信頼'],[63,'好感度'],[64,'信頼度'],[65,'親密度'],[66,'友情度'],[67,'恋愛感情']]){const a=obs(key);if(a.length)put(n,a,'relationship-history')}
+ for(const [n,key] of [[40,'業務上の信頼'],[63,'好感度'],[64,'信頼度'],[65,'親密度'],[66,'友情度'],[67,'恋愛感情']]){const a=obs(key);if(a.length)put(n,a,'relationship-history')}
  const caution=s.observations.filter(x=>['安心感','警戒心'].includes(x.name));if(caution.length)put(68,caution,'relationship-history');
- put(72,{player:s.knownName,mashiro:s.knownHerName},'name-recognition','metadata');
+ put(72,{player:s.knownName,mashiro:s.knownHerName},'name-recognition','metadata');if(s.knownName&&w.initial.playerFamily&&w.initial.playerGiven){put(7,w.initial.playerFamily,'opening-introduction','reported');put(8,w.initial.playerGiven,'opening-introduction','reported')}if(s.knownHerName)put(9,her.find(h=>h.line.includes('橘真白'))?.line,'opening-reaction');
  put(79,!s.personalContact,'Q017');put(80,'業務連絡とは独立して個人連絡先未交換','Q017');
- put(81,s.turn,'turn-counter');put(82,{start:'14:00',elapsedMinutes:s.minutes},'draft-clock');put(83,s.stopReason,'end-reason');
+ put(81,s.turn,'turn-counter');put(82,{start:'14:00',end:String(Math.floor((840+s.minutes)/60)).padStart(2,'0')+':'+String((840+s.minutes)%60).padStart(2,'0'),elapsedMinutes:s.minutes},'draft-clock');put(83,s.stopReason,'end-reason');
  put(84,result.items,'evaluation','metadata');put(85,{score:result.score,rank:result.rank},'evaluation','metadata');put(86,result.items.filter(x=>x.status==='unobserved').map(x=>x.id),'evaluation','metadata');
  put(87,ending.id,'ending');put(88,ending.title,'ending');put(89,s.relationship,'relationship-final','metadata');
  for(const [n,x] of Object.entries(w.memoryInputs))if(![76,77].includes(+n))put(+n,x.value,x.source,x.status);
@@ -185,7 +185,7 @@ function recognition(w){
  return {schema:1,event:'0013',original:cp(w.final.memory),current:cp(w.final.memory),updates:[]};
 }
 function updateRecognition(r,op){
- if(!r||r.schema!==1||r.event!=='0013'||!op||![22,23,24,25,26,27,28,29,31,32,46,47,48,49].includes(op.item)||typeof op.value!=='string'||!op.value.trim()||op.value.length>400||typeof op.source!=='string'||!op.source.trim()||!['observed','reported'].includes(op.status)||r.updates.some(x=>x.source===op.source&&x.item===op.item))return false;
+ if(!r||r.schema!==1||r.event!=='0013'||!op||![21,22,23,24,25,26,27,28,29,31,32,45,46,47,48,49].includes(op.item)||typeof op.value!=='string'||!op.value.trim()||op.value.length>400||typeof op.source!=='string'||!op.source.trim()||!['observed','reported'].includes(op.status)||r.updates.some(x=>x.source===op.source&&x.item===op.item))return false;
  r.updates.push(cp(op));setRow(r.current,op.item,op.value.trim(),op.source,op.status);return true;
 }
 module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,endings,groupByItem};
