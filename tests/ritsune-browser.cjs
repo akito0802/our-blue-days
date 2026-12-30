@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.goto('http://127.0.0.1:8765/index.html#expressions/ritsune/39');
   await p.waitForFunction(()=>screen==='title'&&!storageBusy);
   assert(await p.locator('#newBtn').isEnabled());
-  assert.equal(await p.locator('#bookIndex').innerText(),'19 / 20');
+  assert.equal(await p.locator('#bookIndex').innerText(),'19 / 21');
   assert.equal(await p.locator('#bookFaces [aria-pressed=true]').textContent(),'安心や感動による涙');
   assert.equal(await p.locator('#bookMoves button:visible').count(),6);
   await p.evaluate(async()=>{
@@ -80,6 +80,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.waitForFunction(()=>document.querySelectorAll('.anon-scenes img').length===2&&[...document.querySelectorAll('.anon-scenes img')].every(img=>img.naturalWidth>0));
   await p.locator('#bookNext').click();
   assert.equal(await p.locator('#bookName').innerText(),'月詠緋音');
+  await p.locator('#bookNext').click();
+  assert.equal(await p.locator('#bookName').innerText(),'風間舞音');
   await p.locator('#bookNext').click();
   assert.equal(await p.locator('#bookName').innerText(),'藤井海音');
   assert.equal(await p.locator('.anon-scenes').count(),0);

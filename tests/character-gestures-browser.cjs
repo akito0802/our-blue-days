@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
    },i),id+look+i);
   };
   const poses=new Set();
-  for(const id of ['rion','shino','anon','ritsune','akane']){
+  for(const id of ['rion','shino','anon','ritsune','akane','mao']){
    await p.goto(base+'?test='+id+'#uniform/'+id+'/2');
    await frame(id,'uniform',1);
    await p.locator('#bookZoom').click();
@@ -31,7 +31,7 @@ const {chromium}=require('playwright');
    assert.equal(new Set(await moves.allTextContents()).size,6);
    await p.locator('#bookFaces button').nth(6).click();
    const available=['uniform','summer','casual'];
-   if(!['ritsune','akane'].includes(id))available.push('adult');
+   if(!['ritsune','akane','mao'].includes(id))available.push('adult');
    for(const [k,look] of available.entries()){
     await p.locator('#bookLooks button').nth(k).click();
     if(k)await frame(id,look,5);
@@ -67,7 +67,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('#bookStage .motion-frame').count(),0);
    await p.emulateMedia({reducedMotion:'no-preference'});
   }
-  assert.equal(poses.size,108);
+  assert.equal(poses.size,126);
   // Automatic reply gestures release the sprite. A new reply cancels the previous one.
   await p.evaluate(async()=>{
    const stage=document.createElement('div'),person=PEOPLE.find(p=>p.id==='rion');
@@ -83,6 +83,8 @@ const {chromium}=require('playwright');
   await p.locator('#bookMoves button').first().click();
   await p.waitForSelector('#bookStage [data-move="0"]');
   await p.locator('#bookPrev').click();
+  assert.equal(await p.locator('#bookName').innerText(),'風間舞音');
+  await p.locator('#bookPrev').click();
   assert.equal(await p.locator('#bookName').innerText(),'月詠緋音');
   await p.locator('#bookPrev').click();
   assert.equal(await p.locator('#bookName').innerText(),'早瀬律音');
@@ -92,6 +94,6 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('#bookName').innerText(),'九条詩乃');
   assert.equal(await p.locator('#bookStage .motion-frame').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('108 distinct outfit gestures, direct links, rapid switches, reduced motion and responsive layouts passed');
+  console.log('126 distinct outfit gestures, direct links, rapid switches, reduced motion and responsive layouts passed');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
