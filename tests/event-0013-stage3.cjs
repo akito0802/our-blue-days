@@ -53,3 +53,26 @@ const full=E.create({role:'staff',working:false});E.open(full,1);full.relationsh
 for(const topic of T.topics){if(full.phase==='ended')break;assert.equal(E.talk(full,topic.id),true);if(full.phase!=='ended')assert.equal(E.respond(full,{kind:'listen'}),true)}
 assert.equal(full.turn,100);assert.equal(full.phase,'ended');assert.equal(full.stopReason,'turn-limit');
 console.log('Stage 3: 240 synthetic opening contexts and 100 isolated topic paths tested; full production reachability and approval remain unverified.');
+
+assert.equal(E.verifiedKinds.length,50);assert.equal(E.verifiedMetrics.length,50);
+assert.ok(E.verifiedMetrics.every(n=>E.metrics.includes(n)));
+const ev=E.create({role:'staff',working:true,authorized:true,personalInterest:true});
+for(let i=0;i<50;i++){
+ const state=E.create({role:i===43?'customer':'staff',working:![35,37,38,39].includes(i),authorized:true,personalInterest:true});
+ const event={id:'fixture-'+i,kind:E.verifiedKinds[i],value:70,actor:'mashiro',demonstrated:true,fulfilled:true,mutual:true};
+ assert.equal(E.recordVerifiedEvent(state,event),true,event.kind);
+ assert.equal(E.recordVerifiedEvent(state,event),false);
+ assert.ok(state.impressions.some(x=>x.id===E.impressionRules[i].id));
+}
+assert.equal(E.recordVerifiedEvent(E.create(),{id:'help',kind:'authorizedHelp',value:80}),false);
+assert.equal(E.recordVerifiedEvent(ev,{id:'skill',kind:'verifiedCooking',value:80}),false);
+assert.equal(E.recordVerifiedEvent(ev,{id:'personal',kind:'mashiroPersonalInterest',actor:'mashiro',value:90}),false);
+const m=E.create();for(const name of E.metrics){
+ const value=Object.hasOwn(m.relationship,name)?m.relationship[name]:42;
+ assert.equal(E.recordMeasuredPsychology(m,{id:'fixture:'+name,name,value}),true,name);
+}
+assert.ok(E.psychologySnapshot(m).every(x=>x.observed&&x.source));
+assert.equal(E.recordMeasuredPsychology(m,{id:'fake',name:'恋愛感情',value:90}),false);
+assert.equal(E.recordMeasuredPsychology(m,{id:'unknown',name:'not-a-metric',value:90}),false);
+assert.equal(m.relationship.恋愛感情,0);
+console.log('50 verified evidence fixtures and 100 measurement routes checked; game-side producers not connected.');
