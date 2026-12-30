@@ -1,0 +1,1975 @@
+{
+  "status": "draft-unreconciled",
+  "Q003Recovered": [
+    "自然な初対面の挨拶",
+    "主人公の自己紹介",
+    "真白の自己紹介",
+    "お互いの名前の認識",
+    "呼び方の確認",
+    "学年についての交流",
+    "初対面の緊張感",
+    "来店目的の確認",
+    "主人公の勤務状況の認識",
+    "お互いの第一印象",
+    "店内の雰囲気についての交流",
+    "メニューの紹介",
+    "おすすめ商品の紹介",
+    "飲み物の好み",
+    "コーヒーについての交流",
+    "紅茶についての交流",
+    "スイーツについての交流",
+    "注文時の会話",
+    "接客への感謝",
+    "カフェ文化への関心",
+    "得意料理",
+    "好きな料理",
+    "苦手な食べ物",
+    "家庭料理への関心",
+    "お菓子作り",
+    "料理の経験",
+    "食材へのこだわり",
+    "料理の失敗談",
+    "料理を通じた気遣い",
+    "食事に対する価値観",
+    "アルバイト経験",
+    "仕事を始めた理由",
+    "接客業務への理解",
+    "新人スタッフへの配慮",
+    "業務上の協力",
+    "清掃・片付けへの姿勢"
+  ],
+  "impressions": [
+    {
+      "id": "I01",
+      "name": "明るく親しみやすい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I02",
+      "name": "礼儀正しい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I03",
+      "name": "自然体で話せる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I04",
+      "name": "話しかけやすい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I05",
+      "name": "穏やかで落ち着いた人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I06",
+      "name": "思いやりのある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I07",
+      "name": "周囲に気を配れる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I08",
+      "name": "相手の負担を理解できる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I09",
+      "name": "優しさを自然に示せる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I10",
+      "name": "相手の時間を尊重する人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I11",
+      "name": "誠実な人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I12",
+      "name": "信頼できそうな人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I13",
+      "name": "責任感のある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I14",
+      "name": "約束を大切にする人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I15",
+      "name": "言動に一貫性がある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I16",
+      "name": "仕事に理解がある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I17",
+      "name": "協力しやすい人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I18",
+      "name": "努力を惜しまない人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I19",
+      "name": "状況判断ができる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I20",
+      "name": "周囲と協調できる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I21",
+      "name": "料理への関心が高い人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I22",
+      "name": "料理の経験が豊富な人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I23",
+      "name": "食事を大切にする人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I24",
+      "name": "生活力がある人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I25",
+      "name": "自立している人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I26",
+      "name": "カフェの趣味が合う人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I27",
+      "name": "食文化への感性が似ている人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I28",
+      "name": "価値観が合う人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I29",
+      "name": "異なる考えを尊重できる人",
+      "approval": "recovered-exact-name"
+    },
+    {
+      "id": "I30",
+      "name": "趣味を共有しやすい人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I31",
+      "name": "話を丁寧に聞く人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I32",
+      "name": "会話が自然な人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I33",
+      "name": "質問が上手な人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I34",
+      "name": "ユーモアのある人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I35",
+      "name": "安心して話せる人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I36",
+      "name": "友人になれそうな人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I37",
+      "name": "もっと知りたい人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I38",
+      "name": "個人的に気になる人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I39",
+      "name": "特別な印象が残る人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I40",
+      "name": "また話してみたい人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I41",
+      "name": "まだよく知らない人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I42",
+      "name": "緊張している人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I43",
+      "name": "控えめな人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I44",
+      "name": "接客で会った人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I45",
+      "name": "判断材料が少ない人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I46",
+      "name": "距離を急ぐ人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I47",
+      "name": "仕事への配慮が不足する人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I48",
+      "name": "考えを押しつける人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I49",
+      "name": "警戒が必要な人",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "I50",
+      "name": "距離を置きたい人",
+      "approval": "draft-unreconciled"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "R001",
+      "action": 1,
+      "category": "親しみ・喜び",
+      "line": "こんにちは！ お会いできて嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R002",
+      "action": 1,
+      "category": "安心・信頼",
+      "line": "丁寧に声をかけてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R003",
+      "action": 1,
+      "category": "興味・好奇心",
+      "line": "今日はどんな飲み物をお探しですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R004",
+      "action": 1,
+      "category": "感謝・好感",
+      "line": "ご挨拶ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R005",
+      "action": 1,
+      "category": "協調・共感",
+      "line": "ゆっくり過ごせるようにご案内しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R006",
+      "action": 1,
+      "category": "照れ・戸惑い",
+      "line": "あっ、こちらこそ、こんにちは。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R007",
+      "action": 1,
+      "category": "中立・通常対応",
+      "line": "いらっしゃいませ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R008",
+      "action": 1,
+      "category": "驚き・意外性",
+      "line": "あ、気づくのが遅くなってすみません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R009",
+      "action": 1,
+      "category": "多忙・業務優先",
+      "line": "こんにちは。少々お待ちくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R010",
+      "action": 1,
+      "category": "警戒・境界尊重",
+      "line": "こんにちは。ご用件だけ伺ってもよろしいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R011",
+      "action": 2,
+      "category": "親しみ・喜び",
+      "line": "こんにちは！ 明るい声ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R012",
+      "action": 2,
+      "category": "安心・信頼",
+      "line": "元気な挨拶って気持ちがいいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R013",
+      "action": 2,
+      "category": "興味・好奇心",
+      "line": "何かいいことがあったんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R014",
+      "action": 2,
+      "category": "感謝・好感",
+      "line": "明るく声をかけてくれてありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R015",
+      "action": 2,
+      "category": "協調・共感",
+      "line": "店内でも心地よく過ごせるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R016",
+      "action": 2,
+      "category": "照れ・戸惑い",
+      "line": "ふふっ、ちょっとびっくりしちゃいました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R017",
+      "action": 2,
+      "category": "中立・通常対応",
+      "line": "こんにちは、どうぞ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R018",
+      "action": 2,
+      "category": "驚き・意外性",
+      "line": "わっ、元気ですね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R019",
+      "action": 2,
+      "category": "多忙・業務優先",
+      "line": "お待たせしないよう注文を確認しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R020",
+      "action": 2,
+      "category": "警戒・境界尊重",
+      "line": "すみません、店内では少し声を落としていただけると助かります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R021",
+      "action": 3,
+      "category": "親しみ・喜び",
+      "line": "私は橘真白です。お話しできて嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R022",
+      "action": 3,
+      "category": "安心・信頼",
+      "line": "橘真白と申します。丁寧に名乗ってくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R023",
+      "action": 3,
+      "category": "興味・好奇心",
+      "line": "私は橘真白です。今日はどうしてこちらへ？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R024",
+      "action": 3,
+      "category": "感謝・好感",
+      "line": "名乗ってくださってありがとう。私は橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R025",
+      "action": 3,
+      "category": "協調・共感",
+      "line": "橘真白です。無理のない範囲でお話ししましょうね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R026",
+      "action": 3,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、改まると少し照れますね。私は橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R027",
+      "action": 3,
+      "category": "中立・通常対応",
+      "line": "橘真白です。よろしくお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R028",
+      "action": 3,
+      "category": "驚き・意外性",
+      "line": "あ、自己紹介ですね。橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R029",
+      "action": 3,
+      "category": "多忙・業務優先",
+      "line": "今は仕事中なので短く失礼します。橘真白です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R030",
+      "action": 3,
+      "category": "警戒・境界尊重",
+      "line": "私は橘真白です。個人的なことはまだ少しずつでお願いしますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R031",
+      "action": 4,
+      "category": "親しみ・喜び",
+      "line": "こちらこそ！ 喜んでもらえて嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R032",
+      "action": 4,
+      "category": "安心・信頼",
+      "line": "そう言っていただけると安心します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R033",
+      "action": 4,
+      "category": "興味・好奇心",
+      "line": "何かお役に立てましたか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R034",
+      "action": 4,
+      "category": "感謝・好感",
+      "line": "ありがとうございます。その言葉が励みになります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R035",
+      "action": 4,
+      "category": "協調・共感",
+      "line": "気持ちよく過ごせるようにしたいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R036",
+      "action": 4,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、そんなに丁寧にお礼を言われると照れます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R037",
+      "action": 4,
+      "category": "中立・通常対応",
+      "line": "どういたしまして。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R038",
+      "action": 4,
+      "category": "驚き・意外性",
+      "line": "あ、ありがとうございます。そんなふうに言ってもらえるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R039",
+      "action": 4,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。次の注文を確認してきますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R040",
+      "action": 4,
+      "category": "警戒・境界尊重",
+      "line": "お気遣いは嬉しいです。仕事の一環なのでどうぞお気になさらず。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R041",
+      "action": 5,
+      "category": "親しみ・喜び",
+      "line": "おすすめをご案内するの、好きなんです！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R042",
+      "action": 5,
+      "category": "安心・信頼",
+      "line": "お好みに合うものを一緒に探しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R043",
+      "action": 5,
+      "category": "興味・好奇心",
+      "line": "甘いものと苦みのあるもの、どちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R044",
+      "action": 5,
+      "category": "感謝・好感",
+      "line": "聞いてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R045",
+      "action": 5,
+      "category": "協調・共感",
+      "line": "メニューを見ながら選びましょうか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R046",
+      "action": 5,
+      "category": "照れ・戸惑い",
+      "line": "あ、少し迷いますね。どれも良さがありますから。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R047",
+      "action": 5,
+      "category": "中立・通常対応",
+      "line": "本日のメニューからご案内します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R048",
+      "action": 5,
+      "category": "驚き・意外性",
+      "line": "おすすめですか？ まずお好みを聞かせてください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R049",
+      "action": 5,
+      "category": "多忙・業務優先",
+      "line": "メニューをご覧になって少々お待ちください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R050",
+      "action": 5,
+      "category": "警戒・境界尊重",
+      "line": "アレルギーがあれば先に教えてくださいね。確認できる範囲でご案内します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R051",
+      "action": 6,
+      "category": "親しみ・喜び",
+      "line": "コーヒーの香りって落ち着きますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R052",
+      "action": 6,
+      "category": "安心・信頼",
+      "line": "苦みが苦手でも無理しなくて大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R053",
+      "action": 6,
+      "category": "興味・好奇心",
+      "line": "酸味と苦みならどちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R054",
+      "action": 6,
+      "category": "感謝・好感",
+      "line": "コーヒーに興味を持ってくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R055",
+      "action": 6,
+      "category": "協調・共感",
+      "line": "飲みやすいものを一緒に考えましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R056",
+      "action": 6,
+      "category": "照れ・戸惑い",
+      "line": "私もまだ勉強中なんですけどね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R057",
+      "action": 6,
+      "category": "中立・通常対応",
+      "line": "コーヒーについてはメニューをご覧ください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R058",
+      "action": 6,
+      "category": "驚き・意外性",
+      "line": "豆の話ですか？ どんなところが気になります？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R059",
+      "action": 6,
+      "category": "多忙・業務優先",
+      "line": "詳しい説明は少し落ち着いてからでもいいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R060",
+      "action": 6,
+      "category": "警戒・境界尊重",
+      "line": "分からないことは確認してからお答えしますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R061",
+      "action": 7,
+      "category": "親しみ・喜び",
+      "line": "甘いものって、ちょっと幸せになりますよね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R062",
+      "action": 7,
+      "category": "安心・信頼",
+      "line": "お好きな甘さに合わせて選びましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R063",
+      "action": 7,
+      "category": "興味・好奇心",
+      "line": "焼き菓子と冷たいデザート、どちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R064",
+      "action": 7,
+      "category": "感謝・好感",
+      "line": "スイーツに興味を持ってくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R065",
+      "action": 7,
+      "category": "協調・共感",
+      "line": "飲み物との組み合わせも考えてみましょうか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R066",
+      "action": 7,
+      "category": "照れ・戸惑い",
+      "line": "ふふっ、話していると食べたくなっちゃいますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R067",
+      "action": 7,
+      "category": "中立・通常対応",
+      "line": "スイーツはこちらの欄です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R068",
+      "action": 7,
+      "category": "驚き・意外性",
+      "line": "デザートから選ぶんですね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R069",
+      "action": 7,
+      "category": "多忙・業務優先",
+      "line": "在庫を確認しますので少しお待ちください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R070",
+      "action": 7,
+      "category": "警戒・境界尊重",
+      "line": "食材の確認が必要なら遠慮なく言ってくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R071",
+      "action": 8,
+      "category": "親しみ・喜び",
+      "line": "この雰囲気、私も好きなんです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R072",
+      "action": 8,
+      "category": "安心・信頼",
+      "line": "落ち着けるって言ってもらえると安心します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R073",
+      "action": 8,
+      "category": "興味・好奇心",
+      "line": "どんな雰囲気のお店が好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R074",
+      "action": 8,
+      "category": "感謝・好感",
+      "line": "お店を褒めてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R075",
+      "action": 8,
+      "category": "協調・共感",
+      "line": "他のお客様も気持ちよく過ごせるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R076",
+      "action": 8,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、私まで嬉しくなっちゃいます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R077",
+      "action": 8,
+      "category": "中立・通常対応",
+      "line": "ありがとうございます。ごゆっくりどうぞ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R078",
+      "action": 8,
+      "category": "驚き・意外性",
+      "line": "内装に気づいてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R079",
+      "action": 8,
+      "category": "多忙・業務優先",
+      "line": "ゆっくり見ていってくださいね。私は注文を確認します。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R080",
+      "action": 8,
+      "category": "警戒・境界尊重",
+      "line": "店内の撮影などはルールを確認してくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R081",
+      "action": 9,
+      "category": "親しみ・喜び",
+      "line": "料理の話なら楽しくなっちゃいます！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R082",
+      "action": 9,
+      "category": "安心・信頼",
+      "line": "得意なものだけでなく、作りやすいものも大事ですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R083",
+      "action": 9,
+      "category": "興味・好奇心",
+      "line": "どんな料理を作るのが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R084",
+      "action": 9,
+      "category": "感謝・好感",
+      "line": "料理に興味を持ってくれてありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R085",
+      "action": 9,
+      "category": "協調・共感",
+      "line": "食べる人に合わせた献立を考えるのも好きです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R086",
+      "action": 9,
+      "category": "照れ・戸惑い",
+      "line": "得意って言えるほどかは分かりませんけど、料理は好きです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R087",
+      "action": 9,
+      "category": "中立・通常対応",
+      "line": "料理は趣味の一つです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R088",
+      "action": 9,
+      "category": "驚き・意外性",
+      "line": "いきなり料理の話になるとは思いませんでした。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R089",
+      "action": 9,
+      "category": "多忙・業務優先",
+      "line": "料理の話は休憩のときにできたらいいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R090",
+      "action": 9,
+      "category": "警戒・境界尊重",
+      "line": "家での詳しいことは、もう少し知り合ってからでお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R091",
+      "action": 10,
+      "category": "親しみ・喜び",
+      "line": "料理するんですね！ いいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R092",
+      "action": 10,
+      "category": "安心・信頼",
+      "line": "経験の多さより、楽しめることが大事ですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R093",
+      "action": 10,
+      "category": "興味・好奇心",
+      "line": "どんな料理を作ったことがありますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R094",
+      "action": 10,
+      "category": "感謝・好感",
+      "line": "経験を話してくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R095",
+      "action": 10,
+      "category": "協調・共感",
+      "line": "お互いに工夫を教え合えたら楽しそうですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R096",
+      "action": 10,
+      "category": "照れ・戸惑い",
+      "line": "わあ、聞いているだけでお腹が空きそう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R097",
+      "action": 10,
+      "category": "中立・通常対応",
+      "line": "そうなんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R098",
+      "action": 10,
+      "category": "驚き・意外性",
+      "line": "料理経験があるんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R099",
+      "action": 10,
+      "category": "多忙・業務優先",
+      "line": "続きは手が空いたときに聞きたいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R100",
+      "action": 10,
+      "category": "警戒・境界尊重",
+      "line": "経験のこと、話せる範囲で大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R101",
+      "action": 11,
+      "category": "親しみ・喜び",
+      "line": "カフェ巡り、私も好きです！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R102",
+      "action": 11,
+      "category": "安心・信頼",
+      "line": "お気に入りのお店があるとほっとしますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R103",
+      "action": 11,
+      "category": "興味・好奇心",
+      "line": "静かなお店と賑やかなお店、どちらが好きですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R104",
+      "action": 11,
+      "category": "感謝・好感",
+      "line": "好きなことを話してくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R105",
+      "action": 11,
+      "category": "協調・共感",
+      "line": "雰囲気やメニューを比べるのも楽しいですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R106",
+      "action": 11,
+      "category": "照れ・戸惑い",
+      "line": "ふふ、話し始めると長くなっちゃいそう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R107",
+      "action": 11,
+      "category": "中立・通常対応",
+      "line": "カフェ巡りをするんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R108",
+      "action": 11,
+      "category": "驚き・意外性",
+      "line": "共通の趣味があるとは思いませんでした。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R109",
+      "action": 11,
+      "category": "多忙・業務優先",
+      "line": "今は接客中なので、また落ち着いたときに。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R110",
+      "action": 11,
+      "category": "警戒・境界尊重",
+      "line": "個人的なお出かけの約束はまだ控えたいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R111",
+      "action": 12,
+      "category": "親しみ・喜び",
+      "line": "食事を大切にする考え方、素敵ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R112",
+      "action": 12,
+      "category": "安心・信頼",
+      "line": "無理せず続けられるのがいいと思います。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R113",
+      "action": 12,
+      "category": "興味・好奇心",
+      "line": "料理するとき、何を大切にしていますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R114",
+      "action": 12,
+      "category": "感謝・好感",
+      "line": "考えを聞かせてくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R115",
+      "action": 12,
+      "category": "協調・共感",
+      "line": "人によって大切にすることは違いますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R116",
+      "action": 12,
+      "category": "照れ・戸惑い",
+      "line": "少し真面目な話になりましたね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R117",
+      "action": 12,
+      "category": "中立・通常対応",
+      "line": "そういう考え方もありますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R118",
+      "action": 12,
+      "category": "驚き・意外性",
+      "line": "料理から価値観の話になるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R119",
+      "action": 12,
+      "category": "多忙・業務優先",
+      "line": "続きは時間に余裕があるときにしましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R120",
+      "action": 12,
+      "category": "警戒・境界尊重",
+      "line": "食事の考え方を押しつけ合わないでいたいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R121",
+      "action": 13,
+      "category": "親しみ・喜び",
+      "line": "仕事に興味があるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R122",
+      "action": 13,
+      "category": "安心・信頼",
+      "line": "初めてだと分からないこともありますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R123",
+      "action": 13,
+      "category": "興味・好奇心",
+      "line": "接客のどんなところが気になりますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R124",
+      "action": 13,
+      "category": "感謝・好感",
+      "line": "仕事に関心を持ってくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R125",
+      "action": 13,
+      "category": "協調・共感",
+      "line": "担当や決まりを確認しながら働くのが大切ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R126",
+      "action": 13,
+      "category": "照れ・戸惑い",
+      "line": "仕事の話って少し緊張しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R127",
+      "action": 13,
+      "category": "中立・通常対応",
+      "line": "アルバイトについてはお店の案内をご確認ください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R128",
+      "action": 13,
+      "category": "驚き・意外性",
+      "line": "仕事について聞かれるとは思いませんでした。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R129",
+      "action": 13,
+      "category": "多忙・業務優先",
+      "line": "すみません、今は勤務中なので詳しくは話せません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R130",
+      "action": 13,
+      "category": "警戒・境界尊重",
+      "line": "個人のシフトや内部事情はお答えできないことがあります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R131",
+      "action": 14,
+      "category": "親しみ・喜び",
+      "line": "そう言っていただけると嬉しいです！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R132",
+      "action": 14,
+      "category": "安心・信頼",
+      "line": "丁寧に仕事をしたいと思っています。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R133",
+      "action": 14,
+      "category": "興味・好奇心",
+      "line": "仕事で大切にしていることってありますか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R134",
+      "action": 14,
+      "category": "感謝・好感",
+      "line": "頑張っているところを見てくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R135",
+      "action": 14,
+      "category": "協調・共感",
+      "line": "一人だけでなく、みんなで支え合うことが大事ですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R136",
+      "action": 14,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、ちょっと照れますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R137",
+      "action": 14,
+      "category": "中立・通常対応",
+      "line": "ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R138",
+      "action": 14,
+      "category": "驚き・意外性",
+      "line": "そんなところまで見ていたんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R139",
+      "action": 14,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。次の作業に戻りますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R140",
+      "action": 14,
+      "category": "警戒・境界尊重",
+      "line": "仕事ぶりを褒めてくださるのは嬉しいですが、個人的な評価とは別ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R141",
+      "action": 15,
+      "category": "親しみ・喜び",
+      "line": "経験があるんですね！",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R142",
+      "action": 15,
+      "category": "安心・信頼",
+      "line": "仕事で困ることもありますよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R143",
+      "action": 15,
+      "category": "興味・好奇心",
+      "line": "差し支えなければどんな経験か聞いてもいいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R144",
+      "action": 15,
+      "category": "感謝・好感",
+      "line": "お話ししてくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R145",
+      "action": 15,
+      "category": "協調・共感",
+      "line": "経験を生かすにも、お店ごとのルールが大切ですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R146",
+      "action": 15,
+      "category": "照れ・戸惑い",
+      "line": "私もまだ学ぶことはたくさんあります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R147",
+      "action": 15,
+      "category": "中立・通常対応",
+      "line": "そうなんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R148",
+      "action": 15,
+      "category": "驚き・意外性",
+      "line": "アルバイト経験のお話ですか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R149",
+      "action": 15,
+      "category": "多忙・業務優先",
+      "line": "詳しい話はまた手が空いたときにお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R150",
+      "action": 15,
+      "category": "警戒・境界尊重",
+      "line": "前の職場の内部情報は無理に話さなくていいですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R151",
+      "action": 16,
+      "category": "親しみ・喜び",
+      "line": "助かります！ 担当を確認して一緒に進めましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R152",
+      "action": 16,
+      "category": "安心・信頼",
+      "line": "声をかけてくれて安心しました。まず担当を確認しようね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R153",
+      "action": 16,
+      "category": "興味・好奇心",
+      "line": "どの作業なら担当できそうですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R154",
+      "action": 16,
+      "category": "感謝・好感",
+      "line": "協力の申し出、ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R155",
+      "action": 16,
+      "category": "協調・共感",
+      "line": "担当の範囲で連携しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R156",
+      "action": 16,
+      "category": "照れ・戸惑い",
+      "line": "あっ、ありがとう。でも先に確認しないとね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R157",
+      "action": 16,
+      "category": "中立・通常対応",
+      "line": "責任者に確認してからお願いします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R158",
+      "action": 16,
+      "category": "驚き・意外性",
+      "line": "手伝ってくれるんですね。まず役割を確認しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R159",
+      "action": 16,
+      "category": "多忙・業務優先",
+      "line": "今は忙しいので指示が出るまで待ってください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R160",
+      "action": 16,
+      "category": "警戒・境界尊重",
+      "line": "許可されていない作業はしないでくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R161",
+      "action": 17,
+      "category": "親しみ・喜び",
+      "line": "気にかけてくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R162",
+      "action": 17,
+      "category": "安心・信頼",
+      "line": "そう言ってもらえると少しほっとします。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R163",
+      "action": 17,
+      "category": "興味・好奇心",
+      "line": "お待ちいただけるということですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R164",
+      "action": 17,
+      "category": "感謝・好感",
+      "line": "ありがとうございます。助かります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R165",
+      "action": 17,
+      "category": "協調・共感",
+      "line": "周りにも気を配ってくださっているんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R166",
+      "action": 17,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、忙しそうに見えましたか。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R167",
+      "action": 17,
+      "category": "中立・通常対応",
+      "line": "お気遣いありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R168",
+      "action": 17,
+      "category": "驚き・意外性",
+      "line": "気づいてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R169",
+      "action": 17,
+      "category": "多忙・業務優先",
+      "line": "では先に注文を確認してきますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R170",
+      "action": 17,
+      "category": "警戒・境界尊重",
+      "line": "大丈夫です。無理に手伝わなくていいですからね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R171",
+      "action": 18,
+      "category": "親しみ・喜び",
+      "line": "そんなふうに思ってもらえると嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R172",
+      "action": 18,
+      "category": "安心・信頼",
+      "line": "安心して過ごしてもらえたならよかったです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R173",
+      "action": 18,
+      "category": "興味・好奇心",
+      "line": "どんなところでそう感じたんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R174",
+      "action": 18,
+      "category": "感謝・好感",
+      "line": "ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R175",
+      "action": 18,
+      "category": "協調・共感",
+      "line": "お互いに気遣えるといいですよね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R176",
+      "action": 18,
+      "category": "照れ・戸惑い",
+      "line": "えへへ、照れちゃいますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R177",
+      "action": 18,
+      "category": "中立・通常対応",
+      "line": "ありがとうございます。お気になさらず。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R178",
+      "action": 18,
+      "category": "驚き・意外性",
+      "line": "あ、急に褒められてびっくりしました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R179",
+      "action": 18,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。仕事に戻りますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R180",
+      "action": 18,
+      "category": "警戒・境界尊重",
+      "line": "親切にするのは仕事でも大切なことなので、気にしないでくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R181",
+      "action": 19,
+      "category": "親しみ・喜び",
+      "line": "ゆっくり聞いてくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R182",
+      "action": 19,
+      "category": "安心・信頼",
+      "line": "無理に話さなくていいと感じます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R183",
+      "action": 19,
+      "category": "興味・好奇心",
+      "line": "どんなところが気になりましたか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R184",
+      "action": 19,
+      "category": "感謝・好感",
+      "line": "最後まで聞いてくださってありがとう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R185",
+      "action": 19,
+      "category": "協調・共感",
+      "line": "お互いに話を聞けるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R186",
+      "action": 19,
+      "category": "照れ・戸惑い",
+      "line": "あ、私ばかり話していませんでしたか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R187",
+      "action": 19,
+      "category": "中立・通常対応",
+      "line": "聞いてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R188",
+      "action": 19,
+      "category": "驚き・意外性",
+      "line": "静かに聞いてくださるんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R189",
+      "action": 19,
+      "category": "多忙・業務優先",
+      "line": "そろそろ仕事に戻りますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R190",
+      "action": 19,
+      "category": "警戒・境界尊重",
+      "line": "詳しいことは話せる範囲だけにしますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R191",
+      "action": 20,
+      "category": "親しみ・喜び",
+      "line": "気を遣ってくださって嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R192",
+      "action": 20,
+      "category": "安心・信頼",
+      "line": "待ってもらえると安心して仕事に戻れます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R193",
+      "action": 20,
+      "category": "興味・好奇心",
+      "line": "お時間は大丈夫ですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R194",
+      "action": 20,
+      "category": "感謝・好感",
+      "line": "ご協力ありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R195",
+      "action": 20,
+      "category": "協調・共感",
+      "line": "他のお客様への配慮も助かります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R196",
+      "action": 20,
+      "category": "照れ・戸惑い",
+      "line": "すみません、少し慌ただしくて。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R197",
+      "action": 20,
+      "category": "中立・通常対応",
+      "line": "少々お待ちください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R198",
+      "action": 20,
+      "category": "驚き・意外性",
+      "line": "混雑に気づいてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R199",
+      "action": 20,
+      "category": "多忙・業務優先",
+      "line": "ありがとうございます。順番に対応しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R200",
+      "action": 20,
+      "category": "警戒・境界尊重",
+      "line": "無理に待たなくても大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R201",
+      "action": 21,
+      "category": "親しみ・喜び",
+      "line": "ふふっ、ゆっくりで大丈夫ですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R202",
+      "action": 21,
+      "category": "安心・信頼",
+      "line": "急がなくても大丈夫です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R203",
+      "action": 21,
+      "category": "興味・好奇心",
+      "line": "何か伝えたいことがあるんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R204",
+      "action": 21,
+      "category": "感謝・好感",
+      "line": "声をかけてくださってありがとうございます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R205",
+      "action": 21,
+      "category": "協調・共感",
+      "line": "言葉が出ないときは無理しなくていいですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R206",
+      "action": 21,
+      "category": "照れ・戸惑い",
+      "line": "私も最初は緊張することがあります。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R207",
+      "action": 21,
+      "category": "中立・通常対応",
+      "line": "お決まりになったらお声掛けください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R208",
+      "action": 21,
+      "category": "驚き・意外性",
+      "line": "あ、大丈夫ですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R209",
+      "action": 21,
+      "category": "多忙・業務優先",
+      "line": "少し時間を置いてから伺いますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R210",
+      "action": 21,
+      "category": "警戒・境界尊重",
+      "line": "話したくなければ無理に話さなくて大丈夫です。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R211",
+      "action": 22,
+      "category": "親しみ・喜び",
+      "line": "ふふっ、ちょっと笑っちゃいました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R212",
+      "action": 22,
+      "category": "安心・信頼",
+      "line": "気楽に話してもらえるといいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R213",
+      "action": 22,
+      "category": "興味・好奇心",
+      "line": "普段から冗談を言うのが好きなんですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R214",
+      "action": 22,
+      "category": "感謝・好感",
+      "line": "和ませようとしてくださったんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R215",
+      "action": 22,
+      "category": "協調・共感",
+      "line": "みんなが笑える冗談っていいですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R216",
+      "action": 22,
+      "category": "照れ・戸惑い",
+      "line": "あはは、少し返事に迷っちゃいました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R217",
+      "action": 22,
+      "category": "中立・通常対応",
+      "line": "そうなんですね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R218",
+      "action": 22,
+      "category": "驚き・意外性",
+      "line": "急な冗談でびっくりしました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R219",
+      "action": 22,
+      "category": "多忙・業務優先",
+      "line": "ごめんなさい、今は注文を確認しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R220",
+      "action": 22,
+      "category": "警戒・境界尊重",
+      "line": "人を傷つける冗談は控えてもらえると嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R221",
+      "action": 23,
+      "category": "親しみ・喜び",
+      "line": "お話ししたい気持ちは嬉しいです。まずはゆっくりね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R222",
+      "action": 23,
+      "category": "安心・信頼",
+      "line": "安心できる距離で話しましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R223",
+      "action": 23,
+      "category": "興味・好奇心",
+      "line": "何についてお話ししたいですか？",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R224",
+      "action": 23,
+      "category": "感謝・好感",
+      "line": "関心を持ってくださってありがとう。でも急がなくていいですよ。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R225",
+      "action": 23,
+      "category": "協調・共感",
+      "line": "お互いに無理のない距離を大切にしましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R226",
+      "action": 23,
+      "category": "照れ・戸惑い",
+      "line": "あっ、少し近いかもしれません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R227",
+      "action": 23,
+      "category": "中立・通常対応",
+      "line": "まだ初対面なので、普通にお話ししましょう。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R228",
+      "action": 23,
+      "category": "驚き・意外性",
+      "line": "わっ、急に距離を縮められると驚きます。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R229",
+      "action": 23,
+      "category": "多忙・業務優先",
+      "line": "今は仕事中なので個人的なお話はできません。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R230",
+      "action": 23,
+      "category": "警戒・境界尊重",
+      "line": "ごめんなさい。これ以上距離を詰めないでください。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R231",
+      "action": 24,
+      "category": "親しみ・喜び",
+      "line": "ありがとうございました！ また機会があれば。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R232",
+      "action": 24,
+      "category": "安心・信頼",
+      "line": "お気をつけてお帰りくださいね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R233",
+      "action": 24,
+      "category": "興味・好奇心",
+      "line": "またお店に来られる機会があれば嬉しいです。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R234",
+      "action": 24,
+      "category": "感謝・好感",
+      "line": "ご挨拶ありがとうございました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R235",
+      "action": 24,
+      "category": "協調・共感",
+      "line": "お互いにいい一日になりますように。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R236",
+      "action": 24,
+      "category": "照れ・戸惑い",
+      "line": "あ、もうお帰りなんですね。お気をつけて。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R237",
+      "action": 24,
+      "category": "中立・通常対応",
+      "line": "ありがとうございました。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R238",
+      "action": 24,
+      "category": "驚き・意外性",
+      "line": "あ、失礼しますね。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R239",
+      "action": 24,
+      "category": "多忙・業務優先",
+      "line": "またのご来店をお待ちしています。",
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "R240",
+      "action": 24,
+      "category": "警戒・境界尊重",
+      "line": "ご挨拶だけで大丈夫ですよ。お気をつけて。",
+      "approval": "draft-unreconciled"
+    }
+  ]
+}
