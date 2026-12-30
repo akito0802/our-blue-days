@@ -8,7 +8,7 @@
 .e13-subtitle{text-align:center;font-size:.84rem;color:var(--e13-caramel);margin:0 0 14px}
 .e13-scene{position:relative;height:clamp(180px,38vh,320px);overflow:hidden;display:flex;justify-content:center;align-items:flex-end;border:1px solid #d8b99c70;border-radius:12px;background:#745842}
 .e13-backdrop{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
-.e13-portrait{position:relative;z-index:1;height:96%;max-width:90%;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
+.e13-portrait{position:relative;z-index:1;height:96%;aspect-ratio: .60;max-width:90%;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
 .e13-portrait-img{height:100%;width:100%;object-fit:contain;object-position:bottom}
 .e13-portrait-img.e13-atlas{position:absolute;max-width:none;max-height:none;object-fit:fill}
 .e13-art-fallback{padding:12px;background:#49362b;color:#fff;border-radius:8px}
