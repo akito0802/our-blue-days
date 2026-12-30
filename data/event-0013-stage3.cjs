@@ -35,7 +35,7 @@ const topicMetrics=[
 function create(ctx={}){
  const s=S2.create(ctx);
  const abilities={};for(const k of ['cooking','work','social','life','study'])abilities[k]=Number.isFinite(ctx.abilities?.[k])?num(ctx.abilities[k]):null;
- return {...s,ctx:{abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
+ return {...s,ctx:{playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
 }
 function observe(s,name,value,source){
  if(!metrics.includes(name)||!Number.isFinite(value)||!source)return false;
@@ -132,7 +132,7 @@ function open(s,a){
  if(!canOpen(s,a))return false;
  const c=category(s,a),r=S2.getReaction(a,c);
  s.openingReaction=r.id;s.turn=1;s.status='draft-opened';
- const name=a===3?'僕の名前は、{playerFull}です。よろしくお願いします。':actionLines[a-1];
+ const name=a===3&&s.ctx.playerName?'僕の名前は、'+s.ctx.playerName+'です。よろしくお願いします。':actionLines[a-1];
  s.history.push({speaker:'player',line:name,actionId:a},{speaker:'mashiro',line:r.line,reactionId:r.id});
  if(a===3){s.knownName=true;s.knownHerName=r.line.includes('橘真白');}
  if(s.role==='customer')evidence(s,'customerMeeting',r.id,2);
