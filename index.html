@@ -950,6 +950,11 @@ body.low-motion #game.obd-event0008 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0011.js?v=3"></script>
 <script src="data/event-0012.js?v=5"></script>
 <script src="data/event-0012-audio.js?v=1"></script>
+<script src="data/event-0013-runtime.js?v=1"></script>
+<script src="data/event-0013-audio.js?v=1"></script>
+<script src="data/event-0013-presentation.js?v=1"></script>
+<link rel="stylesheet" href="data/event-0013-presentation.css?v=1">
+<style>#game.obd-event0013{display:block!important}#game.obd-event0013[hidden]{display:none!important}#game.obd-event0013>.story{display:none!important}#game.obd-event0013>#panel{width:min(100%,760px);max-width:760px;margin:auto;overflow-wrap:anywhere;min-width:0;height:auto;max-height:none;overflow:auto;padding:10px}#game.obd-event0013 .e13-shell{max-width:100%}#game.obd-event0013 .e13-preview{border-radius:12px}</style>
 <style>#game.obd-event0012 .dialogue{border-color:#829ec5!important}#game.obd-event0012 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#game.obd-event0012 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}#game.obd-event0012 .e12-boundary{background:linear-gradient(145deg,#182238,#344567)!important;color:#e4eaf5!important;text-align:center;border:1px solid #829ec5;padding:14px!important}#game.obd-event0012 .e12-boundary small{color:#dce7f8!important}#game.obd-event0012 .e12-boundary .e12-player-line{background:#263650!important;color:#e4eaf5!important;text-align:left}#game.obd-event0012 .e12-player-line{border-left:3px solid #829ec5}</style>
 <style>#game.obd-event0011 .dialogue{border-color:#c4775c!important}#game.obd-event0011 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#game.obd-event0011 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}#game.obd-event0011 .e11-boundary{background:linear-gradient(140deg,#fff5ed,#efc4ab)!important;color:#302a3b!important;text-align:center;border:1px solid #c4775c;padding:12px!important}#game.obd-event0011 .e11-portrait{height:clamp(90px,20dvh,175px);display:flex;justify-content:center;overflow:hidden}#game.obd-event0011 .e11-portrait .cast-image{height:100%;max-height:100%;max-width:100%}</style>
 <script>
@@ -6828,6 +6833,97 @@ const e12ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){out=
 if(E12A)THEMES.shizuku0012={name:'星影のノクターン',bpm:E12A.bpm,notes:E12A.score.flatMap(b=>b.notes),bass:E12A.score.map(b=>b.bass)};
 const e12ThemeBase=themeFor;themeFor=function(s){return E12A&&e12Active(s)?'shizuku0012':e12ThemeBase(s)};
 const e12BeatBase=audioBeat;audioBeat=function(){if(audioTheme!=='shizuku0012')return e12BeatBase();if(!audioCtx||audioCtx.state!=='running'||!state?.settings.bgm||document.hidden)return;E12A.schedule(audioCtx,musicGain,audioIndex++,audioCtx.currentTime+.025,e11Instrument,o=>{audioNodes.push(o);return ()=>{audioNodes=audioNodes.filter(x=>x!==o)}})};
+
+/* EVENT 0013 — draft integration. Publication gate remains closed until exact specs and CI pass. */
+const E13=globalThis.OBDEvent13Runtime,E13P=globalThis.OBDEvent13Presentation,E13A=globalThis.OBDEvent13Audio,E13_AT=17*DAY+840;
+const e13Active=s=>s?.event0013?.status==='active';
+let e13Rendered=false,e13Group=null,e13Page=0,e13Music=null,e13MusicCtx=null;
+function e13Context(s){
+ const shift=s.economy?.shifts?.find(x=>x.job==='cafe'&&x.status==='planned'&&x.start<=E13_AT&&E13_AT<x.start+30);
+ const employed=s.economy?.job==='cafe',sessions=s.market?.work?.cafe?.sessions||0;
+ const role=employed&&shift?(sessions?'staff':'new'):'customer',n=s.npcs.mashiro,parts=playerParts(s);
+ // Saturday café duty is part of this authored encounter; no wages or actual task completion are invented.
+ const availableMinutes=shift?Math.max(1,Math.min(15,shift.start+29-E13_AT)):30;
+ return {role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:{joy:n.emotions.happiness*.35,neutral:35,guard:n.emotions.stress*.3,shyness:20}};
+}
+function e13Begin(s){
+ if(!E13||!E13P||!introEnabled(s)||s.event0013||s.elapsed!==E13_AT||introPending(s)?.id!=='0013'||s.event0012?.status!=='completed')return false;
+ s.event0013={schema:1,status:'active',phase:'title',engine:E13.make(e13Context(s))};
+ s.location='cafe';s.visited=[...new Set([...s.visited,'cafe'])];tab='action';return true;
+}
+function e13Complete(s){
+ const w=s.event0013,a=w.engine;if(!e13Active(s)||w.phase!=='result'||!a.final||s.elapsed!==E13_AT)return false;
+ w.status='completed';const r=s.relations.mashiro.player,rev=s.relations.player.mashiro;
+ if(a.state.openingReaction){r.met=rev.met=true;const p=a.state.relationship;
+ r.trust=clamp(r.trust+Math.max(-3,Math.min(3,p.信頼度-a.initialRelationship.信頼度)));
+ // Work courtesy is not personal affection; no dating, phone contact or appointment is granted.
+ r.friendship=clamp(r.friendship+Math.min(2,p.友情度));}
+ introSync(s);tick(s,Math.max(1,a.state.minutes));s.speaker='ナレーション';s.dialogue='カフェでのひとときが終わった。';return true;
+}
+function e13Advance(s,op){
+ const w=s.event0013;if(!e13Active(s)||s.elapsed!==E13_AT||!op)return false;
+ if(w.phase==='title'){if(op.type!=='start')return false;w.phase='interaction';return true}
+ if(w.phase==='result')return op.type==='finish'&&e13Complete(s);
+ if(!['open','talk','respond','boundary','finish','resume'].includes(op.type))return false;
+ if(op.type==='respond'&&op.kind==='answer')return false; // No invented free-text interpretation.
+ // Resume is offered only as an authored short interval; no fabricated off-duty permission.
+ if(op.type==='resume'&&(!w.engine.state.crowded||w.engine.state.phase!=='paused'||op.ctx?.working!==true||op.ctx?.willing!==true))return false;
+ if(!E13.step(w.engine,op))return false;
+ if(w.engine.state.phase==='ended'){E13.finalize(w.engine);w.phase='result'}return true;
+}
+const e13ValidateBase=validate;
+validate=function(s){
+ const raw=s.event0013,v=e13ValidateBase(s);if(!raw)return v;
+ if(!E13||!introEnabled(v)||v.event0012?.status!=='completed'||raw.schema!==1||!['active','completed'].includes(raw.status)||!['title','interaction','result'].includes(raw.phase)||!raw.engine||!Array.isArray(raw.engine.ops)||raw.engine.ops.length>1500)throw Error('真白イベントの保存内容が不正です');
+ const init=raw.engine.initial;if(!init||!['customer','new','staff'].includes(init.role)||init.working!==true||typeof init.crowded!=='boolean'||typeof init.authorized!=='boolean'||!Number.isInteger(init.availableMinutes)||init.availableMinutes<1||init.availableMinutes>30||typeof init.playerName!=='string'||init.playerName!==v.name||init.role==='customer'&&init.authorized)throw Error('真白イベントの初期条件が不正です');
+ // Only operations issued by the game adapter are allowed in browser save replay.
+ if(raw.engine.ops.some(o=>!o||!['open','talk','respond','boundary','finish','resume'].includes(o.type)||o.type==='respond'&&o.kind==='answer'||o.type==='resume'&&(o.ctx?.working!==true||o.ctx?.willing!==true||o.ctx?.crowded!==false||o.ctx?.timeAvailable!==true||o.ctx?.availableMinutes!==undefined)))throw Error('真白イベントの操作履歴が不正です');
+ const engine=E13.load(JSON.stringify({schema:1,event:'0013',initial:init,ops:raw.engine.ops,finalized:raw.phase==='result'}));
+ if(!engine||raw.phase==='title'&&engine.ops.length||raw.phase==='interaction'&&engine.state.phase==='ended'||raw.phase==='result'&&!engine.final||raw.status==='completed'&&(raw.phase!=='result'||v.elapsed<E13_AT+Math.max(1,engine.state.minutes))||raw.status==='active'&&(v.elapsed!==E13_AT||v.location!=='cafe'||v.phone.contacts.includes('mashiro')))throw Error('真白イベントの進行状態が不正です');
+ v.event0013={schema:1,status:raw.status,phase:raw.phase,engine,reunited:raw.reunited===true};introSync(v);return v;
+};
+function e13Reset(){e13Group=null;e13Page=0}
+function e13Draw(){
+ const s=state,w=s.event0013,a=w.engine.state,p=$('panel'),game=$('game');cancelCut();showGame();tab='action';e13Rendered=true;game.classList.add('obd-event0013');game.dataset.e13Phase=w.phase;p.classList.add('e13-preview');$('nav').hidden=true;
+ const m=840+a.minutes;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent='2027年4月24日（土）';
+ const cursor=w.engine.ops.length,phase=w.phase;const valid=()=>state===s&&s.event0013===w&&w.phase===phase&&w.engine.ops.length===cursor&&!storageBusy&&!pendingCut;
+ const act=op=>{if(valid()&&e13Advance(s,op)){e13Reset();playSfx();save(true);render()}};
+ const menu=fn=>{if(valid()){fn();e13Draw()}};
+ const choices=[];const add=(label,fn)=>choices.push({label,onClick:fn});
+ const lastPlayer=a.history.findLast(h=>h.speaker==='player'),lastHer=a.history.findLast(h=>h.speaker==='mashiro');
+ const reaction=a.openingReaction?(Number(a.openingReaction.slice(1))-1)%10:6;
+ const model={phase:w.phase==='interaction'?'dialogue':w.phase,working:a.working,psychology:a.psychology,reaction,playerName:s.name,speakerName:a.knownHerName?'橘 真白':a.role==='customer'?'カフェの店員':'スタッフ',playerLine:lastPlayer?.line,line:lastHer?.line||'午後のカフェ。目の前のスタッフがこちらに気づいた。',choices};
+ if(w.phase==='result'){model.ending=w.engine.final.ending;model.result=w.engine.final.result}
+ else if(w.phase==='interaction'){
+  if(a.phase==='opening'){const opts=E13.foundation.data.actions.map((label,i)=>({label,i:i+1})).filter(o=>E13.engine.canOpen(a,o.i));for(const o of opts.slice(e13Page*8,e13Page*8+8))add(o.label,()=>act({type:'open',action:o.i}));if(e13Page>0)add('前の行動',()=>menu(()=>e13Page--));if((e13Page+1)*8<opts.length)add('次の行動',()=>menu(()=>e13Page++))}
+  else if(a.phase==='boundary'){add('真白の意思を尊重して交流を終える',()=>act({type:'boundary',respect:true}));add('拒否を無視して話を続ける',()=>act({type:'boundary',respect:false}))}
+  else if(a.phase==='paused'){add('仕事が落ち着くまで待つ（本人の了承）',()=>act({type:'resume',ctx:{willing:true,crowded:false,timeAvailable:true,working:true}}));add('仕事を優先して交流を終える',()=>act({type:'finish'}))}
+  else if(a.pending){for(const [kind,label] of [['listen','相手の話を丁寧に聞く'],['respect','無理に答えなくても大丈夫と伝える'],['skip','別の話題にする'],['pressure','答えたくないことを強く求める']])add(label,()=>act({type:'respond',kind}));add('交流を終える',()=>act({type:'finish'}))}
+  else if(e13Group){const opts=E13.engine.choices(a,e13Group);for(const t of opts.slice(e13Page*7,e13Page*7+7))add(t.question,()=>act({type:'talk',id:t.id}));if(e13Page>0)add('前の話題',()=>menu(()=>e13Page--));if((e13Page+1)*7<opts.length)add('次の話題',()=>menu(()=>e13Page++));add('分類に戻る',()=>menu(e13Reset));add('交流を終える',()=>act({type:'finish'}))}
+  else{const groups=E13.engine.groups(a);for(const g of groups.slice(e13Page*7,e13Page*7+7))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*7<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
+ }
+ E13P.render(p,model,{start:()=>act({type:'start'}),finish:()=>act({type:'finish'})});
+ p.append(node('small','開発検証中｜'+a.turn+'往復｜'+a.role+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));p.scrollTop=0;
+ updateAudio();
+}
+const e13RenderBase=render;
+render=function(){if(state&&e13Begin(state)){e13Reset();save(true)}if(e13Active(state)){e13Draw();return}if(e13Rendered){e13Rendered=false;e13Reset();$('game').classList.remove('obd-event0013');delete $('game').dataset.e13Phase;$('panel').classList.remove('e13-preview');$('nav').hidden=false;$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key=''}return e13RenderBase()};
+const e13PanelBase=renderPanel;renderPanel=function(){if(e13Active(state)){e13Draw();return}return e13PanelBase()};
+const e13CollectionBase=renderCollection;renderCollection=function(p){e13CollectionBase(p);const w=state.event0013;if(w?.status!=='completed'||!w.engine.final)return;const d=node('details',undefined,'card'),r=w.engine.final;d.append(node('summary','EVENT 0013｜琥珀のカンタービレ'),node('p',r.ending.title),node('small','評価：'+r.result.rank+'｜個人連絡先未交換'));for(const h of w.engine.state.history)d.append(node('p',(h.speaker==='player'?state.name:'橘真白')+'：'+h.line));p.append(d)};
+const e13ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){out=e13ReplyBase(s,id,topic,out,rec);const w=s.event0013;if(id==='mashiro'&&w?.status==='completed'&&w.engine.final&&out?.result==='positive'&&topic==='greet'&&!w.reunited&&w.engine.state.openingReaction){w.reunited=true;out.reply='以前、カフェでお会いしましたね。こんにちは！'}return out};
+function e13StopMusic(){const old=e13Music;if(!old)return;e13Music=null;e13MusicCtx=null;old.stop(.45);setTimeout(()=>old.dispose(),520)}
+const e13ShowBase=show;show=function(id){if(id!=='game')e13StopMusic();return e13ShowBase(id)};
+const e13ThemeBase=themeFor;themeFor=function(s){return E13A&&e13Active(s)?'mashiro0013':e13ThemeBase(s)};
+const e13AudioBase=updateAudio;
+updateAudio=function(){
+ if(!E13A||!e13Active(state)||screen!=='game'||document.hidden){e13StopMusic();return e13AudioBase()}
+ // Preserve ambient behaviour and master settings without starting the generic theme in parallel.
+ const settings=state.settings,bgm=settings.bgm;settings.bgm=false;try{e13AudioBase()}finally{settings.bgm=bgm}
+ if(!bgm||!audioCtx||audioCtx.state!=='running'){e13StopMusic();return}
+ if(e13Music&&e13MusicCtx!==audioCtx)e13StopMusic();
+ if(!e13Music){const p=E13A.createPlayer(audioCtx,audioCtx.destination,{volume:settings.volume/100});e13Music=p;e13MusicCtx=audioCtx;p.start().then(ok=>{if(!ok||e13Music!==p)p.dispose()}).catch(()=>{p.dispose();if(e13Music===p){e13Music=null;e13MusicCtx=null}})}else e13Music.setVolume(settings.volume/100);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)e13StopMusic()});
 
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
 </script></body></html>
