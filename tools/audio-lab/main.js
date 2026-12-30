@@ -1,4 +1,4 @@
-import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile,mixDefaults,parseMix,scenePreset} from './audio.js';
+import {Howl,Howler} from 'howler';import {volume,makeWav,makeAmbientWav,audioProfile,mixDefaults,parseMix,scenePreset,portableMix,parsePortableMix} from './audio.js';
 const el=id=>document.getElementById(id),status=el('status');let bgm,sfx,ambient,muted=false;const urls=new Map();
 function sound(buffer,loop,id,label){const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));const h=new Howl({src:[url],format:['wav'],loop,volume:volume(el(id).value),onplay:()=>status.textContent=label,onloaderror:()=>status.textContent='音源を読み込めません',onplayerror:()=>status.textContent='音声再生に失敗。再生ボタンを押し直してください。'});urls.set(h,url);return h;}
 function release(h){if(!h)return;h.unload();const url=urls.get(h);if(url)URL.revokeObjectURL(url);urls.delete(h);}
@@ -20,3 +20,9 @@ function suspend(){bgm?.pause();ambient?.pause();sfx?.stop();status.textContent=
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
 addEventListener('pagehide',e=>{if(e.persisted){suspend();return;}for(const h of [...urls.keys()])release(h);bgm=sfx=ambient=undefined;});
 addEventListener('pageshow',e=>{if(e.persisted){status.textContent='再生ボタンで再開してください（自動再生なし）';}});
+
+let importSequence=0,pendingMix=null;function clearImport(message='ファイル未選択'){pendingMix=null;el('applyImport').disabled=true;el('importPreview').textContent=message;}
+el('exportMix').onclick=()=>{try{const values=Object.fromEntries(Object.keys(mixDefaults).map(k=>[k,Number(el(k).value)])),data=portableMix(values);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='our-blue-days-audio-mix.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{status.textContent='音量設定を書き出せません';}};
+el('importMix').onchange=async e=>{const seq=++importSequence,f=e.target.files[0];clearImport(f?'検査中':'ファイル未選択');if(!f)return;try{if(f.size>16384)throw Error('ファイル上限16KB');const values=parsePortableMix(await f.text());if(seq!==importSequence)return;pendingMix=values;el('importPreview').textContent='BGM '+values.music+' / 効果音 '+values.sfx+' / 環境音 '+values.ambientVolume+' / 全体 '+values.master+'（未適用）';el('applyImport').disabled=false;}catch(e){if(seq===importSequence)clearImport('読み込みエラー：'+e.message);}};
+el('applyImport').onclick=()=>{if(!pendingMix)return;applyMix(pendingMix);clearImport('適用しました（端末への保存は未実施）');el('importMix').value='';status.textContent='読み込んだ音量設定を適用しました';};
+el('clearImport').onclick=()=>{importSequence++;el('importMix').value='';clearImport();};
