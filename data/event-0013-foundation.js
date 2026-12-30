@@ -190,10 +190,11 @@ function evaluate(observed,opts={}){
    sum+=w*v;weight+=w;
  }
  // Sufficiency must be explicitly established by the final 100-item evaluator.
- // A clear ignored refusal overrides an otherwise pending evaluation.
- if(opts.ignoredRefusal===true){const score=weight?Math.min(19,Math.round(sum/weight*10)/10):19;return {score,rank:rank(score),weight}}
+ // An ignored refusal caps a computed score; it does not fabricate evidence.
  if(opts.sufficient!==true||!weight)return {score:null,rank:"保留",weight};
- const score=Math.round(sum/weight*10)/10;return {score,rank:rank(score),weight};
+ const raw=sum/weight;
+ const score=Math.min(opts.ignoredRefusal===true?19:100,Math.floor(raw*10)/10);
+ return {score,rank:rank(score),weight};
 }
 function blank(ctx={}){
  const role=["customer","new","staff"].includes(ctx.role)?ctx.role:"customer";
