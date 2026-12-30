@@ -9,6 +9,7 @@ on:
       - 'data/**'
       - 'event-0013-preview.html'
       - 'tests/event-0013-stage5-browser.cjs'
+      - 'tests/event-0013-stage6-browser.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +31,7 @@ jobs:
       - run: |
           python3 -m http.server 8765 --directory ../.. > /tmp/obd-e13-mobile-http.log 2>&1 &
           NODE_PATH="$PWD/node_modules" E13_BROWSER=webkit node ../../tests/event-0013-stage5-browser.cjs
+          NODE_PATH="$PWD/node_modules" E13_BROWSER=webkit node ../../tests/event-0013-stage6-browser.cjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
