@@ -24,7 +24,7 @@ assert.equal(S.step(w,{type:'remember',item:76,value:'明日',status:'observed',
 assert.equal(S.step(w,{type:'evaluateItem',item:32,value:100,source:'fabricated'}),false);
 assert.equal(S.step(w,{type:'talk',id:'T012'}),true);
 assert.equal(S.step(w,{type:'respond',kind:'answer',line:'コーヒーは香りが好きです。'}),true);
-assert.equal(S.step(w,{type:'remember',item:23,value:'香りが好き',status:'reported',source:'T012'}),true);
+assert.equal(S.step(w,{type:'remember',item:22,value:'香りが好き',status:'reported',source:'T012'}),true);
 assert.equal(S.step(w,{type:'remember',item:24,value:'推測',status:'inferred',source:'T012'}),true);
 const restored=S.load(S.save(w));assert.deepEqual(restored,w);
 assert.equal(S.step(w,{type:'finish'}),true);
@@ -32,13 +32,13 @@ const final=S.finalize(w);assert.equal(final.memory.length,100);assert.equal(fin
 assert.deepEqual(final.memory.map(x=>x.name),L.Q018);assert.deepEqual(final.result.items.map(x=>x.name),L.Q011);
 assert.equal(final.contact,false);assert.equal(final.appointment,null);
 assert.equal(final.memory[75].status,'unobserved');assert.equal(final.memory[78].value,true);
-assert.equal(S.recall(w,23).value,'香りが好き');assert.equal(S.recall(w,24),null);
-assert.equal(S.recall(w,26),null);assert.equal(final.memory[42].value[0].line.includes('{playerFull}'),false);
+assert.equal(S.recall(w,22).value,'香りが好き');assert.equal(S.recall(w,24),null);
+assert.equal(S.recall(w,26),null);assert.equal(final.memory[41].value[0].line.includes('{playerFull}'),false);
 assert.deepEqual(S.finalize(w),final);assert.deepEqual(S.load(S.save(w)),w);
 assert.equal(S.step(w,{type:'talk',id:'T013'}),false);
-const recognition=S.recognition(w);assert.equal(S.updateRecognition(recognition,{item:23,value:'今は苦みが好き',status:'reported',source:'later:001'}),true);
-assert.equal(recognition.original[22].value,'香りが好き');assert.equal(recognition.current[22].value,'今は苦みが好き');
-assert.equal(S.updateRecognition(recognition,{item:23,value:'今は苦みが好き',status:'reported',source:'later:001'}),false);
+const recognition=S.recognition(w);assert.equal(S.updateRecognition(recognition,{item:22,value:'今は苦みが好き',status:'reported',source:'later:001'}),true);
+assert.equal(recognition.original[21].value,'香りが好き');assert.equal(recognition.current[21].value,'今は苦みが好き');
+assert.equal(S.updateRecognition(recognition,{item:22,value:'今は苦みが好き',status:'reported',source:'later:001'}),false);
 assert.deepEqual(S.finalize(w),final);
 const bad=JSON.parse(S.save(w));bad.ops.push({type:'talk',id:'T001'});assert.equal(S.load(JSON.stringify(bad)),null);
 assert.equal(S.load('{"schema":2}'),null);assert.equal(S.load('bad JSON'),null);
