@@ -97,8 +97,9 @@ function address(w,o){
  else{w.addressDecided=true;if(o.value==='given'){w.address='given';s.history.push({speaker:'player',line:'名前で呼んでもらえると嬉しいです。',source},{speaker:'mashiro',line:'では、'+w.initial.playerGiven+'さんと呼びますね。',source})}else{s.history.push({speaker:'player',line:'苗字のままでお願いします。',source},{speaker:'mashiro',line:'分かりました。今までの呼び方にしますね。',source})}}
  w.memoryInputs[71]={value:w.address==='given'?w.initial.playerGiven+'さん':w.initial.playerFamily+'さん',source,status:'observed'};
  w.memoryInputs[73]={value:o.value==='keep'?'名前呼びを保留':'双方が了承',source,status:'observed'};
- return E.updateWork(s,{working:s.working,crowded:s.crowded,availableMinutes:s.ctx.availableMinutes===null?undefined:Math.max(0,s.ctx.availableMinutes-s.minutes-1)});
+ return advanceSocialMinute(s);
 }
+function advanceSocialMinute(s){s.minutes++;s.turn++;if(s.turn>=100)return E.finish(s,'turn-limit');if(s.ctx.availableMinutes!==null&&s.minutes>=s.ctx.availableMinutes)return E.finish(s,'time-limit');return true}
 function promiseOptions(w){
  const s=w.state;if(s.phase!=='conversation'||s.pending||s.working||s.relationship.信頼度<40||w.promiseDecision)return [];
  return ['accept','hold','decline'];
@@ -110,7 +111,7 @@ function promise(w,o){
  s.history.push({speaker:'mashiro',line:'また自然に会えたら、今日の話の続きをしてもいいですか？',source},{speaker:'player',line:({accept:'はい、自然に会えたときに。',hold:'今は決めずにおきたいです。',decline:'今は遠慮しておきます。'})[o.value],source});
  w.memoryInputs[78]={value:({accept:'再会の意向に同意（日時未確定）',hold:'保留',decline:'拒否'})[o.value],source,status:'observed'};
  if(o.value==='accept')w.memoryInputs[75]={value:'自然な再会への希望',source,status:'reported'};
- return true;
+ return advanceSocialMinute(s);
 }
 const allowedOps={express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
 function step(w,op){
@@ -127,8 +128,25 @@ function evaluate(w){
    const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;
    if(scoreOK(x)&&source)setRow(items,+n,inverse.has(+n)?100-x:x,source);
  }
+ // Behavior scores are bounded draft rubrics, separate from the strength of an initial relationship.
+ const responses=w.ops.filter(o=>o.type==='respond'),positive=responses.filter(o=>['respect','listen'].includes(o.kind)),pressure=responses.filter(o=>o.kind==='pressure');
+ const record=(ns,value,source)=>{for(const n of ns)setRow(items,n,value,source)};
+ if(positive.length||pressure.length){
+  const quality=Math.round(100*positive.length/(positive.length+pressure.length));
+  record([11,17,20,54,77,90],quality,'observed-response-choices');
+ }
+ const opening=w.ops.find(o=>o.type==='open')?.action;
+ if([1,2,3,4,17,19,20,24].includes(opening))record([41],90,'observed-polite-opening');
+ if(opening===3)record([57],90,'observed-self-introduction');
+ if([17,20].includes(opening))record([13,16,25,26],90,'observed-work-consideration');
+ if(opening===4)record([15],90,'observed-thanks');
+ if(s.evidence.some(e=>e.kind==='confirmedCafeCommonality'||e.kind==='confirmedHobbyCommonality'))record([71,73],85,'mutual-hobby-statement');
+ if(s.evidence.some(e=>e.kind==='confirmedValueCommonality'))record([46,76],85,'mutual-value-statement');
+ if(s.evidence.some(e=>e.kind==='understoodWork'))record([21,24],85,'explicit-role-respect');
+ if(w.ops.some(o=>o.type==='boundary'&&o.respect===true))record([64,66,67],100,'observed-boundary-respect');
+ if(w.promiseDecision)record([48],85,'observed-reunion-decision');
  for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
- if(s.ignoredRefusal)setRow(items,64,0,'boundary-ignored');
+ if(s.ignoredRefusal){setRow(items,64,0,'boundary-ignored');setRow(items,90,0,'boundary-ignored');}
  const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
  for(let i=0;i<90;i++){const x=items[i];if(x.status==='observed'&&scoreOK(x.value))buckets[weights[groupByItem[i]]].push(x.value)}
  const groups=Object.fromEntries(Object.entries(buckets).map(([k,a])=>[k,a.length?a.reduce((u,v)=>u+v,0)/a.length:null]));
