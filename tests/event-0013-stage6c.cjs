@@ -399,3 +399,12 @@ console.log('stage6m supplemental: honest statements and care consistency evalua
  A.equal(E.chooseEnding({specificS:true,careValues:true,specialReunion:true},{score:90}).id,'ED05');A.equal(E.chooseEnding({specificS:true,ignored:true,specialReunion:true},{score:95}).id,'ED30');A.ok(!['ED01','ED02','ED03','ED04','ED05'].includes(E.chooseEnding({specificS:true,careValues:true},{score:89.9}).id));
 }
 console.log('stage6n: contextual R223, boundary, recorded line, replay, specific S classifier passed.');
+
+
+{
+ const v16={...init,policy:16,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},16)};
+ const w=E.make(v16),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){op({type:'talk',id});op({type:'respond',kind:'respect'})}op({type:'break'});op({type:'talk',id:'T074'});A.ok(E.statementFor(w),'mutual safety available');op({type:'express'});op({type:'talk',id:'T085'});A.ok(E.statementFor(w),'memorable exchange after feedback');op({type:'express'});op({type:'promise',value:'accept'});op({type:'finish'});const f=E.finalize(w);A.ok(E.facts(w).specialReunion);A.ok(w.state.evidence.some(e=>e.kind==='mutualSafetyFeedback'));A.equal(f.result.items[60].source,'explicit-safety-feedback-and-observed-gain');A.equal(f.memory[97].status,'metadata');A.deepEqual(E.load(E.save(w)),w);
+ const early=E.make({...v16,availableMinutes:1});A.equal(E.step(early,{type:'open',action:1}),true);A.equal(E.step(early,{type:'talk',id:'T001'}),false);
+ const late=E.make({...v16,availableMinutes:2});A.equal(E.step(late,{type:'open',action:1}),true);A.equal(E.step(late,{type:'talk',id:'T001'}),true);A.equal(E.step(late,{type:'respond',kind:'pressure'}),true);A.equal(late.state.phase,'boundary');A.equal(E.step(late,{type:'boundary',respect:false}),true);A.equal(E.finalize(late).ending.id,'ED30');
+ console.log('stage6o: safety feedback and special reunion semantic route '+f.ending.id+' '+f.result.score+'; time-limit boundary passed.');
+}
