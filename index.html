@@ -6838,6 +6838,26 @@ const e12BeatBase=audioBeat;audioBeat=function(){if(audioTheme!=='shizuku0012')r
 const E13=globalThis.OBDEvent13Runtime,E13P=globalThis.OBDEvent13Presentation,E13A=globalThis.OBDEvent13Audio,E13_AT=17*DAY+840;
 const e13Active=s=>s?.event0013?.status==='active';
 let e13Rendered=false,e13Group=null,e13Page=0,e13Music=null,e13MusicCtx=null;
+function e13SlotFree(s,start){
+ if(!Number.isSafeInteger(start)||start<E13_AT+DAY||start>E13_AT+8*DAY||start%DAY<600||start%DAY>1140||isSchoolDay(start)||!facilityOpen('cafe',start,90))return false;
+ if(s.economy.shifts.some(x=>x.status==='planned'&&start<x.start+x.hours*60&&start+90>x.start)||s.phone.appointments.some(x=>['pending','accepted','active'].includes(x.status)&&(x.person==='mashiro'||start<x.start+90&&start+90>x.start)))return false;
+ const n=s.npcs.mashiro,person=PEOPLE.find(p=>p.id==='mashiro');
+ if(!person||n.energy<35||n.emotions.stress>=65||s.romance.people.mashiro.boundary)return false;
+ for(let t=start;t<start+90;t+=30){const p=npcPlan(person,n,t);if(['work','class','commute','sleep','inactive','study','club'].includes(p.activity))return false;}
+ return true;
+}
+function e13FindSlot(s){
+ for(let d=1;d<=8;d++)for(const m of [600,660,780,840,960,1020]){
+ const start=(17+d)*DAY+m;if(e13SlotFree(s,start))return {start,place:'cafe',duration:90,label:simTimeCore(start)};
+ }
+ return null;
+}
+function e13RegisterAppointment(s,a){
+ if(!a)return true;
+ if(a.person!=='mashiro'||a.place!=='cafe'||a.duration!==90||a.source!=='event0013-in-person'||!e13SlotFree(s,a.start)||s.phone.appointments.length>=100)return false;
+ s.phone.appointments.push({key:'event0013-in-person',person:a.person,place:a.place,start:a.start,status:'accepted',score:50,actions:[],paid:0,partnerPaid:0,kind:'outing',source:a.source});
+ return true;
+}
 function e13Context(s){
  const shift=s.economy?.shifts?.find(x=>x.job==='cafe'&&x.status==='planned'&&x.start<=E13_AT&&E13_AT<x.start+30);
  const employed=s.economy?.job==='cafe',sessions=s.market?.work?.cafe?.sessions||0;
@@ -6846,7 +6866,7 @@ function e13Context(s){
  const nextObligations=[...s.economy.shifts.filter(x=>x.status==='planned'&&x!==shift).map(x=>x.start),...s.phone.appointments.filter(x=>['accepted','active'].includes(x.status)).map(x=>x.start)].filter(t=>Number.isInteger(t)&&t>=E13_AT);
  const next=nextObligations.length?Math.min(...nextObligations)-E13_AT:30;
  const availableMinutes=Math.max(1,Math.min(next,shift?Math.max(1,Math.min(15,shift.start+29-E13_AT)):30));
- return {role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:{joy:n.emotions.happiness*.35,neutral:35,guard:n.emotions.stress*.3,shyness:20}};
+ return {appointmentCandidate:e13FindSlot(s),role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:{joy:n.emotions.happiness*.35,neutral:35,guard:n.emotions.stress*.3,shyness:20}};
 }
 function e13Begin(s){
  if(!E13||!E13P||!introEnabled(s)||s.event0013||s.elapsed!==E13_AT||introPending(s)?.id!=='0013'||s.event0012?.status!=='completed')return false;
@@ -6855,6 +6875,7 @@ function e13Begin(s){
 }
 function e13Complete(s){
  const w=s.event0013,a=w.engine;if(!e13Active(s)||w.phase!=='result'||!a.final||s.elapsed!==E13_AT)return false;
+ if(!e13RegisterAppointment(s,a.final.appointment))return false;
  w.status='completed';const r=s.relations.mashiro.player,rev=s.relations.player.mashiro;
  if(a.state.openingReaction){r.met=rev.met=true;const p=a.state.relationship;
  r.trust=clamp(r.trust+Math.max(-3,Math.min(3,p.信頼度-a.initialRelationship.信頼度)));
@@ -6866,7 +6887,7 @@ function e13Advance(s,op){
  const w=s.event0013;if(!e13Active(s)||s.elapsed!==E13_AT||!op)return false;
  if(w.phase==='title'){if(op.type!=='start')return false;w.phase='interaction';return true}
  if(w.phase==='result')return op.type==='finish'&&e13Complete(s);
- if(!['open','talk','respond','boundary','finish','resume','break','express','address','promise'].includes(op.type))return false;
+ if(!['open','talk','respond','boundary','finish','resume','break','express','address','promise','concrete'].includes(op.type))return false;
  if(op.type==='respond'&&op.kind==='answer')return false; // No invented free-text interpretation.
  // Resume is offered only as an authored short interval; no fabricated off-duty permission.
  if(op.type==='resume'&&(!w.engine.state.crowded||w.engine.state.phase!=='paused'||op.ctx?.working!==true||op.ctx?.willing!==true))return false;
@@ -6879,8 +6900,10 @@ validate=function(s){
  if(!E13||!introEnabled(v)||v.event0012?.status!=='completed'||raw.schema!==1||!['active','completed'].includes(raw.status)||!['title','interaction','result'].includes(raw.phase)||!raw.engine||!Array.isArray(raw.engine.ops)||raw.engine.ops.length>1500)throw Error('真白イベントの保存内容が不正です');
  const init=raw.engine.initial;if(!init||!['customer','new','staff'].includes(init.role)||init.working!==true||typeof init.crowded!=='boolean'||typeof init.authorized!=='boolean'||!Number.isInteger(init.availableMinutes)||init.availableMinutes<1||init.availableMinutes>30||typeof init.playerName!=='string'||init.playerName!==v.name||init.role==='customer'&&init.authorized)throw Error('真白イベントの初期条件が不正です');
  // Only operations issued by the game adapter are allowed in browser save replay.
- if(raw.engine.ops.some(o=>!o||!['open','talk','respond','boundary','finish','resume','break','express','address','promise'].includes(o.type)||o.type==='respond'&&o.kind==='answer'||o.type==='resume'&&(o.ctx?.working!==true||o.ctx?.willing!==true||o.ctx?.crowded!==false||o.ctx?.timeAvailable!==true||o.ctx?.availableMinutes!==undefined)))throw Error('真白イベントの操作履歴が不正です');
+ if(raw.engine.ops.some(o=>!o||!['open','talk','respond','boundary','finish','resume','break','express','address','promise','concrete'].includes(o.type)||o.type==='respond'&&o.kind==='answer'||o.type==='resume'&&(o.ctx?.working!==true||o.ctx?.willing!==true||o.ctx?.crowded!==false||o.ctx?.timeAvailable!==true||o.ctx?.availableMinutes!==undefined)))throw Error('真白イベントの操作履歴が不正です');
  const engine=E13.load(JSON.stringify({schema:1,event:'0013',initial:init,ops:raw.engine.ops,finalized:raw.phase==='result'}));
+ if(init.appointmentCandidate!=null&&(!engine||!E13.appointmentCandidate(engine)||init.appointmentCandidate.label!==simTimeCore(init.appointmentCandidate.start)||raw.status==='active'&&!e13SlotFree(v,init.appointmentCandidate.start)))throw Error('真白の約束候補が不正です');
+ if(raw.status==='completed'&&engine?.final?.appointment){const a=engine.final.appointment;if(!v.phone.appointments.some(x=>x.key==='event0013-in-person'&&x.person===a.person&&x.place===a.place&&x.start===a.start))throw Error('真白の成立した約束が保存されていません');}
  if(!engine||raw.phase==='title'&&engine.ops.length||raw.phase==='interaction'&&engine.state.phase==='ended'||raw.phase==='result'&&!engine.final||raw.status==='completed'&&(raw.phase!=='result'||v.elapsed<E13_AT+Math.max(1,engine.state.minutes))||raw.status==='active'&&(v.elapsed!==E13_AT||v.location!=='cafe'||v.phone.contacts.includes('mashiro')))throw Error('真白イベントの進行状態が不正です');
  v.event0013={schema:1,status:raw.status,phase:raw.phase,engine,reunited:raw.reunited===true};introSync(v);return v;
 };
@@ -6902,8 +6925,8 @@ function e13Draw(){
   else if(a.phase==='paused'){add('仕事が落ち着くまで待つ（本人の了承）',()=>act({type:'resume',ctx:{willing:true,crowded:false,timeAvailable:true,working:true}}));add('仕事を優先して交流を終える',()=>act({type:'finish'}))}
   else if(a.pending){const statement=E13.statementFor(w.engine);if(statement)add(statement.line,()=>act({type:'express'}));for(const [kind,label] of [['listen','相手の話を丁寧に聞く'],['respect','無理に答えなくても大丈夫と伝える'],['skip','別の話題にする'],['pressure','答えたくないことを強く求める']])add(label,()=>act({type:'respond',kind}));add('交流を終える',()=>act({type:'finish'}))}
   else if(e13Group&&e13Group!=='@relationship'){const opts=E13.engine.choices(a,e13Group);for(const t of opts.slice(e13Page*6,e13Page*6+6))add(({T001:'来店した目的について話してもいいですか？',T002:'お互いの呼び方について話しませんか？',T003:'学校の話をしてもいいですか？'})[t.id]||t.question,()=>act({type:'talk',id:t.id}));if(e13Page>0)add('前の話題',()=>menu(()=>e13Page--));if((e13Page+1)*6<opts.length)add('次の話題',()=>menu(()=>e13Page++));add('分類に戻る',()=>menu(e13Reset));add('交流を終える',()=>act({type:'finish'}))}
-  else if(e13Group==='@relationship'){for(const value of E13.addressOptions(w.engine))add(({surname:'苗字で呼んでください',given:'名前で呼んでください',keep:'苗字のままでお願いします'})[value],()=>act({type:'address',value}));for(const value of E13.promiseOptions(w.engine))add(({accept:'自然に再会したら続きを話す',hold:'再会の話は保留にする',decline:'再会の話は遠慮する'})[value],()=>act({type:'promise',value}));add('話題分類に戻る',()=>menu(e13Reset));add('交流を終える',()=>act({type:'finish'}))}
-  else{const groups=E13.engine.groups(a);if(E13.addressOptions(w.engine).length||E13.promiseOptions(w.engine).length)add('呼び方・今後の交流',()=>menu(()=>{e13Group='@relationship';e13Page=0}));if(E13.canBreak(w.engine))add('真白の休憩中の会話の申し出を受ける',()=>act({type:'break'}));for(const g of groups.slice(e13Page*5,e13Page*5+5))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*5<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
+  else if(e13Group==='@relationship'){for(const value of E13.addressOptions(w.engine))add(({surname:'苗字で呼んでください',given:'名前で呼んでください',keep:'苗字のままでお願いします'})[value],()=>act({type:'address',value}));for(const value of E13.concreteOptions(w.engine))add(E13.appointmentCandidate(w.engine).label+'の再会：'+({accept:'了承',hold:'保留',decline:'辞退'})[value],()=>act({type:'concrete',value}));for(const value of E13.promiseOptions(w.engine))add(({accept:'自然に再会したら続きを話す',hold:'再会の話は保留にする',decline:'再会の話は遠慮する'})[value],()=>act({type:'promise',value}));add('話題分類に戻る',()=>menu(e13Reset));add('交流を終える',()=>act({type:'finish'}))}
+  else{const groups=E13.engine.groups(a);if(E13.addressOptions(w.engine).length||E13.promiseOptions(w.engine).length||E13.concreteOptions(w.engine).length)add('呼び方・今後の交流',()=>menu(()=>{e13Group='@relationship';e13Page=0}));if(E13.canBreak(w.engine))add('真白の休憩中の会話の申し出を受ける',()=>act({type:'break'}));for(const g of groups.slice(e13Page*5,e13Page*5+5))add(g,()=>menu(()=>{e13Group=g;e13Page=0}));if(e13Page>0)add('前の分類',()=>menu(()=>e13Page--));if((e13Page+1)*5<groups.length)add('次の分類',()=>menu(()=>e13Page++));add('交流を終える',()=>act({type:'finish'}))}
  }
  E13P.render(p,model,{start:()=>act({type:'start'}),finish:()=>act({type:'finish'})});
  p.append(node('small','開発検証中｜'+$('clock').textContent+'｜'+a.turn+'往復｜'+({customer:'一般客',new:'新人スタッフ',staff:'同僚'})[a.role]+'｜個人連絡先未交換'),btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}),btn(s.settings.bgm?'BGMを停止':'BGMを有効にする',async()=>{if(!valid())return;s.settings.bgm=!s.settings.bgm;if(s.settings.bgm)await enableAudio();else updateAudio();save(true);e13Draw()}));const volume=node('input');volume.type='range';volume.min='0';volume.max='100';volume.value=String(s.settings.volume);volume.setAttribute('aria-label','BGM音量');volume.addEventListener('input',()=>{if(!valid())return;s.settings.volume=Number(volume.value);updateAudio()});volume.addEventListener('change',()=>{if(valid())save(true)});const volumeLabel=node('label','BGM音量');volumeLabel.append(volume);p.append(volumeLabel);p.scrollTop=0;
