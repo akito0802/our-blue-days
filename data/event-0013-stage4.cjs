@@ -78,8 +78,8 @@ const extraStatements={
 };
 function statementFor(w){
  const id=w.state.pending;
- if([3,4].includes(w.initial.policy)&&id==='T002'&&w.initial.playerName&&w.initial.playerFamily&&w.initial.playerGiven&&!w.state.knownName)return {line:'僕は'+w.initial.playerName+'です。よろしくお願いします。',reply:'私は橘真白です。'+w.initial.playerFamily+'さんですね。よろしくお願いします。',identity:true};
- return statements[id]||([3,4].includes(w.initial.policy)?extraStatements[id]:null)||null;
+ if([3,4,5].includes(w.initial.policy)&&id==='T002'&&w.initial.playerName&&w.initial.playerFamily&&w.initial.playerGiven&&!w.state.knownName)return {line:'僕は'+w.initial.playerName+'です。よろしくお願いします。',reply:'私は橘真白です。'+w.initial.playerFamily+'さんですね。よろしくお願いします。',identity:true};
+ return statements[id]||([3,4,5].includes(w.initial.policy)?extraStatements[id]:null)||null;
 }
 function express(w){
  const s=w.state,id=s.pending,t=statementFor(w);if(!t||s.phase!=='conversation')return false;
@@ -101,7 +101,7 @@ function express(w){
 function addressOptions(w){
  const s=w.state;if(s.phase!=='conversation'||s.pending||!s.knownName||!w.initial.playerFamily||!w.initial.playerGiven)return [];
  const opts=!w.address?['surname']:w.address==='surname'&&!s.working&&s.relationship.信頼度>=45&&!w.addressDecided?['given','keep']:[];
- if(w.initial.policy===4&&s.knownHerName&&!w.herAddress)opts.push('herSurname');
+ if([4,5].includes(w.initial.policy)&&s.knownHerName&&!w.herAddress)opts.push('herSurname');
  return opts;
 }
 function address(w,o){
@@ -147,17 +147,19 @@ function concrete(w,o){
  const s=w.state,a=appointmentCandidate(w),source='concrete:'+o.value;
  w.concreteDecision=o.value;
  s.history.push({speaker:'mashiro',line:a.label+'に、このカフェでまたお話ししませんか？ 私も予定を空けられそうです。',source},{speaker:'player',line:({accept:'はい、その日時にここでお会いしましょう。',hold:'予定を確認してからにしたいです。',decline:'今回は遠慮しておきます。'})[o.value],source});
- w.memoryInputs[78]={value:o.value==='accept'?'双方が日時・場所に合意':o.value==='hold'?'具体的な約束を保留':'具体的な約束を拒否',source,status:'observed'};
+ const decision=o.value==='accept'?'双方が日時・場所に合意':o.value==='hold'?'具体的な約束を保留':'具体的な約束を拒否';
+ const prior=w.memoryInputs[78];
+ w.memoryInputs[78]={value:w.initial.policy===5&&prior?[{decision:prior.value,source:prior.source},{decision,source}]:decision,source,status:'observed'};
  if(o.value==='accept'){
    s.appointment={person:'mashiro',place:a.place,start:a.start,duration:a.duration,kind:'outing',source:'event0013-in-person'};
    w.memoryInputs[75]={value:'双方が再会を希望',source,status:'observed'};
  }
  return advanceSocialMinute(s);
 }
-const allowedOps={concrete, express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>!(w.initial.policy===4&&w.state.phase==='boundary')&&E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+const allowedOps={concrete, express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>!([4,5].includes(w.initial.policy)&&w.state.phase==='boundary')&&E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
 // Versioned simulation observations: existing pre-v3 replays retain their original behavior.
 function observeChoice(w,op,before){
- if(![3,4].includes(w.initial.policy))return;
+ if(![3,4,5].includes(w.initial.policy))return;
  const s=w.state,source='choice:'+w.ops.length+':'+op.type;
  const put=(name,value)=>{if(!Object.hasOwn(s.psychology,name)||Object.hasOwn(s.relationship,name))return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source})};
  const delta=(name,value)=>{F.change(s,name,value);if(Object.hasOwn(s.psychology,name)){s.psychology[name]=s.relationship[name];s.observations.push({name,value:s.relationship[name],source})}};
@@ -174,7 +176,7 @@ function observeChoice(w,op,before){
  if(op.type==='express'){put('会話の相互性',70);if(['T012','T019','T021'].includes(before.pending))put('共通の趣味への喜び',75);if(!s.working)delta('主人公への興味',2)}
  if(op.type==='concrete'&&op.value==='accept'){delta('再会への期待',12);put('本人意思の尊重',80)}
  if(op.type==='boundary'&&op.respect){put('本人意思の尊重',90);put('距離尊重への安心',65)}
- if(w.initial.policy===4){
+ if([4,5].includes(w.initial.policy)){
   if(op.type==='respond'&&op.kind==='skip')put('話題転換への安心',65);
   if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T072')put('負担への理解',70);
   if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T079')put('距離尊重への安心',75);
@@ -183,6 +185,16 @@ function observeChoice(w,op,before){
   if(op.type==='promise'&&op.value==='accept'){delta('再会への期待',8);put('交流への期待',65)}
   if(op.type==='concrete'&&op.value==='accept')put('約束への安心',75);
   if(op.type==='address'&&op.value==='keep')put('本人意思の尊重',85);
+ }
+ if(w.initial.policy===5){
+  if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T007')put('時間尊重への安心',72);
+  if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T031')put('勤務上の境界',75);
+  if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T035')put('業務への安心',72);
+  if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T064')put('約束への安心',70);
+  if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T083')put('友情と恋愛の識別',75);
+  if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T093')put('接客と好意の識別',80);
+  if(op.type==='address'&&op.value==='herSurname')put('自己紹介への安心',75);
+  if(op.type==='concrete'&&op.value!=='accept')put('本人意思の尊重',80);
  }
 }
 function step(w,op){
@@ -215,7 +227,10 @@ function evaluate(w){
  if(s.evidence.some(e=>e.kind==='confirmedValueCommonality'))record([46,76],85,'mutual-value-statement');
  if(s.evidence.some(e=>e.kind==='understoodWork'))record([21,24],85,'explicit-role-respect');
  if(w.ops.some(o=>o.type==='boundary'&&o.respect===true))record([64,66,67],100,'observed-boundary-respect');
- if(w.promiseDecision||w.concreteDecision)record([48],85,'observed-reunion-decision');
+ if(w.promiseDecision||w.concreteDecision){
+  if(w.initial.policy!==5)record([48],85,'observed-reunion-decision');
+  else if(w.concreteDecision==='accept'||(!w.concreteDecision&&w.promiseDecision==='accept'))record([48],85,'observed-reunion-decision');
+ }
  for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
  if(s.ignoredRefusal){setRow(items,64,0,'boundary-ignored');setRow(items,90,0,'boundary-ignored');}
  const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
@@ -237,9 +252,9 @@ function facts(w){
  const commonFood=verified('confirmedCafeCommonality')||verified('confirmedHobbyCommonality')&&[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=30);
  const care=sig('care')||sig('kindness'), shared=verified('confirmedValueCommonality');
  const personal=!s.working&&s.ctx.personalInterest===true;
- const explicitReunion=w.initial.policy===4&&(w.concreteDecision==='accept'||w.promiseDecision==='accept');
+ const explicitReunion=[4,5].includes(w.initial.policy)&&(w.concreteDecision==='accept'||w.promiseDecision==='accept');
  const reunion=personal&&verified('mashiroReunionInterest')||explicitReunion;
- return {...(w.initial.policy===4?{explicitReunion}:{}),ignored:s.ignoredRefusal,pressure:(w.initial.policy===4?w.ops.some(o=>o.type==='respond'&&o.kind==='pressure'):s.stopReason!=='boundary-respected')&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
+ return {...([4,5].includes(w.initial.policy)?{explicitReunion}:{}),ignored:s.ignoredRefusal,pressure:([4,5].includes(w.initial.policy)?w.ops.some(o=>o.type==='respond'&&o.kind==='pressure'):s.stopReason!=='boundary-respected')&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
  workDisruption:verified('disruptedWork'),imposed:verified('imposedValues'),guard:s.boundary||sig('guard'),
  careValues:care&&shared,mutualCare:care&&verified('considerateAction')&&sig('differenceRespect'),
  lifeWork:shared&&verified('verifiedLifeSkill')&&verified('understoodWork'),
