@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
 const engine=process.env.E13_BROWSER==='webkit'?webkit:chromium;
 (async()=>{const browser=await engine.launch({headless:true});try{
  const p=await browser.newPage({viewport:{width:390,height:844}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto('http://127.0.0.1:8765/index.html');await p.waitForFunction(()=>screen==='title'&&!storageBusy);
+ await p.goto('http://127.0.0.1:8765/index.html');await p.waitForFunction(()=>startupReady&&screen==='title'&&!storageBusy);
  await p.evaluate(()=>{state=introEnable(fresh('青山 悠真'));for(const e of FIRST_ENCOUNTERS.filter(e=>!e.legacy&&e.id<'0013'))state['event'+e.id]={status:'completed'};state.elapsed=E13_AT;state.location='cafe';render()});
  await p.locator('#game.obd-event0013 .e13-shell[data-phase=title]').waitFor();
  assert.equal(await p.evaluate(()=>state.elapsed),await p.evaluate(()=>E13_AT));assert.equal(await p.evaluate(()=>themeFor(state)),'mashiro0013');assert.equal(await p.evaluate(()=>state.event0013.engine.state.role),'customer');
