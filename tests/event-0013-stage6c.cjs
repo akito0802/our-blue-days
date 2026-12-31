@@ -390,3 +390,12 @@ console.log('stage6m: explicit taste recall and topic-specific listening passed.
  for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){op({type:'talk',id});op({type:'respond',kind:'respect'})}op({type:'break'});op({type:'talk',id:'T061'});op({type:'express'});op({type:'talk',id:'T062'});op({type:'express'});op({type:'talk',id:'T079'});op({type:'respond',kind:'respect'});op({type:'finish'});const f=E.finalize(w);A.ok(E.facts(w).mutualCare);A.equal(f.result.items[41].source,'observed-explicit-honesty');A.equal(f.result.items[11].source,'observed-care-and-distance-consistency');A.deepEqual(E.load(E.save(w)),w);
 }
 console.log('stage6m supplemental: honest statements and care consistency evaluated with explicit evidence.');
+
+
+{
+ const v15={...init,policy:15,profile:E.engine.profileFromNPC({emotions:{happiness:100,stress:0,sadness:8,anger:0,loneliness:0},energy:100},15)};
+ for(const respect of [true,false]){const w=E.make(v15);A.equal(w.state.ctx.policy,15);A.equal(E.step(w,{type:'open',action:23}),true);A.equal(w.state.openingReaction,'R223');A.equal(w.state.phase,'boundary');A.ok(w.state.history[1].line.includes('距離を保って'),'actual boundary-safe text');A.equal(E.step(w,{type:'talk',id:'T001'}),false);A.equal(E.step(w,{type:'finish'}),false);A.equal(E.step(w,{type:'boundary',respect}),true);const f=E.finalize(w);A.equal(f.memory[11].value.line,w.state.history[1].line);A.equal(f.ending.id,respect?'ED29':'ED30');A.deepEqual(E.load(E.save(w)),w);}
+ for(const [key,id] of [['careValues','ED01'],['mutualCare','ED02'],['lifeWork','ED03'],['deepTrust','ED04'],['specialReunion','ED05']])A.equal(E.chooseEnding({specificS:true,[key]:true},{score:90}).id,id);
+ A.equal(E.chooseEnding({specificS:true,careValues:true,specialReunion:true},{score:90}).id,'ED05');A.equal(E.chooseEnding({specificS:true,ignored:true,specialReunion:true},{score:95}).id,'ED30');A.ok(!['ED01','ED02','ED03','ED04','ED05'].includes(E.chooseEnding({specificS:true,careValues:true},{score:89.9}).id));
+}
+console.log('stage6n: contextual R223, boundary, recorded line, replay, specific S classifier passed.');
