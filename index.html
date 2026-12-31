@@ -6839,17 +6839,17 @@ const e12BeatBase=audioBeat;audioBeat=function(){if(audioTheme!=='shizuku0012')r
 const E13=globalThis.OBDEvent13Runtime,E13P=globalThis.OBDEvent13Presentation,E13A=globalThis.OBDEvent13Audio,E13_AT=17*DAY+840;
 const e13Active=s=>s?.event0013?.status==='active';
 let e13Rendered=false,e13Group=null,e13Page=0,e13Music=null,e13MusicCtx=null;
-function e13SlotFree(s,start){
+function e13SlotFree(s,start,npcOverride){
  if(s.phone.appointments.length>=100||!Number.isSafeInteger(start)||start<E13_AT+DAY||start>E13_AT+8*DAY||start%DAY<600||start%DAY>1140||isSchoolDay(start)||!facilityOpen('cafe',start,90))return false;
  if(s.economy.shifts.some(x=>x.status==='planned'&&start<x.start+x.hours*60&&start+90>x.start)||s.phone.appointments.some(x=>['pending','accepted','active'].includes(x.status)&&(x.person==='mashiro'||start<x.start+90&&start+90>x.start)))return false;
- const n=s.npcs.mashiro,person=PEOPLE.find(p=>p.id==='mashiro');
+ const n=npcOverride||(!s.event0013&&s.npcs.mashiro.activity==='inactive'?e13PreEncounterNPC():s.npcs.mashiro),person=PEOPLE.find(p=>p.id==='mashiro');
  if(!person||n.energy<35||n.emotions.stress>=65||s.romance.people.mashiro.boundary)return false;
  for(let t=start;t<start+90;t+=30){const p=npcPlan(person,n,t);if(['work','class','commute','sleep','inactive','study','club'].includes(p.activity))return false;}
  return true;
 }
-function e13FindSlot(s){
+function e13FindSlot(s,npcOverride){
  for(let d=1;d<=8;d++)for(const m of [600,660,780,840,960,1020]){
- const start=(17+d)*DAY+m;if(e13SlotFree(s,start))return {start,place:'cafe',duration:90,label:simTimeCore(start)};
+ const start=(17+d)*DAY+m;if(e13SlotFree(s,start,npcOverride))return {start,place:'cafe',duration:90,label:simTimeCore(start)};
  }
  return null;
 }
@@ -6860,19 +6860,22 @@ function e13RegisterAppointment(s,a){
  s.phone.appointments.push({key:'event0013-in-person',person:a.person,place:a.place,start:a.start,status:'accepted',score:50,actions:[],paid:0,partnerPaid:0,kind:'outing',source:a.source});
  return true;
 }
+// Private solo routine before first appearance. No NPC contacts, relationships, wages or hidden player interactions are created.
+function e13PreEncounterNPC(){const person=PEOPLE.find(p=>p.id==='mashiro'),n=freshNPC(person);setNPCPlan(person,n,480,false);for(let minute=510;minute<=E13_AT;minute+=30){npcAdjust(n,n.activity);setNPCPlan(person,n,minute,false);}return n;}
 function e13Context(s){
  const shift=s.economy?.shifts?.find(x=>x.job==='cafe'&&x.status==='planned'&&x.start<=E13_AT&&E13_AT<x.start+30);
  const employed=s.economy?.job==='cafe',sessions=s.market?.work?.cafe?.sessions||0;
- const role=employed&&shift?(sessions?'staff':'new'):'customer',n=s.npcs.mashiro,parts=playerParts(s);
+ const role=employed&&shift?(sessions?'staff':'new'):'customer',n=s.npcs.mashiro.activity==='inactive'?e13PreEncounterNPC():s.npcs.mashiro,parts=playerParts(s);
  // Saturday café duty is part of this authored encounter; no wages or actual task completion are invented.
  const nextObligations=[...s.economy.shifts.filter(x=>x.status==='planned'&&x!==shift).map(x=>x.start),...s.phone.appointments.filter(x=>['accepted','active'].includes(x.status)).map(x=>x.start)].filter(t=>Number.isInteger(t)&&t>=E13_AT);
  const next=nextObligations.length?Math.min(...nextObligations)-E13_AT:30;
  const availableMinutes=Math.max(1,Math.min(next,shift?Math.max(1,Math.min(15,shift.start+29-E13_AT)):30));
- return {policy:15,appointmentCandidate:e13FindSlot(s),role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:E13.engine.profileFromNPC(n,15)};
+ return {policy:16,appointmentCandidate:e13FindSlot(s,n),role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:E13.engine.profileFromNPC(n,16)};
 }
 function e13Begin(s){
  if(!E13||!E13P||!introEnabled(s)||s.event0013||s.elapsed!==E13_AT||introPending(s)?.id!=='0013'||s.event0012?.status!=='completed')return false;
- s.event0013={schema:1,status:'active',phase:'title',engine:E13.make(e13Context(s))};
+ const context=e13Context(s);if(s.npcs.mashiro.activity==='inactive'){const routine=e13PreEncounterNPC();s.npcs.mashiro.emotions={...routine.emotions};s.npcs.mashiro.energy=routine.energy;}
+ s.event0013={schema:1,status:'active',phase:'title',engine:E13.make(context)};
  s.location='cafe';s.visited=[...new Set([...s.visited,'cafe'])];tab='action';return true;
 }
 function e13Complete(s){
