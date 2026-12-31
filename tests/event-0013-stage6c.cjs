@@ -374,3 +374,11 @@ console.log('stage6k: later recall uses explicit remembered statements only; rep
  const q=E.make(v12);A.equal(E.step(q,{type:'open',action:1}),true);A.equal(E.step(q,{type:'talk',id:'T013'}),true);A.equal(E.step(q,{type:'express'}),true);A.equal(E.step(q,{type:'finish'}),true);E.finalize(q);A.equal(E.laterRecall(q,'hobby').source,'T013:statement');
 }
 console.log('stage6l: multi-value source-safe recall and distinct psychology passed.');
+
+
+{
+ const v13={...init,policy:13,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},13)};
+ const w=E.make(v13),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});op({type:'talk',id:'T015'});op({type:'express'});op({type:'talk',id:'T023'});op({type:'express'});op({type:'talk',id:'T005'});op({type:'respond',kind:'listen'});op({type:'finish'});E.finalize(w);
+ A.equal(E.laterRecall(w,'hobby').source,'T015:statement');A.equal(E.laterRecall(w,'memory').source,'T023:statement');A.ok(w.state.observations.some(o=>o.name==='緊張'&&o.source.startsWith('choice:')));A.deepEqual(E.load(E.save(w)),w);
+}
+console.log('stage6m: explicit taste recall and topic-specific listening passed.');
