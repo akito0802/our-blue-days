@@ -382,3 +382,11 @@ console.log('stage6l: multi-value source-safe recall and distinct psychology pas
  A.equal(E.laterRecall(w,'hobby').source,'T015:statement');A.equal(E.laterRecall(w,'memory').source,'T023:statement');A.ok(w.state.observations.some(o=>o.name==='緊張'&&o.source.startsWith('choice:')));A.deepEqual(E.load(E.save(w)),w);
 }
 console.log('stage6m: explicit taste recall and topic-specific listening passed.');
+
+
+{
+ const v14={...init,policy:14,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},14)};
+ const w=E.make(v14),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});
+ for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){op({type:'talk',id});op({type:'respond',kind:'respect'})}op({type:'break'});op({type:'talk',id:'T061'});op({type:'express'});op({type:'talk',id:'T062'});op({type:'express'});op({type:'talk',id:'T079'});op({type:'respond',kind:'respect'});op({type:'finish'});const f=E.finalize(w);A.ok(E.facts(w).mutualCare);A.equal(f.result.items[41].source,'observed-explicit-honesty');A.equal(f.result.items[11].source,'observed-care-and-distance-consistency');A.deepEqual(E.load(E.save(w)),w);
+}
+console.log('stage6m supplemental: honest statements and care consistency evaluated with explicit evidence.');
