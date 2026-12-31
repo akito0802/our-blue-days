@@ -268,3 +268,15 @@ console.log('stage6h: contextual reply, observed psychology, multiple value stat
  A.equal(selected.size,100);A.equal(answered.size,100);
 }
 console.log('stage6h: ED09/10/14 and prior four ending witnesses, all 100 topic choices and replies passed.');
+
+
+{
+ const v8={...init,policy:8,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},8)};
+ const w=E.make({...v8,role:'staff',authorized:true,availableMinutes:15}),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+ op({type:'open',action:16});op({type:'talk',id:'T035'});op({type:'express'});A.ok(E.cooperationOptions(w).includes('check'));op({type:'cooperate',value:'check'});A.equal(E.cooperationOptions(w).length,0);A.equal(E.step(w,{type:'cooperate',value:'check'}),false);
+ A.ok(w.state.evidence.some(e=>e.kind==='completedTrayCheck'));A.ok(w.state.evidence.some(e=>e.kind==='authorizedHelp'));
+ for(const id of ['T033','T038','T040']){op({type:'talk',id});op({type:'respond',kind:'listen'})}
+ op({type:'finish'});const f=E.finalize(w);A.equal(f.contact,false);A.equal(f.appointment,null);A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make(v8);A.equal(E.cooperationOptions(q).length,0);A.equal(E.step(q,{type:'cooperate',value:'check'}),false);
+}
+console.log('stage6i: authorized cooperation, duplicate and unauthorized rejection, observed evaluation and replay passed.');
