@@ -68,14 +68,28 @@ const statements={
  T065:{line:'意見が違っても、まず相手の話を聞きたいです。',reply:'私もそう思います。違いを尊重できると安心します。',slot:59,value:'違いを尊重して話を聞く',kind:'respectedDifference'},
  T068:{line:'僕も相手の時間を大切にしたいです。',reply:'ありがとうございます。無理なく話せると嬉しいです。',slot:58,value:'相手の時間を尊重する',kind:'confirmedValueCommonality'}
 };
-function statementFor(w){return statements[w.state.pending]||null}
+const extraStatements={
+ T013:{line:'僕は香りのよい紅茶が好きです。',reply:'香りのよい紅茶がお好きなんですね。',slot:23,value:'香りのよい紅茶が好き'},
+ T015:{line:'僕は甘さ控えめの飲み物が好きです。',reply:'甘さ控えめがお好みなんですね。',slot:21,value:'甘さ控えめの飲み物'},
+ T016:{line:'僕は焼き菓子が好きです。',reply:'焼き菓子がお好きなんですね。',slot:24,value:'焼き菓子が好き'},
+ T023:{line:'僕は辛い食べ物が少し苦手です。',reply:'そうなんですね。無理に食べなくて大丈夫ですよ。',slot:26,value:'辛い食べ物が苦手'},
+ T045:{line:'僕は音楽を聴くのが好きです。',reply:'音楽が趣味なんですね。どんな曲を聴くのか、また聞かせてください。',slot:45,value:'音楽を聴くこと'},
+ T091:{line:'僕はこれから料理をもっと勉強したいです。',reply:'素敵な目標ですね。自分のペースで続けられるといいですね。',slot:48,value:'料理をもっと勉強したい'}
+};
+function statementFor(w){
+ const id=w.state.pending;
+ if(w.initial.policy===3&&id==='T002'&&w.initial.playerName&&w.initial.playerFamily&&w.initial.playerGiven&&!w.state.knownName)return {line:'僕は'+w.initial.playerName+'です。よろしくお願いします。',reply:'私は橘真白です。'+w.initial.playerFamily+'さんですね。よろしくお願いします。',identity:true};
+ return statements[id]||(w.initial.policy===3?extraStatements[id]:null)||null;
+}
 function express(w){
  const s=w.state,id=s.pending,t=statementFor(w);if(!t||s.phase!=='conversation')return false;
  // Let the normal conversation engine advance its clock and enforce limits.
  if(!E.respond(s,{kind:'answer',line:t.line}))return false;
  s.history[s.history.length-1].line=t.reply;
  const source=id+':statement';s.history.at(-1).source=source;
+ if(t.identity){s.knownName=true;s.knownHerName=true;w.address='surname';w.memoryInputs[7]={value:w.initial.playerFamily,source,status:'reported'};w.memoryInputs[8]={value:w.initial.playerGiven,source,status:'reported'};w.memoryInputs[9]={value:t.reply,source,status:'observed'};w.memoryInputs[71]={value:w.initial.playerFamily+'さん',source,status:'observed'};return true;}
  w.memoryInputs[t.slot]={value:t.value,source,status:'reported'};
+ if(!t.kind)return true;
  // Shared opinions/hobbies follow the two explicit statements; they never establish practical ability.
  const event={id:source,kind:t.kind,value:75,mutual:true};
  if(s.phase!=='ended')E.recordVerifiedEvent(s,event);
