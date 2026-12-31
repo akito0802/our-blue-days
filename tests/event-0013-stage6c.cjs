@@ -82,3 +82,33 @@ console.log('stage6c: dated invitation decisions, memory slots, replay, late int
  console.log('policy4 reunion route: '+f.ending.id+' score '+f.result.score);
 }
 console.log('stage6e: policy4 visible boundary paths, reciprocal address, topic transition, reunion evidence and replay passed.');
+
+
+{
+ const selected=new Set(),answered=new Set(),reactions=new Set();
+ const ids=Array.from({length:100},(_,i)=>'T'+String(i+1).padStart(3,'0'));
+ const base={...init,policy:4,profile:{joy:17.5,neutral:35,guard:0,shyness:20}};
+ for(const target of ids)for(const role of ['customer','staff']){
+  const w=E.make({...base,role,authorized:role==='staff'});A.equal(E.step(w,{type:'open',action:1}),true);
+  const talk=id=>{
+   if(!E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)))return false;
+   A.equal(E.step(w,{type:'talk',id}),true);selected.add(id);
+   if(w.state.phase==='conversation'){A.equal(E.step(w,{type:'respond',kind:'respect'}),true);answered.add(id);}
+   return true;
+  };
+  if(!talk(target)){
+   for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015'])if(!talk(id))break;
+   if(E.canBreak(w))A.equal(E.step(w,{type:'break'}),true);
+   if(!talk(target)){talk('T061');talk('T062');talk(target)}
+  }
+ }
+ A.equal(selected.size,100);A.equal(answered.size,100);
+ // Sample the actual adapter's happiness/stress-derived profile, not 100-point synthetic category overrides.
+ for(const role of ['customer','staff'])for(const happiness of [0,25,50,75,100])for(const stress of [0,25,50,64,65,100]){
+  for(let action=1;action<=24;action++){
+   const w=E.make({...base,role,authorized:role==='staff',crowded:stress>=65,profile:{joy:happiness*.35,neutral:35,guard:stress*.3,shyness:20}});
+   if(E.engine.canOpen(w.state,action)){A.equal(E.step(w,{type:'open',action}),true);reactions.add(w.state.openingReaction)}
+  }
+ }
+ console.log('stage6e coverage: '+selected.size+' selected, '+answered.size+' answered, '+reactions.size+' opening reactions in adapter-profile samples');
+}
