@@ -6868,7 +6868,7 @@ function e13Context(s){
  const nextObligations=[...s.economy.shifts.filter(x=>x.status==='planned'&&x!==shift).map(x=>x.start),...s.phone.appointments.filter(x=>['accepted','active'].includes(x.status)).map(x=>x.start)].filter(t=>Number.isInteger(t)&&t>=E13_AT);
  const next=nextObligations.length?Math.min(...nextObligations)-E13_AT:30;
  const availableMinutes=Math.max(1,Math.min(next,shift?Math.max(1,Math.min(15,shift.start+29-E13_AT)):30));
- return {policy:14,appointmentCandidate:e13FindSlot(s),role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:E13.engine.profileFromNPC(n,14)};
+ return {policy:15,appointmentCandidate:e13FindSlot(s),role,working:true,crowded:n.emotions.stress>=65,authorized:!!(employed&&shift),workExperience:sessions>0,availableMinutes,playerName:s.name,playerFamily:parts?.familyName||null,playerGiven:parts?.givenName||null,abilities:{social:s.stats.social,study:s.stats.study},profile:E13.engine.profileFromNPC(n,15)};
 }
 function e13Begin(s){
  if(!E13||!E13P||!introEnabled(s)||s.event0013||s.elapsed!==E13_AT||introPending(s)?.id!=='0013'||s.event0012?.status!=='completed')return false;
