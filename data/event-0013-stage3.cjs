@@ -35,7 +35,7 @@ const topicMetrics=[
 function create(ctx={}){
  const s=S2.create(ctx);
  const abilities={};for(const k of ['cooking','work','social','life','study'])abilities[k]=Number.isFinite(ctx.abilities?.[k])?num(ctx.abilities[k]):null;
- return {...s,ctx:{...(ctx.policy===5?{policy:5}:{}),playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
+ return {...s,ctx:{...([5,6].includes(ctx.policy)?{policy:ctx.policy}:{}),playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
 }
 function observe(s,name,value,source){
  if(!metrics.includes(name)||!Number.isFinite(value)||!source)return false;
@@ -104,8 +104,9 @@ function canOpen(s,a){
  return true;
 }
 // Context-derived reaction scores for newly started encounters; no random or fabricated prior relationship.
-function profileFromNPC(n){
+function profileFromNPC(n,policy=5){
  const e=n?.emotions||{}, h=num(e.happiness,65), stress=num(e.stress,15), anger=num(e.anger,5), sadness=num(e.sadness,8), lonely=num(e.loneliness,15), energy=num(n?.energy,85);
+ if(policy===6)return {joy:h*.48,safety:(100-stress)*.46,curiosity:(h+energy)*.24,gratitude:(100-stress)*.35+sadness*.12,cooperation:energy*.47,shyness:stress*.36+sadness*.30,neutral:30+Math.max(0,60-energy)*.25,surprise:lonely*.47+stress*.16,busy:0,guard:Math.min(74,stress*.42+anger*.48)};
  return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.12,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.36+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
 }
 function category(s,a){
@@ -113,10 +114,11 @@ function category(s,a){
  const p=s.ctx.profile;
  if(p.guard>=80||s.relationship.警戒心>=70)return 9;
  const scores=profileKeys.map(k=>p[k]);
- if(s.ctx.policy===5){
+ if([5,6].includes(s.ctx.policy)){
   // Courtesy and demonstrated concern are separate from personal attraction.
   const affinities=[[1,6],[0,7],[1,5],[3,0],[2,6],[2,3],[2,0],[0,2],[2,4],[2,7],[2,0],[4,2],[2,6],[3,4],[2,7],[4,3],[3,1],[3,5],[1,4],[4,3],[5,1],[7,5],[9,9],[6,1]];
   const [primary,secondary]=affinities[a-1];scores[primary]+=16;scores[secondary]+=6;
+  if(s.ctx.policy===6){if(a===16&&s.ctx.authorized)scores[4]+=6;if([4,14,17,18,20].includes(a))scores[3]+=5;if([21,22].includes(a))scores[7]+=4;if(a===24)scores[6]+=5;}
   scores[8]=-1;if(a===23)return 9;
   // Do not equate an ordinary greeting with unwanted intimacy just because stress is high.
   if(scores[9]>=Math.max(...scores.slice(0,9))&&p.guard<65)scores[9]=-1;
@@ -196,9 +198,10 @@ function respond(s,op){
  if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+D.responses[idx].reply;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
  if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+D.responses[idx].reply;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
  if(op.kind==='skip'){line='この話題はここまでにしよう。';reply='はい、無理に続けなくて大丈夫ですよ。';}
- if(s.ctx.policy===5&&['listen','respect'].includes(op.kind)){
+ if([5,6].includes(s.ctx.policy)&&['listen','respect'].includes(op.kind)){
   const contextual={T001:'来店の理由は無理に聞きません。ごゆっくりどうぞ。',T002:'呼び方は、お互いに分かってから決めましょう。',T007:'ありがとうございます。仕事の様子を見ながらお話ししますね。',T008:'お決まりになったらお声掛けください。',T031:'経験があるかどうかにかかわらず、店の決まりは確認したいですね。',T035:'担当の確認が先ですね。協力していただく場合も、店のルールに沿いましょう。',T064:'約束が守れなくなったら、早めに伝え合えるといいですね。',T072:'休息は大切ですよね。無理に話を続けなくても大丈夫です。',T079:'今のように、お互いが話しやすい距離を大事にしたいですね。',T083:'友情も恋愛も、本人同士の気持ちを確かめることが大切ですね。',T093:'ご来店はいつでも歓迎です。個人的な約束とは別に考えましょうね。',T097:'また自然に会えたときに、無理のない範囲でお話ししましょう。'};
   if(contextual[id])reply=contextual[id];
+  if(s.ctx.policy===6){const additional={"T003":"学校の話も、話せる範囲で少しずつ聞かせてくださいね。","T004":"ありがとうございます。手が空いている間なら、ゆっくりお話しできますよ。","T005":"初めて会ったばかりですし、緊張しなくて大丈夫ですよ。","T006":"落ち着いて過ごせる席だといいですね。","T009":"丁寧に声をかけてくださって、こちらこそありがとうございます。","T010":"料理や飲み物なら、私も気楽に話せそうです。","T011":"苦手なものがあれば、注文前に遠慮なく教えてくださいね。","T012":"コーヒーは香りと苦みのバランスで印象が変わりますね。","T013":"紅茶なら香りの違いも楽しめます。好みは人それぞれですね。","T014":"ミルクで口当たりが変わるので、気分に合わせて選ぶといいですよ。","T015":"甘さは無理に合わせず、自分がおいしいと感じる程度でいいと思います。","T016":"焼き菓子も冷たいデザートも、飲み物との組み合わせが楽しいですよね。","T017":"味の強さを合わせたり、あえて違う風味にしたりするのも面白いですね。","T018":"手になじむ器だと、飲む時間まで少し心地よくなりますね。","T019":"お店ごとの工夫を見つけると、カフェ巡りがもっと楽しくなります。","T020":"温かい飲み物か冷たい飲み物か、体調や気分で選んでくださいね。","T021":"料理は作る過程も楽しいんです。得意かどうかは気にしなくていいですよ。","T022":"おいしかったものを思い出すだけでも、次の献立の参考になりますね。","T023":"苦手なものは無理に食べなくて大丈夫です。","T024":"普段の食事なら、身近な材料で無理なく作れるのがいいですね。","T025":"お菓子作りは分量や温度を確かめると、失敗も次に生かせますね。","T026":"経験の長さより、楽しみながら少しずつ覚えることも大切ですね。","T027":"鮮度と使い切れる量を考えると、食材を大切にできますね。","T028":"うまくいかなかった理由を一つずつ考えると、次に試しやすいですね。","T029":"誰かに作るなら、その人の好みや食べられないものを先に聞きたいです。","T030":"おいしさも大事ですけど、無理なく食べられることも大切ですよね。","T032":"働き始める理由は人それぞれですし、無理に決めなくてもいいと思います。","T033":"丁寧さと相手の様子を見ることを忘れないようにしたいです。","T034":"分からないことを確認するのは恥ずかしいことではないですよ。","T036":"片付けは次に使う人のことも考えて、担当に沿って進めたいですね。","T037":"混んでいるときは注文と安全を優先して、会話は後でも大丈夫です。","T038":"引き受ける前にできることを確かめるのも責任だと思います。","T039":"休憩は決められた時間に取るようにしたいですね。","T040":"手伝ってもらったら、きちんとお礼を伝えたいです。","T041":"休日の過ごし方は無理に合わせなくても、それぞれ楽しめるといいですね。","T042":"朝の準備は余裕があると気持ちも落ち着きますよね。","T043":"散歩は自分のペースで歩けるところがいいですね。","T044":"必要なものを選んで長く使えると嬉しいです。","T045":"曲の好みは人それぞれですよね。落ち着く音楽があるといいですね。","T046":"本を読む時間って、自分のペースで楽しめるのがいいですよね。","T047":"季節ごとの食べ物や景色を楽しめると、日常も少し変わりますね。","T048":"生活のリズムは、自分に無理のない形で続けたいです。","T049":"家事は一度に全部やろうとせず、できるところからでいいですよね。","T050":"一人で過ごす時間も、誰かと過ごす時間も大切にしたいです。"};if(additional[id])reply=additional[id];}
  }
  if(op.kind==='pressure'){line='答えたくなくても答えてほしい。';reply='ごめんなさい。答えたくないことは聞かないでください。';evidence(s,'guard',id,2);evidence(s,'valuePressure',id,2);rel(s,'警戒心',8,id);rel(s,'信頼度',-4,id);s.boundary=true;}
  s.pending=null;s.history.push({speaker:'player',line,topicId:id},{speaker:'mashiro',line:reply,topicId:id});
