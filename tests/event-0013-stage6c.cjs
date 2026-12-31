@@ -227,3 +227,15 @@ console.log('stage6g: latest invitation decision and two-way address history pas
  A.equal(reactions.size,88);
  console.log('stage6g coverage: 100 selected, 100 answered, 88 matched-grid opening reactions');
 }
+
+
+{
+ const v7={...init,policy:7,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},7)};
+ const w=E.make(v7),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});
+ for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){op({type:'talk',id});op({type:'respond',kind:'respect'})}
+ op({type:'break'});op({type:'talk',id:'T053'});op({type:'respond',kind:'respect'});
+ A.ok(w.state.history.at(-1).line.includes('分かるところ'));A.ok(w.state.observations.some(o=>o.name==='努力への共感'));
+ op({type:'talk',id:'T061'});op({type:'express'});op({type:'talk',id:'T062'});op({type:'express'});
+ op({type:'finish'});const f=E.finalize(w);A.equal(f.memory[57].value.length,2);A.equal(f.contact,false);A.deepEqual(E.load(E.save(w)),w);
+}
+console.log('stage6h: contextual reply, observed psychology, multiple value statements and replay passed.');
