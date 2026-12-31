@@ -35,7 +35,7 @@ const topicMetrics=[
 function create(ctx={}){
  const s=S2.create(ctx);
  const abilities={};for(const k of ['cooking','work','social','life','study'])abilities[k]=Number.isFinite(ctx.abilities?.[k])?num(ctx.abilities[k]):null;
- return {...s,ctx:{playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
+ return {...s,ctx:{...(ctx.policy===5?{policy:5}:{}),playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
 }
 function observe(s,name,value,source){
  if(!metrics.includes(name)||!Number.isFinite(value)||!source)return false;
@@ -103,11 +103,25 @@ function canOpen(s,a){
  if(a===16&&(s.role==='customer'||!s.ctx.authorized||!s.working))return false;
  return true;
 }
+// Context-derived reaction scores for newly started encounters; no random or fabricated prior relationship.
+function profileFromNPC(n){
+ const e=n?.emotions||{}, h=num(e.happiness,65), stress=num(e.stress,15), anger=num(e.anger,5), sadness=num(e.sadness,8), lonely=num(e.loneliness,15), energy=num(n?.energy,85);
+ return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.12,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.36+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
+}
 function category(s,a){
  if(s.working&&s.crowded)return 8;
  const p=s.ctx.profile;
  if(p.guard>=80||s.relationship.警戒心>=70)return 9;
  const scores=profileKeys.map(k=>p[k]);
+ if(s.ctx.policy===5){
+  // Courtesy and demonstrated concern are separate from personal attraction.
+  const affinities=[[1,6],[0,7],[1,5],[3,0],[2,6],[2,3],[2,0],[0,2],[2,4],[2,7],[2,0],[4,2],[2,6],[3,4],[2,7],[4,3],[3,1],[3,5],[1,4],[4,3],[5,1],[7,5],[9,9],[6,1]];
+  const [primary,secondary]=affinities[a-1];scores[primary]+=16;scores[secondary]+=6;
+  scores[8]=-1;if(a===23)return 9;
+  // Do not equate an ordinary greeting with unwanted intimacy just because stress is high.
+  if(scores[9]>=Math.max(...scores.slice(0,9))&&p.guard<65)scores[9]=-1;
+  return scores.indexOf(Math.max(...scores));
+ }
  scores[8]=-1;
  scores[actionBase[a-1]]+=12;
  if(a===16&&s.ctx.abilities.work!==null)scores[4]+=s.ctx.abilities.work*.15;
@@ -182,6 +196,10 @@ function respond(s,op){
  if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+D.responses[idx].reply;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
  if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+D.responses[idx].reply;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
  if(op.kind==='skip'){line='この話題はここまでにしよう。';reply='はい、無理に続けなくて大丈夫ですよ。';}
+ if(s.ctx.policy===5&&['listen','respect'].includes(op.kind)){
+  const contextual={T001:'来店の理由は無理に聞きません。ごゆっくりどうぞ。',T002:'呼び方は、お互いに分かってから決めましょう。',T007:'ありがとうございます。仕事の様子を見ながらお話ししますね。',T008:'お決まりになったらお声掛けください。',T031:'経験があるかどうかにかかわらず、店の決まりは確認したいですね。',T035:'担当の確認が先ですね。協力していただく場合も、店のルールに沿いましょう。',T064:'約束が守れなくなったら、早めに伝え合えるといいですね。',T072:'休息は大切ですよね。無理に話を続けなくても大丈夫です。',T079:'今のように、お互いが話しやすい距離を大事にしたいですね。',T083:'友情も恋愛も、本人同士の気持ちを確かめることが大切ですね。',T093:'ご来店はいつでも歓迎です。個人的な約束とは別に考えましょうね。',T097:'また自然に会えたときに、無理のない範囲でお話ししましょう。'};
+  if(contextual[id])reply=contextual[id];
+ }
  if(op.kind==='pressure'){line='答えたくなくても答えてほしい。';reply='ごめんなさい。答えたくないことは聞かないでください。';evidence(s,'guard',id,2);evidence(s,'valuePressure',id,2);rel(s,'警戒心',8,id);rel(s,'信頼度',-4,id);s.boundary=true;}
  s.pending=null;s.history.push({speaker:'player',line,topicId:id},{speaker:'mashiro',line:reply,topicId:id});
  if(op.kind==='answer'||op.kind==='listen'||op.kind==='respect'){
@@ -209,4 +227,4 @@ function boundary(s,respect){
  if(respect){s.history.push({speaker:'player',line:'ごめんなさい。これ以上は聞きません。'});observe(s,'距離尊重への安心',50,'boundary-respected');return finish(s,'boundary-respected')}
  s.ignoredRefusal=true;rel(s,'警戒心',15,'boundary-ignored');s.history.push({speaker:'mashiro',line:'これ以上はお話しできません。'});return finish(s,'boundary-ignored')
 }
-module.exports={create,canOpen,category,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,psychologySnapshot,recordVerifiedEvent,recordMeasuredPsychology,verifiedKinds,verifiedMetrics,impressionRules,topicMetrics,metrics};
+module.exports={create,canOpen,category,profileFromNPC,open,choices,groups,talk,respond,updateWork,resume,boundary,finish,majorImpressions,psychologySnapshot,recordVerifiedEvent,recordMeasuredPsychology,verifiedKinds,verifiedMetrics,impressionRules,topicMetrics,metrics};
