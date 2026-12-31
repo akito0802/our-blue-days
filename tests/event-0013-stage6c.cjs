@@ -187,3 +187,16 @@ console.log('stage6f: contextual replies, reciprocal address, observed psycholog
  const w=E.make(v6);A.equal(E.step(w,{type:'open',action:1}),true);A.equal(E.step(w,{type:'talk',id:'T008'}),true);A.equal(E.step(w,{type:'respond',kind:'workPressure'}),false);A.equal(E.step(w,{type:'respond',kind:'valuePressure'}),false);
 }
 console.log('stage6g: ED20/25/27/28 visible selection routes, invalid-context rejection and replay passed.');
+
+
+{
+ const base={...init,policy:6,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},6)};
+ const q=E.make(base),op=o=>A.equal(E.step(q,o),true,JSON.stringify(o));
+ op({type:'open',action:3});op({type:'address',value:'surname'});op({type:'address',value:'herSurname'});
+ for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){op({type:'talk',id});op({type:'respond',kind:'respect'})}
+ op({type:'break'});for(const id of ['T061','T062','T065']){op({type:'talk',id});op({type:'respond',kind:'respect'})}
+ op({type:'promise',value:'accept'});op({type:'concrete',value:'decline'});op({type:'finish'});
+ const f=E.finalize(q);A.equal(E.facts(q).explicitReunion,false);A.equal(f.appointment,null);A.equal(f.contact,false);
+ A.equal(f.memory[72].value.length,2);A.equal(f.memory[77].value.length,2);A.ok(f.memory[74].value.includes('辞退'));A.deepEqual(E.load(E.save(q)),q);
+}
+console.log('stage6g: latest invitation decision and two-way address history passed.');
