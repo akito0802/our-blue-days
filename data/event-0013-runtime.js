@@ -4555,7 +4555,7 @@ const topicMetrics=[
 function create(ctx={}){
  const s=S2.create(ctx);
  const abilities={};for(const k of ['cooking','work','social','life','study'])abilities[k]=Number.isFinite(ctx.abilities?.[k])?num(ctx.abilities[k]):null;
- return {...s,ctx:{...([5,6].includes(ctx.policy)?{policy:ctx.policy}:{}),playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
+ return {...s,ctx:{...([5,6,7].includes(ctx.policy)?{policy:ctx.policy}:{}),playerName:typeof ctx.playerName==='string'?ctx.playerName.slice(0,100):null,abilities,authorized:ctx.authorized===true,workExperience:ctx.workExperience===true,personalInterest:ctx.personalInterest===true,profile:Object.fromEntries(profileKeys.map(k=>[k,num(ctx.profile?.[k])])),availableMinutes:Number.isInteger(ctx.availableMinutes)?Math.max(0,Math.min(180,ctx.availableMinutes)):null},signals:{},evidence:[],stage:'認識',groupOffset:0};
 }
 function observe(s,name,value,source){
  if(!metrics.includes(name)||!Number.isFinite(value)||!source)return false;
@@ -4626,6 +4626,7 @@ function canOpen(s,a){
 // Context-derived reaction scores for newly started encounters; no random or fabricated prior relationship.
 function profileFromNPC(n,policy=5){
  const e=n?.emotions||{}, h=num(e.happiness,65), stress=num(e.stress,15), anger=num(e.anger,5), sadness=num(e.sadness,8), lonely=num(e.loneliness,15), energy=num(n?.energy,85);
+ if(policy===7)return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.43,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.46+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
  if(policy===6)return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.37,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.46+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
  return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.12,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.36+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
 }
@@ -4634,7 +4635,7 @@ function category(s,a){
  const p=s.ctx.profile;
  if(p.guard>=80||s.relationship.警戒心>=70)return 9;
  const scores=profileKeys.map(k=>p[k]);
- if([5,6].includes(s.ctx.policy)){
+ if([5,6,7].includes(s.ctx.policy)){
   // Courtesy and demonstrated concern are separate from personal attraction.
   const affinities=[[1,6],[0,7],[1,5],[3,0],[2,6],[2,3],[2,0],[0,2],[2,4],[2,7],[2,0],[4,2],[2,6],[3,4],[2,7],[4,3],[3,1],[3,5],[1,4],[4,3],[5,1],[7,5],[9,9],[6,1]];
   const [primary,secondary]=affinities[a-1];scores[primary]+=16;scores[secondary]+=6;
@@ -4717,10 +4718,11 @@ function respond(s,op){
  if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+D.responses[idx].reply;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
  if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+D.responses[idx].reply;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
  if(op.kind==='skip'){line='この話題はここまでにしよう。';reply='はい、無理に続けなくて大丈夫ですよ。';}
- if([5,6].includes(s.ctx.policy)&&['listen','respect'].includes(op.kind)){
+ if([5,6,7].includes(s.ctx.policy)&&['listen','respect'].includes(op.kind)){
   const contextual={T001:'来店の理由は無理に聞きません。ごゆっくりどうぞ。',T002:'呼び方は、お互いに分かってから決めましょう。',T007:'ありがとうございます。仕事の様子を見ながらお話ししますね。',T008:'お決まりになったらお声掛けください。',T031:'経験があるかどうかにかかわらず、店の決まりは確認したいですね。',T035:'担当の確認が先ですね。協力していただく場合も、店のルールに沿いましょう。',T064:'約束が守れなくなったら、早めに伝え合えるといいですね。',T072:'休息は大切ですよね。無理に話を続けなくても大丈夫です。',T079:'今のように、お互いが話しやすい距離を大事にしたいですね。',T083:'友情も恋愛も、本人同士の気持ちを確かめることが大切ですね。',T093:'ご来店はいつでも歓迎です。個人的な約束とは別に考えましょうね。',T097:'また自然に会えたときに、無理のない範囲でお話ししましょう。'};
   if(contextual[id])reply=contextual[id];
-  if(s.ctx.policy===6){const additional={"T003":"学校の話も、話せる範囲で少しずつ聞かせてくださいね。","T004":"ありがとうございます。手が空いている間なら、ゆっくりお話しできますよ。","T005":"初めて会ったばかりですし、緊張しなくて大丈夫ですよ。","T006":"落ち着いて過ごせる席だといいですね。","T009":"丁寧に声をかけてくださって、こちらこそありがとうございます。","T010":"料理や飲み物なら、私も気楽に話せそうです。","T011":"苦手なものがあれば、注文前に遠慮なく教えてくださいね。","T012":"コーヒーは香りと苦みのバランスで印象が変わりますね。","T013":"紅茶なら香りの違いも楽しめます。好みは人それぞれですね。","T014":"ミルクで口当たりが変わるので、気分に合わせて選ぶといいですよ。","T015":"甘さは無理に合わせず、自分がおいしいと感じる程度でいいと思います。","T016":"焼き菓子も冷たいデザートも、飲み物との組み合わせが楽しいですよね。","T017":"味の強さを合わせたり、あえて違う風味にしたりするのも面白いですね。","T018":"手になじむ器だと、飲む時間まで少し心地よくなりますね。","T019":"お店ごとの工夫を見つけると、カフェ巡りがもっと楽しくなります。","T020":"温かい飲み物か冷たい飲み物か、体調や気分で選んでくださいね。","T021":"料理は作る過程も楽しいんです。得意かどうかは気にしなくていいですよ。","T022":"おいしかったものを思い出すだけでも、次の献立の参考になりますね。","T023":"苦手なものは無理に食べなくて大丈夫です。","T024":"普段の食事なら、身近な材料で無理なく作れるのがいいですね。","T025":"お菓子作りは分量や温度を確かめると、失敗も次に生かせますね。","T026":"経験の長さより、楽しみながら少しずつ覚えることも大切ですね。","T027":"鮮度と使い切れる量を考えると、食材を大切にできますね。","T028":"うまくいかなかった理由を一つずつ考えると、次に試しやすいですね。","T029":"誰かに作るなら、その人の好みや食べられないものを先に聞きたいです。","T030":"おいしさも大事ですけど、無理なく食べられることも大切ですよね。","T032":"働き始める理由は人それぞれですし、無理に決めなくてもいいと思います。","T033":"丁寧さと相手の様子を見ることを忘れないようにしたいです。","T034":"分からないことを確認するのは恥ずかしいことではないですよ。","T036":"片付けは次に使う人のことも考えて、担当に沿って進めたいですね。","T037":"混んでいるときは注文と安全を優先して、会話は後でも大丈夫です。","T038":"引き受ける前にできることを確かめるのも責任だと思います。","T039":"休憩は決められた時間に取るようにしたいですね。","T040":"手伝ってもらったら、きちんとお礼を伝えたいです。","T041":"休日の過ごし方は無理に合わせなくても、それぞれ楽しめるといいですね。","T042":"朝の準備は余裕があると気持ちも落ち着きますよね。","T043":"散歩は自分のペースで歩けるところがいいですね。","T044":"必要なものを選んで長く使えると嬉しいです。","T045":"曲の好みは人それぞれですよね。落ち着く音楽があるといいですね。","T046":"本を読む時間って、自分のペースで楽しめるのがいいですよね。","T047":"季節ごとの食べ物や景色を楽しめると、日常も少し変わりますね。","T048":"生活のリズムは、自分に無理のない形で続けたいです。","T049":"家事は一度に全部やろうとせず、できるところからでいいですよね。","T050":"一人で過ごす時間も、誰かと過ごす時間も大切にしたいです。"};if(additional[id])reply=additional[id];}
+  if([6,7].includes(s.ctx.policy)){const additional={"T003":"学校の話も、話せる範囲で少しずつ聞かせてくださいね。","T004":"ありがとうございます。手が空いている間なら、ゆっくりお話しできますよ。","T005":"初めて会ったばかりですし、緊張しなくて大丈夫ですよ。","T006":"落ち着いて過ごせる席だといいですね。","T009":"丁寧に声をかけてくださって、こちらこそありがとうございます。","T010":"料理や飲み物なら、私も気楽に話せそうです。","T011":"苦手なものがあれば、注文前に遠慮なく教えてくださいね。","T012":"コーヒーは香りと苦みのバランスで印象が変わりますね。","T013":"紅茶なら香りの違いも楽しめます。好みは人それぞれですね。","T014":"ミルクで口当たりが変わるので、気分に合わせて選ぶといいですよ。","T015":"甘さは無理に合わせず、自分がおいしいと感じる程度でいいと思います。","T016":"焼き菓子も冷たいデザートも、飲み物との組み合わせが楽しいですよね。","T017":"味の強さを合わせたり、あえて違う風味にしたりするのも面白いですね。","T018":"手になじむ器だと、飲む時間まで少し心地よくなりますね。","T019":"お店ごとの工夫を見つけると、カフェ巡りがもっと楽しくなります。","T020":"温かい飲み物か冷たい飲み物か、体調や気分で選んでくださいね。","T021":"料理は作る過程も楽しいんです。得意かどうかは気にしなくていいですよ。","T022":"おいしかったものを思い出すだけでも、次の献立の参考になりますね。","T023":"苦手なものは無理に食べなくて大丈夫です。","T024":"普段の食事なら、身近な材料で無理なく作れるのがいいですね。","T025":"お菓子作りは分量や温度を確かめると、失敗も次に生かせますね。","T026":"経験の長さより、楽しみながら少しずつ覚えることも大切ですね。","T027":"鮮度と使い切れる量を考えると、食材を大切にできますね。","T028":"うまくいかなかった理由を一つずつ考えると、次に試しやすいですね。","T029":"誰かに作るなら、その人の好みや食べられないものを先に聞きたいです。","T030":"おいしさも大事ですけど、無理なく食べられることも大切ですよね。","T032":"働き始める理由は人それぞれですし、無理に決めなくてもいいと思います。","T033":"丁寧さと相手の様子を見ることを忘れないようにしたいです。","T034":"分からないことを確認するのは恥ずかしいことではないですよ。","T036":"片付けは次に使う人のことも考えて、担当に沿って進めたいですね。","T037":"混んでいるときは注文と安全を優先して、会話は後でも大丈夫です。","T038":"引き受ける前にできることを確かめるのも責任だと思います。","T039":"休憩は決められた時間に取るようにしたいですね。","T040":"手伝ってもらったら、きちんとお礼を伝えたいです。","T041":"休日の過ごし方は無理に合わせなくても、それぞれ楽しめるといいですね。","T042":"朝の準備は余裕があると気持ちも落ち着きますよね。","T043":"散歩は自分のペースで歩けるところがいいですね。","T044":"必要なものを選んで長く使えると嬉しいです。","T045":"曲の好みは人それぞれですよね。落ち着く音楽があるといいですね。","T046":"本を読む時間って、自分のペースで楽しめるのがいいですよね。","T047":"季節ごとの食べ物や景色を楽しめると、日常も少し変わりますね。","T048":"生活のリズムは、自分に無理のない形で続けたいです。","T049":"家事は一度に全部やろうとせず、できるところからでいいですよね。","T050":"一人で過ごす時間も、誰かと過ごす時間も大切にしたいです。"};if(additional[id])reply=additional[id];}
+  if(s.ctx.policy===7){const remaining={"T051":"学校では勉強も休み時間もありますし、無理なく過ごせるといいですね。","T052":"好きな科目は、興味を持てたところから学ぶのも楽しそうですね。","T053":"苦手な科目は分かるところを一つずつ増やせたら十分だと思います。","T054":"集中できる時間に合わせて、休む時間も取れるといいですね。","T055":"行事では、得意なことを生かしながら協力できると嬉しいですよね。","T056":"友人とは無理に話を合わせず、気楽に過ごせる時間も大事だと思います。","T057":"部活動は自分で選んだことに取り組めるのがいいですね。","T058":"学校と仕事を両立するなら、予定と休息の両方を確かめたいです。","T059":"試験前も睡眠は削りすぎず、自分に合った勉強法を探したいですね。","T060":"将来学びたいことは、今から少しずつ探しても遅くないと思います。","T061":"できることを正直に伝える人なら、少しずつ信頼できそうですね。","T062":"相手が望むことを聞いてから手を差し伸べるのも、優しさだと思います。","T063":"責任を持つことと、一人で抱え込むことは別ですよね。","T065":"違う意見を聞いても、すぐに同じ考えにする必要はありませんよね。","T066":"自分で決めることも、必要なときに助けを求めることも大切ですね。","T067":"頑張るだけでなく、休んで方法を変えることも努力だと思います。","T068":"相手の都合も聞いてから予定を決められると安心しますね。","T069":"小さなことでも、ありがとうと言葉にできるといいですね。","T070":"協力するときは、自分の意見だけでなく相手の話も聞きたいです。","T071":"緊張したら急いで話さなくても大丈夫ですよ。","T073":"悩みを話すかどうかは、自分で決めていいと思います。","T074":"お互いが安心して話せるよう、急がずにいきたいですね。","T075":"失敗しても、自分を責め続けずに次の工夫を考えたいです。","T076":"不安なことは、言葉にできるときだけ話してくださいね。","T077":"小さな嬉しいことも覚えていられると、毎日が少し温かくなりますね。","T078":"個人的な話は、話したくなったときだけでいいですよ。","T080":"嫌なことを伝えても大丈夫な関係を大切にしたいです。","T081":"友人としても、自然に話せる関係を少しずつ築けるといいですね。","T082":"信頼は言葉だけでなく、日々の行動で少しずつ育つものだと思います。","T084":"好意は相手がどう感じるかも大事ですし、急がなくていいですよね。","T085":"特別な存在かどうかは、一度会っただけで決めなくてもいいと思います。","T086":"お互いの気持ちを知ってから、恋愛を考えたいですね。","T087":"褒め言葉には、無理に気の利いた返事をしなくてもいいですよね。","T088":"親しくなっても、自分の時間と相手の生活を大切にしたいです。","T089":"断られたら、その意思を受け止めるのが大切だと思います。","T090":"仲良くなる速度は人それぞれですし、焦らず知り合いたいです。","T091":"将来のことは、興味を持ったことから少しずつ考えていけるといいですね。","T092":"料理の話は、また自然に会えたときに続けられるといいですね。","T094":"同じ勤務になったら、まず担当と店の決まりを確認しましょうね。","T095":"共通の趣味が見つかったら、無理のない時間に話せるといいですね。","T096":"学校や仕事の予定を確認して、無理のない日程を選びたいです。","T098":"今日知ったことを、次の会話に生かせるといいですね。","T099":"今日はありがとうございました。どうぞお気をつけて。","T100":"引き止めず、お互い気持ちよく別れられるといいですね。"};if(remaining[id])reply=remaining[id];}
  }
  if(op.kind==='pressure'){line='答えたくなくても答えてほしい。';reply='ごめんなさい。答えたくないことは聞かないでください。';evidence(s,'guard',id,2);evidence(s,'valuePressure',id,2);rel(s,'警戒心',8,id);rel(s,'信頼度',-4,id);s.boundary=true;}
  s.pending=null;s.history.push({speaker:'player',line,topicId:id},{speaker:'mashiro',line:reply,topicId:id});
@@ -5339,8 +5341,9 @@ const extraStatements={
 };
 function statementFor(w){
  const id=w.state.pending;
- if([3,4,5,6].includes(w.initial.policy)&&id==='T002'&&w.initial.playerName&&w.initial.playerFamily&&w.initial.playerGiven&&!w.state.knownName)return {line:'僕は'+w.initial.playerName+'です。よろしくお願いします。',reply:'私は橘真白です。'+w.initial.playerFamily+'さんですね。よろしくお願いします。',identity:true};
- return statements[id]||([3,4,5,6].includes(w.initial.policy)?extraStatements[id]:null)||null;
+ if([3,4,5,6,7].includes(w.initial.policy)&&id==='T002'&&w.initial.playerName&&w.initial.playerFamily&&w.initial.playerGiven&&!w.state.knownName)return {line:'僕は'+w.initial.playerName+'です。よろしくお願いします。',reply:'私は橘真白です。'+w.initial.playerFamily+'さんですね。よろしくお願いします。',identity:true};
+ if(w.initial.policy===7&&id==='T081'&&!w.state.working&&w.state.relationship.信頼度>=50&&w.state.relationship.警戒心<=25)return {line:'無理のない範囲で、友達として少しずつ知り合えたら嬉しいです。',reply:'私も友達として少しずつお話しできたら嬉しいです。',slot:49,value:'友達として少しずつ交流する意向を確認',friend:true};
+ return statements[id]||([3,4,5,6,7].includes(w.initial.policy)?extraStatements[id]:null)||null;
 }
 function express(w){
  const s=w.state,id=s.pending,t=statementFor(w);if(!t||s.phase!=='conversation')return false;
@@ -5349,7 +5352,10 @@ function express(w){
  s.history[s.history.length-1].line=t.reply;
  const source=id+':statement';s.history.at(-1).source=source;
  if(t.identity){s.knownName=true;s.knownHerName=true;w.address='surname';w.memoryInputs[7]={value:w.initial.playerFamily,source,status:'reported'};w.memoryInputs[8]={value:w.initial.playerGiven,source,status:'reported'};w.memoryInputs[9]={value:t.reply,source,status:'observed'};w.memoryInputs[71]={value:w.initial.playerFamily+'さん',source,status:'observed'};return true;}
- w.memoryInputs[t.slot]={value:t.value,source,status:'reported'};
+ const previous=w.memoryInputs[t.slot];
+ w.memoryInputs[t.slot]={value:w.initial.policy===7&&previous&&previous.value!==t.value?[...(Array.isArray(previous.value)?previous.value:[{value:previous.value,source:previous.source}]),{value:t.value,source}]:t.value,source,status:'reported'};
+ if(w.initial.policy===7&&t.friend){s.evidence.push({kind:'explicitFriendAgreement',source});F.change(s,'友情度',3);s.psychology.友情度=s.relationship.友情度;s.observations.push({name:'友情度',value:s.relationship.友情度,source});return true;}
+ if(w.initial.policy===7&&id==='T035'&&s.role!=='customer'&&s.ctx.authorized&&s.working&&s.history.some(h=>h.actionId===16)){s.evidence.push({kind:'agreedWorkCoordination',source});}
  if(!t.kind)return true;
  // Shared opinions/hobbies follow the two explicit statements; they never establish practical ability.
  const event={id:source,kind:t.kind,value:75,mutual:true};
@@ -5362,7 +5368,7 @@ function express(w){
 function addressOptions(w){
  const s=w.state;if(s.phase!=='conversation'||s.pending||!s.knownName||!w.initial.playerFamily||!w.initial.playerGiven)return [];
  const opts=!w.address?['surname']:w.address==='surname'&&!s.working&&s.relationship.信頼度>=45&&!w.addressDecided?['given','keep']:[];
- if([4,5,6].includes(w.initial.policy)&&s.knownHerName&&!w.herAddress)opts.push('herSurname');
+ if([4,5,6,7].includes(w.initial.policy)&&s.knownHerName&&!w.herAddress)opts.push('herSurname');
  return opts;
 }
 function address(w,o){
@@ -5371,7 +5377,7 @@ function address(w,o){
  if(o.value==='herSurname'){
   w.herAddress='橘さん';s.history.push({speaker:'player',line:'橘さんとお呼びしてもいいですか？',source},{speaker:'mashiro',line:'はい、橘さんで大丈夫ですよ。',source});
   w.memoryInputs[71]={value:{mashiroToPlayer:w.address==='given'?w.initial.playerGiven+'さん':w.address==='surname'?w.initial.playerFamily+'さん':null,playerToMashiro:w.herAddress},source,status:'observed'};
-  if(w.initial.policy===6){const previous=w.memoryInputs[73];w.memoryInputs[73]={value:[...(previous?(Array.isArray(previous.value)?previous.value:[{decision:previous.value,source:previous.source}]):[]),{decision:'真白本人が苗字呼びを了承',source}],source,status:'observed'};}
+  if([6,7].includes(w.initial.policy)){const previous=w.memoryInputs[73];w.memoryInputs[73]={value:[...(previous?(Array.isArray(previous.value)?previous.value:[{decision:previous.value,source:previous.source}]):[]),{decision:'真白本人が苗字呼びを了承',source}],source,status:'observed'};}
   return advanceSocialMinute(s);
  }
  if(o.value==='surname'){w.address='surname';s.history.push({speaker:'player',line:'苗字で呼んでください。',source},{speaker:'mashiro',line:w.initial.playerFamily+'さんですね。よろしくお願いします。',source});}
@@ -5379,7 +5385,7 @@ function address(w,o){
  w.memoryInputs[71]={value:w.herAddress?{mashiroToPlayer:w.address==='given'?w.initial.playerGiven+'さん':w.initial.playerFamily+'さん',playerToMashiro:w.herAddress}:w.address==='given'?w.initial.playerGiven+'さん':w.initial.playerFamily+'さん',source,status:'observed'};
  const choice=o.value==='keep'?'名前呼びを保留':'双方が了承';
  const previous=w.memoryInputs[73];
- w.memoryInputs[73]={value:w.initial.policy===6&&previous?[...(Array.isArray(previous.value)?previous.value:[{decision:previous.value,source:previous.source}]),{decision:choice,source}]:choice,source,status:'observed'};
+ w.memoryInputs[73]={value:[6,7].includes(w.initial.policy)&&previous?[...(Array.isArray(previous.value)?previous.value:[{decision:previous.value,source:previous.source}]),{decision:choice,source}]:choice,source,status:'observed'};
  return advanceSocialMinute(s);
 }
 function advanceSocialMinute(s){s.minutes++;s.turn++;if(s.turn>=100)return E.finish(s,'turn-limit');if(s.ctx.availableMinutes!==null&&s.minutes>=s.ctx.availableMinutes)return E.finish(s,'time-limit');return true}
@@ -5413,20 +5419,20 @@ function concrete(w,o){
  s.history.push({speaker:'mashiro',line:a.label+'に、このカフェでまたお話ししませんか？ 私も予定を空けられそうです。',source},{speaker:'player',line:({accept:'はい、その日時にここでお会いしましょう。',hold:'予定を確認してからにしたいです。',decline:'今回は遠慮しておきます。'})[o.value],source});
  const decision=o.value==='accept'?'双方が日時・場所に合意':o.value==='hold'?'具体的な約束を保留':'具体的な約束を拒否';
  const prior=w.memoryInputs[78];
- w.memoryInputs[78]={value:[5,6].includes(w.initial.policy)&&prior?[{decision:prior.value,source:prior.source},{decision,source}]:decision,source,status:'observed'};
- if(w.initial.policy===6&&o.value!=='accept'&&w.promiseDecision==='accept')w.memoryInputs[75]={value:'自然な再会への意向は同意済み・具体的な約束は'+(o.value==='hold'?'保留':'辞退'),source,status:'observed'};
+ w.memoryInputs[78]={value:[5,6,7].includes(w.initial.policy)&&prior?[{decision:prior.value,source:prior.source},{decision,source}]:decision,source,status:'observed'};
+ if([6,7].includes(w.initial.policy)&&o.value!=='accept'&&w.promiseDecision==='accept')w.memoryInputs[75]={value:'自然な再会への意向は同意済み・具体的な約束は'+(o.value==='hold'?'保留':'辞退'),source,status:'observed'};
  if(o.value==='accept'){
    s.appointment={person:'mashiro',place:a.place,start:a.start,duration:a.duration,kind:'outing',source:'event0013-in-person'};
    w.memoryInputs[75]={value:'双方が再会を希望',source,status:'observed'};
  }
  return advanceSocialMinute(s);
 }
-function responseOptions(w){const s=w.state;if(s.phase!=='conversation'||!s.pending)return [];const a=['listen','respect','skip','pressure'];if(w.initial.policy===6){if(s.working&&['T007','T031','T035','T037','T039','T094'].includes(s.pending))a.push('workPressure');if(Number(s.pending.slice(1))>=61&&Number(s.pending.slice(1))<=70)a.push('valuePressure')}return a;}
+function responseOptions(w){const s=w.state;if(s.phase!=='conversation'||!s.pending)return [];const a=['listen','respect','skip','pressure'];if([6,7].includes(w.initial.policy)){if(s.working&&['T007','T031','T035','T037','T039','T094'].includes(s.pending))a.push('workPressure');if(Number(s.pending.slice(1))>=61&&Number(s.pending.slice(1))<=70)a.push('valuePressure')}return a;}
 function response(w,o){const s=w.state;if(!['workPressure','valuePressure'].includes(o.kind))return E.respond(s,{kind:o.kind,line:o.line});if(!responseOptions(w).includes(o.kind))return false;const id=s.pending;if(!E.respond(s,{kind:'pressure'}))return false;const source=id+':'+o.kind;const pair=s.history.slice(-2);pair[0].line=o.kind==='workPressure'?'仕事より僕との話を優先してください。':'僕の考え方が正しいので、同じように考えてください。';pair[1].line=o.kind==='workPressure'?'仕事中ですので、今は業務を優先させてください。':'考え方は人それぞれです。押しつけないでくださいね。';s.evidence.push({kind:o.kind==='workPressure'?'disruptedWork':'imposedValues',source});return true;}
-const allowedOps={concrete, express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:response,work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>!([4,5,6].includes(w.initial.policy)&&w.state.phase==='boundary')&&E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+const allowedOps={concrete, express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:response,work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>!([4,5,6,7].includes(w.initial.policy)&&w.state.phase==='boundary')&&E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
 // Versioned simulation observations: existing pre-v3 replays retain their original behavior.
 function observeChoice(w,op,before){
- if(![3,4,5,6].includes(w.initial.policy))return;
+ if(![3,4,5,6,7].includes(w.initial.policy))return;
  const s=w.state,source='choice:'+w.ops.length+':'+op.type;
  const put=(name,value)=>{if(!Object.hasOwn(s.psychology,name)||Object.hasOwn(s.relationship,name))return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source})};
  const delta=(name,value)=>{F.change(s,name,value);if(Object.hasOwn(s.psychology,name)){s.psychology[name]=s.relationship[name];s.observations.push({name,value:s.relationship[name],source})}};
@@ -5443,7 +5449,7 @@ function observeChoice(w,op,before){
  if(op.type==='express'){put('会話の相互性',70);if(['T012','T019','T021'].includes(before.pending))put('共通の趣味への喜び',75);if(!s.working)delta('主人公への興味',2)}
  if(op.type==='concrete'&&op.value==='accept'){delta('再会への期待',12);put('本人意思の尊重',80)}
  if(op.type==='boundary'&&op.respect){put('本人意思の尊重',90);put('距離尊重への安心',65)}
- if([4,5,6].includes(w.initial.policy)){
+ if([4,5,6,7].includes(w.initial.policy)){
   if(op.type==='respond'&&op.kind==='skip')put('話題転換への安心',65);
   if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T072')put('負担への理解',70);
   if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T079')put('距離尊重への安心',75);
@@ -5453,7 +5459,7 @@ function observeChoice(w,op,before){
   if(op.type==='concrete'&&op.value==='accept')put('約束への安心',75);
   if(op.type==='address'&&op.value==='keep')put('本人意思の尊重',85);
  }
- if([5,6].includes(w.initial.policy)){
+ if([5,6,7].includes(w.initial.policy)){
   if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T007')put('時間尊重への安心',72);
   if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T031')put('勤務上の境界',75);
   if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T035')put('業務への安心',72);
@@ -5461,8 +5467,9 @@ function observeChoice(w,op,before){
   if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T083')put('友情と恋愛の識別',75);
   if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T093')put('接客と好意の識別',80);
   if(op.type==='address'&&op.value==='herSurname')put('自己紹介への安心',75);
-  if(w.initial.policy===6){if(op.type==='respond'&&op.kind==='workPressure')put('業務妨害への負担',85);if(op.type==='respond'&&op.kind==='valuePressure')put('価値観相違への理解',15);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T029')put('相手への配慮',75);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T028')put('努力への共感',70);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T049')put('生活への共感',70);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T033')put('責任感への評価',72);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T038')put('業務への安心',75);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T040')put('感謝',72);}
+  if([6,7].includes(w.initial.policy)){if(op.type==='respond'&&op.kind==='workPressure')put('業務妨害への負担',85);if(op.type==='respond'&&op.kind==='valuePressure')put('価値観相違への理解',15);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T029')put('相手への配慮',75);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T028')put('努力への共感',70);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T049')put('生活への共感',70);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T033')put('責任感への評価',72);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T038')put('業務への安心',75);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T040')put('感謝',72);}
   if(op.type==='concrete'&&op.value!=='accept')put('本人意思の尊重',80);
+  if(w.initial.policy===7){const contextual={T051:'人物理解',T053:'努力への共感',T058:'時間尊重への安心',T063:'責任感への評価',T066:'自立性の尊重',T070:'協調への安心',T071:'落ち着き',T073:'自己開示への配慮',T076:'負担への理解',T078:'本人意思の尊重',T085:'恋愛への慎重さ',T089:'距離尊重への安心',T096:'約束への安心'};if(op.type==='respond'&&op.kind==='respect'&&contextual[before.pending])put(contextual[before.pending],70);if(op.type==='express'&&before.pending==='T081')put('友情と恋愛の識別',85);}
  }
 }
 function step(w,op){
@@ -5496,9 +5503,11 @@ function evaluate(w){
  if(s.evidence.some(e=>e.kind==='understoodWork'))record([21,24],85,'explicit-role-respect');
  if(w.ops.some(o=>o.type==='boundary'&&o.respect===true))record([64,66,67],100,'observed-boundary-respect');
  if(w.promiseDecision||w.concreteDecision){
-  if(![5,6].includes(w.initial.policy))record([48],85,'observed-reunion-decision');
+  if(![5,6,7].includes(w.initial.policy))record([48],85,'observed-reunion-decision');
   else if(w.concreteDecision==='accept'||(!w.concreteDecision&&w.promiseDecision==='accept'))record([48],85,'observed-reunion-decision');
  }
+ if(w.initial.policy===7){const mapping={25:'混雑時の負担',26:'勤務上の境界',29:'業務妨害への負担',38:'自立性の尊重',45:'責任感への評価',49:'相手への配慮',62:'落ち着き',63:'負担への理解',66:'距離尊重への安心',67:'過干渉への警戒',74:'自己開示への配慮',75:'共感'};for(const [n,name] of Object.entries(mapping)){const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;if(scoreOK(x)&&source)setRow(items,+n,[25,29,67].includes(+n)?100-x:x,source)}
+ if(s.evidence.some(e=>e.kind==='agreedWorkCoordination'))record([23,24],85,'explicit-coordination-agreement');if(s.evidence.some(e=>e.kind==='explicitFriendAgreement'))record([81,85],85,'explicit-friendship-agreement');}
  for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
  if(s.ignoredRefusal){setRow(items,64,0,'boundary-ignored');setRow(items,90,0,'boundary-ignored');}
  const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
@@ -5520,9 +5529,9 @@ function facts(w){
  const commonFood=verified('confirmedCafeCommonality')||verified('confirmedHobbyCommonality')&&[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=30);
  const care=sig('care')||sig('kindness'), shared=verified('confirmedValueCommonality');
  const personal=!s.working&&s.ctx.personalInterest===true;
- const explicitReunion=[4,5,6].includes(w.initial.policy)&&(w.initial.policy===6?(w.concreteDecision==='accept'||(!w.concreteDecision&&w.promiseDecision==='accept')):(w.concreteDecision==='accept'||w.promiseDecision==='accept'));
+ const explicitReunion=[4,5,6,7].includes(w.initial.policy)&&([6,7].includes(w.initial.policy)?(w.concreteDecision==='accept'||(!w.concreteDecision&&w.promiseDecision==='accept')):(w.concreteDecision==='accept'||w.promiseDecision==='accept'));
  const reunion=personal&&verified('mashiroReunionInterest')||explicitReunion;
- return {...([4,5,6].includes(w.initial.policy)?{explicitReunion}:{}),...(w.initial.policy===6?{explicitThanks:a===4&&count===0&&s.stopReason==='voluntary',explicitFuture:(topics.has('T097')||topics.has('T100'))&&!explicitReunion&&s.stopReason==='voluntary'}:{}),ignored:s.ignoredRefusal,pressure:([4,5,6].includes(w.initial.policy)?w.ops.some(o=>o.type==='respond'&&['pressure','workPressure','valuePressure'].includes(o.kind)):s.stopReason!=='boundary-respected')&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
+ return {...([4,5,6,7].includes(w.initial.policy)?{explicitReunion}:{}),...([6,7].includes(w.initial.policy)?{explicitThanks:a===4&&count===0&&s.stopReason==='voluntary',explicitFuture:(topics.has('T097')||topics.has('T100'))&&!explicitReunion&&s.stopReason==='voluntary'}:{}),...(w.initial.policy===7?{distinctHobby:verified('confirmedHobbyCommonality')&&!verified('confirmedCafeCommonality'),explicitWork:verified('agreedWorkCoordination'),explicitFriend:verified('explicitFriendAgreement')}:{}),ignored:s.ignoredRefusal,pressure:([4,5,6,7].includes(w.initial.policy)?w.ops.some(o=>o.type==='respond'&&['pressure','workPressure','valuePressure'].includes(o.kind)):s.stopReason!=='boundary-respected')&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
  workDisruption:verified('disruptedWork'),imposed:verified('imposedValues'),guard:s.boundary||sig('guard'),
  careValues:care&&shared,mutualCare:care&&verified('considerateAction')&&sig('differenceRespect'),
  lifeWork:shared&&verified('verifiedLifeSkill')&&verified('understoodWork'),
@@ -5530,8 +5539,8 @@ function facts(w){
  foodHobby:commonFood,easyTalk:count>=6&&sig('listening'),gratitude:care&&sig('time'),
  hobbyMemory:verified('confirmedHobbyCommonality'),reunion,introduction:a===3&&s.knownName,
  cafeTalk:[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=20),
- workHelp:s.role!=='customer'&&verified('authorizedHelp')&&rel.業務上の信頼>0,
- friend:personal&&verified('mutualFriendInterest'),warm:rel.安心感>=30&&rel.警戒心<=25,
+ workHelp:s.role!=='customer'&&(verified('authorizedHelp')||w.initial.policy===7&&verified('agreedWorkCoordination'))&&rel.業務上の信頼>0,
+ friend:personal&&verified('mutualFriendInterest')||w.initial.policy===7&&verified('explicitFriendAgreement'),warm:rel.安心感>=30&&rel.警戒心<=25,
  shortWarm:s.turn<20&&care&&!s.boundary,order:topics.has('T008')&&verified('appropriateQuestion'),
  ordinary:s.turn>=3&&!s.boundary,busyCare:workEnd&&sig('time'),thanks:a===4,
  shortVisit:s.role==='customer'&&s.turn<=2,unknown:count<=1&&!s.knownName,greeting:a===24||a===1&&s.turn===1,
@@ -5553,8 +5562,8 @@ function chooseEnding(f,result){
  else{
  const score=result.score;
  if(score!==null&&score>=90)ids.push(1,2,3,4,5);
- if(score!==null&&score>=75){if(f.explicitReunion)ids.push(10);ids.push(6,7,8,9,10);}
- if(score!==null&&score>=60)ids.push(11,12,13,14,15);
+ if(score!==null&&score>=75){if(f.explicitReunion)ids.push(10);if(f.distinctHobby)ids.push(9);ids.push(6,7,8,9,10);}
+ if(score!==null&&score>=60){if(f.explicitWork)ids.push(13);if(f.explicitFriend)ids.push(14);ids.push(11,12,13,14,15);}
  ids.push(16,17,20,25,21,22,18);
  }
  const n=ids.find(i=>f[endings[i-1].rule])||18;
