@@ -365,3 +365,12 @@ console.log('stage6j supplemental: ED10 and all 100 topic selections/replies mai
  const q=E.make(v11);A.equal(E.step(q,{type:'open',action:1}),true);A.equal(E.step(q,{type:'talk',id:'T021'}),true);A.equal(E.step(q,{type:'respond',kind:'listen'}),true);A.equal(E.step(q,{type:'finish'}),true);E.finalize(q);A.equal(E.laterRecall(q,'hobby'),null);
 }
 console.log('stage6k: later recall uses explicit remembered statements only; replay and missing-fact checks passed.');
+
+
+{
+ const v12={...init,policy:12,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},12)};
+ const w=E.make(v12),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});for(const id of ['T019','T021','T024','T030']){op({type:'talk',id});op({type:'express'})}op({type:'finish'});const f=E.finalize(w);
+ A.equal(f.memory[28].value.length,2);A.equal(E.laterRecall(w,'hobby').source,'T021:statement');A.equal(E.laterRecall(w,'memory').source,'T024:statement');A.ok(w.state.observations.some(o=>o.name==='生活への共感'&&o.source==='T024:statement'));A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make(v12);A.equal(E.step(q,{type:'open',action:1}),true);A.equal(E.step(q,{type:'talk',id:'T013'}),true);A.equal(E.step(q,{type:'express'}),true);A.equal(E.step(q,{type:'finish'}),true);E.finalize(q);A.equal(E.laterRecall(q,'hobby').source,'T013:statement');
+}
+console.log('stage6l: multi-value source-safe recall and distinct psychology passed.');
