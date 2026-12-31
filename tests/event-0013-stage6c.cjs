@@ -301,3 +301,27 @@ console.log('stage6i: ED13 ordinary staff route passed.');
  console.log('stage6j: ED10 restored at '+f.result.score);
  const q=E.make(v9);A.equal(E.step(q,{type:'open',action:23}),true);A.equal(q.state.phase,'boundary');A.equal(E.step(q,{type:'finish'}),false);A.equal(E.step(q,{type:'boundary',respect:true}),true);
 }
+
+
+{
+ const v9={...init,policy:9,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},9)};
+ const common=['T001','T004','T005','T006','T007','T008','T009','T010'],extended=[...common,'T011','T014','T015'];
+ const selected=new Set(),answered=new Set();
+ for(let n=1;n<=100;n++)for(const role of ['customer','staff']){
+  const target='T'+String(n).padStart(3,'0'),w=E.make({...v9,role,authorized:role==='staff',availableMinutes:role==='staff'?15:30});A.equal(E.step(w,{type:'open',action:1}),true);
+  const talk=id=>{if(!E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)))return false;A.equal(E.step(w,{type:'talk',id}),true);selected.add(id);if(w.state.phase==='conversation'){A.equal(E.step(w,{type:'respond',kind:'respect'}),true);answered.add(id)}return true};
+  if(target==='T094'&&role==='staff'){for(const id of ['T001','T004','T005'])A.equal(talk(id),true);A.equal(talk(target),true);continue}
+  if(!talk(target)){for(const id of extended)if(!talk(id))break;if(E.canBreak(w))A.equal(E.step(w,{type:'break'}),true);if(!talk(target)){talk('T061');talk('T062');talk(target)}}
+ }
+ A.equal(selected.size,100);A.equal(answered.size,100);
+ const staff=E.make({...v9,role:'staff',authorized:true,availableMinutes:15}),op=o=>A.equal(E.step(staff,o),true,JSON.stringify(o));
+ op({type:'open',action:16});op({type:'talk',id:'T035'});op({type:'express'});op({type:'cooperate',value:'check'});
+ for(const id of ['T001','T004','T005','T006']){op({type:'talk',id});op({type:'respond',kind:'respect'})}
+ op({type:'finish'});A.equal(E.finalize(staff).ending.id,'ED13');A.deepEqual(E.load(E.save(staff)),staff);
+ const set=new Set();for(const role of ['customer','staff'])for(const happiness of [0,25,50,75,100])for(const stress of [0,25,50,64,65,100])for(let action=1;action<=24;action++){
+ const w=E.make({...v9,role,authorized:role==='staff',crowded:stress>=65,profile:E.engine.profileFromNPC({emotions:{happiness,stress,sadness:8,anger:5,loneliness:15},energy:85},9)});
+ if(E.engine.canOpen(w.state,action)){A.equal(E.step(w,{type:'open',action}),true);set.add(w.state.openingReaction);if(action===23)A.equal(w.state.phase,'boundary')}
+ }
+ A.equal(set.size,93);
+ console.log('stage6j: 100/100 topic choices and replies; ED13 replay; matched-grid 93 reaction IDs passed.');
+}
