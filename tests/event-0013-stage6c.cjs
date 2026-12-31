@@ -112,3 +112,23 @@ console.log('stage6e: policy4 visible boundary paths, reciprocal address, topic 
  }
  console.log('stage6e coverage: '+selected.size+' selected, '+answered.size+' answered, '+reactions.size+' opening reactions in adapter-profile samples');
 }
+
+
+{
+ const v5={...init,policy:5,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85})};
+ const w=E.make(v5),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+ op({type:'open',action:3});op({type:'address',value:'surname'});op({type:'address',value:'herSurname'});
+ op({type:'talk',id:'T007'});op({type:'respond',kind:'listen'});
+ A.ok(w.state.history.at(-1).line.includes('仕事の様子'));
+ A.ok(w.state.observations.some(o=>o.name==='時間尊重への安心'));
+ op({type:'talk',id:'T035'});op({type:'respond',kind:'respect'});
+ A.ok(w.state.observations.some(o=>o.name==='業務への安心'));
+ op({type:'finish'});A.deepEqual(E.finalize(w).memory[70].value,{mashiroToPlayer:'青山さん',playerToMashiro:'橘さん'});A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make(v5),doOp=o=>A.equal(E.step(q,o),true,JSON.stringify(o));
+ doOp({type:'open',action:3});
+ for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){doOp({type:'talk',id});doOp({type:'respond',kind:'respect'})}
+ doOp({type:'break'});for(const id of ['T061','T062','T065']){doOp({type:'talk',id});doOp({type:'respond',kind:'respect'})}
+ doOp({type:'promise',value:'accept'});doOp({type:'concrete',value:'decline'});doOp({type:'finish'});
+ const f=E.finalize(q);A.equal(f.appointment,null);A.equal(f.contact,false);A.equal(f.memory[77].value.length,2);A.deepEqual(E.load(E.save(q)),q);
+}
+console.log('stage6f: contextual replies, reciprocal address, observed psychology, two-stage promise history and replay passed.');
