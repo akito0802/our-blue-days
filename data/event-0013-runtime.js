@@ -4626,7 +4626,7 @@ function canOpen(s,a){
 // Context-derived reaction scores for newly started encounters; no random or fabricated prior relationship.
 function profileFromNPC(n,policy=5){
  const e=n?.emotions||{}, h=num(e.happiness,65), stress=num(e.stress,15), anger=num(e.anger,5), sadness=num(e.sadness,8), lonely=num(e.loneliness,15), energy=num(n?.energy,85);
- if(policy===6)return {joy:h*.48,safety:(100-stress)*.46,curiosity:(h+energy)*.24,gratitude:(100-stress)*.35+sadness*.12,cooperation:energy*.47,shyness:stress*.36+sadness*.30,neutral:30+Math.max(0,60-energy)*.25,surprise:lonely*.47+stress*.16,busy:0,guard:Math.min(74,stress*.42+anger*.48)};
+ if(policy===6)return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.37,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.46+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
  return {joy:h*.48,safety:(100-stress)*.42,curiosity:(h+energy)*.22,gratitude:(100-stress)*.38,cooperation:energy*.42,shyness:stress*.38+sadness*.12,neutral:30+Math.max(0,60-energy)*.22,surprise:lonely*.36+stress*.18,busy:0,guard:Math.min(74,stress*.42+anger*.42)};
 }
 function category(s,a){
@@ -4638,7 +4638,6 @@ function category(s,a){
   // Courtesy and demonstrated concern are separate from personal attraction.
   const affinities=[[1,6],[0,7],[1,5],[3,0],[2,6],[2,3],[2,0],[0,2],[2,4],[2,7],[2,0],[4,2],[2,6],[3,4],[2,7],[4,3],[3,1],[3,5],[1,4],[4,3],[5,1],[7,5],[9,9],[6,1]];
   const [primary,secondary]=affinities[a-1];scores[primary]+=16;scores[secondary]+=6;
-  if(s.ctx.policy===6){if(a===16&&s.ctx.authorized)scores[4]+=6;if([4,14,17,18,20].includes(a))scores[3]+=5;if([21,22].includes(a))scores[7]+=4;if(a===24)scores[6]+=5;}
   scores[8]=-1;if(a===23)return 9;
   // Do not equate an ordinary greeting with unwanted intimacy just because stress is high.
   if(scores[9]>=Math.max(...scores.slice(0,9))&&p.guard<65)scores[9]=-1;
