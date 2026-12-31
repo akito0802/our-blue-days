@@ -280,3 +280,13 @@ console.log('stage6h: ED09/10/14 and prior four ending witnesses, all 100 topic 
  const q=E.make(v8);A.equal(E.cooperationOptions(q).length,0);A.equal(E.step(q,{type:'cooperate',value:'check'}),false);
 }
 console.log('stage6i: authorized cooperation, duplicate and unauthorized rejection, observed evaluation and replay passed.');
+
+
+{
+ const v8={...init,policy:8,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},8)};
+ const w=E.make({...v8,role:'staff',authorized:true,availableMinutes:15}),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+ op({type:'open',action:16});op({type:'talk',id:'T035'});op({type:'express'});A.ok(E.cooperationOptions(w).includes('check'));op({type:'cooperate',value:'check'});
+ for(const id of ['T001','T004','T005','T006']){A.ok(E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)));op({type:'talk',id});op({type:'respond',kind:'respect'})}
+ op({type:'finish'});const f=E.finalize(w);A.equal(f.ending.id,'ED13');A.equal(f.result.score,60.5);A.deepEqual(E.load(E.save(w)),w);
+}
+console.log('stage6i: ED13 ordinary staff route passed.');
