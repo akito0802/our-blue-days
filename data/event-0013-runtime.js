@@ -5469,7 +5469,7 @@ function observeChoice(w,op,before){
   if(op.type==='address'&&op.value==='herSurname')put('自己紹介への安心',75);
   if([6,7].includes(w.initial.policy)){if(op.type==='respond'&&op.kind==='workPressure')put('業務妨害への負担',85);if(op.type==='respond'&&op.kind==='valuePressure')put('価値観相違への理解',15);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T029')put('相手への配慮',75);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T028')put('努力への共感',70);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T049')put('生活への共感',70);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T033')put('責任感への評価',72);if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T038')put('業務への安心',75);if(op.type==='respond'&&op.kind==='listen'&&before.pending==='T040')put('感謝',72);}
   if(op.type==='concrete'&&op.value!=='accept')put('本人意思の尊重',80);
-  if(w.initial.policy===7){const contextual={T051:'人物理解',T053:'努力への共感',T058:'時間尊重への安心',T063:'責任感への評価',T066:'自立性の尊重',T070:'協調への安心',T071:'落ち着き',T073:'自己開示への配慮',T076:'負担への理解',T078:'本人意思の尊重',T085:'恋愛への慎重さ',T089:'距離尊重への安心',T096:'約束への安心'};if(op.type==='respond'&&op.kind==='respect'&&contextual[before.pending])put(contextual[before.pending],70);if(op.type==='express'&&before.pending==='T081')put('友情と恋愛の識別',85);}
+  if(w.initial.policy===7){const contextual={T051:'人物理解',T053:'努力への共感',T058:'時間尊重への安心',T063:'責任感への評価',T066:'自立性の尊重',T070:'協調への安心',T071:'落ち着き',T073:'本人意思の尊重',T076:'負担への理解',T078:'本人意思の尊重',T085:'恋愛への慎重さ',T089:'距離尊重への安心',T096:'約束への安心'};if(op.type==='respond'&&op.kind==='respect'&&contextual[before.pending])put(contextual[before.pending],70);if(op.type==='express'&&before.pending==='T081')put('友情と恋愛の識別',85);}
  }
 }
 function step(w,op){
@@ -5506,7 +5506,7 @@ function evaluate(w){
   if(![5,6,7].includes(w.initial.policy))record([48],85,'observed-reunion-decision');
   else if(w.concreteDecision==='accept'||(!w.concreteDecision&&w.promiseDecision==='accept'))record([48],85,'observed-reunion-decision');
  }
- if(w.initial.policy===7){const mapping={25:'混雑時の負担',26:'勤務上の境界',29:'業務妨害への負担',38:'自立性の尊重',45:'責任感への評価',49:'相手への配慮',62:'落ち着き',63:'負担への理解',66:'距離尊重への安心',67:'過干渉への警戒',74:'自己開示への配慮',75:'共感'};for(const [n,name] of Object.entries(mapping)){const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;if(scoreOK(x)&&source)setRow(items,+n,[25,29,67].includes(+n)?100-x:x,source)}
+ if(w.initial.policy===7){const mapping={25:'混雑時の負担',26:'勤務上の境界',29:'業務妨害への負担',38:'自立性の尊重',45:'責任感への評価',49:'相手への配慮',62:'落ち着き',63:'負担への理解',66:'距離尊重への安心',67:'過干渉への警戒',74:'内面的理解',75:'共感'};for(const [n,name] of Object.entries(mapping)){const x=s.psychology[name],source=s.observations.findLast(o=>o.name===name)?.source;if(scoreOK(x)&&source)setRow(items,+n,[25,29,67].includes(+n)?100-x:x,source)}
  if(s.evidence.some(e=>e.kind==='agreedWorkCoordination'))record([23,24],85,'explicit-coordination-agreement');if(s.evidence.some(e=>e.kind==='explicitFriendAgreement'))record([81,85],85,'explicit-friendship-agreement');}
  for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
  if(s.ignoredRefusal){setRow(items,64,0,'boundary-ignored');setRow(items,90,0,'boundary-ignored');}
