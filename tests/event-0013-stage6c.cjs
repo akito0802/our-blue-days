@@ -239,3 +239,32 @@ console.log('stage6g: latest invitation decision and two-way address history pas
  op({type:'finish'});const f=E.finalize(w);A.equal(f.memory[57].value.length,2);A.equal(f.contact,false);A.deepEqual(E.load(E.save(w)),w);
 }
 console.log('stage6h: contextual reply, observed psychology, multiple value statements and replay passed.');
+
+
+{
+ const v7={...init,policy:7,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},7)};
+ const common=['T001','T004','T005','T006','T007','T008','T009','T010'],extended=[...common,'T011','T014','T015'];
+ function route(action,seq,ending,tail=[]){
+  const w=E.make(v7),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action});
+  for(const item of seq){if(item==='break'){A.ok(E.canBreak(w));op({type:'break'});continue}const [id,kind]=Array.isArray(item)?item:[item,'respect'];A.ok(E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)),id);op({type:'talk',id});if(kind==='express'){A.ok(E.statementFor(w));op({type:'express'})}else{A.ok(E.responseOptions(w).includes(kind));op({type:'respond',kind})}}
+  for(const o of tail)op(o);op({type:'finish'});const f=E.finalize(w);A.equal(f.ending.id,ending);A.equal(f.contact,false);A.deepEqual(E.load(E.save(w)),w);
+ }
+ route(1,[['T021','express'],...common],'ED09');
+ route(3,[...extended,'break',['T061','express'],['T062','express']],'ED10',[{type:'promise',value:'accept'}]);
+ route(1,[...extended,'break','T061','T062',['T081','express']],'ED14');
+ route(4,[],'ED20');
+ route(1,['T001','T004','T005',['T097','listen']],'ED25');
+ for(const [kind,ending] of [['workPressure','ED27'],['valuePressure','ED28']]){
+  const w=E.make(v7),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});
+  if(kind==='valuePressure'){for(const id of common){op({type:'talk',id});op({type:'respond',kind:'respect'})}op({type:'break'})}
+  op({type:'talk',id:kind==='workPressure'?'T007':'T061'});A.ok(E.responseOptions(w).includes(kind));op({type:'respond',kind});op({type:'boundary',respect:true});A.equal(E.finalize(w).ending.id,ending);A.deepEqual(E.load(E.save(w)),w);
+ }
+ const selected=new Set(),answered=new Set();for(let n=1;n<=100;n++)for(const role of ['customer','staff']){
+  const target='T'+String(n).padStart(3,'0'),w=E.make({...v7,role,authorized:role==='staff',availableMinutes:role==='staff'?15:30});A.equal(E.step(w,{type:'open',action:1}),true);
+  const talk=id=>{if(!E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)))return false;A.equal(E.step(w,{type:'talk',id}),true);selected.add(id);if(w.state.phase==='conversation'){A.equal(E.step(w,{type:'respond',kind:'respect'}),true);answered.add(id)}return true};
+  if(target==='T094'&&role==='staff'){for(const id of ['T001','T004','T005'])A.equal(talk(id),true);A.equal(talk(target),true);continue}
+  if(!talk(target)){for(const id of extended)if(!talk(id))break;if(E.canBreak(w))A.equal(E.step(w,{type:'break'}),true);if(!talk(target)){talk('T061');talk('T062');talk(target)}}
+ }
+ A.equal(selected.size,100);A.equal(answered.size,100);
+}
+console.log('stage6h: ED09/10/14 and prior four ending witnesses, all 100 topic choices and replies passed.');
