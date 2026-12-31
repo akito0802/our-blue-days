@@ -6957,5 +6957,6 @@ updateAudio=function(){
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)e13StopMusic()});
 
-(async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}})();
+let startupReady=false;
+(async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;if(screen==='title')show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}finally{startupReady=true}})();
 </script></body></html>
