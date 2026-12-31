@@ -166,3 +166,24 @@ console.log('stage6f: contextual replies, reciprocal address, observed psycholog
  A.equal(reactions.size,88);
  console.log('stage6f coverage: '+selected.size+' selected, '+answered.size+' answered, '+reactions.size+' matched-grid opening reactions');
 }
+
+
+{
+ const v6={...init,policy:6,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},6)};
+ function route(action,topics,ending,kind){
+  const w=E.make(v6),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action});
+  for(const id of topics){A.ok(E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)),id);op({type:'talk',id});op({type:'respond',kind:'respect'});}
+  if(kind==='workPressure'||kind==='valuePressure'){
+   if(kind==='valuePressure'){op({type:'break'});op({type:'talk',id:'T061'})}else op({type:'talk',id:'T007'});
+   A.ok(E.responseOptions(w).includes(kind));op({type:'respond',kind});op({type:'boundary',respect:true});
+  }else if(kind==='future'){op({type:'talk',id:'T097'});op({type:'respond',kind:'listen'});op({type:'finish'});}
+  else op({type:'finish'});
+  A.equal(E.finalize(w).ending.id,ending);A.deepEqual(E.load(E.save(w)),w);return w;
+ }
+ route(4,[],'ED20');
+ route(1,['T001','T004','T005'],'ED25','future');
+ route(1,[],'ED27','workPressure');
+ route(1,['T001','T004','T005','T006','T007','T008','T009','T010'],'ED28','valuePressure');
+ const w=E.make(v6);A.equal(E.step(w,{type:'open',action:1}),true);A.equal(E.step(w,{type:'talk',id:'T008'}),true);A.equal(E.step(w,{type:'respond',kind:'workPressure'}),false);A.equal(E.step(w,{type:'respond',kind:'valuePressure'}),false);
+}
+console.log('stage6g: ED20/25/27/28 visible selection routes, invalid-context rejection and replay passed.');
