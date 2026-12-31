@@ -5342,7 +5342,7 @@ function address(w,o){
 }
 function advanceSocialMinute(s){s.minutes++;s.turn++;if(s.turn>=100)return E.finish(s,'turn-limit');if(s.ctx.availableMinutes!==null&&s.minutes>=s.ctx.availableMinutes)return E.finish(s,'time-limit');return true}
 function promiseOptions(w){
- const s=w.state;if(s.phase!=='conversation'||s.pending||s.working||s.relationship.信頼度<40||w.promiseDecision)return [];
+ const s=w.state;if(s.phase!=='conversation'||s.pending||s.working||s.relationship.信頼度<40||w.promiseDecision||w.concreteDecision)return [];
  return ['accept','hold','decline'];
 }
 function promise(w,o){
@@ -5354,14 +5354,56 @@ function promise(w,o){
  if(o.value==='accept')w.memoryInputs[75]={value:'自然な再会への希望',source,status:'reported'};
  return advanceSocialMinute(s);
 }
-const allowedOps={express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+// A concrete in-person offer is separate from a wish to meet again.
+function appointmentCandidate(w){
+ const a=w.initial.appointmentCandidate;
+ return a&&a.place==='cafe'&&Number.isSafeInteger(a.start)&&a.start>=17*1440+840+1440&&a.start<=17*1440+840+8*1440&&a.duration===90&&typeof a.label==='string'&&a.label.length<=80?a:null;
+}
+function concreteOptions(w){
+ const s=w.state;
+ if(!appointmentCandidate(w)||s.phase!=='conversation'||s.pending||s.working||s.relationship.信頼度<45||s.relationship.警戒心>25||w.concreteDecision||['hold','decline'].includes(w.promiseDecision)||s.ctx.availableMinutes!==null&&s.ctx.availableMinutes-s.minutes<2)return [];
+ return ['accept','hold','decline'];
+}
+function concrete(w,o){
+ if(!concreteOptions(w).includes(o.value))return false;
+ const s=w.state,a=appointmentCandidate(w),source='concrete:'+o.value;
+ w.concreteDecision=o.value;
+ s.history.push({speaker:'mashiro',line:a.label+'に、このカフェでまたお話ししませんか？ 私も予定を空けられそうです。',source},{speaker:'player',line:({accept:'はい、その日時にここでお会いしましょう。',hold:'予定を確認してからにしたいです。',decline:'今回は遠慮しておきます。'})[o.value],source});
+ w.memoryInputs[78]={value:o.value==='accept'?'双方が日時・場所に合意':o.value==='hold'?'具体的な約束を保留':'具体的な約束を拒否',source,status:'observed'};
+ if(o.value==='accept'){
+   s.appointment={person:'mashiro',place:a.place,start:a.start,duration:a.duration,kind:'outing',source:'event0013-in-person'};
+   w.memoryInputs[75]={value:'双方が再会を希望',source,status:'observed'};
+ }
+ return advanceSocialMinute(s);
+}
+const allowedOps={concrete, express, address, promise, break:takeBreak,open:(w,o)=>E.open(w.state,o.action),talk:(w,o)=>E.talk(w.state,o.id),respond:(w,o)=>E.respond(w.state,{kind:o.kind,line:o.line}),work:(w,o)=>E.updateWork(w.state,o.ctx),resume:(w,o)=>E.resume(w.state,o.ctx),boundary:(w,o)=>E.boundary(w.state,o.respect),finish:(w)=>E.finish(w.state,'voluntary'),verified:(w,o)=>E.recordVerifiedEvent(w.state,o.event),measure:(w,o)=>E.recordMeasuredPsychology(w.state,o.measurement),evaluateItem:evalInput,remember:memoryInput};
+// Versioned simulation observations: existing pre-v3 replays retain their original behavior.
+function observeChoice(w,op,before){
+ if(w.initial.policy!==3)return;
+ const s=w.state,source='choice:'+w.ops.length+':'+op.type;
+ const put=(name,value)=>{if(!Object.hasOwn(s.psychology,name)||Object.hasOwn(s.relationship,name))return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source})};
+ const delta=(name,value)=>{F.change(s,name,value);if(Object.hasOwn(s.psychology,name)){s.psychology[name]=s.relationship[name];s.observations.push({name,value:s.relationship[name],source})}};
+ if(op.type==='respond'&&op.kind==='respect'){
+  put('思いやりへの反応',65);put('本人意思の尊重',80);put('気遣いへの満足',65);
+  if(before.pending==='T007'||before.pending==='T068')put('時間尊重への安心',80);
+  if(before.pending==='T072')put('相手への配慮',75);
+  if(before.pending==='T065')put('価値観相違への理解',75);
+  if(!s.working){delta('好感度',1);delta('主人公への興味',1)}
+ }
+ if(op.type==='respond'&&op.kind==='listen'){put('会話の相互性',65);if(!s.working)delta('主人公への興味',1)}
+ if(op.type==='respond'&&op.kind==='pressure'){put('不快感',75);put('心理的負担',70);put('過干渉への警戒',75)}
+ if(op.type==='talk'&&op.id==='T008'){put('質問への関心',60);s.evidence.push({kind:'appropriateQuestion',source});}
+ if(op.type==='express'){put('会話の相互性',70);if(['T012','T019','T021'].includes(before.pending))put('共通の趣味への喜び',75);if(!s.working)delta('主人公への興味',2)}
+ if(op.type==='concrete'&&op.value==='accept'){delta('再会への期待',12);put('本人意思の尊重',80)}
+ if(op.type==='boundary'&&op.respect){put('本人意思の尊重',90);put('距離尊重への安心',65)}
+}
 function step(w,op){
  if(!op||!Object.hasOwn(allowedOps,op.type)||w.final||w.ops.length>=1500||w.state.phase==='ended')return false;
  // Atomic rejection: stage3 resume can change working state before returning false.
  const candidate=cp(w);
  let good=false;try{good=allowedOps[op.type](candidate,op)===true}catch{return false}
  if(!good)return false;
- candidate.ops.push(cp(op));Object.assign(w,candidate);return true;
+ observeChoice(candidate,op,w.state);candidate.ops.push(cp(op));Object.assign(w,candidate);return true;
 }
 function evaluate(w){
  const s=w.state,items=L.Q011.map((_,i)=>row(L.Q011,i));
@@ -5385,7 +5427,7 @@ function evaluate(w){
  if(s.evidence.some(e=>e.kind==='confirmedValueCommonality'))record([46,76],85,'mutual-value-statement');
  if(s.evidence.some(e=>e.kind==='understoodWork'))record([21,24],85,'explicit-role-respect');
  if(w.ops.some(o=>o.type==='boundary'&&o.respect===true))record([64,66,67],100,'observed-boundary-respect');
- if(w.promiseDecision)record([48],85,'observed-reunion-decision');
+ if(w.promiseDecision||w.concreteDecision)record([48],85,'observed-reunion-decision');
  for(const [n,x] of Object.entries(w.evaluationInputs))setRow(items,+n,x.value,x.source);
  if(s.ignoredRefusal){setRow(items,64,0,'boundary-ignored');setRow(items,90,0,'boundary-ignored');}
  const buckets=Object.fromEntries(weights.map(k=>[k,[]]));
@@ -5469,6 +5511,7 @@ function buildMemory(w,result,ending){
  for(const [n,key] of [[40,'業務上の信頼'],[63,'好感度'],[64,'信頼度'],[65,'親密度'],[66,'友情度'],[67,'恋愛感情']]){const a=obs(key);if(a.length)put(n,a,'relationship-history')}
  const caution=s.observations.filter(x=>['安心感','警戒心'].includes(x.name));if(caution.length)put(68,caution,'relationship-history');
  put(72,{player:s.knownName,mashiro:s.knownHerName},'name-recognition','metadata');if(s.knownName&&w.initial.playerFamily&&w.initial.playerGiven){put(7,w.initial.playerFamily,'opening-introduction','reported');put(8,w.initial.playerGiven,'opening-introduction','reported')}if(s.knownHerName)put(9,her.find(h=>h.line.includes('橘真白'))?.line,'opening-reaction');
+ if(s.appointment){put(76,s.appointment,'concrete:accept');put(77,{start:s.appointment.start,place:s.appointment.place,duration:s.appointment.duration},'concrete:accept');}
  put(79,!s.personalContact,'Q017');put(80,'業務連絡とは独立して個人連絡先未交換','Q017');
  put(81,s.turn,'turn-counter');put(82,{start:'14:00',end:String(Math.floor((840+s.minutes)/60)).padStart(2,'0')+':'+String((840+s.minutes)%60).padStart(2,'0'),elapsedMinutes:s.minutes},'draft-clock');put(83,s.stopReason,'end-reason');
  put(84,result.items,'evaluation','metadata');put(85,{score:result.score,rank:result.rank},'evaluation','metadata');put(86,result.items.filter(x=>x.status==='unobserved').map(x=>x.id),'evaluation','metadata');
@@ -5482,6 +5525,7 @@ function buildMemory(w,result,ending){
  put(50,m.filter(x=>x.status==='unobserved').map(x=>x.id),'memory-audit','metadata');
  return m;
 }
+function safeAppointment(w){return w.state.appointment?cp(w.state.appointment):null}
 function finalize(w){
  if(w.final)return cp(w.final);if(w.state.phase!=='ended')return null;
  const result=evaluate(w),ending=chooseEnding(facts(w),result);
@@ -5489,7 +5533,7 @@ function finalize(w){
  meta.forEach((v,i)=>setRow(result.items,91+i,v,'final-result',v===null?'pending':'metadata'));
  // Technical checks requiring actual production adapters remain unobserved (96–100).
  const memory=buildMemory(w,result,ending);
- w.final={ending,result,memory,relationship:cp(w.state.relationship),contact:false,appointment:null};
+ w.final={ending,result,memory,relationship:cp(w.state.relationship),contact:false,appointment:safeAppointment(w)};
  return cp(w.final);
 }
 function save(w){return JSON.stringify({schema:1,event:'0013',initial:w.initial,ops:w.ops,finalized:!!w.final})}
@@ -5513,7 +5557,7 @@ function updateRecognition(r,op){
  if(!r||r.schema!==1||r.event!=='0013'||!op||![21,22,23,24,25,26,27,28,29,31,32,45,46,47,48,49].includes(op.item)||typeof op.value!=='string'||!op.value.trim()||op.value.length>400||typeof op.source!=='string'||!op.source.trim()||!['observed','reported'].includes(op.status)||r.updates.some(x=>x.source===op.source&&x.item===op.item))return false;
  r.updates.push(cp(op));setRow(r.current,op.item,op.value.trim(),op.source,op.status);return true;
 }
-module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,canBreak,statementFor,addressOptions,promiseOptions,endings,groupByItem};
+module.exports={make,step,evaluate,facts,chooseEnding,finalize,save,load,recall,recognition,updateRecognition,canBreak,statementFor,addressOptions,promiseOptions,appointmentCandidate,concreteOptions,endings,groupByItem};
 
 };
 function require(id){if(cache[id])return cache[id].exports;if(!factories[id])throw Error('Missing E13 module '+id);const module={exports:{}};cache[id]=module;factories[id](module,module.exports,require);return module.exports}root.OBDEvent13Runtime={...require('./event-0013-stage4.cjs'),engine:require('./event-0013-stage3.cjs'),foundation:require('./event-0013-foundation.js')};})(globalThis);
