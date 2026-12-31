@@ -325,3 +325,16 @@ console.log('stage6i: ED13 ordinary staff route passed.');
  A.equal(set.size,93);
  console.log('stage6j: 100/100 topic choices and replies; ED13 replay; matched-grid 93 reaction IDs passed.');
 }
+
+
+{
+ const v10={...init,policy:10,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},10)};
+ const w=E.make({...v10,role:'staff',authorized:true,availableMinutes:15}),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+ op({type:'open',action:16});op({type:'talk',id:'T035'});op({type:'express'});op({type:'cooperate',value:'check'});
+ for(const id of ['T001','T004','T005','T006']){op({type:'talk',id});op({type:'respond',kind:'respect'})}
+ op({type:'finish'});const f=E.finalize(w);A.equal(f.ending.id,'ED13');A.ok(f.memory[34].value.includes('トレー確認'));A.ok(f.memory[37].value.includes('担当範囲'));A.equal(f.memory[91].status,'metadata');A.equal(f.memory[92].status,'metadata');A.equal(f.memory[93].status,'metadata');A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make(v10),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:1});
+ for(const id of ['T024','T038']){act({type:'talk',id});A.ok(E.statementFor(q));act({type:'express'})}
+ act({type:'finish'});A.equal(E.facts(q).lifeWork,true);A.ok(!q.state.evidence.some(e=>e.kind==='verifiedLifeSkill'));A.deepEqual(E.load(E.save(q)),q);
+}
+console.log('stage6j supplemental: cooperation memory separation and shared life/work values without invented skills passed.');
