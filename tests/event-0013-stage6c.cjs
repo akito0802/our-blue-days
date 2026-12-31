@@ -132,3 +132,37 @@ console.log('stage6e: policy4 visible boundary paths, reciprocal address, topic 
  const f=E.finalize(q);A.equal(f.appointment,null);A.equal(f.contact,false);A.equal(f.memory[77].value.length,2);A.deepEqual(E.load(E.save(q)),q);
 }
 console.log('stage6f: contextual replies, reciprocal address, observed psychology, two-stage promise history and replay passed.');
+
+
+{
+ const selected=new Set(),answered=new Set(),reactions=new Set();
+ const ids=Array.from({length:100},(_,i)=>'T'+String(i+1).padStart(3,'0'));
+ const base={...init,policy:5,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85})};
+ for(const target of ids)for(const role of ['customer','staff']){
+  const w=E.make({...base,role,authorized:role==='staff',availableMinutes:role==='staff'?15:30});A.equal(E.step(w,{type:'open',action:1}),true);
+  const talk=id=>{
+   if(!E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)))return false;
+   A.equal(E.step(w,{type:'talk',id}),true);selected.add(id);
+   if(w.state.phase==='conversation'){A.equal(E.step(w,{type:'respond',kind:'respect'}),true);answered.add(id);}
+   return true;
+  };
+  if(target==='T094'&&role==='staff'){
+   for(const id of ['T001','T004','T005'])A.equal(talk(id),true);
+   A.equal(talk(target),true);continue;
+  }
+  if(!talk(target)){
+   for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015'])if(!talk(id))break;
+   if(E.canBreak(w))A.equal(E.step(w,{type:'break'}),true);
+   if(!talk(target)){talk('T061');talk('T062');talk(target)}
+  }
+ }
+ A.equal(selected.size,100);A.equal(answered.size,100);
+ for(const role of ['customer','staff'])for(const happiness of [0,25,50,75,100])for(const stress of [0,25,50,64,65,100]){
+  for(let action=1;action<=24;action++){
+   const w=E.make({...base,role,authorized:role==='staff',crowded:stress>=65,profile:E.engine.profileFromNPC({emotions:{happiness,stress,sadness:8,anger:5,loneliness:15},energy:85})});
+   if(E.engine.canOpen(w.state,action)){A.equal(E.step(w,{type:'open',action}),true);reactions.add(w.state.openingReaction)}
+  }
+ }
+ A.equal(reactions.size,88);
+ console.log('stage6f coverage: '+selected.size+' selected, '+answered.size+' answered, '+reactions.size+' matched-grid opening reactions');
+}
