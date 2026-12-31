@@ -338,3 +338,21 @@ console.log('stage6i: ED13 ordinary staff route passed.');
  act({type:'finish'});A.equal(E.facts(q).lifeWork,true);A.ok(!q.state.evidence.some(e=>e.kind==='verifiedLifeSkill'));A.deepEqual(E.load(E.save(q)),q);
 }
 console.log('stage6j supplemental: cooperation memory separation and shared life/work values without invented skills passed.');
+
+
+{
+ const v10={...init,policy:10,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},10)};
+ const w=E.make(v10),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});
+ const common=['T001','T004','T005','T006','T007','T008','T009','T010'],extended=[...common,'T011','T014','T015'];
+ for(const id of extended){op({type:'talk',id});op({type:'respond',kind:'respect'})}op({type:'break'});for(const id of ['T061','T062']){op({type:'talk',id});op({type:'express'})}op({type:'promise',value:'accept'});op({type:'finish'});
+ const f=E.finalize(w);A.equal(f.ending.id,'ED10');A.equal(f.result.score,78.3);A.equal(f.appointment,null);A.deepEqual(E.load(E.save(w)),w);
+ const selected=new Set(),answered=new Set();
+ for(let n=1;n<=100;n++)for(const role of ['customer','staff']){
+ const target='T'+String(n).padStart(3,'0'),q=E.make({...v10,role,authorized:role==='staff',availableMinutes:role==='staff'?15:30});A.equal(E.step(q,{type:'open',action:1}),true);
+ const talk=id=>{if(!E.engine.groups(q.state).some(g=>E.engine.choices(q.state,g).some(t=>t.id===id)))return false;A.equal(E.step(q,{type:'talk',id}),true);selected.add(id);if(q.state.phase==='conversation'){A.equal(E.step(q,{type:'respond',kind:'respect'}),true);answered.add(id)}return true};
+ if(target==='T094'&&role==='staff'){for(const id of ['T001','T004','T005'])A.equal(talk(id),true);A.equal(talk(target),true);continue}
+ if(!talk(target)){for(const id of extended)if(!talk(id))break;if(E.canBreak(q))A.equal(E.step(q,{type:'break'}),true);if(!talk(target)){talk('T061');talk('T062');talk(target)}}
+ }
+ A.equal(selected.size,100);A.equal(answered.size,100);
+}
+console.log('stage6j supplemental: ED10 and all 100 topic selections/replies maintained.');
