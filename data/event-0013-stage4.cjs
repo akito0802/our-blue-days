@@ -110,12 +110,15 @@ function address(w,o){
  if(o.value==='herSurname'){
   w.herAddress='橘さん';s.history.push({speaker:'player',line:'橘さんとお呼びしてもいいですか？',source},{speaker:'mashiro',line:'はい、橘さんで大丈夫ですよ。',source});
   w.memoryInputs[71]={value:{mashiroToPlayer:w.address==='given'?w.initial.playerGiven+'さん':w.address==='surname'?w.initial.playerFamily+'さん':null,playerToMashiro:w.herAddress},source,status:'observed'};
+  if(w.initial.policy===6){const previous=w.memoryInputs[73];w.memoryInputs[73]={value:[...(previous?(Array.isArray(previous.value)?previous.value:[{decision:previous.value,source:previous.source}]):[]),{decision:'真白本人が苗字呼びを了承',source}],source,status:'observed'};}
   return advanceSocialMinute(s);
  }
  if(o.value==='surname'){w.address='surname';s.history.push({speaker:'player',line:'苗字で呼んでください。',source},{speaker:'mashiro',line:w.initial.playerFamily+'さんですね。よろしくお願いします。',source});}
  else{w.addressDecided=true;if(o.value==='given'){w.address='given';s.history.push({speaker:'player',line:'名前で呼んでもらえると嬉しいです。',source},{speaker:'mashiro',line:'では、'+w.initial.playerGiven+'さんと呼びますね。',source})}else{s.history.push({speaker:'player',line:'苗字のままでお願いします。',source},{speaker:'mashiro',line:'分かりました。今までの呼び方にしますね。',source})}}
  w.memoryInputs[71]={value:w.herAddress?{mashiroToPlayer:w.address==='given'?w.initial.playerGiven+'さん':w.initial.playerFamily+'さん',playerToMashiro:w.herAddress}:w.address==='given'?w.initial.playerGiven+'さん':w.initial.playerFamily+'さん',source,status:'observed'};
- w.memoryInputs[73]={value:o.value==='keep'?'名前呼びを保留':'双方が了承',source,status:'observed'};
+ const choice=o.value==='keep'?'名前呼びを保留':'双方が了承';
+ const previous=w.memoryInputs[73];
+ w.memoryInputs[73]={value:w.initial.policy===6&&previous?[...(Array.isArray(previous.value)?previous.value:[{decision:previous.value,source:previous.source}]),{decision:choice,source}]:choice,source,status:'observed'};
  return advanceSocialMinute(s);
 }
 function advanceSocialMinute(s){s.minutes++;s.turn++;if(s.turn>=100)return E.finish(s,'turn-limit');if(s.ctx.availableMinutes!==null&&s.minutes>=s.ctx.availableMinutes)return E.finish(s,'time-limit');return true}
@@ -150,6 +153,7 @@ function concrete(w,o){
  const decision=o.value==='accept'?'双方が日時・場所に合意':o.value==='hold'?'具体的な約束を保留':'具体的な約束を拒否';
  const prior=w.memoryInputs[78];
  w.memoryInputs[78]={value:[5,6].includes(w.initial.policy)&&prior?[{decision:prior.value,source:prior.source},{decision,source}]:decision,source,status:'observed'};
+ if(w.initial.policy===6&&o.value!=='accept'&&w.promiseDecision==='accept')w.memoryInputs[75]={value:'自然な再会への意向は同意済み・具体的な約束は'+(o.value==='hold'?'保留':'辞退'),source,status:'observed'};
  if(o.value==='accept'){
    s.appointment={person:'mashiro',place:a.place,start:a.start,duration:a.duration,kind:'outing',source:'event0013-in-person'};
    w.memoryInputs[75]={value:'双方が再会を希望',source,status:'observed'};
@@ -255,7 +259,7 @@ function facts(w){
  const commonFood=verified('confirmedCafeCommonality')||verified('confirmedHobbyCommonality')&&[...topics].some(t=>Number(t.slice(1))>=11&&Number(t.slice(1))<=30);
  const care=sig('care')||sig('kindness'), shared=verified('confirmedValueCommonality');
  const personal=!s.working&&s.ctx.personalInterest===true;
- const explicitReunion=[4,5,6].includes(w.initial.policy)&&(w.concreteDecision==='accept'||w.promiseDecision==='accept');
+ const explicitReunion=[4,5,6].includes(w.initial.policy)&&(w.initial.policy===6?(w.concreteDecision==='accept'||(!w.concreteDecision&&w.promiseDecision==='accept')):(w.concreteDecision==='accept'||w.promiseDecision==='accept'));
  const reunion=personal&&verified('mashiroReunionInterest')||explicitReunion;
  return {...([4,5,6].includes(w.initial.policy)?{explicitReunion}:{}),...(w.initial.policy===6?{explicitThanks:a===4&&count===0&&s.stopReason==='voluntary',explicitFuture:(topics.has('T097')||topics.has('T100'))&&!explicitReunion&&s.stopReason==='voluntary'}:{}),ignored:s.ignoredRefusal,pressure:([4,5,6].includes(w.initial.policy)?w.ops.some(o=>o.type==='respond'&&['pressure','workPressure','valuePressure'].includes(o.kind)):s.stopReason!=='boundary-respected')&&s.boundary&&sig('guard')&&!s.ignoredRefusal,
  workDisruption:verified('disruptedWork'),imposed:verified('imposedValues'),guard:s.boundary||sig('guard'),
