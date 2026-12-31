@@ -4640,7 +4640,7 @@ function category(s,a){
   // Courtesy and demonstrated concern are separate from personal attraction.
   const affinities=[[1,6],[0,7],[1,5],[3,0],[2,6],[2,3],[2,0],[0,2],[2,4],[2,7],[2,0],[4,2],[2,6],[3,4],[2,7],[4,3],[3,1],[3,5],[1,4],[4,3],[5,1],[7,5],[9,9],[6,1]];
   const [primary,secondary]=affinities[a-1];scores[primary]+=16;scores[secondary]+=6;
-  if(s.ctx.policy===11){if([5,6,7,9,10,11,13,15].includes(a))scores[2]+=4;if([4,14,17,18,20,24].includes(a))scores[3]+=4;if([1,2,8,24].includes(a))scores[0]+=3;}scores[8]=-1;if(a===23){if(![9,10,11].includes(s.ctx.policy))return 9;/* All such reactions still lead to boundary; exclude an invitation to deepen conversation. */scores[2]=-1; scores[9]=p.guard+8;}
+  scores[8]=-1;if(a===23){if(![9,10,11].includes(s.ctx.policy))return 9;/* All such reactions still lead to boundary; exclude an invitation to deepen conversation. */scores[2]=-1; scores[9]=p.guard+8;}
   // Do not equate an ordinary greeting with unwanted intimacy just because stress is high.
   if(scores[9]>=Math.max(...scores.slice(0,9))&&p.guard<65)scores[9]=-1;
   return scores.indexOf(Math.max(...scores));
