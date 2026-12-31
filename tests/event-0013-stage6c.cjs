@@ -356,3 +356,12 @@ console.log('stage6j supplemental: cooperation memory separation and shared life
  A.equal(selected.size,100);A.equal(answered.size,100);
 }
 console.log('stage6j supplemental: ED10 and all 100 topic selections/replies maintained.');
+
+
+{
+ const v11={...init,policy:11,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},11)};
+ const w=E.make(v11),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});op({type:'talk',id:'T021'});op({type:'express'});op({type:'finish'});E.finalize(w);
+ A.equal(E.laterRecall(w,'hobby').item,29);A.equal(E.laterRecall(w,'school'),null);A.deepEqual(E.laterRecall(E.load(E.save(w)),'hobby'),E.laterRecall(w,'hobby'));
+ const q=E.make(v11);A.equal(E.step(q,{type:'open',action:1}),true);A.equal(E.step(q,{type:'talk',id:'T021'}),true);A.equal(E.step(q,{type:'respond',kind:'listen'}),true);A.equal(E.step(q,{type:'finish'}),true);E.finalize(q);A.equal(E.laterRecall(q,'hobby'),null);
+}
+console.log('stage6k: later recall uses explicit remembered statements only; replay and missing-fact checks passed.');
