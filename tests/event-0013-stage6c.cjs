@@ -54,3 +54,31 @@ console.log('stage6c: dated invitation decisions, memory slots, replay, late int
  }
  }
  console.log('stage6d: ED06/07/15/17/26 ordinary witnesses and replay passed.');
+
+
+{
+ const v4={...init,policy:4,profile:{joy:17.5,neutral:35,guard:0,shyness:20}};
+ const pressure=[{type:'open',action:1},{type:'talk',id:'T008'},{type:'respond',kind:'pressure'}];
+ for(const respect of [true,false]){
+  const w=E.make(v4);for(const o of pressure)A.equal(E.step(w,o),true);
+  A.equal(E.step(w,{type:'finish'}),false);A.equal(E.step(w,{type:'boundary',respect}),true);
+  A.equal(E.finalize(w).ending.id,respect?'ED26':'ED30');A.deepEqual(E.load(E.save(w)),w);
+ }
+ const w=E.make(v4),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+ op({type:'open',action:1});op({type:'talk',id:'T002'});op({type:'express'});
+ A.ok(E.addressOptions(w).includes('herSurname'));op({type:'address',value:'herSurname'});
+ A.equal(E.addressOptions(w).includes('herSurname'),false);
+ op({type:'talk',id:'T013'});op({type:'respond',kind:'skip'});
+ op({type:'finish'});const q=E.finalize(w);
+ A.deepEqual(q.memory[70].value,{mashiroToPlayer:'青山さん',playerToMashiro:'橘さん'});
+ A.ok(w.state.observations.some(o=>o.name==='話題転換への安心'));A.deepEqual(E.load(E.save(w)),w);
+ const z=E.make({...v4,appointmentCandidate:null}),doOp=o=>A.equal(E.step(z,o),true,JSON.stringify(o));
+ doOp({type:'open',action:3});doOp({type:'address',value:'surname'});doOp({type:'talk',id:'T012'});doOp({type:'express'});
+ for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){doOp({type:'talk',id});doOp({type:'respond',kind:'respect'})}
+ doOp({type:'break'});doOp({type:'talk',id:'T061'});doOp({type:'express'});
+ for(const id of ['T062','T065']){doOp({type:'talk',id});doOp({type:'respond',kind:'respect'})}
+ doOp({type:'promise',value:'accept'});doOp({type:'finish'});
+ const f=E.finalize(z);A.equal(E.facts(z).explicitReunion,true);A.equal(f.appointment,null);A.equal(f.contact,false);A.deepEqual(E.load(E.save(z)),z);
+ console.log('policy4 reunion route: '+f.ending.id+' score '+f.result.score);
+}
+console.log('stage6e: policy4 visible boundary paths, reciprocal address, topic transition, reunion evidence and replay passed.');
