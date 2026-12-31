@@ -408,3 +408,10 @@ console.log('stage6n: contextual R223, boundary, recorded line, replay, specific
  const late=E.make({...v16,availableMinutes:2});A.equal(E.step(late,{type:'open',action:1}),true);A.equal(E.step(late,{type:'talk',id:'T001'}),true);A.equal(E.step(late,{type:'respond',kind:'pressure'}),true);A.equal(late.state.phase,'boundary');A.equal(E.step(late,{type:'boundary',respect:false}),true);A.equal(E.finalize(late).ending.id,'ED30');
  console.log('stage6o: safety feedback and special reunion semantic route '+f.ending.id+' '+f.result.score+'; time-limit boundary passed.');
 }
+
+
+{
+ const v16={...init,policy:16,role:'staff',authorized:true,working:true,availableMinutes:15,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},16)};
+ for(const [action,id] of [[1,'ED24'],[17,'ED19']]){const w=E.make(v16),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action});for(const topic of ['T001','T004','T005','T006','T007','T009','T010']){op({type:'talk',id:topic});op({type:'respond',kind:'respect'})}A.equal(w.state.minutes,14);A.equal(E.step(w,{type:'talk',id:'T011'}),false);op({type:'finish'});A.equal(w.state.stopReason,'work-end');A.equal(E.finalize(w).ending.id,id);A.deepEqual(E.load(E.save(w)),w);}
+ console.log('stage6o supplemental: ED19 and ED24 reached without starting an unfinished topic.');
+}
