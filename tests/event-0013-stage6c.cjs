@@ -457,3 +457,12 @@ console.log('stage6q supplemental: ED06 ordinary witness and reciprocal trust/re
  const q=E.make({...v19,profile:{joy:1,safety:1,curiosity:99,gratitude:1,cooperation:1,shyness:1,neutral:1,surprise:1,busy:0,guard:0}});A.equal(E.step(q,{type:'open',action:23}),true);A.equal(q.state.openingReaction,'R223');A.equal(q.state.phase,'boundary');A.ok(q.state.history.some(h=>h.line.includes('どうして、もう少し親しくなりたいと思ったんですか？')));A.equal(E.step(q,{type:'boundary',respect:false}),true);A.equal(E.finalize(q).ending.id,'ED30');A.deepEqual(E.load(E.save(q)),q);
 }
 console.log('stage6r: official reaction R223 and food-values evidence/recall passed.');
+
+
+{
+ const v20={...init,policy:20,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},20)};
+ const w=E.make(v20),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:1});op({type:'talk',id:'T008'});op({type:'respond',kind:'listen'});op({type:'finish'});const f=E.finalize(w);A.ok(w.state.impressions.some(x=>x.id==='I41'&&x.name==='一般的なお客様'));A.ok(!w.state.impressions.some(x=>x.id==='I40'));A.equal(f.memory[61].value.length,100);A.equal(f.memory[61].value[2].name,'怒り');A.equal(f.memory[61].value[2].observed,false);A.equal(f.memory[61].value[73].name,'傾聴への安心感');A.equal(f.memory[61].value[73].observed,true);A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make({...v20,profile:{joy:1,safety:1,curiosity:1,gratitude:1,cooperation:1,shyness:1,neutral:1,surprise:1,busy:0,guard:99}});A.equal(E.step(q,{type:'open',action:7}),true);A.equal(q.state.openingReaction,'R070');A.ok(q.state.history.some(x=>x.line.includes('アレルギー')));A.equal(q.state.phase,'conversation');A.equal(E.step(q,{type:'finish'}),true);A.deepEqual(E.load(E.save(q)),q);
+ const r=E.make(v20);A.equal(E.step(r,{type:'open',action:23}),true);A.equal(E.step(r,{type:'boundary',respect:false}),true);A.equal(E.finalize(r).ending.id,'ED30');A.ok(r.state.impressions.some(x=>x.id==='I49'&&x.name==='相手の希望を尊重しない人'));A.deepEqual(E.load(E.save(r)),r);
+}
+console.log('stage6s: official impression IDs, source-aware psychology snapshot, and food safety contextual response passed.');
