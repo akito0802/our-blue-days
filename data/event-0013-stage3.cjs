@@ -174,21 +174,23 @@ function allowed(s,t){
  if(t.id==='T002'&&s.knownName)return false;
  return true;
 }
+const officialTopicExtensions=[{"id":"T101","officialId":"Q007-008","group":"基本・自己紹介","name":"お互いの性格","question":"普段、どんな性格だと周りの人に言われますか？","reply":"丁寧に接したいと思っていますけど、私も慌てることはありますよ。","followup":"あなたはどんなところが自分らしいと思いますか？","response":"性格は一度会っただけでは分からないですよね。","trustMin":0,"personal":false,"metric":"人物理解","approval":"official-topic-name-draft-dialogue"},{"id":"T102","officialId":"Q007-013","group":"飲み物・カフェ正式追加","name":"コーヒー豆と焙煎","question":"コーヒー豆や焙煎の違いって面白いですね。","reply":"豆や焙煎によって香りや苦みが変わるので、飲み比べるのも楽しいですね。","followup":"どんな香りがお好きですか？","response":"分からない豆の特徴は確認してからお話ししますね。","trustMin":0,"personal":false,"metric":"食材への好奇心","approval":"official-topic-name-draft-dialogue"},{"id":"T103","officialId":"Q007-020","group":"飲み物・カフェ正式追加","name":"理想のカフェ","question":"理想のカフェってどんなところですか？","reply":"忙しい日にも、無理なく落ち着ける場所だと嬉しいですね。","followup":"どんな空間で過ごすのが好きですか？","response":"居心地のよさも人によって違いますね。","trustMin":0,"personal":false,"metric":"カフェへの関心","approval":"official-topic-name-draft-dialogue"},{"id":"T104","officialId":"Q007-022","group":"料理正式追加","name":"主人公の料理経験","question":"僕の料理経験についてお話ししてもいいですか？","reply":"もちろん、経験が多くても少なくても、工夫してきたことを聞くのは好きです。","followup":"どんな料理を作ったことがありますか？","response":"話してくれてありがとう。実際に作った料理をいつか聞かせてくださいね。","trustMin":0,"personal":false,"metric":"料理経験への興味","approval":"official-topic-name-draft-dialogue"},{"id":"T105","officialId":"Q007-032","group":"仕事正式追加","name":"初めて働いたときの思い出","question":"初めて働いたときの思い出を聞いてもいいですか？","reply":"最初は担当を覚えるだけでも緊張しますよね。","followup":"仕事で最初に覚えたいことは何ですか？","response":"初めてのことは分からなくて当然です。確認しながら覚えたいですね。","trustMin":10,"personal":false,"metric":"新人への配慮","approval":"official-topic-name-draft-dialogue"},{"id":"T106","officialId":"Q007-044","group":"趣味・日常正式追加","name":"好きな映画や作品","question":"好きな映画や作品について話しませんか？","reply":"作品によって気持ちが変わることもありますよね。","followup":"どんな作品を楽しむことが多いですか？","response":"好みが違っても、作品の魅力を聞くのは楽しいですね。","trustMin":10,"personal":true,"metric":"趣味の共有意欲","approval":"official-topic-name-draft-dialogue"},{"id":"T107","officialId":"Q007-046","group":"趣味・日常正式追加","name":"お気に入りの服装","question":"お気に入りの服装はありますか？","reply":"自分が落ち着けて、その日の予定に合った服がいいと思います。","followup":"どんな服が着やすいですか？","response":"服装も、自分の好みと過ごしやすさを大事にしたいですね。","trustMin":10,"personal":true,"metric":"話題への興味","approval":"official-topic-name-draft-dialogue"},{"id":"T108","officialId":"Q007-070","group":"価値観正式追加","name":"人生で大切にしたいこと","question":"人生で大切にしたいことって何ですか？","reply":"周りへの思いやりも、自分の生活を大切にすることも忘れたくないですね。","followup":"あなたはどんな考え方を大切にしたいですか？","response":"お互いの考えを尊重しながら、少しずつ知り合えるといいですね。","trustMin":20,"personal":true,"metric":"価値観への共鳴","approval":"official-topic-name-draft-dialogue"},{"id":"T109","officialId":"Q007-076","group":"内面正式追加","name":"仕事で感じるプレッシャー","question":"仕事でプレッシャーを感じることはありますか？","reply":"混雑しているときは焦らず担当を確認したいです。","followup":"プレッシャーを感じたとき、どうしていますか？","response":"無理に打ち明けなくて大丈夫です。休めるときは休みたいですね。","trustMin":35,"personal":true,"metric":"負担への理解","approval":"official-topic-name-draft-dialogue"},{"id":"T110","officialId":"Q007-094","group":"未来正式追加","name":"自分のカフェを持つことへの関心","question":"いつか自分のカフェを持つことには関心がありますか？","reply":"自分のお店を持つには、料理だけでなく経営や責任も考えないといけませんね。","followup":"どんな店なら通いたくなりますか？","response":"今はまだ将来の可能性として考えるくらいでいいと思います。","trustMin":20,"personal":true,"metric":"カフェへの関心","approval":"official-topic-name-draft-dialogue"}];
+function activeTopics(s){return s.ctx.policy===20?[...T.topics,...officialTopicExtensions]:T.topics;}
 function choices(s,group=null){
- const all=T.topics.filter(t=>allowed(s,t)&&(!group||t.group===group));
+ const all=activeTopics(s).filter(t=>allowed(s,t)&&(!group||t.group===group));
  return all.slice(0,10);
 }
-function groups(s){return [...new Set(T.topics.filter(t=>allowed(s,t)).map(t=>t.group))]}
+function groups(s){return [...new Set(activeTopics(s).filter(t=>allowed(s,t)).map(t=>t.group))]}
 function tick(s){s.turn++;s.minutes++;if(s.turn>=100)return finish(s,'turn-limit');if(checkTime(s))return finish(s,'time-limit');return false}
 function talk(s,id){
- const t=T.topics.find(x=>x.id===id);
+ const t=activeTopics(s).find(x=>x.id===id);
  if(!allowed(s,t))return false;
  s.used.push(id);s.pending=id;
  const question=['T001','T002','T003'].includes(id)?({T001:'来店した目的について話してもいいですか？',T002:'お互いの呼び方について話しませんか？',T003:'学校の話をしてもいいですか？'}[id]):t.question;
  s.history.push({speaker:'player',line:question,topicId:id},{speaker:'mashiro',line:t.reply+' '+t.followup,topicId:id});
  observe(s,'話題への興味',Math.min(100,10+s.used.length),id);
  // Topic channels are relevance metadata, not scores inferred from the player's questions.
- s.evidence.push({signal:'topic-relevance',source:id,metric:topicMetrics[Number(id.slice(1))-1]});
+ s.evidence.push({signal:'topic-relevance',source:id,metric:t.metric||topicMetrics[Number(id.slice(1))-1]});
  tick(s);return true;
 }
 function respond(s,op){
@@ -196,11 +198,11 @@ function respond(s,op){
  const id=s.pending;
  if(op.kind==='answer'&&(typeof op.line!=='string'||!op.line.trim()||op.line.length>400))return false;
  const idx=Number(id.slice(1))-1;
- const t=T.topics[idx];
+ const t=activeTopics(s).find(x=>x.id===id);if(!t)return false;const followup=D.responses[idx]?.reply||t.response||t.reply;
  let line,reply;
- if(op.kind==='answer'){line=op.line.trim();reply=D.responses[idx].reply; /* Unclassified free text never awards personality or affection points. */}
- if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+D.responses[idx].reply;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
- if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+D.responses[idx].reply;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
+ if(op.kind==='answer'){line=op.line.trim();reply=followup; /* Unclassified free text never awards personality or affection points. */}
+ if(op.kind==='listen'){line='（相手の話を丁寧に聞く。）';reply='最後まで聞いてくださってありがとう。'+followup;evidence(s,'listening',id,1);rel(s,'信頼度',2,id);observe(s,'傾聴への安心',s.relationship.信頼度,id);}
+ if(op.kind==='respect'){line='話せる範囲で大丈夫ですよ。';reply='気遣ってくださってありがとうございます。'+followup;evidence(s,'care',id,1);evidence(s,'differenceRespect',id,1);rel(s,'信頼度',3,id);rel(s,'安心感',2,id);rel(s,'警戒心',-1,id);observe(s,'相互尊重',s.relationship.安心感,id);}
  if(op.kind==='skip'){line='この話題はここまでにしよう。';reply='はい、無理に続けなくて大丈夫ですよ。';}
  if([5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(s.ctx.policy)&&['listen','respect'].includes(op.kind)){
   const contextual={T001:'来店の理由は無理に聞きません。ごゆっくりどうぞ。',T002:'呼び方は、お互いに分かってから決めましょう。',T007:'ありがとうございます。仕事の様子を見ながらお話ししますね。',T008:'お決まりになったらお声掛けください。',T031:'経験があるかどうかにかかわらず、店の決まりは確認したいですね。',T035:'担当の確認が先ですね。協力していただく場合も、店のルールに沿いましょう。',T064:'約束が守れなくなったら、早めに伝え合えるといいですね。',T072:'休息は大切ですよね。無理に話を続けなくても大丈夫です。',T079:'今のように、お互いが話しやすい距離を大事にしたいですね。',T083:'友情も恋愛も、本人同士の気持ちを確かめることが大切ですね。',T093:'ご来店はいつでも歓迎です。個人的な約束とは別に考えましょうね。',T097:'また自然に会えたときに、無理のない範囲でお話ししましょう。'};
@@ -221,13 +223,13 @@ function updateWork(s,ctx){
  s.working=ctx.working;s.crowded=ctx.crowded;
  if(Number.isInteger(ctx.availableMinutes))s.ctx.availableMinutes=s.minutes+Math.max(0,ctx.availableMinutes);
  if(checkTime(s))return finish(s,'time-limit');
- if(s.phase==='conversation'&&s.working&&(s.crowded||T.topics.find(t=>t.id===s.pending)?.personal)){s.phase='paused';if(s.crowded)observe(s,'混雑時の負担',60,'work:'+s.turn)}
+ if(s.phase==='conversation'&&s.working&&(s.crowded||activeTopics(s).find(t=>t.id===s.pending)?.personal)){s.phase='paused';if(s.crowded)observe(s,'混雑時の負担',60,'work:'+s.turn)}
  return true;
 }
 function resume(s,ctx){
  if(s.phase!=='paused'||ctx?.willing!==true||ctx.crowded!==false||ctx.timeAvailable!==true)return false;
  if(!updateWork(s,{working:ctx.working!==false,crowded:false,availableMinutes:ctx.availableMinutes}))return false;
- if(s.phase==='ended'||(s.working&&T.topics.find(t=>t.id===s.pending)?.personal))return false;
+ if(s.phase==='ended'||(s.working&&activeTopics(s).find(t=>t.id===s.pending)?.personal))return false;
  s.phase='conversation';return true;
 }
 function boundary(s,respect){
