@@ -593,3 +593,20 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
  const old=E.make({...ctx,psychologyRevision25:undefined});A.ok(!Object.hasOwn(old.state.psychology,'心理状態の時間変化'));
  console.log('stage6y: verified hobby evidence normalization, time-change observation and negative witness.');
 }
+
+// Stage6z: distinguish shared food culture from listening; recall only an actually reported household fact.
+{
+ const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,lifeRevision:24,psychologyRevision25:25,detailRevision25:25,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21)};
+ for(const kind of ['express','listen']){
+  const w=E.make(ctx),act=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+  act({type:'open',action:3});act({type:'talk',id:'T030'});A.ok(w.state.history.find(h=>h.topicId==='T030'&&h.speaker==='mashiro').line.includes('季節の食材'));
+  act(kind==='express'?{type:'express'}:{type:'respond',kind:'listen'});act({type:'talk',id:'T008'});act({type:'respond',kind:'respect'});act({type:'finish'});
+  const f=E.finalize(w);A.equal(f.memory[61].value[32].observed,kind==='express');if(kind==='express')A.equal(f.memory[61].value[32].source,'T030:statement');
+  A.equal(w.state.impressions.some(i=>i.id==='I27'),kind==='express');A.ok(f.memory[61].value[90].observed);A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
+ }
+ const q=E.make({...ctx,abilities:{life:15}}),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:3});for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){act({type:'talk',id});act({type:'respond',kind:'respect'});}
+ act({type:'break'});act({type:'talk',id:'T049'});act({type:'express'});act({type:'finish'});E.finalize(q);A.equal(E.laterRecall(q,'memory').source,'T049:statement');A.deepEqual(E.load(E.save(q)),q);
+ const tampered=E.load(E.save(q));tampered.state.history=tampered.state.history.filter(h=>h.source!=='T049:statement');tampered.state.observations=tampered.state.observations.filter(h=>h.source!=='T049:statement');tampered.state.evidence=tampered.state.evidence.filter(h=>h.source!=='T049:statement');A.equal(E.laterRecall(tampered,'memory'),null);
+ const old=E.make({...ctx,detailRevision25:undefined});A.ok(!Object.hasOwn(old.state.psychology,'心理変化の速度'));
+ console.log('stage6z: shared food culture positive/negative, speed observation and actual household recall.');
+}

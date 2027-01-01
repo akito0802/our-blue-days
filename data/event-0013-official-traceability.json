@@ -3430,7 +3430,8 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I27",
-        "sampledReachability": "not-observed-policy21-sample"
+        "sampledReachability": "not-observed-policy21-sample",
+        "detail25Evidence": "explicit mutually shared food culture T030; CI pending"
       },
       {
         "id": "Q006-028",
@@ -3861,8 +3862,9 @@
         "id": "Q007-030",
         "name": "食事を大切にする理由",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T030"
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "candidateRuntimeReference": "T030",
+        "detail25RuntimeId": "T030"
       },
       {
         "id": "Q007-031",
@@ -3918,8 +3920,9 @@
         "id": "Q007-038",
         "name": "仕事への責任感",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T038"
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "candidateRuntimeReference": "T038",
+        "detail25RuntimeId": "T038"
       },
       {
         "id": "Q007-039",
@@ -4187,16 +4190,18 @@
         "id": "Q007-075",
         "name": "疲れたときの過ごし方",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T072"
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "candidateRuntimeReference": "T072",
+        "detail25RuntimeId": "T072"
       },
       {
         "id": "Q007-076",
         "name": "仕事で感じるプレッシャー",
         "exactRuntimeIds": [],
-        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
         "policy20RuntimeId": "T109",
-        "candidateRuntimeReference": "T109"
+        "candidateRuntimeReference": "T109",
+        "detail25RuntimeId": "T109"
       },
       {
         "id": "Q007-077",
@@ -4611,9 +4616,10 @@
         "id": "Q008-027",
         "name": "仕事上の緊張",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "detail revision25 source-tagged candidate; CI and numerical calibration pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "detail25RuntimeName": "仕事上の緊張"
       },
       {
         "id": "Q008-028",
@@ -4664,9 +4670,10 @@
         "id": "Q008-033",
         "name": "食文化への共感",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "detail revision25 source-tagged candidate; CI and numerical calibration pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "detail25RuntimeName": "食文化への共感"
       },
       {
         "id": "Q008-034",
@@ -5186,9 +5193,10 @@
         "id": "Q008-091",
         "name": "心理変化の速度",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "detail revision25 source-tagged candidate; CI and numerical calibration pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "detail25RuntimeName": "心理変化の速度"
       },
       {
         "id": "Q008-092",
