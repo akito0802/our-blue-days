@@ -476,3 +476,12 @@ console.log('stage6s: official impression IDs, source-aware psychology snapshot,
  }const old=E.make({...v20,policy:19});A.equal(E.step(old,{type:'open',action:3}),true);A.equal(E.step(old,{type:'talk',id:'T101'}),false);
 }
 console.log('stage6s supplemental: ten official topic additions visible and replayable.');
+
+
+{
+ const v21={...init,policy:21,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21),npcBaseline:{anger:5,energy:85}};
+ for(const id of ['T111','T112','T113']){const w=E.make(v21),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});for(const k of ['T001','T004','T005','T006','T007','T008','T009','T010']){op({type:'talk',id:k});op({type:'respond',kind:'respect'})}op({type:'break'});A.ok(E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)));op({type:'talk',id});op(id==='T112'?{type:'express'}:{type:'respond',kind:'listen'});op({type:'finish'});const f=E.finalize(w);A.equal(f.memory[61].value[2].value,5);A.equal(f.memory[61].value[80].value,15);A.equal(f.memory[60].value[2].source,'npc-daily-state:anger');A.equal(f.memory[61].value[67].observed,false);if(id==='T112')A.equal(E.laterRecall(w,'memory').source,'T112:statement');A.deepEqual(E.load(E.save(w)),w)}
+ for(const cooking of [0,20]){const w=E.make({...v21,abilities:{cooking}});A.equal(E.step(w,{type:'open',action:3}),true);A.equal(E.step(w,{type:'talk',id:'T104'}),true);A.equal(!!E.statementFor(w),cooking>0);A.equal(E.step(w,cooking>0?{type:'express'}:{type:'respond',kind:'listen'}),true);A.equal(E.step(w,{type:'finish'}),true);const f=E.finalize(w);A.ok(!w.state.evidence.some(e=>e.kind==='verifiedCooking'));if(cooking>0){A.equal(E.laterRecall(w,'memory').source,'T104:statement');A.equal(f.memory[26].status,'reported');}A.deepEqual(E.load(E.save(w)),w)}
+ const q=E.make({...v21,role:'staff',authorized:true,availableMinutes:15});for(const o of [{type:'open',action:16},{type:'talk',id:'T035'},{type:'express'},{type:'cooperate',value:'check'},...['T001','T004','T005','T006'].flatMap(id=>[{type:'talk',id},{type:'respond',kind:'respect'}]),{type:'finish'}])A.equal(E.step(q,o),true,JSON.stringify(o));const f=E.finalize(q);A.equal(f.ending.id,'ED13');A.equal(f.memory[61].value[23].value,80);A.ok(q.state.impressions.some(x=>x.id==='I13'));A.ok(q.state.impressions.some(x=>x.id==='I15'));A.deepEqual(E.load(E.save(q)),q);
+}
+console.log('stage6t: three formal topics, measured baseline, cooking report, work impressions and psychology passed.');
