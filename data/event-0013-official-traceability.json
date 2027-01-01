@@ -677,7 +677,7 @@
         "id": "Q003-093",
         "name": "生活能力との連動",
         "priorExact": false,
-        "implementation": "revision24 separate household experience proxy connected; actual action-to-event route and skill calibration pending",
+        "implementation": "revision24 independent household experience proxy; revision25 real home-command integration test added; CI pending",
         "candidateRuntimeReference": "e13LifeExperience/homeLife.counts -> abilities.life -> T049:statement"
       },
       {
@@ -4904,9 +4904,10 @@
         "id": "Q008-059",
         "name": "感情表現への抵抗",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision25 source-tagged candidate channel; numerical calibration and CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy25RuntimeName": "感情表現への抵抗"
       },
       {
         "id": "Q008-060",
@@ -5131,9 +5132,10 @@
         "id": "Q008-085",
         "name": "一人の時間への欲求",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision25 source-tagged candidate channel; numerical calibration and CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy25RuntimeName": "一人の時間への欲求"
       },
       {
         "id": "Q008-086",
@@ -5248,9 +5250,10 @@
         "id": "Q008-099",
         "name": "心理状態の時間変化",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision25 source-tagged candidate channel; numerical calibration and CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy25RuntimeName": "心理状態の時間変化"
       },
       {
         "id": "Q008-100",

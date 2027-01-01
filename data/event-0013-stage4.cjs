@@ -26,7 +26,7 @@ function setRow(rows,n,value,source,status='observed'){
  rows[n-1]={...rows[n-1],status,value:cp(value),source};return true;
 }
 function make(ctx={}){
- const initial=cp(ctx);const s=E.create(initial);if(initial.policy===21)initializeOfficialPsychology(s,initial);if(initial.policy===21&&initial.psychologyRevision===23)for(const name of revision23Channels)s.psychology[name]=null;if(initial.policy===21&&initial.lifeRevision===24)for(const name of revision24Channels)s.psychology[name]=null;
+ const initial=cp(ctx);const s=E.create(initial);if(initial.policy===21)initializeOfficialPsychology(s,initial);if(initial.policy===21&&initial.psychologyRevision===23)for(const name of revision23Channels)s.psychology[name]=null;if(initial.policy===21&&initial.lifeRevision===24)for(const name of revision24Channels)s.psychology[name]=null;if(initial.policy===21&&initial.psychologyRevision25===25)for(const name of revision25Channels)s.psychology[name]=null;
  return {schema:1,event:'0013',initial,state:s,ops:[],evaluationInputs:{},memoryInputs:{},initialPsych:cp(s.psychology),initialRelationship:cp(s.relationship),initialWork:{working:s.working,crowded:s.crowded,role:s.role},final:null};
 }
 // The adapter may submit a measured score only for a specific recorded source.
@@ -280,7 +280,7 @@ function step(w,op){
  const candidate=cp(w);
  let good=false;try{good=allowedOps[op.type](candidate,op)===true}catch{return false}
  if(!good)return false;
- observeChoice(candidate,op,w.state);if(candidate.initial.policy===21)officialDynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision===23)revision23Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.lifeRevision===24)revision24Dynamics(candidate,op,w.state);candidate.ops.push(cp(op));if([20,21].includes(candidate.initial.policy))reconcileImpressions(candidate);Object.assign(w,candidate);return true;
+ observeChoice(candidate,op,w.state);if(candidate.initial.policy===21)officialDynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision===23)revision23Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.lifeRevision===24)revision24Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision25===25)revision25Dynamics(candidate,op,w.state);candidate.ops.push(cp(op));if([20,21].includes(candidate.initial.policy))reconcileImpressions(candidate);Object.assign(w,candidate);return true;
 }
 function evaluate(w){
  const s=w.state,items=L.Q011.map((_,i)=>row(L.Q011,i));
@@ -419,6 +419,17 @@ function chooseEnding(f,result){
 
 const officialPsychologyNames=["喜び","悲しみ","怒り","驚き","楽しさ","不安","緊張","恥ずかしさ","安心","心の充足感","共感性","思いやり","他者への関心","相手への気遣い","感謝の気持ち","相手の負担への敏感さ","助けたい気持ち","優しさへの共鳴","理解された喜び","相互尊重意識","仕事への責任感","接客への意欲","業務への集中力","仕事への達成感","業務上の信頼","協調性","仕事上の緊張","混雑による心理的負担","失敗への不安","仕事への充実感","料理への関心","料理への楽しさ","食文化への共感","カフェへの愛着","主人公の料理経験への関心","生活能力への関心","共通の趣味への喜び","料理を通じた親近感","趣味を共有する意欲","新しい経験への好奇心","好感度","信頼度","親密度","友情度","安心感","警戒心","主人公への興味","心理的距離感","協力への意欲","再会への期待","自立心","自己肯定感","誠実さへの共鳴","価値観への共鳴","努力への共感","責任感への共感","弱さを見せることへの抵抗","自己開示への意欲","感情表現への抵抗","相互理解への期待","恋愛感情","恋愛への慎重さ","ときめき","恋愛的な照れ","特別感","個人的な関心","恋愛関係への期待","嫉妬心","恋愛対象としての意識","友情と恋愛の識別","会話への意欲","会話への満足度","話しやすさ","傾聴への安心感","ユーモアへの共感","話題への興味","会話の継続意欲","会話への心理的負担","距離感への満足度","会話終了後の余韻","身体的疲労","精神的疲労","対人疲労","休憩への欲求","一人の時間への欲求","不快感","過干渉への警戒","拒否の意思","業務妨害への不満","心理的回復度","心理変化の速度","感情の持続性","感情抑制の程度","勤務状態による心理補正","混雑度による心理補正","能力値による心理補正","記憶による心理補正","反復行動への慣れ","心理状態の時間変化","イベント終了時の心理記録"],officialPsychologyAliases={"悲しみ":"悲しさ","恥ずかしさ":"照れ","相手への気遣い":"相手への配慮","感謝の気持ち":"感謝","相互尊重意識":"相互尊重","業務への集中力":"仕事への集中","混雑による心理的負担":"混雑時の負担","主人公の料理経験への関心":"料理経験への興味","趣味を共有する意欲":"趣味の共有意欲","心理的距離感":"心理的距離","自己開示への意欲":"自己開示意欲","会話への意欲":"会話意欲","会話への満足度":"会話満足","傾聴への安心感":"傾聴への安心","休憩への欲求":"休息意欲","拒否の意思":"拒否意欲","心理的回復度":"心理回復"};
 
+const revision25Channels=["感情表現への抵抗","一人の時間への欲求","心理状態の時間変化"];
+function revision25Dynamics(w,op,before){
+ const s=w.state,put=(name,value,source)=>{if(!Number.isFinite(value)||!source)return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source});};
+ // Explicit statements of reserve and preference, not assumed attraction.
+ if(op.type==='talk'&&op.id==='T078')put('感情表現への抵抗',65,'T078');
+ if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T078'&&Number.isFinite(before.psychology['感情表現への抵抗']))put('感情表現への抵抗',before.psychology['感情表現への抵抗']-5,'choice:'+w.ops.length+':respond');
+ if(op.type==='talk'&&op.id==='T088')put('一人の時間への欲求',60,'T088');
+ // Mean absolute change across comparable observed psychological channels over an elapsed operation.
+ if(s.minutes>before.minutes){const deltas=Object.keys(before.psychology).filter(k=>k!=='心理状態の時間変化'&&Number.isFinite(before.psychology[k])&&Number.isFinite(s.psychology[k])).map(k=>Math.abs(s.psychology[k]-before.psychology[k]));if(deltas.length)put('心理状態の時間変化',deltas.reduce((a,b)=>a+b,0)/deltas.length,'choice:'+w.ops.length+':'+op.type);}
+}
+
 const revision24Channels=["失敗への不安","仕事への充実感","生活能力への関心","料理を通じた親近感","自立心","弱さを見せることへの抵抗"];
 function revision24Dynamics(w,op,before){
  const s=w.state,put=(name,value,source)=>{if(!revision24Channels.includes(name)||!Number.isFinite(value)||!source)return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source});};
@@ -426,7 +437,7 @@ function revision24Dynamics(w,op,before){
   const values={T040:['仕事への充実感',65],T066:['自立心',70],T075:['失敗への不安',60],T078:['弱さを見せることへの抵抗',65]};
   if(values[op.id])put(...values[op.id],op.id);
  }
- if(op.type==='express'&&before.pending==='T021'&&s.evidence.some(e=>e.kind==='confirmedHobbyCommonality'&&e.source==='T021:statement'))put('料理を通じた親近感',70,'T021:statement');
+ if(op.type==='express'&&before.pending==='T021'&&s.evidence.some(e=>e.kind==='confirmedHobbyCommonality'&&(e.source==='verified:T021:statement'||e.source==='T021:statement'))&&s.history.some(h=>h.speaker==='mashiro'&&h.source==='T021:statement'))put('料理を通じた親近感',70,'T021:statement');
  if(op.type==='express'&&before.pending==='T049'&&s.history.some(h=>h.source==='T049:statement'))put('生活能力への関心',65,'T049:statement');
  if(op.type==='respond'&&op.kind==='respect'&&before.pending==='T078'&&Number.isFinite(before.psychology['弱さを見せることへの抵抗']))put('弱さを見せることへの抵抗',Math.max(0,before.psychology['弱さを見せることへの抵抗']-5),'choice:'+w.ops.length+':respond');
 }

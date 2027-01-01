@@ -581,3 +581,15 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
  const old=E.make({...ctx,lifeRevision:undefined});A.ok(!Object.hasOwn(old.state.psychology,'生活能力への関心'));A.equal(E.step(old,{type:'open',action:3}),true);A.equal(E.step(old,{type:'talk',id:'T028'}),true);A.ok(!old.state.history.some(h=>h.line.includes('焦がして')));A.deepEqual(E.load(E.save(old)),old);
  console.log('stage6x: formal topic, source-tagged cooking rapport, household experience report and legacy replay.');
 }
+
+// Stage6y: ensure a reported common hobby produces a source-backed observation, while listening alone does not.
+{
+ const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,lifeRevision:24,psychologyRevision25:25,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21)};
+ for(const kind of ['express','listen']){
+  const w=E.make(ctx);for(const op of [{type:'open',action:3},{type:'talk',id:'T021'},kind==='express'?{type:'express'}:{type:'respond',kind:'listen'},{type:'talk',id:'T008'},{type:'respond',kind:'respect'},{type:'finish'}])A.equal(E.step(w,op),true,JSON.stringify(op));
+  const f=E.finalize(w);A.equal(f.memory[61].value[37].observed,kind==='express');if(kind==='express')A.equal(f.memory[61].value[37].source,'T021:statement');
+  A.ok(f.memory[61].value[98].observed);A.ok(f.memory[61].value[98].source.startsWith('choice:'));A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
+ }
+ const old=E.make({...ctx,psychologyRevision25:undefined});A.ok(!Object.hasOwn(old.state.psychology,'心理状態の時間変化'));
+ console.log('stage6y: verified hobby evidence normalization, time-change observation and negative witness.');
+}
