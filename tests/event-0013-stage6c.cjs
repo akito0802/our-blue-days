@@ -610,3 +610,18 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
  const old=E.make({...ctx,detailRevision25:undefined});A.ok(!Object.hasOwn(old.state.psychology,'心理変化の速度'));
  console.log('stage6z: shared food culture positive/negative, speed observation and actual household recall.');
 }
+
+// Stage6aa: separate context/coverage metadata from measured emotion and skill claims.
+{
+ const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,lifeRevision:24,psychologyRevision25:25,detailRevision25:25,auditRevision26:26,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21)};
+ for(const crowded of [false,true]){
+  const w=E.make({...ctx,crowded,working:true,abilities:{cooking:20}});A.equal(E.step(w,{type:'open',action:10}),true);A.equal(w.state.psychology['勤務状態による心理補正'],100);A.equal(w.state.psychology['混雑度による心理補正'],crowded?100:0);A.equal(w.state.psychology['能力値による心理補正'],crowded?null:2);if(w.state.phase==='boundary')A.equal(E.step(w,{type:'boundary',respect:true}),true);else if(w.state.phase!=='ended')A.equal(E.step(w,{type:'finish'}),true);const f=E.finalize(w);A.equal(f.memory[61].value[99].value,f.memory[61].value.slice(0,99).filter(x=>x.observed).length);A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
+ }
+ for(const life of [0,15]){
+  const q=E.make({...ctx,abilities:{life}}),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:3});for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){act({type:'talk',id});act({type:'respond',kind:'respect'});}
+  act({type:'break'});act({type:'talk',id:'T049'});act(life?{type:'express'}:{type:'respond',kind:'listen'});act({type:'finish'});const f=E.finalize(q);A.equal(f.result.items[36].status,'unobserved');A.equal(f.result.items[95].status,life?'metadata':'unobserved');if(life){A.equal(f.result.items[95].value.practicalSkillVerified,false);A.deepEqual(f.memory[97].value.reportSources,['T049:statement']);}A.deepEqual(E.load(E.save(q)),q);
+  const snap=f.memory[61].value;A.equal(snap.length,100);A.equal(new Set(snap.map(x=>x.id)).size,100);for(const x of snap){A.equal(x.observed,Number.isFinite(x.value));A.equal(x.observed,typeof x.source==='string');if(x.observed)A.ok(x.value>=0&&x.value<=100);}
+ }
+ const old=E.make({...ctx,auditRevision26:undefined});A.ok(!Object.hasOwn(old.state.psychology,'イベント終了時の心理記録'));
+ console.log('stage6aa: context modifiers, 100-row snapshot, experience report audit and legacy separation.');
+}

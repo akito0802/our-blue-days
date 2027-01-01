@@ -4104,8 +4104,9 @@
         "id": "Q007-063",
         "name": "努力することの意味",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T067"
+        "implementation": "revision26 formal topic dialogue refined; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T067",
+        "audit26RuntimeId": "T067"
       },
       {
         "id": "Q007-064",
@@ -4207,8 +4208,9 @@
         "id": "Q007-077",
         "name": "悩みとの向き合い方",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T073"
+        "implementation": "revision26 formal topic dialogue refined; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T073",
+        "audit26RuntimeId": "T073"
       },
       {
         "id": "Q007-078",
@@ -4848,9 +4850,10 @@
         "id": "Q008-052",
         "name": "自己肯定感",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "自己肯定感"
       },
       {
         "id": "Q008-053",
@@ -5115,9 +5118,10 @@
         "id": "Q008-082",
         "name": "精神的疲労",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "精神的疲労"
       },
       {
         "id": "Q008-083",
@@ -5218,25 +5222,28 @@
         "id": "Q008-094",
         "name": "勤務状態による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "勤務状態による心理補正"
       },
       {
         "id": "Q008-095",
         "name": "混雑度による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "混雑度による心理補正"
       },
       {
         "id": "Q008-096",
         "name": "能力値による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "能力値による心理補正"
       },
       {
         "id": "Q008-097",
@@ -5267,9 +5274,10 @@
         "id": "Q008-100",
         "name": "イベント終了時の心理記録",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "イベント終了時の心理記録"
       }
     ]
   },

@@ -26,7 +26,7 @@ function setRow(rows,n,value,source,status='observed'){
  rows[n-1]={...rows[n-1],status,value:cp(value),source};return true;
 }
 function make(ctx={}){
- const initial=cp(ctx);const s=E.create(initial);if(initial.policy===21)initializeOfficialPsychology(s,initial);if(initial.policy===21&&initial.psychologyRevision===23)for(const name of revision23Channels)s.psychology[name]=null;if(initial.policy===21&&initial.lifeRevision===24)for(const name of revision24Channels)s.psychology[name]=null;if(initial.policy===21&&initial.psychologyRevision25===25)for(const name of revision25Channels)s.psychology[name]=null;if(initial.policy===21&&initial.detailRevision25===25)for(const name of detail25Channels)s.psychology[name]=null;
+ const initial=cp(ctx);const s=E.create(initial);if(initial.policy===21)initializeOfficialPsychology(s,initial);if(initial.policy===21&&initial.psychologyRevision===23)for(const name of revision23Channels)s.psychology[name]=null;if(initial.policy===21&&initial.lifeRevision===24)for(const name of revision24Channels)s.psychology[name]=null;if(initial.policy===21&&initial.psychologyRevision25===25)for(const name of revision25Channels)s.psychology[name]=null;if(initial.policy===21&&initial.detailRevision25===25)for(const name of detail25Channels)s.psychology[name]=null;if(initial.policy===21&&initial.auditRevision26===26)for(const name of audit26Channels)s.psychology[name]=null;
  return {schema:1,event:'0013',initial,state:s,ops:[],evaluationInputs:{},memoryInputs:{},initialPsych:cp(s.psychology),initialRelationship:cp(s.relationship),initialWork:{working:s.working,crowded:s.crowded,role:s.role},final:null};
 }
 // The adapter may submit a measured score only for a specific recorded source.
@@ -282,7 +282,7 @@ function step(w,op){
  const candidate=cp(w);
  let good=false;try{good=allowedOps[op.type](candidate,op)===true}catch{return false}
  if(!good)return false;
- observeChoice(candidate,op,w.state);if(candidate.initial.policy===21)officialDynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision===23)revision23Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.lifeRevision===24)revision24Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision25===25)revision25Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.detailRevision25===25)detail25Dynamics(candidate,op,w.state);candidate.ops.push(cp(op));if([20,21].includes(candidate.initial.policy))reconcileImpressions(candidate);Object.assign(w,candidate);return true;
+ observeChoice(candidate,op,w.state);if(candidate.initial.policy===21)officialDynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision===23)revision23Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.lifeRevision===24)revision24Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.psychologyRevision25===25)revision25Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.detailRevision25===25)detail25Dynamics(candidate,op,w.state);if(candidate.initial.policy===21&&candidate.initial.auditRevision26===26)audit26Dynamics(candidate,op,w.state);candidate.ops.push(cp(op));if([20,21].includes(candidate.initial.policy))reconcileImpressions(candidate);Object.assign(w,candidate);return true;
 }
 function evaluate(w){
  const s=w.state,items=L.Q011.map((_,i)=>row(L.Q011,i));
@@ -421,6 +421,26 @@ function chooseEnding(f,result){
 
 const officialPsychologyNames=["喜び","悲しみ","怒り","驚き","楽しさ","不安","緊張","恥ずかしさ","安心","心の充足感","共感性","思いやり","他者への関心","相手への気遣い","感謝の気持ち","相手の負担への敏感さ","助けたい気持ち","優しさへの共鳴","理解された喜び","相互尊重意識","仕事への責任感","接客への意欲","業務への集中力","仕事への達成感","業務上の信頼","協調性","仕事上の緊張","混雑による心理的負担","失敗への不安","仕事への充実感","料理への関心","料理への楽しさ","食文化への共感","カフェへの愛着","主人公の料理経験への関心","生活能力への関心","共通の趣味への喜び","料理を通じた親近感","趣味を共有する意欲","新しい経験への好奇心","好感度","信頼度","親密度","友情度","安心感","警戒心","主人公への興味","心理的距離感","協力への意欲","再会への期待","自立心","自己肯定感","誠実さへの共鳴","価値観への共鳴","努力への共感","責任感への共感","弱さを見せることへの抵抗","自己開示への意欲","感情表現への抵抗","相互理解への期待","恋愛感情","恋愛への慎重さ","ときめき","恋愛的な照れ","特別感","個人的な関心","恋愛関係への期待","嫉妬心","恋愛対象としての意識","友情と恋愛の識別","会話への意欲","会話への満足度","話しやすさ","傾聴への安心感","ユーモアへの共感","話題への興味","会話の継続意欲","会話への心理的負担","距離感への満足度","会話終了後の余韻","身体的疲労","精神的疲労","対人疲労","休憩への欲求","一人の時間への欲求","不快感","過干渉への警戒","拒否の意思","業務妨害への不満","心理的回復度","心理変化の速度","感情の持続性","感情抑制の程度","勤務状態による心理補正","混雑度による心理補正","能力値による心理補正","記憶による心理補正","反復行動への慣れ","心理状態の時間変化","イベント終了時の心理記録"],officialPsychologyAliases={"悲しみ":"悲しさ","恥ずかしさ":"照れ","相手への気遣い":"相手への配慮","感謝の気持ち":"感謝","相互尊重意識":"相互尊重","業務への集中力":"仕事への集中","混雑による心理的負担":"混雑時の負担","主人公の料理経験への関心":"料理経験への興味","趣味を共有する意欲":"趣味の共有意欲","心理的距離感":"心理的距離","自己開示への意欲":"自己開示意欲","会話への意欲":"会話意欲","会話への満足度":"会話満足","傾聴への安心感":"傾聴への安心","休憩への欲求":"休息意欲","拒否の意思":"拒否意欲","心理的回復度":"心理回復"};
 
+const audit26Channels=["自己肯定感","精神的疲労","勤務状態による心理補正","混雑度による心理補正","能力値による心理補正","イベント終了時の心理記録"];
+function audit26Dynamics(w,op,before){
+ const s=w.state,source='choice:'+w.ops.length+':'+op.type;
+ const put=(name,value,origin)=>{if(!audit26Channels.includes(name)||!Number.isFinite(value)||!origin)return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source:origin});};
+ if(op.type==='talk'&&op.id==='T067'&&s.history.some(h=>h.speaker==='mashiro'&&h.topicId==='T067'))put('自己肯定感',60,'T067');
+ if(op.type==='talk'&&op.id==='T073'&&s.history.some(h=>h.speaker==='mashiro'&&h.topicId==='T073'))put('精神的疲労',55,'T073');
+ // Record the actual opening-category modifier, not a claim about underlying ability.
+ if(op.type==='open'&&op.action===10&&s.ctx.abilities.cooking>0&&!before.crowded&&before.ctx.profile.guard<80&&before.relationship.警戒心<70)put('能力値による心理補正',Math.min(10,s.ctx.abilities.cooking*.1),s.openingReaction);
+ if(op.type==='open'||['work','resume','break'].includes(op.type)){
+  const origin=op.type==='open'?s.openingReaction:source;
+  // Binary context indicators, not assumed emotional scores.
+  put('勤務状態による心理補正',s.working?100:0,origin);
+  put('混雑度による心理補正',s.working&&s.crowded?100:0,origin);
+ }
+ if(s.phase==='ended'){
+  const observed=officialPsychologySnapshot(s).filter(r=>r.name!=='イベント終了時の心理記録'&&r.observed).length;
+  put('イベント終了時の心理記録',observed,source);
+ }
+}
+
 const detail25Channels=["仕事上の緊張","食文化への共感","心理変化の速度"];
 function detail25Dynamics(w,op,before){
  const s=w.state,put=(name,value,source)=>{if(!Number.isFinite(value)||!source)return;s.psychology[name]=Math.max(0,Math.min(100,value));s.observations.push({name,value:s.psychology[name],source});};
@@ -550,6 +570,7 @@ function buildMemory(w,result,ending){
  put(96,'initial immutable snapshot; recognition updates separate','memory-schema','metadata');
  put(97,'unique item ID; one current value per slot','memory-schema','metadata');
  put(99,[10,11,12,13,14,15,16,17,18,19,20,21].includes(w.initial.policy)?'replay schema v1; production adapter validates operations; individual recovery tested separately':'replay schema v1; no production save adapter','save-schema','metadata');
+ if(w.initial.policy===21&&w.initial.auditRevision26===26){const reports=s.history.filter(h=>h.speaker==='mashiro'&&['T049:statement','T104:statement'].includes(h.source));if(reports.length)put(98,{topics:['hobby','memory'],scope:'ordinary-conversation',reportSources:reports.map(h=>h.source),requiresSource:true,practicalSkillVerified:false},'ordinary-recall-adapter','metadata');}
  if([17,18,19,20,21].includes(w.initial.policy)){const entries=m.filter(x=>['observed','reported'].includes(x.status)&&x.source);put(94,{recallableStatuses:['observed','reported'],requiresSource:true,exclude:['inferred','pending','metadata','unobserved'],rejectAfterBoundary:true,observedFactIds:entries.map(x=>x.id)},'recall-policy','metadata');}
  put(50,m.filter(x=>x.status==='unobserved').map(x=>x.id),'memory-audit','metadata');
  return m;
@@ -560,7 +581,8 @@ function finalize(w){
  const result=evaluate(w),ending=chooseEnding(facts(w),result);
  const meta=[result.score,result.rank,ending.id,E.majorImpressions(w.state),[20,21].includes(w.initial.policy)?officialPsychologySnapshot(w.state):E.psychologySnapshot(w.state)];
  meta.forEach((v,i)=>setRow(result.items,91+i,v,'final-result',v===null?'pending':'metadata'));
- // Technical checks requiring actual production adapters remain unobserved (96–100).
+ // Technical checks requiring actual production adapters remain unobserved (97–100).
+ if(w.initial.policy===21&&w.initial.auditRevision26===26){const life=w.state.ctx.abilities.life,cooking=w.state.ctx.abilities.cooking;const history=w.state.history.filter(h=>h.speaker==='mashiro'&&['T049:statement','T104:statement'].includes(h.source));if(history.length)setRow(result.items,96,{lifeExperience:life,cookingExperience:cooking,reports:history.map(h=>h.source),practicalSkillVerified:false},'ability-report-audit','metadata');}
  const memory=buildMemory(w,result,ending);
  w.final={ending,result,memory,relationship:cp(w.state.relationship),contact:false,appointment:safeAppointment(w)};
  return cp(w.final);
