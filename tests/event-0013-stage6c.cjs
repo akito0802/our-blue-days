@@ -449,3 +449,11 @@ console.log('stage6q: explicit reciprocity, life/work evidence, and source-speci
  const q=E.make(v18),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:3});for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){act({type:'talk',id});act({type:'respond',kind:'respect'})}act({type:'break'});for(const id of ['T074','T082','T085']){act({type:'talk',id});A.ok(E.statementFor(q));act({type:'express'})}act({type:'promise',value:'accept'});act({type:'finish'});const g=E.finalize(q);A.equal(g.ending.id,'ED10');A.equal(g.result.score,82.9);A.ok(q.state.evidence.some(e=>e.kind==='mutualTrustFeedback'));A.equal(g.result.items[79].source,'explicit-mutual-understanding-of-trust');A.equal(q.state.relationship.信頼度,54);A.equal(q.state.relationship.安心感,53);A.deepEqual(E.load(E.save(q)),q);
 }
 console.log('stage6q supplemental: ED06 ordinary witness and reciprocal trust/reunion route passed.');
+
+
+{
+ const v19={...init,policy:19,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},19)};
+ const w=E.make(v19),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});for(const id of ['T027','T029']){op({type:'talk',id});op({type:'express'})}op({type:'finish'});const f=E.finalize(w);A.equal(f.result.items[34].source,'explicit-ingredient-selection-values');A.equal(f.result.items[35].source,'explicit-mutual-food-care');A.ok(!w.state.evidence.some(e=>e.kind==='verifiedLifeSkill'));A.equal(E.laterRecall(w,'memory').source,'T027:statement');A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make({...v19,profile:{joy:1,safety:1,curiosity:99,gratitude:1,cooperation:1,shyness:1,neutral:1,surprise:1,busy:0,guard:0}});A.equal(E.step(q,{type:'open',action:23}),true);A.equal(q.state.openingReaction,'R223');A.equal(q.state.phase,'boundary');A.ok(q.state.history.some(h=>h.line.includes('どうして、もう少し親しくなりたいと思ったんですか？')));A.equal(E.step(q,{type:'boundary',respect:false}),true);A.equal(E.finalize(q).ending.id,'ED30');A.deepEqual(E.load(E.save(q)),q);
+}
+console.log('stage6r: official reaction R223 and food-values evidence/recall passed.');
