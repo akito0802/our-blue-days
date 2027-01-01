@@ -441,3 +441,11 @@ console.log('stage6p supplemental: persisted recall gate, actual source, and rep
  const q=E.make(v18);for(const o of [{type:'open',action:1},{type:'talk',id:'T038'},{type:'express'},{type:'finish'}])A.equal(E.step(q,o),true,JSON.stringify(o));E.finalize(q);A.equal(E.laterRecall(q,'memory').source,'T038:statement');
 }
 console.log('stage6q: explicit reciprocity, life/work evidence, and source-specific recall passed.');
+
+
+{
+ const v18={...init,policy:18,role:'customer',working:true,availableMinutes:30,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},18)};
+ const w=E.make(v18),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});op({type:'talk',id:'T012'});op({type:'express'});for(const id of ['T001','T004','T005','T006']){op({type:'talk',id});op({type:'respond',kind:'respect'})}op({type:'finish'});const f=E.finalize(w);A.equal(f.ending.id,'ED06');A.equal(f.result.score,78.2);A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make(v18),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:3});for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){act({type:'talk',id});act({type:'respond',kind:'respect'})}act({type:'break'});for(const id of ['T074','T082','T085']){act({type:'talk',id});A.ok(E.statementFor(q));act({type:'express'})}act({type:'promise',value:'accept'});act({type:'finish'});const g=E.finalize(q);A.equal(g.ending.id,'ED10');A.equal(g.result.score,82.9);A.ok(q.state.evidence.some(e=>e.kind==='mutualTrustFeedback'));A.equal(g.result.items[79].source,'explicit-mutual-understanding-of-trust');A.equal(q.state.relationship.信頼度,54);A.equal(q.state.relationship.安心感,53);A.deepEqual(E.load(E.save(q)),q);
+}
+console.log('stage6q supplemental: ED06 ordinary witness and reciprocal trust/reunion route passed.');
