@@ -415,3 +415,12 @@ console.log('stage6n: contextual R223, boundary, recorded line, replay, specific
  for(const [action,id] of [[1,'ED24'],[17,'ED19']]){const w=E.make(v16),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action});for(const topic of ['T001','T004','T005','T006','T007','T009','T010']){op({type:'talk',id:topic});op({type:'respond',kind:'respect'})}A.equal(w.state.minutes,14);A.equal(E.step(w,{type:'talk',id:'T011'}),false);op({type:'finish'});A.equal(w.state.stopReason,'work-end');A.equal(E.finalize(w).ending.id,id);A.deepEqual(E.load(E.save(w)),w);}
  console.log('stage6o supplemental: ED19 and ED24 reached without starting an unfinished topic.');
 }
+
+
+{
+ const v17={...init,policy:17,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},17)};
+ const w=E.make(v17),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});op({type:'talk',id:'T007'});op({type:'respond',kind:'respect'});op({type:'finish'});const f=E.finalize(w);for(const n of [54,64,71,77])A.equal(f.result.items[n-1].status,'unobserved');A.equal(f.result.items[15].source,'observed-time-respect');A.deepEqual(E.load(E.save(w)),w);
+ const staff=E.make({...v17,role:'staff',authorized:true,availableMinutes:15});for(const o of [{type:'open',action:16},{type:'talk',id:'T035'},{type:'express'},{type:'cooperate',value:'check'},...['T001','T004','T005','T006'].flatMap(id=>[{type:'talk',id},{type:'respond',kind:'respect'}]),{type:'finish'}])A.equal(E.step(staff,o),true,JSON.stringify(o));const completed=E.finalize(staff);A.equal(completed.ending.id,'ED13');A.equal(completed.result.items[42].source,'observed-authorized-cooperation-consistent-with-agreement');A.deepEqual(E.load(E.save(staff)),staff);
+ const q=E.make(v17);for(const o of [{type:'open',action:1},{type:'talk',id:'T008'},{type:'respond',kind:'listen'},{type:'finish'}])A.equal(E.step(q,o),true);A.equal(E.finalize(q).result.items[53].source,'observed-listening-choices');
+ console.log('stage6p: independent scoring, no invented listening/refusal/hobby, staff consistency ED13 '+completed.result.score+' passed.');
+}
