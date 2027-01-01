@@ -1,0 +1,1807 @@
+{
+  "status": "draft-unreconciled",
+  "topics": [
+    {
+      "id": "T001",
+      "group": "基本・自己紹介",
+      "name": "来店目的",
+      "question": "今日はどんな目的で来たんですか？",
+      "reply": "目的に合わせて過ごせるといいですね。",
+      "followup": "ゆっくりする時間はありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T002",
+      "group": "基本・自己紹介",
+      "name": "名前",
+      "question": "何て呼んだらいいですか？",
+      "reply": "教えてくださってありがとう。",
+      "followup": "苗字でお呼びしてもいいですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T003",
+      "group": "基本・自己紹介",
+      "name": "学年",
+      "question": "学校では何年生ですか？",
+      "reply": "学校生活も忙しい時期ですよね。",
+      "followup": "最近の学校生活はどうですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T004",
+      "group": "基本・自己紹介",
+      "name": "挨拶",
+      "question": "こんにちは。今日はお話しできますか？",
+      "reply": "手が空いている間なら大丈夫ですよ。",
+      "followup": "何からお話ししましょうか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T005",
+      "group": "基本・自己紹介",
+      "name": "初対面の印象",
+      "question": "初対面って緊張しますか？",
+      "reply": "ゆっくり話せば大丈夫だと思います。",
+      "followup": "話しやすい話題はありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T006",
+      "group": "基本・自己紹介",
+      "name": "店内",
+      "question": "この店の雰囲気はどうですか？",
+      "reply": "落ち着ける場所っていいですよね。",
+      "followup": "どんな場所が落ち着きますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T007",
+      "group": "基本・自己紹介",
+      "name": "時間",
+      "question": "今はお時間ありますか？",
+      "reply": "お互いの時間を大切にしましょうね。",
+      "followup": "無理のない範囲で話しましょうか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T008",
+      "group": "基本・自己紹介",
+      "name": "注文",
+      "question": "何を注文するか迷っています。",
+      "reply": "好みに合わせてご案内しますね。",
+      "followup": "飲み物と食べ物、どちらから選びますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T009",
+      "group": "基本・自己紹介",
+      "name": "接客",
+      "question": "接客してくれてありがとう。",
+      "reply": "こちらこそ、ご来店ありがとうございます。",
+      "followup": "何か困ったことはありませんでしたか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T010",
+      "group": "基本・自己紹介",
+      "name": "会話の希望",
+      "question": "どんな話が好きですか？",
+      "reply": "料理やカフェの話は楽しいですね。",
+      "followup": "あなたは何について話すのが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T011",
+      "group": "カフェ・飲み物",
+      "name": "おすすめ",
+      "question": "おすすめは何ですか？",
+      "reply": "実際のメニューを見ながら選びましょう。",
+      "followup": "甘いものとさっぱりしたものならどちらですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T012",
+      "group": "カフェ・飲み物",
+      "name": "コーヒー",
+      "question": "コーヒーのどんなところが好きですか？",
+      "reply": "香りを楽しめるところがいいですね。",
+      "followup": "苦みは得意ですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T013",
+      "group": "カフェ・飲み物",
+      "name": "紅茶",
+      "question": "紅茶について話しませんか？",
+      "reply": "香りや温度によって印象が変わりますよね。",
+      "followup": "どんな香りが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T014",
+      "group": "カフェ・飲み物",
+      "name": "ミルク",
+      "question": "ミルク入りの飲み物はどうですか？",
+      "reply": "まろやかな味になるのがいいですね。",
+      "followup": "すっきりした味とどちらが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T015",
+      "group": "カフェ・飲み物",
+      "name": "甘さ",
+      "question": "飲み物は甘いほうが好きですか？",
+      "reply": "その日の気分でも変わりますよね。",
+      "followup": "普段はどのくらい甘くしますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T016",
+      "group": "カフェ・飲み物",
+      "name": "スイーツ",
+      "question": "スイーツの好みを聞いてもいいですか？",
+      "reply": "甘いものは選ぶ時間も楽しいですね。",
+      "followup": "焼き菓子と冷たいデザートならどちらですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T017",
+      "group": "カフェ・飲み物",
+      "name": "組み合わせ",
+      "question": "飲み物とお菓子はどう合わせますか？",
+      "reply": "風味が引き立つ組み合わせを考えるのも楽しいです。",
+      "followup": "好きな組み合わせはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T018",
+      "group": "カフェ・飲み物",
+      "name": "カップ",
+      "question": "カップの形で印象が変わりますね。",
+      "reply": "手に持ったときの感じも違いますね。",
+      "followup": "どんな器が好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T019",
+      "group": "カフェ・飲み物",
+      "name": "カフェ巡り",
+      "question": "カフェ巡りの楽しみは何ですか？",
+      "reply": "お店ごとの雰囲気や料理を見つけることですね。",
+      "followup": "どんなお店が気になりますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T020",
+      "group": "カフェ・飲み物",
+      "name": "季節の飲み物",
+      "question": "季節によって飲み物を変えますか？",
+      "reply": "暑さや寒さで欲しくなる味が変わりますね。",
+      "followup": "今日は温かいものと冷たいものどちらがいいですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T021",
+      "group": "料理",
+      "name": "得意料理",
+      "question": "得意な料理について聞いてもいいですか？",
+      "reply": "料理すること自体が好きなんです。",
+      "followup": "あなたは何を作るのが好きですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T022",
+      "group": "料理",
+      "name": "好きな料理",
+      "question": "好きな料理はありますか？",
+      "reply": "いろいろな料理を楽しみたいですね。",
+      "followup": "最近おいしかった料理は何ですか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T023",
+      "group": "料理",
+      "name": "苦手な食材",
+      "question": "苦手な食べ物ってありますか？",
+      "reply": "無理に食べる必要はないと思います。",
+      "followup": "苦手なものはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T024",
+      "group": "料理",
+      "name": "家庭料理",
+      "question": "家庭料理の魅力は何だと思いますか？",
+      "reply": "身近な食材で工夫できるところですね。",
+      "followup": "よく作るものはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T025",
+      "group": "料理",
+      "name": "お菓子作り",
+      "question": "お菓子作りは好きですか？",
+      "reply": "作り方を考える時間も楽しいですよね。",
+      "followup": "作ったことのあるお菓子はありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T026",
+      "group": "料理",
+      "name": "料理経験",
+      "question": "料理を始めたきっかけは何ですか？",
+      "reply": "料理のきっかけは人それぞれですね。",
+      "followup": "あなたはいつから料理に興味がありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T027",
+      "group": "料理",
+      "name": "食材",
+      "question": "食材を選ぶとき何を見ますか？",
+      "reply": "鮮度や使い切れる量を考えたいですね。",
+      "followup": "買い物で気をつけることはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T028",
+      "group": "料理",
+      "name": "失敗",
+      "question": "料理で失敗したらどうしますか？",
+      "reply": "原因を考えて次に生かしたいですね。",
+      "followup": "工夫して直したことはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T029",
+      "group": "料理",
+      "name": "気遣い",
+      "question": "誰かに料理を作るとき大事なことは？",
+      "reply": "相手の好みや食べられないものを確認することですね。",
+      "followup": "誰かに料理を作ったことはありますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T030",
+      "group": "料理",
+      "name": "食事の価値観",
+      "question": "食事で大切にすることは何ですか？",
+      "reply": "無理なく、おいしく食べられることが大切だと思います。",
+      "followup": "あなたは何を大切にしていますか？",
+      "trustMin": 0,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T031",
+      "group": "仕事",
+      "name": "アルバイト経験",
+      "question": "アルバイトについて話せますか？",
+      "reply": "役割やお店の決まりを大事にしたいですね。",
+      "followup": "仕事の経験はありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T032",
+      "group": "仕事",
+      "name": "きっかけ",
+      "question": "仕事を始める理由って人それぞれですね。",
+      "reply": "自分で納得して選べるといいですね。",
+      "followup": "働くならどんな仕事に興味がありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T033",
+      "group": "仕事",
+      "name": "接客の工夫",
+      "question": "接客で心がけることは何ですか？",
+      "reply": "相手に合わせて丁寧に対応することですね。",
+      "followup": "気持ちのよい接客ってどんなものですか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T034",
+      "group": "仕事",
+      "name": "新人",
+      "question": "新人のときは何が大切ですか？",
+      "reply": "分からないことを確認することだと思います。",
+      "followup": "初めての仕事で不安なことはありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T035",
+      "group": "仕事",
+      "name": "協力",
+      "question": "仕事仲間との協力で大事なことは？",
+      "reply": "自分の担当を確認して声を掛け合うことですね。",
+      "followup": "協力するとき意識することはありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T036",
+      "group": "仕事",
+      "name": "片付け",
+      "question": "片付けも仕事の一つですね。",
+      "reply": "次の人が使いやすいようにしたいですね。",
+      "followup": "整理整頓は得意ですか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T037",
+      "group": "仕事",
+      "name": "混雑",
+      "question": "忙しい時間はどう対応しますか？",
+      "reply": "優先順位を確認して落ち着いて進めたいです。",
+      "followup": "忙しいときにどう気持ちを整えますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T038",
+      "group": "仕事",
+      "name": "責任感",
+      "question": "責任を持つことって何だと思いますか？",
+      "reply": "できないことを無理に引き受けないのも大事ですね。",
+      "followup": "任されたことをどう進めますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T039",
+      "group": "仕事",
+      "name": "休憩",
+      "question": "休憩時間は大切ですね。",
+      "reply": "少し休むとまた落ち着いて働けますね。",
+      "followup": "休むときは何をしますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T040",
+      "group": "仕事",
+      "name": "仕事の感謝",
+      "question": "協力してもらったらどう伝えますか？",
+      "reply": "ありがとうって言葉にすることが大事ですね。",
+      "followup": "感謝を伝えられて嬉しかったことはありますか？",
+      "trustMin": 10,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T041",
+      "group": "趣味・日常",
+      "name": "休日",
+      "question": "休日はどう過ごすのが好きですか？",
+      "reply": "好きなことを楽しむ時間も大切ですね。",
+      "followup": "あなたは休日に何をしますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T042",
+      "group": "趣味・日常",
+      "name": "朝の過ごし方",
+      "question": "朝はどう過ごすのがいいと思いますか？",
+      "reply": "慌てず準備できると気持ちがいいですね。",
+      "followup": "朝は得意ですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T043",
+      "group": "趣味・日常",
+      "name": "散歩",
+      "question": "散歩するのは好きですか？",
+      "reply": "気分を変えたいときにいいですよね。",
+      "followup": "どんな道を歩くのが好きですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T044",
+      "group": "趣味・日常",
+      "name": "買い物",
+      "question": "買い物のとき何を考えますか？",
+      "reply": "必要なものを選んで大切に使いたいですね。",
+      "followup": "計画して買うほうですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T045",
+      "group": "趣味・日常",
+      "name": "音楽",
+      "question": "音楽を聴く時間は好きですか？",
+      "reply": "お店の雰囲気にも音楽は大切ですね。",
+      "followup": "どんな曲が落ち着きますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T046",
+      "group": "趣味・日常",
+      "name": "読書",
+      "question": "本を読むのは好きですか？",
+      "reply": "知らないことに出会えるのがいいですね。",
+      "followup": "最近気になる本はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T047",
+      "group": "趣味・日常",
+      "name": "季節",
+      "question": "好きな季節はありますか？",
+      "reply": "季節ごとの楽しみがありますよね。",
+      "followup": "どの季節の食べ物が好きですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T048",
+      "group": "趣味・日常",
+      "name": "生活習慣",
+      "question": "生活のリズムを整えるのは大切ですね。",
+      "reply": "無理のないリズムがいいと思います。",
+      "followup": "普段心がけていることはありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T049",
+      "group": "趣味・日常",
+      "name": "家事",
+      "question": "家事をするのはどう思いますか？",
+      "reply": "少しずつ続けると楽になりますね。",
+      "followup": "得意な家事はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T050",
+      "group": "趣味・日常",
+      "name": "自分の時間",
+      "question": "一人の時間も必要だと思いますか？",
+      "reply": "自分のための時間は大切ですね。",
+      "followup": "一人のときに何をすると落ち着きますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T051",
+      "group": "学校",
+      "name": "学校生活",
+      "question": "学校生活はどうですか？",
+      "reply": "勉強も友人との時間も大事ですよね。",
+      "followup": "最近楽しかったことはありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T052",
+      "group": "学校",
+      "name": "好きな科目",
+      "question": "好きな科目について話しませんか？",
+      "reply": "興味があると学ぶのも楽しいですね。",
+      "followup": "どの科目が好きですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T053",
+      "group": "学校",
+      "name": "苦手な科目",
+      "question": "苦手な科目はどう勉強しますか？",
+      "reply": "少しずつ分かるところを増やせるといいですね。",
+      "followup": "どんな方法が合っていますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T054",
+      "group": "学校",
+      "name": "勉強習慣",
+      "question": "勉強の時間はどう作りますか？",
+      "reply": "生活とのバランスを考えたいですね。",
+      "followup": "集中しやすい時間はいつですか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T055",
+      "group": "学校",
+      "name": "行事",
+      "question": "学校行事は楽しみですか？",
+      "reply": "みんなで協力する行事もいいですね。",
+      "followup": "好きな行事はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T056",
+      "group": "学校",
+      "name": "友人",
+      "question": "学校で友人と話すのは楽しいですね。",
+      "reply": "気を遣いすぎない関係がいいですね。",
+      "followup": "友人とは何を話しますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T057",
+      "group": "学校",
+      "name": "部活動",
+      "question": "部活動には興味がありますか？",
+      "reply": "好きなことに取り組めるのは素敵ですね。",
+      "followup": "どんな活動が気になりますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T058",
+      "group": "学校",
+      "name": "両立",
+      "question": "勉強と趣味の両立はどうしますか？",
+      "reply": "予定を無理に詰めすぎないことかな。",
+      "followup": "今は何を優先していますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T059",
+      "group": "学校",
+      "name": "試験",
+      "question": "試験前はどう過ごしますか？",
+      "reply": "睡眠も大切にしたいですね。",
+      "followup": "自分なりの勉強法はありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T060",
+      "group": "学校",
+      "name": "将来の勉強",
+      "question": "これから何を学びたいですか？",
+      "reply": "興味があるものを少しずつ探すのもいいですね。",
+      "followup": "挑戦してみたいことはありますか？",
+      "trustMin": 10,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T061",
+      "group": "価値観",
+      "name": "誠実さ",
+      "question": "誠実な人ってどんな人だと思いますか？",
+      "reply": "できることとできないことを正直に言える人かな。",
+      "followup": "あなたが大切にする誠実さは何ですか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T062",
+      "group": "価値観",
+      "name": "優しさ",
+      "question": "優しさってどういうものだと思いますか？",
+      "reply": "相手が望むことを考えることも大切ですね。",
+      "followup": "優しさを感じたことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T063",
+      "group": "価値観",
+      "name": "責任",
+      "question": "責任感と無理をすることは違いますね。",
+      "reply": "助けを求めることも責任の一つだと思います。",
+      "followup": "困ったときはどうしますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T064",
+      "group": "価値観",
+      "name": "約束",
+      "question": "約束で大切なことは何ですか？",
+      "reply": "守れないときは早めに伝えることですね。",
+      "followup": "約束するとき気をつけることはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T065",
+      "group": "価値観",
+      "name": "違い",
+      "question": "価値観が違う人とはどうしますか？",
+      "reply": "違いを知って尊重できるといいですね。",
+      "followup": "違う考えに触れたことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T066",
+      "group": "価値観",
+      "name": "自立",
+      "question": "自立するってどういうことですか？",
+      "reply": "自分で考えながら必要な助けも借りることかな。",
+      "followup": "自分でできるようになりたいことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T067",
+      "group": "価値観",
+      "name": "努力",
+      "question": "努力が報われないときはどうしますか？",
+      "reply": "休んで方法を見直すことも大切ですね。",
+      "followup": "頑張っていることはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T068",
+      "group": "価値観",
+      "name": "時間",
+      "question": "相手の時間を尊重するって大切ですね。",
+      "reply": "自分の都合ばかり押しつけないようにしたいです。",
+      "followup": "予定を合わせるとき何を意識しますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T069",
+      "group": "価値観",
+      "name": "感謝",
+      "question": "感謝はどう伝えるのが好きですか？",
+      "reply": "小さなことでも言葉にできるといいですね。",
+      "followup": "最近ありがとうと言ったことはありますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T070",
+      "group": "価値観",
+      "name": "協調",
+      "question": "協調するために必要なことは？",
+      "reply": "相手の話を聞き、自分の意見も伝えることかな。",
+      "followup": "意見が違ったときどうしますか？",
+      "trustMin": 20,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T071",
+      "group": "内面",
+      "name": "緊張",
+      "question": "緊張したときはどうしていますか？",
+      "reply": "急がず一つずつ考えると落ち着くことがあります。",
+      "followup": "落ち着く方法はありますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T072",
+      "group": "内面",
+      "name": "疲労",
+      "question": "疲れたときはどう休みますか？",
+      "reply": "無理をせず休める時間を作りたいですね。",
+      "followup": "最近ちゃんと休めていますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T073",
+      "group": "内面",
+      "name": "悩み",
+      "question": "悩みは誰かに話したくなることがありますか？",
+      "reply": "話したいときだけ話せばいいと思います。",
+      "followup": "無理に答えなくて大丈夫ですよ。",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T074",
+      "group": "内面",
+      "name": "安心",
+      "question": "安心できる相手ってどんな人ですか？",
+      "reply": "こちらの気持ちも大切にしてくれる人かな。",
+      "followup": "安心できる時間はどんなときですか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T075",
+      "group": "内面",
+      "name": "失敗の気持ち",
+      "question": "失敗したあとどう気持ちを切り替えますか？",
+      "reply": "自分を責めすぎないようにしたいですね。",
+      "followup": "切り替える方法はありますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T076",
+      "group": "内面",
+      "name": "不安",
+      "question": "不安なときに何をしてほしいですか？",
+      "reply": "まず話を聞いてもらえるといいこともありますね。",
+      "followup": "あなたはどうしてほしいですか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T077",
+      "group": "内面",
+      "name": "嬉しいこと",
+      "question": "小さな嬉しいことってありますよね。",
+      "reply": "ありがとうと言われると温かい気持ちになります。",
+      "followup": "最近嬉しかったことはありますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T078",
+      "group": "内面",
+      "name": "自己開示",
+      "question": "自分の話をするのは得意ですか？",
+      "reply": "相手と状況によって変わりますよね。",
+      "followup": "話しやすい話題から始めましょうか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T079",
+      "group": "内面",
+      "name": "距離",
+      "question": "心地よい距離感はどんなものですか？",
+      "reply": "お互いが無理をしなくていい距離かな。",
+      "followup": "近すぎると感じたときは伝えられますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T080",
+      "group": "内面",
+      "name": "気持ちの尊重",
+      "question": "嫌なことを伝えるのは大切ですね。",
+      "reply": "優しくてもはっきり伝えることは必要ですね。",
+      "followup": "相手の気持ちを聞くとき何を意識しますか？",
+      "trustMin": 35,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T081",
+      "group": "友情・恋愛",
+      "name": "友人",
+      "question": "友人として大切にしたいことは？",
+      "reply": "互いに自然体でいられることですね。",
+      "followup": "どんな友人関係が好きですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T082",
+      "group": "友情・恋愛",
+      "name": "信頼",
+      "question": "信頼関係はどう育つと思いますか？",
+      "reply": "小さな誠実さの積み重ねかな。",
+      "followup": "信頼できると感じるのはどんなときですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T083",
+      "group": "友情・恋愛",
+      "name": "友情と恋愛",
+      "question": "友情と恋愛は違うと思いますか？",
+      "reply": "どちらも大切ですが、同じではないと思います。",
+      "followup": "どういう違いを感じますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T084",
+      "group": "友情・恋愛",
+      "name": "好意",
+      "question": "好意を伝えるとき何を大事にしますか？",
+      "reply": "相手の気持ちやタイミングを尊重したいですね。",
+      "followup": "伝えるときに気をつけることはありますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T085",
+      "group": "友情・恋愛",
+      "name": "特別感",
+      "question": "特別な人ってどんな存在ですか？",
+      "reply": "時間をかけて知っていくものだと思います。",
+      "followup": "人との関係で大切にしていることは何ですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T086",
+      "group": "友情・恋愛",
+      "name": "恋愛観",
+      "question": "恋愛はゆっくり進めたいですか？",
+      "reply": "相手のことを知ってから考えたいですね。",
+      "followup": "お互いのペースを大切にできますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T087",
+      "group": "友情・恋愛",
+      "name": "照れ",
+      "question": "褒められると照れますか？",
+      "reply": "ふふっ、素直にありがとうと言いたいですね。",
+      "followup": "褒められて嬉しいのはどんなことですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T088",
+      "group": "友情・恋愛",
+      "name": "相互尊重",
+      "question": "親しくなっても自分の時間は大切ですか？",
+      "reply": "もちろん、お互いの生活も尊重したいです。",
+      "followup": "一緒の時間と一人の時間はどう考えますか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T089",
+      "group": "友情・恋愛",
+      "name": "拒否",
+      "question": "断られたときはどう受け止めますか？",
+      "reply": "相手の意思は尊重するものだと思います。",
+      "followup": "無理のない関係ってどんなものですか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T090",
+      "group": "友情・恋愛",
+      "name": "関係の成長",
+      "question": "仲良くなるには時間が必要ですね。",
+      "reply": "急がず少しずつ知り合いたいです。",
+      "followup": "友達と仲良くなるきっかけは何でしたか？",
+      "trustMin": 50,
+      "personal": true,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T091",
+      "group": "未来・再会",
+      "name": "将来",
+      "question": "これからの目標はありますか？",
+      "reply": "自分に合う道を考えられるといいですね。",
+      "followup": "あなたはどんなことに挑戦したいですか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T092",
+      "group": "未来・再会",
+      "name": "料理の続き",
+      "question": "また料理の話ができたらいいですね。",
+      "reply": "自然に会える機会があれば話しましょう。",
+      "followup": "次に話したい料理はありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T093",
+      "group": "未来・再会",
+      "name": "カフェの再会",
+      "question": "また来店してもいいですか？",
+      "reply": "もちろん、ご来店をお待ちしています。",
+      "followup": "今日の過ごし方はいかがでしたか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T094",
+      "group": "未来・再会",
+      "name": "仕事の再会",
+      "question": "仕事でまた会う機会があればよろしくね。",
+      "reply": "勤務が重なる場合は担当を確認しましょう。",
+      "followup": "仕事で大切にしたいことはありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T095",
+      "group": "未来・再会",
+      "name": "趣味の共有",
+      "question": "趣味についてまた話せたら嬉しいです。",
+      "reply": "無理のない機会にお話ししましょう。",
+      "followup": "話してみたい趣味はありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T096",
+      "group": "未来・再会",
+      "name": "予定の尊重",
+      "question": "予定を決めるときは無理しないほうがいいですね。",
+      "reply": "学校や勤務の予定も大切にしたいですね。",
+      "followup": "予定を確認してから考えるのがよさそうですね。",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T097",
+      "group": "未来・再会",
+      "name": "自然な再会",
+      "question": "また偶然会えたら嬉しいです。",
+      "reply": "そうですね、機会があれば。",
+      "followup": "今日の会話で印象に残ったことはありますか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T098",
+      "group": "未来・再会",
+      "name": "学び",
+      "question": "今日話して新しいことを知れました。",
+      "reply": "お互いに知れることがあると楽しいですね。",
+      "followup": "何が印象に残りましたか？",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T099",
+      "group": "未来・再会",
+      "name": "感謝と終了",
+      "question": "今日はありがとう。",
+      "reply": "こちらこそ、ありがとうございました。",
+      "followup": "お気をつけてお帰りくださいね。",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    },
+    {
+      "id": "T100",
+      "group": "未来・再会",
+      "name": "余韻",
+      "question": "今日の時間を大切にしたいです。",
+      "reply": "無理なく話せる時間があるといいですね。",
+      "followup": "また機会があればお話ししましょう。",
+      "trustMin": 20,
+      "personal": false,
+      "approval": "draft-unreconciled"
+    }
+  ],
+  "psychology": [
+    {
+      "id": "P001",
+      "group": "基本感情",
+      "name": "喜び",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P002",
+      "group": "基本感情",
+      "name": "楽しさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P003",
+      "group": "基本感情",
+      "name": "嬉しさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P004",
+      "group": "基本感情",
+      "name": "落ち着き",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P005",
+      "group": "基本感情",
+      "name": "緊張",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P006",
+      "group": "基本感情",
+      "name": "驚き",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P007",
+      "group": "基本感情",
+      "name": "戸惑い",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P008",
+      "group": "基本感情",
+      "name": "悲しさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P009",
+      "group": "基本感情",
+      "name": "不安",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P010",
+      "group": "基本感情",
+      "name": "安心感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P011",
+      "group": "気遣い・共感",
+      "name": "思いやりへの反応",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P012",
+      "group": "気遣い・共感",
+      "name": "優しさへの反応",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P013",
+      "group": "気遣い・共感",
+      "name": "感謝",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P014",
+      "group": "気遣い・共感",
+      "name": "共感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P015",
+      "group": "気遣い・共感",
+      "name": "相手への配慮",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P016",
+      "group": "気遣い・共感",
+      "name": "傾聴への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P017",
+      "group": "気遣い・共感",
+      "name": "負担への理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P018",
+      "group": "気遣い・共感",
+      "name": "時間尊重への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P019",
+      "group": "気遣い・共感",
+      "name": "相互尊重",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P020",
+      "group": "気遣い・共感",
+      "name": "気遣いへの満足",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P021",
+      "group": "仕事",
+      "name": "仕事への集中",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P022",
+      "group": "仕事",
+      "name": "責任感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P023",
+      "group": "仕事",
+      "name": "協力への意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P024",
+      "group": "仕事",
+      "name": "業務上の信頼",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P025",
+      "group": "仕事",
+      "name": "業務への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P026",
+      "group": "仕事",
+      "name": "混雑時の負担",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P027",
+      "group": "仕事",
+      "name": "新人への配慮",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P028",
+      "group": "仕事",
+      "name": "同僚への親近感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P029",
+      "group": "仕事",
+      "name": "業務優先意識",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P030",
+      "group": "仕事",
+      "name": "勤務上の境界",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P031",
+      "group": "料理・趣味",
+      "name": "料理への関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P032",
+      "group": "料理・趣味",
+      "name": "カフェへの関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P033",
+      "group": "料理・趣味",
+      "name": "食事への価値観",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P034",
+      "group": "料理・趣味",
+      "name": "料理・趣味への共鳴",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P035",
+      "group": "料理・趣味",
+      "name": "共通の趣味への喜び",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P036",
+      "group": "料理・趣味",
+      "name": "料理談義の満足",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P037",
+      "group": "料理・趣味",
+      "name": "食材への好奇心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P038",
+      "group": "料理・趣味",
+      "name": "生活への共感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P039",
+      "group": "料理・趣味",
+      "name": "趣味の共有意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P040",
+      "group": "料理・趣味",
+      "name": "料理経験への興味",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P041",
+      "group": "対人関係",
+      "name": "好感度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P042",
+      "group": "対人関係",
+      "name": "信頼度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P043",
+      "group": "対人関係",
+      "name": "親密度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P044",
+      "group": "対人関係",
+      "name": "友情度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P045",
+      "group": "対人関係",
+      "name": "主人公への興味",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P046",
+      "group": "対人関係",
+      "name": "人物理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P047",
+      "group": "対人関係",
+      "name": "親近感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P048",
+      "group": "対人関係",
+      "name": "心理的距離",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P049",
+      "group": "対人関係",
+      "name": "協調への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P050",
+      "group": "対人関係",
+      "name": "交流への期待",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P051",
+      "group": "内面・価値観",
+      "name": "価値観への共鳴",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P052",
+      "group": "内面・価値観",
+      "name": "誠実さへの評価",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P053",
+      "group": "内面・価値観",
+      "name": "責任感への評価",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P054",
+      "group": "内面・価値観",
+      "name": "自己開示意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P055",
+      "group": "内面・価値観",
+      "name": "自立性の尊重",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P056",
+      "group": "内面・価値観",
+      "name": "努力への共感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P057",
+      "group": "内面・価値観",
+      "name": "価値観相違への理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P058",
+      "group": "内面・価値観",
+      "name": "約束への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P059",
+      "group": "内面・価値観",
+      "name": "内面的理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P060",
+      "group": "内面・価値観",
+      "name": "感情の安定",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P061",
+      "group": "恋愛",
+      "name": "恋愛感情",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P062",
+      "group": "恋愛",
+      "name": "特別感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P063",
+      "group": "恋愛",
+      "name": "個人的な好意",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P064",
+      "group": "恋愛",
+      "name": "恋愛への慎重さ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P065",
+      "group": "恋愛",
+      "name": "照れ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P066",
+      "group": "恋愛",
+      "name": "恋愛的関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P067",
+      "group": "恋愛",
+      "name": "個人的交流意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P068",
+      "group": "恋愛",
+      "name": "友情と恋愛の識別",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P069",
+      "group": "恋愛",
+      "name": "接客と好意の識別",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P070",
+      "group": "恋愛",
+      "name": "本人意思の尊重",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P071",
+      "group": "会話",
+      "name": "会話意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P072",
+      "group": "会話",
+      "name": "話しやすさ",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P073",
+      "group": "会話",
+      "name": "会話満足",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P074",
+      "group": "会話",
+      "name": "質問への関心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P075",
+      "group": "会話",
+      "name": "話題への興味",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P076",
+      "group": "会話",
+      "name": "自己紹介への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P077",
+      "group": "会話",
+      "name": "会話の相互性",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P078",
+      "group": "会話",
+      "name": "深掘り意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P079",
+      "group": "会話",
+      "name": "話題転換への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P080",
+      "group": "会話",
+      "name": "会話終了への納得",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P081",
+      "group": "疲労・境界",
+      "name": "疲労",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P082",
+      "group": "疲労・境界",
+      "name": "警戒心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P083",
+      "group": "疲労・境界",
+      "name": "心理的負担",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P084",
+      "group": "疲労・境界",
+      "name": "休息意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P085",
+      "group": "疲労・境界",
+      "name": "不快感",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P086",
+      "group": "疲労・境界",
+      "name": "拒否意欲",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P087",
+      "group": "疲労・境界",
+      "name": "過干渉への警戒",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P088",
+      "group": "疲労・境界",
+      "name": "距離尊重への安心",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P089",
+      "group": "疲労・境界",
+      "name": "業務妨害への負担",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P090",
+      "group": "疲労・境界",
+      "name": "心理回復",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P091",
+      "group": "動的管理",
+      "name": "再会への期待",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P092",
+      "group": "動的管理",
+      "name": "現在の心理理解",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P093",
+      "group": "動的管理",
+      "name": "初期心理記録",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P094",
+      "group": "動的管理",
+      "name": "心理変化の記録",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P095",
+      "group": "動的管理",
+      "name": "心理の確信度",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P096",
+      "group": "動的管理",
+      "name": "未観測状態",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P097",
+      "group": "動的管理",
+      "name": "勤務状況補正",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P098",
+      "group": "動的管理",
+      "name": "混雑状況補正",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P099",
+      "group": "動的管理",
+      "name": "関係性補正",
+      "approval": "draft-unreconciled",
+      "initial": null
+    },
+    {
+      "id": "P100",
+      "group": "動的管理",
+      "name": "後続心理連携",
+      "approval": "draft-unreconciled",
+      "initial": null
+    }
+  ]
+}

@@ -1,0 +1,5398 @@
+{
+  "event": "0013",
+  "source": "docs/event-0013-recovered-official-source.md",
+  "sourceConversation": "https://chatgpt.com/c/6b3330c2-4c84-83ee-9218-d2f9ded4e436",
+  "baseline": "4337042833dc1819394c69ede617d306df52a93b",
+  "counts": {
+    "Q003": 100,
+    "Q005": 240,
+    "Q006": 50,
+    "Q007": 100,
+    "Q008": 100
+  },
+  "priorExact": 65,
+  "newlyRecovered": 525,
+  "sourceRecovered": 590,
+  "releaseReady": false,
+  "note": "Exact adopted labels are recovered; draft dialogue, numeric gates, behavior and save migration remain independently audited. Q007 and Q008 positions do not imply runtime-ID equivalence.",
+  "reactionCategories": [
+    "親しみ・喜び",
+    "安心・信頼",
+    "興味・好奇心",
+    "感謝・好感",
+    "協調・共感",
+    "照れ・戸惑い",
+    "中立・通常対応",
+    "驚き・意外性",
+    "多忙・業務優先",
+    "警戒・境界尊重"
+  ],
+  "rows": {
+    "Q003": [
+      {
+        "id": "Q003-001",
+        "name": "自然な初対面の挨拶",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:1/2"
+      },
+      {
+        "id": "Q003-002",
+        "name": "主人公の自己紹介",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:3,T002:statement"
+      },
+      {
+        "id": "Q003-003",
+        "name": "真白の自己紹介",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:3,T002:statement"
+      },
+      {
+        "id": "Q003-004",
+        "name": "お互いの名前の認識",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "knownName/knownHerName"
+      },
+      {
+        "id": "Q003-005",
+        "name": "呼び方の確認",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "addressOptions"
+      },
+      {
+        "id": "Q003-006",
+        "name": "学年についての交流",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T003"
+      },
+      {
+        "id": "Q003-007",
+        "name": "初対面の緊張感",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:21"
+      },
+      {
+        "id": "Q003-008",
+        "name": "来店目的の確認",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T001"
+      },
+      {
+        "id": "Q003-009",
+        "name": "主人公の勤務状況の認識",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T031,initialWork"
+      },
+      {
+        "id": "Q003-010",
+        "name": "お互いの第一印象",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "impressions"
+      },
+      {
+        "id": "Q003-011",
+        "name": "店内の雰囲気についての交流",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T006"
+      },
+      {
+        "id": "Q003-012",
+        "name": "メニューの紹介",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T011"
+      },
+      {
+        "id": "Q003-013",
+        "name": "おすすめ商品の紹介",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T011"
+      },
+      {
+        "id": "Q003-014",
+        "name": "飲み物の好み",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T012/T013/T015"
+      },
+      {
+        "id": "Q003-015",
+        "name": "コーヒーについての交流",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T012/T102"
+      },
+      {
+        "id": "Q003-016",
+        "name": "紅茶についての交流",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T013"
+      },
+      {
+        "id": "Q003-017",
+        "name": "スイーツについての交流",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T016"
+      },
+      {
+        "id": "Q003-018",
+        "name": "注文時の会話",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T008"
+      },
+      {
+        "id": "Q003-019",
+        "name": "接客への感謝",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:4,T009"
+      },
+      {
+        "id": "Q003-020",
+        "name": "カフェ文化への関心",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T019/T103"
+      },
+      {
+        "id": "Q003-021",
+        "name": "得意料理",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T021"
+      },
+      {
+        "id": "Q003-022",
+        "name": "好きな料理",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T022"
+      },
+      {
+        "id": "Q003-023",
+        "name": "苦手な食べ物",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T023"
+      },
+      {
+        "id": "Q003-024",
+        "name": "家庭料理への関心",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T024"
+      },
+      {
+        "id": "Q003-025",
+        "name": "お菓子作り",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T025"
+      },
+      {
+        "id": "Q003-026",
+        "name": "料理の経験",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T104"
+      },
+      {
+        "id": "Q003-027",
+        "name": "食材へのこだわり",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T027"
+      },
+      {
+        "id": "Q003-028",
+        "name": "料理の失敗談",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T028"
+      },
+      {
+        "id": "Q003-029",
+        "name": "料理を通じた気遣い",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T029"
+      },
+      {
+        "id": "Q003-030",
+        "name": "食事に対する価値観",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T030"
+      },
+      {
+        "id": "Q003-031",
+        "name": "アルバイト経験",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T031"
+      },
+      {
+        "id": "Q003-032",
+        "name": "仕事を始めた理由",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T032"
+      },
+      {
+        "id": "Q003-033",
+        "name": "接客業務への理解",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T033"
+      },
+      {
+        "id": "Q003-034",
+        "name": "新人スタッフへの配慮",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T034/T105"
+      },
+      {
+        "id": "Q003-035",
+        "name": "業務上の協力",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "cooperate:check"
+      },
+      {
+        "id": "Q003-036",
+        "name": "清掃・片付けへの姿勢",
+        "priorExact": true,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T036"
+      },
+      {
+        "id": "Q003-037",
+        "name": "混雑時の状況判断",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T037"
+      },
+      {
+        "id": "Q003-038",
+        "name": "仕事への責任感",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T038"
+      },
+      {
+        "id": "Q003-039",
+        "name": "失敗から学ぶ姿勢",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T028/T067"
+      },
+      {
+        "id": "Q003-040",
+        "name": "働くことへの価値観",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T038"
+      },
+      {
+        "id": "Q003-041",
+        "name": "休日の過ごし方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T041"
+      },
+      {
+        "id": "Q003-042",
+        "name": "カフェ巡りの趣味",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T019"
+      },
+      {
+        "id": "Q003-043",
+        "name": "買い物についての交流",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T044"
+      },
+      {
+        "id": "Q003-044",
+        "name": "好きな音楽",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T045"
+      },
+      {
+        "id": "Q003-045",
+        "name": "読書への関心",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T046"
+      },
+      {
+        "id": "Q003-046",
+        "name": "日常の楽しみ",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T041/T050"
+      },
+      {
+        "id": "Q003-047",
+        "name": "生活習慣",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T048"
+      },
+      {
+        "id": "Q003-048",
+        "name": "家庭での過ごし方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T049"
+      },
+      {
+        "id": "Q003-049",
+        "name": "最近興味を持ったこと",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T010"
+      },
+      {
+        "id": "Q003-050",
+        "name": "理想的な休日",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T041"
+      },
+      {
+        "id": "Q003-051",
+        "name": "学校生活についての交流",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T051"
+      },
+      {
+        "id": "Q003-052",
+        "name": "得意科目",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T052"
+      },
+      {
+        "id": "Q003-053",
+        "name": "苦手科目",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T053"
+      },
+      {
+        "id": "Q003-054",
+        "name": "学校行事",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T055"
+      },
+      {
+        "id": "Q003-055",
+        "name": "部活動への関心",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T057"
+      },
+      {
+        "id": "Q003-056",
+        "name": "友人関係",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T056"
+      },
+      {
+        "id": "Q003-057",
+        "name": "仕事と学業の両立",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T058"
+      },
+      {
+        "id": "Q003-058",
+        "name": "人との接し方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T101/T056"
+      },
+      {
+        "id": "Q003-059",
+        "name": "集団生活への考え方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T055/T070"
+      },
+      {
+        "id": "Q003-060",
+        "name": "学校生活で大切にすること",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T060"
+      },
+      {
+        "id": "Q003-061",
+        "name": "思いやりへの価値観",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T062"
+      },
+      {
+        "id": "Q003-062",
+        "name": "誠実さへの価値観",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T061"
+      },
+      {
+        "id": "Q003-063",
+        "name": "努力に対する考え方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T067"
+      },
+      {
+        "id": "Q003-064",
+        "name": "責任感への理解",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T063"
+      },
+      {
+        "id": "Q003-065",
+        "name": "他人への気遣い",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T062/T029"
+      },
+      {
+        "id": "Q003-066",
+        "name": "協調性への理解",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T070"
+      },
+      {
+        "id": "Q003-067",
+        "name": "自立心への理解",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T066"
+      },
+      {
+        "id": "Q003-068",
+        "name": "相手を尊重する姿勢",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T065/T080"
+      },
+      {
+        "id": "Q003-069",
+        "name": "約束への考え方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T064"
+      },
+      {
+        "id": "Q003-070",
+        "name": "人生で大切にしたいこと",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T108"
+      },
+      {
+        "id": "Q003-071",
+        "name": "初対面時の安心感",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "openingReaction,psychology:安心感"
+      },
+      {
+        "id": "Q003-072",
+        "name": "緊張の緩和",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:緊張"
+      },
+      {
+        "id": "Q003-073",
+        "name": "楽しい会話による喜び",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:喜び/楽しさ"
+      },
+      {
+        "id": "Q003-074",
+        "name": "気遣いへの感謝",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:感謝"
+      },
+      {
+        "id": "Q003-075",
+        "name": "理解されることへの喜び",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "mutualTrustFeedback"
+      },
+      {
+        "id": "Q003-076",
+        "name": "仕事中の心理的負担",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:混雑時の負担"
+      },
+      {
+        "id": "Q003-077",
+        "name": "悩みへの共感",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T073/T076"
+      },
+      {
+        "id": "Q003-078",
+        "name": "失敗への不安",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T075"
+      },
+      {
+        "id": "Q003-079",
+        "name": "信頼感の形成",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "relationship:信頼度"
+      },
+      {
+        "id": "Q003-080",
+        "name": "心理的距離の変化",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:心理的距離"
+      },
+      {
+        "id": "Q003-081",
+        "name": "理想的な友人関係",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T081"
+      },
+      {
+        "id": "Q003-082",
+        "name": "信頼できる相手",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T082"
+      },
+      {
+        "id": "Q003-083",
+        "name": "親しみやすさへの評価",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "impressions:I01/I04"
+      },
+      {
+        "id": "Q003-084",
+        "name": "優しさへの好感",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:優しさへの反応"
+      },
+      {
+        "id": "Q003-085",
+        "name": "恋愛に対する考え方",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T086"
+      },
+      {
+        "id": "Q003-086",
+        "name": "理想的な恋愛関係",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T086"
+      },
+      {
+        "id": "Q003-087",
+        "name": "友情と恋愛の区別",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T083"
+      },
+      {
+        "id": "Q003-088",
+        "name": "仕事上の親切と個人的好意の区別",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T093"
+      },
+      {
+        "id": "Q003-089",
+        "name": "自然な親密度の変化",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "relationship:親密度"
+      },
+      {
+        "id": "Q003-090",
+        "name": "再会への期待",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "promise/concrete"
+      },
+      {
+        "id": "Q003-091",
+        "name": "料理能力との連動",
+        "priorExact": false,
+        "implementation": "browser adapter fixture and separate actual-experience report verified; full life route pending",
+        "candidateRuntimeReference": "q40.homeLife.foodLife.cooking -> abilities.cooking -> T104 report; action10 curiosity modifier"
+      },
+      {
+        "id": "Q003-092",
+        "name": "対人能力との連動",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "abilities:social (browser input; effect audit pending)"
+      },
+      {
+        "id": "Q003-093",
+        "name": "生活能力との連動",
+        "priorExact": false,
+        "implementation": "revision24 independent household experience proxy; revision25 real home-command integration test added; CI pending",
+        "candidateRuntimeReference": "e13LifeExperience/homeLife.counts -> abilities.life -> T049:statement"
+      },
+      {
+        "id": "Q003-094",
+        "name": "アルバイト経験との連動",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "initial.workExperience"
+      },
+      {
+        "id": "Q003-095",
+        "name": "店内混雑状況との連動",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "initialWork.crowded"
+      },
+      {
+        "id": "Q003-096",
+        "name": "仕事中と休憩中の会話分離",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "takeBreak/updateWork"
+      },
+      {
+        "id": "Q003-097",
+        "name": "初対面時の行動記録",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "ops/history"
+      },
+      {
+        "id": "Q003-098",
+        "name": "会話内容と第一印象の保存",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "memory:12/13/20/41/42/43"
+      },
+      {
+        "id": "Q003-099",
+        "name": "後続イベントへの記憶連携",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "laterRecall"
+      },
+      {
+        "id": "Q003-100",
+        "name": "自然なイベント終了",
+        "priorExact": false,
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "finish"
+      }
+    ],
+    "Q005": [
+      {
+        "id": "R001",
+        "action": "丁寧に挨拶する",
+        "category": "親しみ・喜び",
+        "name": "柔らかな笑顔で挨拶",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "こんにちは！ お会いできて嬉しいです。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（柔らかく微笑んで）こんにちは。いらっしゃいませ。"
+      },
+      {
+        "id": "R002",
+        "action": "丁寧に挨拶する",
+        "category": "安心・信頼",
+        "name": "礼儀正しさに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "丁寧に声をかけてくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "丁寧にご挨拶くださると、こちらも安心します。こんにちは。"
+      },
+      {
+        "id": "R003",
+        "action": "丁寧に挨拶する",
+        "category": "興味・好奇心",
+        "name": "来店目的に関心",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "今日はどんな飲み物をお探しですか？",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは。今日はどんなご用件でいらしたんですか？"
+      },
+      {
+        "id": "R004",
+        "action": "丁寧に挨拶する",
+        "category": "感謝・好感",
+        "name": "丁寧な態度に好印象",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "ご挨拶ありがとうございます。",
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "丁寧にご挨拶くださって、ありがとうございます。感じのいい方ですね。"
+      },
+      {
+        "id": "R005",
+        "action": "丁寧に挨拶する",
+        "category": "協調・共感",
+        "name": "落ち着いた挨拶を返す",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "ゆっくり過ごせるようにご案内しますね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（落ち着いた声で）こんにちは。どうぞごゆっくり。"
+      },
+      {
+        "id": "R006",
+        "action": "丁寧に挨拶する",
+        "category": "照れ・戸惑い",
+        "name": "改まった挨拶に少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あっ、こちらこそ、こんにちは。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あっ、そんなに改まって……こちらこそ、こんにちは。"
+      },
+      {
+        "id": "R007",
+        "action": "丁寧に挨拶する",
+        "category": "中立・通常対応",
+        "name": "通常の接客挨拶",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "いらっしゃいませ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "こんにちは。いらっしゃいませ。"
+      },
+      {
+        "id": "R008",
+        "action": "丁寧に挨拶する",
+        "category": "驚き・意外性",
+        "name": "予想以上に丁寧で驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "あ、気づくのが遅くなってすみません。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "まあ、そんなに丁寧にご挨拶くださるなんて。こんにちは。"
+      },
+      {
+        "id": "R009",
+        "action": "丁寧に挨拶する",
+        "category": "多忙・業務優先",
+        "name": "短く挨拶して業務へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "こんにちは。少々お待ちくださいね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは。すみません、先にこちらの注文を済ませますね。"
+      },
+      {
+        "id": "R010",
+        "action": "丁寧に挨拶する",
+        "category": "警戒・境界尊重",
+        "name": "適切な距離で応対",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "こんにちは。ご用件だけ伺ってもよろしいですか？",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは。こちらからご用件を伺いますね。"
+      },
+      {
+        "id": "R011",
+        "action": "明るく挨拶する",
+        "category": "親しみ・喜び",
+        "name": "明るく笑顔を返す",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "こんにちは！ 明るい声ですね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（明るく微笑んで）こんにちは！"
+      },
+      {
+        "id": "R012",
+        "action": "明るく挨拶する",
+        "category": "安心・信頼",
+        "name": "親しみやすさに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "元気な挨拶って気持ちがいいですね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "明るく声をかけてくださると、こちらも話しやすいですね。"
+      },
+      {
+        "id": "R013",
+        "action": "明るく挨拶する",
+        "category": "興味・好奇心",
+        "name": "元気な理由に興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "何かいいことがあったんですか？",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "元気ですね。今日は何かいいことがあったんですか？"
+      },
+      {
+        "id": "R014",
+        "action": "明るく挨拶する",
+        "category": "感謝・好感",
+        "name": "店内を明るくする態度を評価",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "明るく声をかけてくれてありがとうございます。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "明るい挨拶だと、お店の雰囲気も明るくなりますね。"
+      },
+      {
+        "id": "R015",
+        "action": "明るく挨拶する",
+        "category": "協調・共感",
+        "name": "同じ明るさで応じる",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "店内でも心地よく過ごせるといいですね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは！ こちらも元気にお迎えしますね。"
+      },
+      {
+        "id": "R016",
+        "action": "明るく挨拶する",
+        "category": "照れ・戸惑い",
+        "name": "勢いに少し戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "ふふっ、ちょっとびっくりしちゃいました。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "わっ、元気ですね。ちょっとびっくりしました。"
+      },
+      {
+        "id": "R017",
+        "action": "明るく挨拶する",
+        "category": "中立・通常対応",
+        "name": "通常の挨拶を返す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "こんにちは、どうぞ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "こんにちは。ご注文が決まりましたらお声掛けくださいね。"
+      },
+      {
+        "id": "R018",
+        "action": "明るく挨拶する",
+        "category": "驚き・意外性",
+        "name": "元気な声に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "わっ、元気ですね！",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "わっ、元気な声ですね！"
+      },
+      {
+        "id": "R019",
+        "action": "明るく挨拶する",
+        "category": "多忙・業務優先",
+        "name": "手短に返事をする",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "お待たせしないよう注文を確認しますね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは！ すみません、すぐ業務に戻りますね。"
+      },
+      {
+        "id": "R020",
+        "action": "明るく挨拶する",
+        "category": "警戒・境界尊重",
+        "name": "声量や距離に配慮を求める",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "すみません、店内では少し声を落としていただけると助かります。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "店内なので、少し声を落としていただけると助かります。"
+      },
+      {
+        "id": "R021",
+        "action": "自分から自己紹介する",
+        "category": "親しみ・喜び",
+        "name": "明るく名乗り返す",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "私は橘真白です。お話しできて嬉しいです。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは！ 私は橘真白です。よろしくお願いします。"
+      },
+      {
+        "id": "R022",
+        "action": "自分から自己紹介する",
+        "category": "安心・信頼",
+        "name": "誠実な自己紹介に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "橘真白と申します。丁寧に名乗ってくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "誠実に名乗ってくださって安心しました。橘真白です。"
+      },
+      {
+        "id": "R023",
+        "action": "自分から自己紹介する",
+        "category": "興味・好奇心",
+        "name": "名前や所属に興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "私は橘真白です。今日はどうしてこちらへ？",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "お名前を教えてくださってありがとう。学生さんですか？ 私は橘真白です。"
+      },
+      {
+        "id": "R024",
+        "action": "自分から自己紹介する",
+        "category": "感謝・好感",
+        "name": "自発的な挨拶を喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "名乗ってくださってありがとう。私は橘真白です。",
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "自分から名乗ってくださって嬉しいです。私は橘真白です。よろしくお願いします。"
+      },
+      {
+        "id": "R025",
+        "action": "自分から自己紹介する",
+        "category": "協調・共感",
+        "name": "状況に応じて自己紹介",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "橘真白です。無理のない範囲でお話ししましょうね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "今は接客中なので簡単に。橘真白です。"
+      },
+      {
+        "id": "R026",
+        "action": "自分から自己紹介する",
+        "category": "照れ・戸惑い",
+        "name": "初対面の緊張を見せる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "えへへ、改まると少し照れますね。私は橘真白です。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あ、えっと……橘真白です。初対面だと少し緊張しますね。"
+      },
+      {
+        "id": "R027",
+        "action": "自分から自己紹介する",
+        "category": "中立・通常対応",
+        "name": "必要な情報だけ伝える",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "橘真白です。よろしくお願いします。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "橘真白です。よろしくお願いします。"
+      },
+      {
+        "id": "R028",
+        "action": "自分から自己紹介する",
+        "category": "驚き・意外性",
+        "name": "突然の自己紹介に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "あ、自己紹介ですね。橘真白です。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あっ、突然の自己紹介で驚きました。橘真白です。"
+      },
+      {
+        "id": "R029",
+        "action": "自分から自己紹介する",
+        "category": "多忙・業務優先",
+        "name": "名前だけ伝えて業務へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "今は仕事中なので短く失礼します。橘真白です。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "橘真白です。すみません、仕事に戻りますね。"
+      },
+      {
+        "id": "R030",
+        "action": "自分から自己紹介する",
+        "category": "警戒・境界尊重",
+        "name": "個人情報の詳細は控える",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "私は橘真白です。個人的なことはまだ少しずつでお願いしますね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "橘真白です。詳しい個人情報は今は控えますね。"
+      },
+      {
+        "id": "R031",
+        "action": "真白の接客に感謝する",
+        "category": "親しみ・喜び",
+        "name": "笑顔で感謝を受け取る",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "こちらこそ！ 喜んでもらえて嬉しいです。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（笑顔で）ありがとうございます。嬉しいです。"
+      },
+      {
+        "id": "R032",
+        "action": "真白の接客に感謝する",
+        "category": "安心・信頼",
+        "name": "接客が伝わったことに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "そう言っていただけると安心します。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "お役に立てたと分かって安心しました。"
+      },
+      {
+        "id": "R033",
+        "action": "真白の接客に感謝する",
+        "category": "興味・好奇心",
+        "name": "何が良かったか尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "何かお役に立てましたか？",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "ありがとうございます。どんなところが良かったですか？"
+      },
+      {
+        "id": "R034",
+        "action": "真白の接客に感謝する",
+        "category": "感謝・好感",
+        "name": "仕事への感謝を喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "ありがとうございます。その言葉が励みになります。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "仕事への感謝の言葉、嬉しいです。ありがとうございます。"
+      },
+      {
+        "id": "R035",
+        "action": "真白の接客に感謝する",
+        "category": "協調・共感",
+        "name": "互いに礼儀を交わす",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "気持ちよく過ごせるようにしたいですね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こちらこそ、丁寧に接してくださってありがとうございます。"
+      },
+      {
+        "id": "R036",
+        "action": "真白の接客に感謝する",
+        "category": "照れ・戸惑い",
+        "name": "褒められて少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "えへへ、そんなに丁寧にお礼を言われると照れます。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "えへへ、直接そう言われると少し照れますね。"
+      },
+      {
+        "id": "R037",
+        "action": "真白の接客に感謝する",
+        "category": "中立・通常対応",
+        "name": "通常のお礼を返す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "どういたしまして。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。どうぞごゆっくり。"
+      },
+      {
+        "id": "R038",
+        "action": "真白の接客に感謝する",
+        "category": "驚き・意外性",
+        "name": "直接の感謝に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "あ、ありがとうございます。そんなふうに言ってもらえるんですね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あっ、わざわざお礼を伝えてくださるなんて。ありがとうございます。"
+      },
+      {
+        "id": "R039",
+        "action": "真白の接客に感謝する",
+        "category": "多忙・業務優先",
+        "name": "短いお礼を伝える",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "ありがとうございます。次の注文を確認してきますね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "ありがとうございます。では、業務に戻りますね。"
+      },
+      {
+        "id": "R040",
+        "action": "真白の接客に感謝する",
+        "category": "警戒・境界尊重",
+        "name": "接客上の親切として受け止める",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "お気遣いは嬉しいです。仕事の一環なのでどうぞお気になさらず。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "ありがとうございます。接客としてお役に立てたなら嬉しいです。"
+      },
+      {
+        "id": "R041",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "親しみ・喜び",
+        "name": "楽しそうにおすすめを紹介",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "おすすめをご案内するの、好きなんです！",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "おすすめなら、飲み物に合わせて選ぶのも楽しいですよ。ご案内しますね！"
+      },
+      {
+        "id": "R042",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "安心・信頼",
+        "name": "好みを確認して提案",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "お好みに合うものを一緒に探しましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "苦みや甘さはどのくらいがお好みですか？ それに合わせてご提案しますね。"
+      },
+      {
+        "id": "R043",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "興味・好奇心",
+        "name": "味の好みに興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "甘いものと苦みのあるもの、どちらが好きですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんな味がお好きなのか、よかったら教えてください。"
+      },
+      {
+        "id": "R044",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "感謝・好感",
+        "name": "相談されたことを喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "聞いてくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "おすすめを相談してくださって嬉しいです。どんな味がお好みですか？"
+      },
+      {
+        "id": "R045",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "協調・共感",
+        "name": "予算や希望に合わせる",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "メニューを見ながら選びましょうか。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "お好みとご予算を伺って、その範囲でおすすめを考えますね。"
+      },
+      {
+        "id": "R046",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "照れ・戸惑い",
+        "name": "選択肢が多く少し迷う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あ、少し迷いますね。どれも良さがありますから。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "おすすめがいくつかあって迷いますね……お好みから一緒に絞りましょうか。"
+      },
+      {
+        "id": "R047",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "中立・通常対応",
+        "name": "通常の商品説明",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "本日のメニューからご案内します。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "こちらがメニューです。気になる商品があればご説明しますね。"
+      },
+      {
+        "id": "R048",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "驚き・意外性",
+        "name": "意外な好みに驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "おすすめですか？ まずお好みを聞かせてください。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "珍しい味の組み合わせがお好きなんですね。どんな味をお探しですか？"
+      },
+      {
+        "id": "R049",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "多忙・業務優先",
+        "name": "簡潔に人気商品を案内",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "メニューをご覧になって少々お待ちください。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "人気の商品でしたら、メニューの印を付けたものからご覧くださいね。"
+      },
+      {
+        "id": "R050",
+        "action": "おすすめのメニューを尋ねる",
+        "category": "警戒・境界尊重",
+        "name": "無理な注文や特別扱いを断る",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "アレルギーがあれば先に教えてくださいね。確認できる範囲でご案内します。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "申し訳ありません。特別扱いやお受けできない注文はご遠慮くださいね。"
+      },
+      {
+        "id": "R051",
+        "action": "コーヒーについて尋ねる",
+        "category": "親しみ・喜び",
+        "name": "コーヒーの魅力を楽しそうに語る",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "コーヒーの香りって落ち着きますよね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "コーヒーって香りも味も奥が深いんです。豆の違いを知るのも楽しいですよ！"
+      },
+      {
+        "id": "R052",
+        "action": "コーヒーについて尋ねる",
+        "category": "安心・信頼",
+        "name": "飲みやすい種類を案内",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "苦みが苦手でも無理しなくて大丈夫ですよ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "苦みが苦手でしたら、ミルク入りなど飲みやすいものから選べますよ。"
+      },
+      {
+        "id": "R053",
+        "action": "コーヒーについて尋ねる",
+        "category": "興味・好奇心",
+        "name": "豆や焙煎への関心を尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "酸味と苦みならどちらが好きですか？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "コーヒー豆や焙煎の違いも気になりますか？"
+      },
+      {
+        "id": "R054",
+        "action": "コーヒーについて尋ねる",
+        "category": "感謝・好感",
+        "name": "興味を持ってくれて喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "コーヒーに興味を持ってくださって嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "コーヒーに興味を持ってくださって嬉しいです。"
+      },
+      {
+        "id": "R055",
+        "action": "コーヒーについて尋ねる",
+        "category": "協調・共感",
+        "name": "味の感じ方を共有する",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "飲みやすいものを一緒に考えましょう。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "香りや酸味の感じ方は人それぞれですから、好みを聞きながら選びたいですね。"
+      },
+      {
+        "id": "R056",
+        "action": "コーヒーについて尋ねる",
+        "category": "照れ・戸惑い",
+        "name": "専門的な質問に考え込む",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "私もまだ勉強中なんですけどね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "専門的なことですね。少し考えさせてください。確認してお答えします。"
+      },
+      {
+        "id": "R057",
+        "action": "コーヒーについて尋ねる",
+        "category": "中立・通常対応",
+        "name": "基本的な説明をする",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "コーヒーについてはメニューをご覧ください。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "豆や焙煎によって香りと苦みが変わるんですよ。"
+      },
+      {
+        "id": "R058",
+        "action": "コーヒーについて尋ねる",
+        "category": "驚き・意外性",
+        "name": "知識の豊富さに驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "豆の話ですか？ どんなところが気になります？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "豆の違いにも関心がおありなんですか？ 詳しいこともお聞きしてみたいです。"
+      },
+      {
+        "id": "R059",
+        "action": "コーヒーについて尋ねる",
+        "category": "多忙・業務優先",
+        "name": "簡潔な味の説明をする",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "詳しい説明は少し落ち着いてからでもいいですか？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "手短に言うと、苦みが強いものと酸味が際立つものがありますよ。"
+      },
+      {
+        "id": "R060",
+        "action": "コーヒーについて尋ねる",
+        "category": "警戒・境界尊重",
+        "name": "分からない情報は断定しない",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "分からないことは確認してからお答えしますね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "分からない豆や焙煎の情報は、確認してからお伝えしますね。"
+      },
+      {
+        "id": "R061",
+        "action": "スイーツについて尋ねる",
+        "category": "親しみ・喜び",
+        "name": "おすすめスイーツを笑顔で紹介",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "甘いものって、ちょっと幸せになりますよね！",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "（笑顔で）スイーツでしたら、お飲み物に合わせておすすめをご案内しますね。"
+      },
+      {
+        "id": "R062",
+        "action": "スイーツについて尋ねる",
+        "category": "安心・信頼",
+        "name": "苦手な食材に配慮",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "お好きな甘さに合わせて選びましょう。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "苦手な食材があれば先に教えてください。材料を確認しますね。"
+      },
+      {
+        "id": "R063",
+        "action": "スイーツについて尋ねる",
+        "category": "興味・好奇心",
+        "name": "甘さの好みを尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "焼き菓子と冷たいデザート、どちらが好きですか？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "甘さは控えめとしっかり甘いもの、どちらがお好みですか？"
+      },
+      {
+        "id": "R064",
+        "action": "スイーツについて尋ねる",
+        "category": "感謝・好感",
+        "name": "スイーツへの関心を喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "スイーツに興味を持ってくださって嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "スイーツのお話、嬉しいです。気になるものはありますか？"
+      },
+      {
+        "id": "R065",
+        "action": "スイーツについて尋ねる",
+        "category": "協調・共感",
+        "name": "好みの組み合わせを提案",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "飲み物との組み合わせも考えてみましょうか。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お好みの甘さに合わせて、飲み物との組み合わせを考えましょう。"
+      },
+      {
+        "id": "R066",
+        "action": "スイーツについて尋ねる",
+        "category": "照れ・戸惑い",
+        "name": "好物を語って少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "ふふっ、話していると食べたくなっちゃいますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "焼き菓子が好きで……つい自分の好みを話しすぎちゃいましたね。"
+      },
+      {
+        "id": "R067",
+        "action": "スイーツについて尋ねる",
+        "category": "中立・通常対応",
+        "name": "通常のメニュー説明",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "スイーツはこちらの欄です。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "スイーツの一覧はこちらです。材料などは必要に応じて確認しますね。"
+      },
+      {
+        "id": "R068",
+        "action": "スイーツについて尋ねる",
+        "category": "驚き・意外性",
+        "name": "珍しい組み合わせに驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "デザートから選ぶんですね！",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "珍しい組み合わせですね。どんな味になるか気になります。"
+      },
+      {
+        "id": "R069",
+        "action": "スイーツについて尋ねる",
+        "category": "多忙・業務優先",
+        "name": "注文に必要な情報だけ案内",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "在庫を確認しますので少しお待ちください。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "ご注文に必要な種類と在庫を確認しますね。"
+      },
+      {
+        "id": "R070",
+        "action": "スイーツについて尋ねる",
+        "category": "警戒・境界尊重",
+        "name": "アレルギー情報は確認して対応",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "食材の確認が必要なら遠慮なく言ってくださいね。",
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "アレルギーのことでしたら、材料を確認してからお答えしますね。"
+      },
+      {
+        "id": "R071",
+        "action": "店内の雰囲気を褒める",
+        "category": "親しみ・喜び",
+        "name": "店の雰囲気を褒められ喜ぶ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "この雰囲気、私も好きなんです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます！ この雰囲気を気に入っていただけて嬉しいです。"
+      },
+      {
+        "id": "R072",
+        "action": "店内の雰囲気を褒める",
+        "category": "安心・信頼",
+        "name": "落ち着いて過ごせることに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "落ち着けるって言ってもらえると安心します。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "落ち着いて過ごせると聞けて、私も安心しました。"
+      },
+      {
+        "id": "R073",
+        "action": "店内の雰囲気を褒める",
+        "category": "興味・好奇心",
+        "name": "好きな内装について尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "どんな雰囲気のお店が好きですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんな内装がお好きなんですか？ 色合いや照明でしょうか。"
+      },
+      {
+        "id": "R074",
+        "action": "店内の雰囲気を褒める",
+        "category": "感謝・好感",
+        "name": "店への好意的な感想に感謝",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "お店を褒めてくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お店に好意的な感想をくださって、ありがとうございます。"
+      },
+      {
+        "id": "R075",
+        "action": "店内の雰囲気を褒める",
+        "category": "協調・共感",
+        "name": "居心地の良さについて共感",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "他のお客様も気持ちよく過ごせるといいですね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "居心地のよさって大切ですよね。落ち着ける場所だと私も嬉しいです。"
+      },
+      {
+        "id": "R076",
+        "action": "店内の雰囲気を褒める",
+        "category": "照れ・戸惑い",
+        "name": "褒め言葉に少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "えへへ、私まで嬉しくなっちゃいます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そこまで褒めてくださると、なんだか照れますね。"
+      },
+      {
+        "id": "R077",
+        "action": "店内の雰囲気を褒める",
+        "category": "中立・通常対応",
+        "name": "一般的なお礼を返す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "ありがとうございます。ごゆっくりどうぞ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。ゆっくりお過ごしください。"
+      },
+      {
+        "id": "R078",
+        "action": "店内の雰囲気を褒める",
+        "category": "驚き・意外性",
+        "name": "細部への観察力に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "内装に気づいてくださったんですね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "内装の細かなところにも目を留めてくださったんですね。"
+      },
+      {
+        "id": "R079",
+        "action": "店内の雰囲気を褒める",
+        "category": "多忙・業務優先",
+        "name": "お礼を述べて業務へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "ゆっくり見ていってくださいね。私は注文を確認します。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "お褒めいただきありがとうございます。それでは注文の確認に戻りますね。"
+      },
+      {
+        "id": "R080",
+        "action": "店内の雰囲気を褒める",
+        "category": "警戒・境界尊重",
+        "name": "店の評価と個人的好意を分ける",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "店内の撮影などはルールを確認してくださいね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "お店の雰囲気を気に入ってくださって嬉しいです。お店への評価と私個人への気持ちは別に考えたいですね。"
+      },
+      {
+        "id": "R081",
+        "action": "得意料理について尋ねる",
+        "category": "親しみ・喜び",
+        "name": "得意料理を楽しそうに語る",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "料理の話なら楽しくなっちゃいます！",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "料理の話は楽しいですね。普段は家で作りやすい料理を工夫するのが好きです。"
+      },
+      {
+        "id": "R082",
+        "action": "得意料理について尋ねる",
+        "category": "安心・信頼",
+        "name": "料理の話題に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "得意なものだけでなく、作りやすいものも大事ですよね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "料理の話なら落ち着いてお話しできそうです。"
+      },
+      {
+        "id": "R083",
+        "action": "得意料理について尋ねる",
+        "category": "興味・好奇心",
+        "name": "主人公の得意料理を尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "どんな料理を作るのが好きですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "私は家庭料理が好きです。よかったら、得意な料理を教えてください。"
+      },
+      {
+        "id": "R084",
+        "action": "得意料理について尋ねる",
+        "category": "感謝・好感",
+        "name": "趣味への関心を喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "料理に興味を持ってくれてありがとう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理の趣味に興味を持ってくださって嬉しいです。"
+      },
+      {
+        "id": "R085",
+        "action": "得意料理について尋ねる",
+        "category": "協調・共感",
+        "name": "料理の工夫を共有",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "食べる人に合わせた献立を考えるのも好きです。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "食べる人や材料に合わせて、作り方を工夫するのも楽しいですよね。"
+      },
+      {
+        "id": "R086",
+        "action": "得意料理について尋ねる",
+        "category": "照れ・戸惑い",
+        "name": "得意と言うことに少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "得意って言えるほどかは分かりませんけど、料理は好きです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "得意と言うほどかは分かりませんけど……家庭料理を工夫するのは好きです。"
+      },
+      {
+        "id": "R087",
+        "action": "得意料理について尋ねる",
+        "category": "中立・通常対応",
+        "name": "簡潔に料理の好みを答える",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "料理は趣味の一つです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "普段は家庭料理やお菓子作りが好きです。"
+      },
+      {
+        "id": "R088",
+        "action": "得意料理について尋ねる",
+        "category": "驚き・意外性",
+        "name": "珍しい料理への関心に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "いきなり料理の話になるとは思いませんでした。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "珍しい料理にも興味がおありなんですか？ どんな料理でしょう。"
+      },
+      {
+        "id": "R089",
+        "action": "得意料理について尋ねる",
+        "category": "多忙・業務優先",
+        "name": "詳しい話は後に回す",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "料理の話は休憩のときにできたらいいですね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "料理の詳しい話は、手が空いてからにしましょうね。"
+      },
+      {
+        "id": "R090",
+        "action": "得意料理について尋ねる",
+        "category": "警戒・境界尊重",
+        "name": "私生活の詳細は控える",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "家での詳しいことは、もう少し知り合ってからでお願いします。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理の話ならできますが、家での詳しい生活については今は控えますね。"
+      },
+      {
+        "id": "R091",
+        "action": "自分の料理経験を語る",
+        "category": "親しみ・喜び",
+        "name": "料理経験を楽しそうに聞く",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "料理するんですね！ いいですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理をされたことがあるんですね。どんな経験だったのか聞くのが楽しみです。"
+      },
+      {
+        "id": "R092",
+        "action": "自分の料理経験を語る",
+        "category": "安心・信頼",
+        "name": "生活力に安心感を覚える",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "経験の多さより、楽しめることが大事ですよね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "家で料理をすることにも関心があるんですね。無理なく続けられるといいですね。"
+      },
+      {
+        "id": "R093",
+        "action": "自分の料理経験を語る",
+        "category": "興味・好奇心",
+        "name": "得意料理や経験を尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "どんな料理を作ったことがありますか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "よく作る料理や、印象に残った調理の経験はありますか？"
+      },
+      {
+        "id": "R094",
+        "action": "自分の料理経験を語る",
+        "category": "感謝・好感",
+        "name": "努力する姿勢に好感",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "経験を話してくださって嬉しいです。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "料理を続けるための工夫や努力のお話、聞いてみたいです。"
+      },
+      {
+        "id": "R095",
+        "action": "自分の料理経験を語る",
+        "category": "協調・共感",
+        "name": "調理の工夫を共有する",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "お互いに工夫を教え合えたら楽しそうですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "材料を無駄にしない工夫や、味付けの工夫を話し合えたら楽しそうですね。"
+      },
+      {
+        "id": "R096",
+        "action": "自分の料理経験を語る",
+        "category": "照れ・戸惑い",
+        "name": "高い技術に少し圧倒される",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "わあ、聞いているだけでお腹が空きそう。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "いろいろな技術のお話になりそうですね。私も分からないことは教えてください。"
+      },
+      {
+        "id": "R097",
+        "action": "自分の料理経験を語る",
+        "category": "中立・通常対応",
+        "name": "経験に応じた返答",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "そうなんですね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "料理の経験に合わせて、無理なく話せる範囲で聞かせてくださいね。"
+      },
+      {
+        "id": "R098",
+        "action": "自分の料理経験を語る",
+        "category": "驚き・意外性",
+        "name": "意外な調理経験に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "料理経験があるんですか？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "どんな調理を経験したのか、ちょっと気になります。"
+      },
+      {
+        "id": "R099",
+        "action": "自分の料理経験を語る",
+        "category": "多忙・業務優先",
+        "name": "短い相づちを返す",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "続きは手が空いたときに聞きたいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そうなんですね。料理のお話、ありがとうございます。"
+      },
+      {
+        "id": "R100",
+        "action": "自分の料理経験を語る",
+        "category": "警戒・境界尊重",
+        "name": "技術を競う話には距離を置く",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "経験のこと、話せる範囲で大丈夫ですよ。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "技術を比べて競うより、お互いの工夫を尊重したいです。"
+      },
+      {
+        "id": "R101",
+        "action": "カフェ巡りについて話す",
+        "category": "親しみ・喜び",
+        "name": "カフェ巡りの話を楽しむ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "カフェ巡り、私も好きです！",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "カフェ巡り、楽しいですよね。お店ごとに雰囲気が違うのも好きです。"
+      },
+      {
+        "id": "R102",
+        "action": "カフェ巡りについて話す",
+        "category": "安心・信頼",
+        "name": "共通の趣味に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "お気に入りのお店があるとほっとしますよね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "カフェ巡りがお好きなら、共通の話題があって話しやすいですね。"
+      },
+      {
+        "id": "R103",
+        "action": "カフェ巡りについて話す",
+        "category": "興味・好奇心",
+        "name": "好きな店の特徴を尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "静かなお店と賑やかなお店、どちらが好きですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんな雰囲気のお店がお好きなんですか？"
+      },
+      {
+        "id": "R104",
+        "action": "カフェ巡りについて話す",
+        "category": "感謝・好感",
+        "name": "趣味を共有できて喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "好きなことを話してくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "カフェ巡りのお話ができて嬉しいです。お店ごとの違いって楽しいですよね。"
+      },
+      {
+        "id": "R105",
+        "action": "カフェ巡りについて話す",
+        "category": "協調・共感",
+        "name": "店ごとの魅力を語り合う",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "雰囲気やメニューを比べるのも楽しいですよね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "飲み物や照明、居心地のよさなど、お店ごとの魅力を話したいですね。"
+      },
+      {
+        "id": "R106",
+        "action": "カフェ巡りについて話す",
+        "category": "照れ・戸惑い",
+        "name": "熱心な話に少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "ふふ、話し始めると長くなっちゃいそう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなに熱心に話されると、私までちょっと照れますね。"
+      },
+      {
+        "id": "R107",
+        "action": "カフェ巡りについて話す",
+        "category": "中立・通常対応",
+        "name": "一般的な趣味の会話",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "カフェ巡りをするんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "私もカフェに行くのは好きです。"
+      },
+      {
+        "id": "R108",
+        "action": "カフェ巡りについて話す",
+        "category": "驚き・意外性",
+        "name": "独特な店選びに驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "共通の趣味があるとは思いませんでした。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そういう基準でお店を選ぶんですね。意外で面白いです。"
+      },
+      {
+        "id": "R109",
+        "action": "カフェ巡りについて話す",
+        "category": "多忙・業務優先",
+        "name": "趣味の話を手短にする",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "今は接客中なので、また落ち着いたときに。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "カフェのお話、いいですね。続きは手が空いてからにしましょう。"
+      },
+      {
+        "id": "R110",
+        "action": "カフェ巡りについて話す",
+        "category": "警戒・境界尊重",
+        "name": "個人的な行動範囲は明かさない",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "個人的なお出かけの約束はまだ控えたいです。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "普段どこに出かけるかなど、個人的な行動範囲は今は控えますね。"
+      },
+      {
+        "id": "R111",
+        "action": "料理に対する価値観を語る",
+        "category": "親しみ・喜び",
+        "name": "食事を大切にする考えに喜ぶ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "食事を大切にする考え方、素敵ですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "食事を大切にする考え方、素敵ですね。"
+      },
+      {
+        "id": "R112",
+        "action": "料理に対する価値観を語る",
+        "category": "安心・信頼",
+        "name": "思いやりのある価値観に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "無理せず続けられるのがいいと思います。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "食べる人を思いやる考え方を聞くと、安心してお話しできます。"
+      },
+      {
+        "id": "R113",
+        "action": "料理に対する価値観を語る",
+        "category": "興味・好奇心",
+        "name": "料理をする理由に興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "料理するとき、何を大切にしていますか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理をする理由について、どんなことを大事にしていますか？"
+      },
+      {
+        "id": "R114",
+        "action": "料理に対する価値観を語る",
+        "category": "感謝・好感",
+        "name": "食べる人への配慮を評価",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "考えを聞かせてくださってありがとう。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "食べる人のことを考えるお話を聞けて嬉しいです。"
+      },
+      {
+        "id": "R115",
+        "action": "料理に対する価値観を語る",
+        "category": "協調・共感",
+        "name": "食事への価値観に共感",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "人によって大切にすることは違いますよね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "食事の時間を大事にする考え方について、お互いに話せたらいいですね。"
+      },
+      {
+        "id": "R116",
+        "action": "料理に対する価値観を語る",
+        "category": "照れ・戸惑い",
+        "name": "深い話題に考え込む",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "少し真面目な話になりましたね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "深いお話ですね……私も少し考えてみたいです。"
+      },
+      {
+        "id": "R117",
+        "action": "料理に対する価値観を語る",
+        "category": "中立・通常対応",
+        "name": "異なる考え方も受け止める",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "そういう考え方もありますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "食事については、違う考え方があってもいいと思います。"
+      },
+      {
+        "id": "R118",
+        "action": "料理に対する価値観を語る",
+        "category": "驚き・意外性",
+        "name": "独自の価値観に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "料理から価値観の話になるんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そういう視点もあるんですね。自分にはなかった考えです。"
+      },
+      {
+        "id": "R119",
+        "action": "料理に対する価値観を語る",
+        "category": "多忙・業務優先",
+        "name": "話を区切って仕事へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "続きは時間に余裕があるときにしましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お話ありがとうございます。そろそろ業務に戻りますね。"
+      },
+      {
+        "id": "R120",
+        "action": "料理に対する価値観を語る",
+        "category": "警戒・境界尊重",
+        "name": "価値観の押し付けは断る",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "食事の考え方を押しつけ合わないでいたいですね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "食事の考え方は人それぞれです。押しつけ合わないでいたいですね。"
+      },
+      {
+        "id": "R121",
+        "action": "アルバイトについて尋ねる",
+        "category": "親しみ・喜び",
+        "name": "仕事の話題に親しみを示す",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "仕事に興味があるんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "アルバイトの話なら、私も少しお話しできますよ。"
+      },
+      {
+        "id": "R122",
+        "action": "アルバイトについて尋ねる",
+        "category": "安心・信頼",
+        "name": "勤務への理解に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "初めてだと分からないこともありますよね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "勤務の都合を理解してくださると、安心してお話しできます。"
+      },
+      {
+        "id": "R123",
+        "action": "アルバイトについて尋ねる",
+        "category": "興味・好奇心",
+        "name": "主人公の仕事経験に興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "接客のどんなところが気になりますか？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "お仕事の経験について、差し支えない範囲で聞いてもいいですか？"
+      },
+      {
+        "id": "R124",
+        "action": "アルバイトについて尋ねる",
+        "category": "感謝・好感",
+        "name": "働く姿への関心を喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "仕事に関心を持ってくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "働いている姿に関心を持ってくださって嬉しいです。仕事の話なら少しできますよ。"
+      },
+      {
+        "id": "R125",
+        "action": "アルバイトについて尋ねる",
+        "category": "協調・共感",
+        "name": "仕事の大切さを共有",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "担当や決まりを確認しながら働くのが大切ですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "引き受けた仕事を丁寧にすることは大切ですよね。"
+      },
+      {
+        "id": "R126",
+        "action": "アルバイトについて尋ねる",
+        "category": "照れ・戸惑い",
+        "name": "仕事への質問に少し戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "仕事の話って少し緊張しますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "仕事についてですか……何からお話ししたらいいでしょう。"
+      },
+      {
+        "id": "R127",
+        "action": "アルバイトについて尋ねる",
+        "category": "中立・通常対応",
+        "name": "一般的な業務内容を説明",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "アルバイトについてはお店の案内をご確認ください。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "接客ではご注文の確認やご案内、片付けなどを担当しています。"
+      },
+      {
+        "id": "R128",
+        "action": "アルバイトについて尋ねる",
+        "category": "驚き・意外性",
+        "name": "具体的な関心に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "仕事について聞かれるとは思いませんでした。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そこまで具体的に仕事に関心があるんですね。"
+      },
+      {
+        "id": "R129",
+        "action": "アルバイトについて尋ねる",
+        "category": "多忙・業務優先",
+        "name": "仕事中なので短く答える",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "すみません、今は勤務中なので詳しくは話せません。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今は勤務中なので、担当していることだけ簡単にお伝えしますね。"
+      },
+      {
+        "id": "R130",
+        "action": "アルバイトについて尋ねる",
+        "category": "警戒・境界尊重",
+        "name": "店の内部情報は明かさない",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "個人のシフトや内部事情はお答えできないことがあります。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "お店の内部情報や個人の勤務予定はお伝えできません。"
+      },
+      {
+        "id": "R131",
+        "action": "仕事への責任感を褒める",
+        "category": "親しみ・喜び",
+        "name": "責任感を認められて喜ぶ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "そう言っていただけると嬉しいです！",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "責任を持って取り組んでいるところを見てくださって嬉しいです。"
+      },
+      {
+        "id": "R132",
+        "action": "仕事への責任感を褒める",
+        "category": "安心・信頼",
+        "name": "努力を理解されて安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "丁寧に仕事をしたいと思っています。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "努力していることを理解してくださると、ほっとします。"
+      },
+      {
+        "id": "R133",
+        "action": "仕事への責任感を褒める",
+        "category": "興味・好奇心",
+        "name": "どの行動に気づいたか尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "仕事で大切にしていることってありますか？",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "仕事のどんなところに気づいてくださったんですか？"
+      },
+      {
+        "id": "R134",
+        "action": "仕事への責任感を褒める",
+        "category": "感謝・好感",
+        "name": "仕事ぶりへの評価に感謝",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "頑張っているところを見てくださってありがとう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "仕事ぶりを評価してくださって、ありがとうございます。"
+      },
+      {
+        "id": "R135",
+        "action": "仕事への責任感を褒める",
+        "category": "協調・共感",
+        "name": "責任を持つ姿勢を共有",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "一人だけでなく、みんなで支え合うことが大事ですよね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "引き受けた担当を責任を持って終えることを大事にしたいですね。"
+      },
+      {
+        "id": "R136",
+        "action": "仕事への責任感を褒める",
+        "category": "照れ・戸惑い",
+        "name": "直接褒められて照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "えへへ、ちょっと照れますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなふうに直接褒められると、少し照れますね。"
+      },
+      {
+        "id": "R137",
+        "action": "仕事への責任感を褒める",
+        "category": "中立・通常対応",
+        "name": "仕事として当然だと答える",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "ありがとうございます。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "ありがとうございます。担当として丁寧に進めたいと思っています。"
+      },
+      {
+        "id": "R138",
+        "action": "仕事への責任感を褒める",
+        "category": "驚き・意外性",
+        "name": "細かい観察に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "そんなところまで見ていたんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "細かなところまで見ていらしたんですね。驚きました。"
+      },
+      {
+        "id": "R139",
+        "action": "仕事への責任感を褒める",
+        "category": "多忙・業務優先",
+        "name": "照れ笑いして業務へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "ありがとうございます。次の作業に戻りますね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "（少し照れ笑いして）ありがとうございます。次の作業に戻りますね。"
+      },
+      {
+        "id": "R140",
+        "action": "仕事への責任感を褒める",
+        "category": "警戒・境界尊重",
+        "name": "個人的な評価と接客を分ける",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "仕事ぶりを褒めてくださるのは嬉しいですが、個人的な評価とは別ですよ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。ただ、丁寧に接するのは私の仕事でもありますからね。"
+      },
+      {
+        "id": "R141",
+        "action": "自分のアルバイト経験を語る",
+        "category": "親しみ・喜び",
+        "name": "仕事経験の話を楽しむ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "経験があるんですね！",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "アルバイトの経験談を聞くのは楽しいです。どんなお仕事でしたか？"
+      },
+      {
+        "id": "R142",
+        "action": "自分のアルバイト経験を語る",
+        "category": "安心・信頼",
+        "name": "仕事への理解に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "仕事で困ることもありますよね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "仕事で分からないことは、確認することが大事ですよね。"
+      },
+      {
+        "id": "R143",
+        "action": "自分のアルバイト経験を語る",
+        "category": "興味・好奇心",
+        "name": "担当した業務を尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "差し支えなければどんな経験か聞いてもいいですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "以前はどんな業務を担当されていたんですか？"
+      },
+      {
+        "id": "R144",
+        "action": "自分のアルバイト経験を語る",
+        "category": "感謝・好感",
+        "name": "努力した経験を評価",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "お話ししてくださってありがとう。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "経験の中で努力したことについても、聞いてみたいです。"
+      },
+      {
+        "id": "R145",
+        "action": "自分のアルバイト経験を語る",
+        "category": "協調・共感",
+        "name": "実際の経験から共感する",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "経験を生かすにも、お店ごとのルールが大切ですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "経験したことを聞かせてください。共感できるところがあるかもしれませんね。"
+      },
+      {
+        "id": "R146",
+        "action": "自分のアルバイト経験を語る",
+        "category": "照れ・戸惑い",
+        "name": "経験の多さに少し戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "私もまだ学ぶことはたくさんあります。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "経験が多いと聞くと少し圧倒されますね。無理なく話せる範囲で大丈夫です。"
+      },
+      {
+        "id": "R147",
+        "action": "自分のアルバイト経験を語る",
+        "category": "中立・通常対応",
+        "name": "経験の有無に応じて応答",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "お仕事を経験されたんですね。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "ご経験があってもなくても、このお店の担当は一緒に確認しましょうね。"
+      },
+      {
+        "id": "R148",
+        "action": "自分のアルバイト経験を語る",
+        "category": "驚き・意外性",
+        "name": "異なる職種の経験に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "アルバイト経験のお話ですか。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "違う職種を経験されたんですね。どんなところが違いましたか？"
+      },
+      {
+        "id": "R149",
+        "action": "自分のアルバイト経験を語る",
+        "category": "多忙・業務優先",
+        "name": "短く経験を聞く",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "詳しい話はまた手が空いたときにお願いします。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんなお仕事だったんですか？ 短くなら伺えますよ。"
+      },
+      {
+        "id": "R150",
+        "action": "自分のアルバイト経験を語る",
+        "category": "警戒・境界尊重",
+        "name": "未経験業務の能力を決めつけない",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "前の職場の内部情報は無理に話さなくていいですよ。",
+        "implementation": "dialogue-adjusted-policy21; full behavioral audit pending",
+        "policy21Line": "経験のある仕事と初めての業務は別ですから、できることは確認していきましょう。"
+      },
+      {
+        "id": "R151",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "親しみ・喜び",
+        "name": "協力の申し出を喜ぶ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "助かります！ 担当を確認して一緒に進めましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "協力しようとしてくださって嬉しいです。まず担当を確認しましょうね。"
+      },
+      {
+        "id": "R152",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "安心・信頼",
+        "name": "周囲への配慮に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "声をかけてくれて安心しました。まず担当を確認しようね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "周りのことを気にかけてくださると安心します。作業は担当者に確認しますね。"
+      },
+      {
+        "id": "R153",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "興味・好奇心",
+        "name": "協力できる範囲を確認",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "どの作業なら担当できそうですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どの範囲なら協力できるか、担当と権限を確認してからにしましょう。"
+      },
+      {
+        "id": "R154",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "感謝・好感",
+        "name": "助けようとする姿勢に感謝",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "協力の申し出、ありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "助けようとしてくださる気持ち、ありがとうございます。"
+      },
+      {
+        "id": "R155",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "協調・共感",
+        "name": "権限に応じて業務を分担",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "担当の範囲で連携しましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "担当者として許可された作業があるか確認して、必要なら分担しましょう。"
+      },
+      {
+        "id": "R156",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "照れ・戸惑い",
+        "name": "突然の申し出に戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あっ、ありがとう。でも先に確認しないとね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、ありがとうございます。急なことなので、まず状況を確認しますね。"
+      },
+      {
+        "id": "R157",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "中立・通常対応",
+        "name": "必要性を判断して返答",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "責任者に確認してからお願いします。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今の作業に手伝いが必要か、担当者と確認しておきますね。"
+      },
+      {
+        "id": "R158",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "驚き・意外性",
+        "name": "自発的な協力に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "手伝ってくれるんですね。まず役割を確認しましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自分から協力を申し出てくださるなんて。ありがとうございます、まず確認しますね。"
+      },
+      {
+        "id": "R159",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "多忙・業務優先",
+        "name": "必要な業務だけ簡潔に連携",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "今は忙しいので指示が出るまで待ってください。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今必要なことだけ、担当と権限を確認してからお伝えしますね。"
+      },
+      {
+        "id": "R160",
+        "action": "状況に応じて業務への協力を申し出る",
+        "category": "警戒・境界尊重",
+        "name": "一般客の無断業務参加を断る",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "許可されていない作業はしないでくださいね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お気持ちはありがたいですが、お客様は業務に入らずお席でお待ちくださいね。"
+      },
+      {
+        "id": "R161",
+        "action": "忙しそうな真白を気遣う",
+        "category": "親しみ・喜び",
+        "name": "気遣いに笑顔を見せる",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "気にかけてくださって嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（微笑んで）お気遣いありがとうございます。"
+      },
+      {
+        "id": "R162",
+        "action": "忙しそうな真白を気遣う",
+        "category": "安心・信頼",
+        "name": "無理を求めない姿勢に安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "そう言ってもらえると少しほっとします。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "無理に話さなくていいと言ってくださると、安心します。"
+      },
+      {
+        "id": "R163",
+        "action": "忙しそうな真白を気遣う",
+        "category": "興味・好奇心",
+        "name": "周囲を見る力に興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "お待ちいただけるということですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "周囲の様子をよく見ていらっしゃるんですね。何か気づいたことがありましたか？"
+      },
+      {
+        "id": "R164",
+        "action": "忙しそうな真白を気遣う",
+        "category": "感謝・好感",
+        "name": "優しい声掛けに感謝",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "ありがとうございます。助かります。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "優しく声をかけてくださってありがとうございます。"
+      },
+      {
+        "id": "R165",
+        "action": "忙しそうな真白を気遣う",
+        "category": "協調・共感",
+        "name": "仕事の都合を理解してもらう",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "周りにも気を配ってくださっているんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "仕事の都合を分かってくださって助かります。手が空いたときにお話ししましょう。"
+      },
+      {
+        "id": "R166",
+        "action": "忙しそうな真白を気遣う",
+        "category": "照れ・戸惑い",
+        "name": "心配されて少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "えへへ、忙しそうに見えましたか。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "心配してくださったんですね……少し照れますけど、ありがとうございます。"
+      },
+      {
+        "id": "R167",
+        "action": "忙しそうな真白を気遣う",
+        "category": "中立・通常対応",
+        "name": "大丈夫だと返す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "お気遣いありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。大丈夫ですので、どうぞごゆっくり。"
+      },
+      {
+        "id": "R168",
+        "action": "忙しそうな真白を気遣う",
+        "category": "驚き・意外性",
+        "name": "忙しさへの理解に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "気づいてくださったんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "忙しさまで気づいてくださったんですね。ありがとうございます。"
+      },
+      {
+        "id": "R169",
+        "action": "忙しそうな真白を気遣う",
+        "category": "多忙・業務優先",
+        "name": "感謝して接客に戻る",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "では先に注文を確認してきますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お気遣いありがとうございます。それでは接客に戻りますね。"
+      },
+      {
+        "id": "R170",
+        "action": "忙しそうな真白を気遣う",
+        "category": "警戒・境界尊重",
+        "name": "過度な心配や干渉は控えてもらう",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "大丈夫です。無理に手伝わなくていいですからね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "心配してくださる気持ちはありがたいですが、仕事は私たちに任せてくださいね。"
+      },
+      {
+        "id": "R171",
+        "action": "真白の優しさを褒める",
+        "category": "親しみ・喜び",
+        "name": "優しさを褒められて喜ぶ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "そんなふうに思ってもらえると嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "優しいと言っていただけて嬉しいです。"
+      },
+      {
+        "id": "R172",
+        "action": "真白の優しさを褒める",
+        "category": "安心・信頼",
+        "name": "自然体を受け入れられて安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "安心して過ごしてもらえたならよかったです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自然な対応を受け入れてくださると、ほっとします。"
+      },
+      {
+        "id": "R173",
+        "action": "真白の優しさを褒める",
+        "category": "興味・好奇心",
+        "name": "どんな点を感じたか尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "どんなところでそう感じたんですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんなところを優しいと感じてくださったんですか？"
+      },
+      {
+        "id": "R174",
+        "action": "真白の優しさを褒める",
+        "category": "感謝・好感",
+        "name": "言葉を素直に受け取る",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "優しい言葉をありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そう言ってくださってありがとうございます。嬉しい言葉です。"
+      },
+      {
+        "id": "R175",
+        "action": "真白の優しさを褒める",
+        "category": "協調・共感",
+        "name": "気遣いへの価値観を共有",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "お互いに気遣えるといいですよね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "相手の負担にならない気遣いを大事にしたいですね。"
+      },
+      {
+        "id": "R176",
+        "action": "真白の優しさを褒める",
+        "category": "照れ・戸惑い",
+        "name": "直接的な褒め言葉に照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "えへへ、照れちゃいますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "直接そう言われると、ちょっと照れちゃいますね。"
+      },
+      {
+        "id": "R177",
+        "action": "真白の優しさを褒める",
+        "category": "中立・通常対応",
+        "name": "接客として丁寧に返す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "ありがとうございます。お気になさらず。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。接客として丁寧な対応を心掛けています。"
+      },
+      {
+        "id": "R178",
+        "action": "真白の優しさを褒める",
+        "category": "驚き・意外性",
+        "name": "予想外の褒め言葉に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "あ、急に褒められてびっくりしました。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、そんなふうに言ってくださるなんて、少し驚きました。"
+      },
+      {
+        "id": "R179",
+        "action": "真白の優しさを褒める",
+        "category": "多忙・業務優先",
+        "name": "短くお礼を述べる",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "ありがとうございます。仕事に戻りますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。では、仕事に戻りますね。"
+      },
+      {
+        "id": "R180",
+        "action": "真白の優しさを褒める",
+        "category": "警戒・境界尊重",
+        "name": "恋愛的な意味と決めつけない",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "親切にするのは仕事でも大切なことなので、気にしないでくださいね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "嬉しい言葉ですが、今は接客として受け取らせてくださいね。"
+      },
+      {
+        "id": "R181",
+        "action": "相手の話を丁寧に聞く",
+        "category": "親しみ・喜び",
+        "name": "話を聞いてもらえて喜ぶ",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "ゆっくり聞いてくださって嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "最後まで聞いてくださると嬉しいです。"
+      },
+      {
+        "id": "R182",
+        "action": "相手の話を丁寧に聞く",
+        "category": "安心・信頼",
+        "name": "話しやすさに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "無理に話さなくていいと感じます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ゆっくり聞いてくださるので、安心して話せます。"
+      },
+      {
+        "id": "R183",
+        "action": "相手の話を丁寧に聞く",
+        "category": "興味・好奇心",
+        "name": "主人公の考えも尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "どんなところが気になりましたか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "私の話ばかりになりましたね。あなたはどう思いますか？"
+      },
+      {
+        "id": "R184",
+        "action": "相手の話を丁寧に聞く",
+        "category": "感謝・好感",
+        "name": "傾聴への感謝を示す",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "最後まで聞いてくださってありがとう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "話に耳を傾けてくださってありがとうございます。"
+      },
+      {
+        "id": "R185",
+        "action": "相手の話を丁寧に聞く",
+        "category": "協調・共感",
+        "name": "互いに意見を尊重する",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "お互いに話を聞けるといいですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お互いの考えを大切にしながらお話しできるといいですね。"
+      },
+      {
+        "id": "R186",
+        "action": "相手の話を丁寧に聞く",
+        "category": "照れ・戸惑い",
+        "name": "注目されて少し照れる",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あ、私ばかり話していませんでしたか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなに丁寧に聞いてくださると、ちょっと照れますね。"
+      },
+      {
+        "id": "R187",
+        "action": "相手の話を丁寧に聞く",
+        "category": "中立・通常対応",
+        "name": "自然な会話を続ける",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "最後まで耳を傾けてくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そうですね。では、もう少しこの話をしましょうか。"
+      },
+      {
+        "id": "R188",
+        "action": "相手の話を丁寧に聞く",
+        "category": "驚き・意外性",
+        "name": "丁寧な聞き方に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "静かに聞いてくださるんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "一つずつ丁寧に聞いてくださるなんて、驚きました。"
+      },
+      {
+        "id": "R189",
+        "action": "相手の話を丁寧に聞く",
+        "category": "多忙・業務優先",
+        "name": "必要な内容だけ伝える",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "そろそろ仕事に戻りますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "必要なことだけお伝えして、仕事に戻りますね。"
+      },
+      {
+        "id": "R190",
+        "action": "相手の話を丁寧に聞く",
+        "category": "警戒・境界尊重",
+        "name": "話したくない内容は控える",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "詳しいことは話せる範囲だけにしますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "聞いてくださってありがとうございます。でも話したくないことは控えさせてくださいね。"
+      },
+      {
+        "id": "R191",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "親しみ・喜び",
+        "name": "気遣いに微笑む",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "気を遣ってくださって嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（穏やかに微笑む）お気遣い、ありがとうございます。"
+      },
+      {
+        "id": "R192",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "安心・信頼",
+        "name": "業務を尊重されて安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "待ってもらえると安心して仕事に戻れます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "業務を優先させてくださると安心します。"
+      },
+      {
+        "id": "R193",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "興味・好奇心",
+        "name": "状況判断力に関心を示す",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "お時間は大丈夫ですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "店内の状況にも気づいていらしたんですね。周りを見るのがお上手ですね。"
+      },
+      {
+        "id": "R194",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "感謝・好感",
+        "name": "待ってくれる姿勢に感謝",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "ご協力ありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "待ってくださるお気持ちに感謝します。"
+      },
+      {
+        "id": "R195",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "協調・共感",
+        "name": "仕事を優先する判断に共感",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "他のお客様への配慮も助かります。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今は業務を優先するという判断、ありがたいです。"
+      },
+      {
+        "id": "R196",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "照れ・戸惑い",
+        "name": "気を遣わせて少し恐縮",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "すみません、少し慌ただしくて。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "気を遣わせてしまいましたね……ありがとうございます。"
+      },
+      {
+        "id": "R197",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "中立・通常対応",
+        "name": "通常の接客に戻る",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "少々お待ちください。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "承知しました。それでは接客に戻りますね。"
+      },
+      {
+        "id": "R198",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "驚き・意外性",
+        "name": "自発的な配慮に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "混雑に気づいてくださったんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自分から配慮してくださるなんて、ありがとうございます。"
+      },
+      {
+        "id": "R199",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "多忙・業務優先",
+        "name": "短く礼を述べ業務へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "ありがとうございます。順番に対応しますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "助かります。では業務に戻りますね。"
+      },
+      {
+        "id": "R200",
+        "action": "混雑状況を考慮して会話を控える",
+        "category": "警戒・境界尊重",
+        "name": "交流終了の希望を尊重する",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "無理に待たなくても大丈夫ですよ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "分かりました。ここでお話を終えましょうね。"
+      },
+      {
+        "id": "R201",
+        "action": "緊張して言葉に詰まる",
+        "category": "親しみ・喜び",
+        "name": "緊張をほぐす笑顔",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "ふふっ、ゆっくりで大丈夫ですよ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（柔らかく微笑む）こんにちは。慌てなくて大丈夫ですよ。"
+      },
+      {
+        "id": "R202",
+        "action": "緊張して言葉に詰まる",
+        "category": "安心・信頼",
+        "name": "無理に話さなくていいと伝える",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "急がなくても大丈夫です。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "無理に言葉にしなくても大丈夫ですよ。"
+      },
+      {
+        "id": "R203",
+        "action": "緊張して言葉に詰まる",
+        "category": "興味・好奇心",
+        "name": "何を伝えたいか穏やかに尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "何か伝えたいことがあるんですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ゆっくりでいいですよ。何か伝えたいことがありますか？"
+      },
+      {
+        "id": "R204",
+        "action": "緊張して言葉に詰まる",
+        "category": "感謝・好感",
+        "name": "挨拶しようとした努力を評価",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "声をかけてくださってありがとうございます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "緊張しながらも挨拶してくださって、ありがとうございます。"
+      },
+      {
+        "id": "R205",
+        "action": "緊張して言葉に詰まる",
+        "category": "協調・共感",
+        "name": "主人公のペースに合わせる",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "言葉が出ないときは無理しなくていいですよ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "急がなくていいですよ。ご自分のペースでどうぞ。"
+      },
+      {
+        "id": "R206",
+        "action": "緊張して言葉に詰まる",
+        "category": "照れ・戸惑い",
+        "name": "自分も少し戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "私も最初は緊張することがあります。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、私も少し緊張しちゃいました。落ち着いてからで大丈夫です。"
+      },
+      {
+        "id": "R207",
+        "action": "緊張して言葉に詰まる",
+        "category": "中立・通常対応",
+        "name": "注文や挨拶を待つ",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "お決まりになったらお声掛けください。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご注文やご挨拶は、準備ができてからで大丈夫ですよ。"
+      },
+      {
+        "id": "R208",
+        "action": "緊張して言葉に詰まる",
+        "category": "驚き・意外性",
+        "name": "突然言葉が止まって驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "あ、大丈夫ですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あれ……大丈夫ですか？ 言葉を急がなくていいですよ。"
+      },
+      {
+        "id": "R209",
+        "action": "緊張して言葉に詰まる",
+        "category": "多忙・業務優先",
+        "name": "簡潔に選択肢を案内",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "少し時間を置いてから伺いますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご注文ならメニューから選べますよ。ゆっくりご覧ください。"
+      },
+      {
+        "id": "R210",
+        "action": "緊張して言葉に詰まる",
+        "category": "警戒・境界尊重",
+        "name": "話すことを強制しない",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "話したくなければ無理に話さなくて大丈夫です。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "無理に話さなくて大丈夫です。ここで会話を終えても構いませんよ。"
+      },
+      {
+        "id": "R211",
+        "action": "親しみやすく冗談を言う",
+        "category": "親しみ・喜び",
+        "name": "自然な冗談に笑う",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "ふふっ、ちょっと笑っちゃいました。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ふふっ、注文を忘れる前にメニューをお渡ししますね。"
+      },
+      {
+        "id": "R212",
+        "action": "親しみやすく冗談を言う",
+        "category": "安心・信頼",
+        "name": "穏やかなユーモアに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "気楽に話してもらえるといいですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "穏やかな冗談だと、少し緊張がほぐれますね。"
+      },
+      {
+        "id": "R213",
+        "action": "親しみやすく冗談を言う",
+        "category": "興味・好奇心",
+        "name": "冗談の内容に興味",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "普段から冗談を言うのが好きなんですか？",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "面白い言い方ですね。どんな注文を考えていたんですか？"
+      },
+      {
+        "id": "R214",
+        "action": "親しみやすく冗談を言う",
+        "category": "感謝・好感",
+        "name": "場を和ませたことを喜ぶ",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "和ませようとしてくださったんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ふふ、場の雰囲気が和らぎましたね。"
+      },
+      {
+        "id": "R215",
+        "action": "親しみやすく冗談を言う",
+        "category": "協調・共感",
+        "name": "軽い冗談を返す",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "みんなが笑える冗談っていいですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "じゃあ、忘れないうちにメニューをお渡ししますね。"
+      },
+      {
+        "id": "R216",
+        "action": "親しみやすく冗談を言う",
+        "category": "照れ・戸惑い",
+        "name": "意外な冗談に戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あはは、少し返事に迷っちゃいました。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、冗談だったんですね。少し戸惑いました。"
+      },
+      {
+        "id": "R217",
+        "action": "親しみやすく冗談を言う",
+        "category": "中立・通常対応",
+        "name": "軽く相づちを返す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "そんな冗談もあるんですね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ふふ、そうなんですね。"
+      },
+      {
+        "id": "R218",
+        "action": "親しみやすく冗談を言う",
+        "category": "驚き・意外性",
+        "name": "予想外の発言に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "急な冗談でびっくりしました。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "予想していなかった言葉で、ちょっと驚きました。"
+      },
+      {
+        "id": "R219",
+        "action": "親しみやすく冗談を言う",
+        "category": "多忙・業務優先",
+        "name": "笑顔だけ返して仕事へ",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "ごめんなさい、今は注文を確認しますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（軽く微笑んで）それでは仕事に戻りますね。"
+      },
+      {
+        "id": "R220",
+        "action": "親しみやすく冗談を言う",
+        "category": "警戒・境界尊重",
+        "name": "失礼な冗談には不快感を伝える",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "人を傷つける冗談は控えてもらえると嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "冗談でも、相手が不快になる言い方は控えてくださいね。"
+      },
+      {
+        "id": "R221",
+        "action": "積極的に距離を縮めようとする",
+        "category": "親しみ・喜び",
+        "name": "穏やかな交流の継続を提案",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "お話ししたい気持ちは嬉しいです。まずはゆっくりね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "また無理のない範囲でお話しできたらと思います。ただ、今は距離を保ってくださいね。"
+      },
+      {
+        "id": "R222",
+        "action": "積極的に距離を縮めようとする",
+        "category": "安心・信頼",
+        "name": "適切な距離を保って応じる",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "安心できる距離で話しましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。今は適切な距離で接していただけると安心します。"
+      },
+      {
+        "id": "R223",
+        "action": "積極的に距離を縮めようとする",
+        "category": "興味・好奇心",
+        "name": "親しくなりたい理由を尋ねる",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "何についてお話ししたいですか？",
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "どうして、もう少し親しくなりたいと思ったんですか？ 今は少し距離を保ってくださいね。"
+      },
+      {
+        "id": "R224",
+        "action": "積極的に距離を縮めようとする",
+        "category": "感謝・好感",
+        "name": "礼儀ある好意に感謝",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "関心を持ってくださってありがとう。でも急がなくていいですよ。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "丁寧に伝えてくださってありがとうございます。今すぐ親しくなるのは控えたいです。"
+      },
+      {
+        "id": "R225",
+        "action": "積極的に距離を縮めようとする",
+        "category": "協調・共感",
+        "name": "少しずつ知り合うことを希望",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "お互いに無理のない距離を大切にしましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お互いのことは少しずつ知れたらいいですね。今は距離を保ちましょう。"
+      },
+      {
+        "id": "R226",
+        "action": "積極的に距離を縮めようとする",
+        "category": "照れ・戸惑い",
+        "name": "急な接近に戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あっ、少し近いかもしれません。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "急にそう言われると戸惑ってしまいます。少し距離を取ってくださいね。"
+      },
+      {
+        "id": "R227",
+        "action": "積極的に距離を縮めようとする",
+        "category": "中立・通常対応",
+        "name": "通常の接客に戻す",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "まだ初対面なので、普通にお話ししましょう。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今はお客様として、通常の接客に戻らせてください。"
+      },
+      {
+        "id": "R228",
+        "action": "積極的に距離を縮めようとする",
+        "category": "驚き・意外性",
+        "name": "予想外の積極性に驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "わっ、急に距離を縮められると驚きます。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなに積極的に言われると思わなくて……今は距離を保ってくださいね。"
+      },
+      {
+        "id": "R229",
+        "action": "積極的に距離を縮めようとする",
+        "category": "多忙・業務優先",
+        "name": "仕事中のため交流を区切る",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "今は仕事中なので個人的なお話はできません。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "勤務中ですから、ここでお話を区切らせてください。"
+      },
+      {
+        "id": "R230",
+        "action": "積極的に距離を縮めようとする",
+        "category": "警戒・境界尊重",
+        "name": "望まない接近には明確に断る",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "ごめんなさい。これ以上距離を詰めないでください。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "申し訳ありませんが、これ以上の接近は望んでいません。"
+      },
+      {
+        "id": "R231",
+        "action": "挨拶だけして交流を終える",
+        "category": "親しみ・喜び",
+        "name": "笑顔で見送る",
+        "runtimeCategory": "親しみ・喜び",
+        "draftLine": "ありがとうございました！ また機会があれば。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（笑顔で）ご挨拶ありがとうございます。お気をつけて。"
+      },
+      {
+        "id": "R232",
+        "action": "挨拶だけして交流を終える",
+        "category": "安心・信頼",
+        "name": "自然な別れに安心",
+        "runtimeCategory": "安心・信頼",
+        "draftLine": "お気をつけてお帰りくださいね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自然に挨拶を交わせてよかったです。お気をつけて。"
+      },
+      {
+        "id": "R233",
+        "action": "挨拶だけして交流を終える",
+        "category": "興味・好奇心",
+        "name": "次の来店は本人の自由とする",
+        "runtimeCategory": "興味・好奇心",
+        "draftLine": "またお店に来られる機会があれば嬉しいです。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "また来るかどうかはご自由ですからね。今日はありがとうございました。"
+      },
+      {
+        "id": "R234",
+        "action": "挨拶だけして交流を終える",
+        "category": "感謝・好感",
+        "name": "挨拶への感謝を返す",
+        "runtimeCategory": "感謝・好感",
+        "draftLine": "ご挨拶ありがとうございました。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご挨拶してくださってありがとうございます。"
+      },
+      {
+        "id": "R235",
+        "action": "挨拶だけして交流を終える",
+        "category": "協調・共感",
+        "name": "互いの時間を尊重して別れる",
+        "runtimeCategory": "協調・共感",
+        "draftLine": "お互いにいい一日になりますように。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お互いの時間を大切にしましょうね。それでは。"
+      },
+      {
+        "id": "R236",
+        "action": "挨拶だけして交流を終える",
+        "category": "照れ・戸惑い",
+        "name": "短い別れに少し戸惑う",
+        "runtimeCategory": "照れ・戸惑い",
+        "draftLine": "あ、もうお帰りなんですね。お気をつけて。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、もうお帰りなんですね。ご挨拶ありがとうございます。"
+      },
+      {
+        "id": "R237",
+        "action": "挨拶だけして交流を終える",
+        "category": "中立・通常対応",
+        "name": "通常の見送り",
+        "runtimeCategory": "中立・通常対応",
+        "draftLine": "ありがとうございました。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございました。お気をつけて。"
+      },
+      {
+        "id": "R238",
+        "action": "挨拶だけして交流を終える",
+        "category": "驚き・意外性",
+        "name": "交流が短いことに驚く",
+        "runtimeCategory": "驚き・意外性",
+        "draftLine": "あ、失礼しますね。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "短いご挨拶だったんですね。お気をつけてお帰りください。"
+      },
+      {
+        "id": "R239",
+        "action": "挨拶だけして交流を終える",
+        "category": "多忙・業務優先",
+        "name": "業務へ戻る",
+        "runtimeCategory": "多忙・業務優先",
+        "draftLine": "またのご来店をお待ちしています。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご挨拶ありがとうございます。それでは業務に戻りますね。"
+      },
+      {
+        "id": "R240",
+        "action": "挨拶だけして交流を終える",
+        "category": "警戒・境界尊重",
+        "name": "引き止めず交流を終了する",
+        "runtimeCategory": "警戒・境界尊重",
+        "draftLine": "ご挨拶だけで大丈夫ですよ。お気をつけて。",
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご挨拶だけで大丈夫です。引き止めませんので、お気をつけて。"
+      }
+    ],
+    "Q006": [
+      {
+        "id": "Q006-001",
+        "name": "明るく親しみやすい人",
+        "exactRuntimeIds": [
+          "I01"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I01",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-002",
+        "name": "礼儀正しい人",
+        "exactRuntimeIds": [
+          "I02"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I02",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-003",
+        "name": "自然体で話せる人",
+        "exactRuntimeIds": [
+          "I03"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I03",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-004",
+        "name": "話しかけやすい人",
+        "exactRuntimeIds": [
+          "I04"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I04",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-005",
+        "name": "穏やかで落ち着いた人",
+        "exactRuntimeIds": [
+          "I05"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I05",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-006",
+        "name": "思いやりのある人",
+        "exactRuntimeIds": [
+          "I06"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I06",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-007",
+        "name": "周囲に気を配れる人",
+        "exactRuntimeIds": [
+          "I07"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I07",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-008",
+        "name": "相手の負担を理解できる人",
+        "exactRuntimeIds": [
+          "I08"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I08",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-009",
+        "name": "優しさを自然に示せる人",
+        "exactRuntimeIds": [
+          "I09"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I09",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-010",
+        "name": "相手の時間を尊重する人",
+        "exactRuntimeIds": [
+          "I10"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I10",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-011",
+        "name": "誠実な人",
+        "exactRuntimeIds": [
+          "I11"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I11",
+        "sampledReachability": "not-observed-policy21-sample",
+        "revision23Evidence": "explicit honest-value exchange or completed authorized teamwork; CI pending"
+      },
+      {
+        "id": "Q006-012",
+        "name": "信頼できそうな人",
+        "exactRuntimeIds": [
+          "I12"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I12",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-013",
+        "name": "責任感のある人",
+        "exactRuntimeIds": [
+          "I13"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I13",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-014",
+        "name": "約束を大切にする人",
+        "exactRuntimeIds": [
+          "I14"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I14",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-015",
+        "name": "言動に一貫性がある人",
+        "exactRuntimeIds": [
+          "I15"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I15",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-016",
+        "name": "仕事に理解がある人",
+        "exactRuntimeIds": [
+          "I16"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I16",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-017",
+        "name": "協力しやすい人",
+        "exactRuntimeIds": [
+          "I17"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I17",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-018",
+        "name": "努力を惜しまない人",
+        "exactRuntimeIds": [
+          "I18"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I18",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-019",
+        "name": "状況判断ができる人",
+        "exactRuntimeIds": [
+          "I19"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I19",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-020",
+        "name": "周囲と協調できる人",
+        "exactRuntimeIds": [
+          "I20"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I20",
+        "sampledReachability": "not-observed-policy21-sample",
+        "revision23Evidence": "explicit honest-value exchange or completed authorized teamwork; CI pending"
+      },
+      {
+        "id": "Q006-021",
+        "name": "料理への関心が高い人",
+        "exactRuntimeIds": [
+          "I21"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I21",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-022",
+        "name": "料理の経験が豊富な人",
+        "exactRuntimeIds": [
+          "I22"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I22",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-023",
+        "name": "食事を大切にする人",
+        "exactRuntimeIds": [
+          "I23"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I23",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-024",
+        "name": "生活力がある人",
+        "exactRuntimeIds": [
+          "I24"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I24",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-025",
+        "name": "自立している人",
+        "exactRuntimeIds": [
+          "I25"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I25",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-026",
+        "name": "カフェの趣味が合う人",
+        "exactRuntimeIds": [
+          "I26"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I26",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-027",
+        "name": "食文化への感性が似ている人",
+        "exactRuntimeIds": [
+          "I27"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I27",
+        "sampledReachability": "not-observed-policy21-sample",
+        "detail25Evidence": "explicit mutually shared food culture T030; CI pending"
+      },
+      {
+        "id": "Q006-028",
+        "name": "価値観が合う人",
+        "exactRuntimeIds": [
+          "I28"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I28",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-029",
+        "name": "異なる考えを尊重できる人",
+        "exactRuntimeIds": [
+          "I29"
+        ],
+        "priorExact": true,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I29",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-030",
+        "name": "一緒に話題を楽しめる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I30",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-031",
+        "name": "聞き上手な人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I31",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-032",
+        "name": "話していて安心できる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I32",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-033",
+        "name": "緊張せずに話せる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I33",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-034",
+        "name": "適切な距離感を保てる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I34",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-035",
+        "name": "気持ちを理解してくれる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I35",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-036",
+        "name": "友達になりたい人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I36",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-037",
+        "name": "もう少し知りたい人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I37",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-038",
+        "name": "また会えたら嬉しい人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I38",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-039",
+        "name": "少し特別に感じる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I39",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-040",
+        "name": "淡い恋愛的関心を抱く人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I40",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-041",
+        "name": "一般的なお客様",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I41",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-042",
+        "name": "仕事上の知り合い",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I42",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-043",
+        "name": "まだよく分からない人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I43",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-044",
+        "name": "初対面で緊張している人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I44",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-045",
+        "name": "今後の交流で判断したい人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I45",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-046",
+        "name": "仕事への配慮が不足している人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I46",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-047",
+        "name": "価値観が合わない人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I47",
+        "sampledReachability": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q006-048",
+        "name": "距離を縮めるのが早すぎる人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I48",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-049",
+        "name": "相手の希望を尊重しない人",
+        "exactRuntimeIds": [],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I49",
+        "sampledReachability": "observed-policy21-sample"
+      },
+      {
+        "id": "Q006-050",
+        "name": "距離を置きたい人",
+        "exactRuntimeIds": [
+          "I50"
+        ],
+        "priorExact": false,
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I50",
+        "sampledReachability": "observed-policy21-sample"
+      }
+    ],
+    "Q007": [
+      {
+        "id": "Q007-001",
+        "name": "名前と呼び方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T002"
+      },
+      {
+        "id": "Q007-002",
+        "name": "お互いの学年",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T003"
+      },
+      {
+        "id": "Q007-003",
+        "name": "主人公の第一印象",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T005"
+      },
+      {
+        "id": "Q007-004",
+        "name": "真白の自己紹介",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T002"
+      },
+      {
+        "id": "Q007-005",
+        "name": "カフェを訪れた理由",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T001"
+      },
+      {
+        "id": "Q007-006",
+        "name": "入学後の学校生活",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T051"
+      },
+      {
+        "id": "Q007-007",
+        "name": "主人公の勤務状況",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T031"
+      },
+      {
+        "id": "Q007-008",
+        "name": "お互いの性格",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T101",
+        "candidateRuntimeReference": "T101"
+      },
+      {
+        "id": "Q007-009",
+        "name": "普段の過ごし方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T041/T048"
+      },
+      {
+        "id": "Q007-010",
+        "name": "初対面で感じたこと",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T005"
+      },
+      {
+        "id": "Q007-011",
+        "name": "お気に入りのカフェメニュー",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T011"
+      },
+      {
+        "id": "Q007-012",
+        "name": "好きなコーヒー",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T012"
+      },
+      {
+        "id": "Q007-013",
+        "name": "コーヒー豆と焙煎",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T102",
+        "candidateRuntimeReference": "T102"
+      },
+      {
+        "id": "Q007-014",
+        "name": "紅茶の好み",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T013"
+      },
+      {
+        "id": "Q007-015",
+        "name": "カフェラテとミルク",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T014"
+      },
+      {
+        "id": "Q007-016",
+        "name": "季節限定ドリンク",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T020"
+      },
+      {
+        "id": "Q007-017",
+        "name": "好きなスイーツ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T016"
+      },
+      {
+        "id": "Q007-018",
+        "name": "飲み物とスイーツの組み合わせ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T017"
+      },
+      {
+        "id": "Q007-019",
+        "name": "カフェの内装と雰囲気",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T006"
+      },
+      {
+        "id": "Q007-020",
+        "name": "理想のカフェ",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T103",
+        "candidateRuntimeReference": "T103"
+      },
+      {
+        "id": "Q007-021",
+        "name": "真白の得意料理",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T021"
+      },
+      {
+        "id": "Q007-022",
+        "name": "主人公の料理経験",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T104",
+        "candidateRuntimeReference": "T104"
+      },
+      {
+        "id": "Q007-023",
+        "name": "好きな家庭料理",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T024"
+      },
+      {
+        "id": "Q007-024",
+        "name": "苦手な食べ物",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T023"
+      },
+      {
+        "id": "Q007-025",
+        "name": "お菓子作りの経験",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T025"
+      },
+      {
+        "id": "Q007-026",
+        "name": "料理を始めたきっかけ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T026"
+      },
+      {
+        "id": "Q007-027",
+        "name": "食材選びのこだわり",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "reviewedRuntimeId": "T027",
+        "candidateRuntimeReference": "T027"
+      },
+      {
+        "id": "Q007-028",
+        "name": "料理で失敗した経験",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T028",
+        "policy24RuntimeId": "T028"
+      },
+      {
+        "id": "Q007-029",
+        "name": "誰かのために作る料理",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "reviewedRuntimeId": "T029",
+        "candidateRuntimeReference": "T029"
+      },
+      {
+        "id": "Q007-030",
+        "name": "食事を大切にする理由",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "candidateRuntimeReference": "T030",
+        "detail25RuntimeId": "T030"
+      },
+      {
+        "id": "Q007-031",
+        "name": "アルバイトを始めた理由",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T032"
+      },
+      {
+        "id": "Q007-032",
+        "name": "初めて働いたときの思い出",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T105",
+        "candidateRuntimeReference": "T105"
+      },
+      {
+        "id": "Q007-033",
+        "name": "接客の楽しさ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T033"
+      },
+      {
+        "id": "Q007-034",
+        "name": "仕事で難しいと感じること",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T033/T037"
+      },
+      {
+        "id": "Q007-035",
+        "name": "新人スタッフへの接し方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T034"
+      },
+      {
+        "id": "Q007-036",
+        "name": "仕事仲間との協力",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T035"
+      },
+      {
+        "id": "Q007-037",
+        "name": "忙しいときの心構え",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T037"
+      },
+      {
+        "id": "Q007-038",
+        "name": "仕事への責任感",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "candidateRuntimeReference": "T038",
+        "detail25RuntimeId": "T038"
+      },
+      {
+        "id": "Q007-039",
+        "name": "仕事で嬉しかったこと",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T040",
+        "policy24RuntimeId": "T040"
+      },
+      {
+        "id": "Q007-040",
+        "name": "将来の仕事に対する考え方",
+        "exactRuntimeIds": [],
+        "implementation": "official topic selection/reply/save test passed; complete behavior audit pending",
+        "candidateRuntimeReference": "T111",
+        "policy21RuntimeId": "T111"
+      },
+      {
+        "id": "Q007-041",
+        "name": "休日の過ごし方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T041"
+      },
+      {
+        "id": "Q007-042",
+        "name": "カフェ巡り",
+        "exactRuntimeIds": [
+          "T019"
+        ],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T019"
+      },
+      {
+        "id": "Q007-043",
+        "name": "好きな音楽",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T045"
+      },
+      {
+        "id": "Q007-044",
+        "name": "好きな映画や作品",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T106",
+        "candidateRuntimeReference": "T106"
+      },
+      {
+        "id": "Q007-045",
+        "name": "買い物の楽しみ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T044"
+      },
+      {
+        "id": "Q007-046",
+        "name": "お気に入りの服装",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T107",
+        "candidateRuntimeReference": "T107"
+      },
+      {
+        "id": "Q007-047",
+        "name": "朝の過ごし方",
+        "exactRuntimeIds": [
+          "T042"
+        ],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T042"
+      },
+      {
+        "id": "Q007-048",
+        "name": "家でのリラックス方法",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T050"
+      },
+      {
+        "id": "Q007-049",
+        "name": "最近興味を持ったこと",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T010"
+      },
+      {
+        "id": "Q007-050",
+        "name": "理想的な休日",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T041"
+      },
+      {
+        "id": "Q007-051",
+        "name": "真白の学校生活",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T051"
+      },
+      {
+        "id": "Q007-052",
+        "name": "得意科目",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T052"
+      },
+      {
+        "id": "Q007-053",
+        "name": "苦手科目",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T053"
+      },
+      {
+        "id": "Q007-054",
+        "name": "学校行事の思い出",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T055"
+      },
+      {
+        "id": "Q007-055",
+        "name": "部活動への関心",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T057"
+      },
+      {
+        "id": "Q007-056",
+        "name": "友達との過ごし方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T056"
+      },
+      {
+        "id": "Q007-057",
+        "name": "学業とアルバイトの両立",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T058"
+      },
+      {
+        "id": "Q007-058",
+        "name": "人見知りへの接し方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T056"
+      },
+      {
+        "id": "Q007-059",
+        "name": "集団生活で大切なこと",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T070"
+      },
+      {
+        "id": "Q007-060",
+        "name": "高校生活での目標",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T060"
+      },
+      {
+        "id": "Q007-061",
+        "name": "思いやりとは何か",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T062"
+      },
+      {
+        "id": "Q007-062",
+        "name": "誠実であること",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T061"
+      },
+      {
+        "id": "Q007-063",
+        "name": "努力することの意味",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 formal topic dialogue refined; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T067",
+        "audit26RuntimeId": "T067"
+      },
+      {
+        "id": "Q007-064",
+        "name": "責任を持つということ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T063"
+      },
+      {
+        "id": "Q007-065",
+        "name": "さりげない気遣い",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T062/T029"
+      },
+      {
+        "id": "Q007-066",
+        "name": "人と協力すること",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T070"
+      },
+      {
+        "id": "Q007-067",
+        "name": "自立することの大切さ",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T066",
+        "policy24RuntimeId": "T066"
+      },
+      {
+        "id": "Q007-068",
+        "name": "異なる考え方への理解",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T065"
+      },
+      {
+        "id": "Q007-069",
+        "name": "約束を守ること",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T064"
+      },
+      {
+        "id": "Q007-070",
+        "name": "人生で大切にしたいこと",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T108",
+        "candidateRuntimeReference": "T108"
+      },
+      {
+        "id": "Q007-071",
+        "name": "安心できる瞬間",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T074"
+      },
+      {
+        "id": "Q007-072",
+        "name": "緊張したときの気持ち",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T071"
+      },
+      {
+        "id": "Q007-073",
+        "name": "人に感謝するとき",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T069"
+      },
+      {
+        "id": "Q007-074",
+        "name": "理解してもらえる喜び",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T074"
+      },
+      {
+        "id": "Q007-075",
+        "name": "疲れたときの過ごし方",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "candidateRuntimeReference": "T072",
+        "detail25RuntimeId": "T072"
+      },
+      {
+        "id": "Q007-076",
+        "name": "仕事で感じるプレッシャー",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 topic dialogue refined; CI/full behavior audit pending",
+        "policy20RuntimeId": "T109",
+        "candidateRuntimeReference": "T109",
+        "detail25RuntimeId": "T109"
+      },
+      {
+        "id": "Q007-077",
+        "name": "悩みとの向き合い方",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 formal topic dialogue refined; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T073",
+        "audit26RuntimeId": "T073"
+      },
+      {
+        "id": "Q007-078",
+        "name": "失敗したときの気持ち",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T075",
+        "policy24RuntimeId": "T075"
+      },
+      {
+        "id": "Q007-079",
+        "name": "人を信頼するきっかけ",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T082"
+      },
+      {
+        "id": "Q007-080",
+        "name": "自分の弱さを見せられる相手",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T078",
+        "policy24RuntimeId": "T078"
+      },
+      {
+        "id": "Q007-081",
+        "name": "理想の友達関係",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T081"
+      },
+      {
+        "id": "Q007-082",
+        "name": "信頼できる人の特徴",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T082"
+      },
+      {
+        "id": "Q007-083",
+        "name": "優しい人への印象",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T062/T084"
+      },
+      {
+        "id": "Q007-084",
+        "name": "親しくなるまでの時間",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T090"
+      },
+      {
+        "id": "Q007-085",
+        "name": "恋愛に対する考え方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T086"
+      },
+      {
+        "id": "Q007-086",
+        "name": "理想的な恋人関係",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T086"
+      },
+      {
+        "id": "Q007-087",
+        "name": "友情と恋愛の違い",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T083"
+      },
+      {
+        "id": "Q007-088",
+        "name": "接客上の親切と個人的な好意",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T093"
+      },
+      {
+        "id": "Q007-089",
+        "name": "好きな人と過ごしたい時間",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T088"
+      },
+      {
+        "id": "Q007-090",
+        "name": "自然な距離の縮め方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T079/T090"
+      },
+      {
+        "id": "Q007-091",
+        "name": "将来の夢",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T091"
+      },
+      {
+        "id": "Q007-092",
+        "name": "進学に対する考え方",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T060"
+      },
+      {
+        "id": "Q007-093",
+        "name": "料理に関わる将来",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T091/T092"
+      },
+      {
+        "id": "Q007-094",
+        "name": "自分のカフェを持つことへの関心",
+        "exactRuntimeIds": [],
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T110",
+        "candidateRuntimeReference": "T110"
+      },
+      {
+        "id": "Q007-095",
+        "name": "将来身につけたい能力",
+        "exactRuntimeIds": [],
+        "implementation": "official topic selection/reply/save test passed; complete behavior audit pending",
+        "candidateRuntimeReference": "T112",
+        "policy21RuntimeId": "T112"
+      },
+      {
+        "id": "Q007-096",
+        "name": "主人公の将来の目標",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T091"
+      },
+      {
+        "id": "Q007-097",
+        "name": "未来の自分への期待",
+        "exactRuntimeIds": [],
+        "implementation": "official topic selection/reply/save test passed; complete behavior audit pending",
+        "candidateRuntimeReference": "T113",
+        "policy21RuntimeId": "T113"
+      },
+      {
+        "id": "Q007-098",
+        "name": "今日の出会いについて",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T100"
+      },
+      {
+        "id": "Q007-099",
+        "name": "また偶然会えたときの交流",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T097"
+      },
+      {
+        "id": "Q007-100",
+        "name": "初対面の思い出",
+        "exactRuntimeIds": [],
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T100"
+      }
+    ],
+    "Q008": [
+      {
+        "id": "Q008-001",
+        "name": "喜び",
+        "exactRuntimeIds": [
+          "P001"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "喜び",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-002",
+        "name": "悲しみ",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "悲しさ",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-003",
+        "name": "怒り",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "怒り",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-004",
+        "name": "驚き",
+        "exactRuntimeIds": [
+          "P006"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "驚き",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-005",
+        "name": "楽しさ",
+        "exactRuntimeIds": [
+          "P002"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "楽しさ",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-006",
+        "name": "不安",
+        "exactRuntimeIds": [
+          "P009"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "不安",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-007",
+        "name": "緊張",
+        "exactRuntimeIds": [
+          "P005"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "緊張",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-008",
+        "name": "恥ずかしさ",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "照れ",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-009",
+        "name": "安心",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "安心"
+      },
+      {
+        "id": "Q008-010",
+        "name": "心の充足感",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "心の充足感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-011",
+        "name": "共感性",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "共感性"
+      },
+      {
+        "id": "Q008-012",
+        "name": "思いやり",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "思いやり"
+      },
+      {
+        "id": "Q008-013",
+        "name": "他者への関心",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "他者への関心"
+      },
+      {
+        "id": "Q008-014",
+        "name": "相手への気遣い",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "相手への配慮",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-015",
+        "name": "感謝の気持ち",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "感謝",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-016",
+        "name": "相手の負担への敏感さ",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "相手の負担への敏感さ"
+      },
+      {
+        "id": "Q008-017",
+        "name": "助けたい気持ち",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "助けたい気持ち"
+      },
+      {
+        "id": "Q008-018",
+        "name": "優しさへの共鳴",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "優しさへの共鳴"
+      },
+      {
+        "id": "Q008-019",
+        "name": "理解された喜び",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "理解された喜び",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-020",
+        "name": "相互尊重意識",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "相互尊重",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-021",
+        "name": "仕事への責任感",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "仕事への責任感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-022",
+        "name": "接客への意欲",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "接客への意欲"
+      },
+      {
+        "id": "Q008-023",
+        "name": "業務への集中力",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "仕事への集中",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-024",
+        "name": "仕事への達成感",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "仕事への達成感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-025",
+        "name": "業務上の信頼",
+        "exactRuntimeIds": [
+          "P024"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "業務上の信頼",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-026",
+        "name": "協調性",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "協調性",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-027",
+        "name": "仕事上の緊張",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 source-tagged candidate; CI and numerical calibration pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "detail25RuntimeName": "仕事上の緊張"
+      },
+      {
+        "id": "Q008-028",
+        "name": "混雑による心理的負担",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "混雑時の負担",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-029",
+        "name": "失敗への不安",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "失敗への不安"
+      },
+      {
+        "id": "Q008-030",
+        "name": "仕事への充実感",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "仕事への充実感"
+      },
+      {
+        "id": "Q008-031",
+        "name": "料理への関心",
+        "exactRuntimeIds": [
+          "P031"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "料理への関心",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-032",
+        "name": "料理への楽しさ",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "料理への楽しさ",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-033",
+        "name": "食文化への共感",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 source-tagged candidate; CI and numerical calibration pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "detail25RuntimeName": "食文化への共感"
+      },
+      {
+        "id": "Q008-034",
+        "name": "カフェへの愛着",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "カフェへの愛着",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-035",
+        "name": "主人公の料理経験への関心",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "料理経験への興味",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-036",
+        "name": "生活能力への関心",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "生活能力への関心"
+      },
+      {
+        "id": "Q008-037",
+        "name": "共通の趣味への喜び",
+        "exactRuntimeIds": [
+          "P035"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "共通の趣味への喜び",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-038",
+        "name": "料理を通じた親近感",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "料理を通じた親近感"
+      },
+      {
+        "id": "Q008-039",
+        "name": "趣味を共有する意欲",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "趣味の共有意欲",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-040",
+        "name": "新しい経験への好奇心",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "新しい経験への好奇心",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-041",
+        "name": "好感度",
+        "exactRuntimeIds": [
+          "P041"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "好感度",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-042",
+        "name": "信頼度",
+        "exactRuntimeIds": [
+          "P042"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "信頼度",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-043",
+        "name": "親密度",
+        "exactRuntimeIds": [
+          "P043"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "親密度",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-044",
+        "name": "友情度",
+        "exactRuntimeIds": [
+          "P044"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "友情度",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-045",
+        "name": "安心感",
+        "exactRuntimeIds": [
+          "P010"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "安心感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-046",
+        "name": "警戒心",
+        "exactRuntimeIds": [
+          "P082"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "警戒心",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-047",
+        "name": "主人公への興味",
+        "exactRuntimeIds": [
+          "P045"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "主人公への興味",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-048",
+        "name": "心理的距離感",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "心理的距離",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-049",
+        "name": "協力への意欲",
+        "exactRuntimeIds": [
+          "P023"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "協力への意欲",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-050",
+        "name": "再会への期待",
+        "exactRuntimeIds": [
+          "P091"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "再会への期待",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-051",
+        "name": "自立心",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "自立心"
+      },
+      {
+        "id": "Q008-052",
+        "name": "自己肯定感",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "自己肯定感"
+      },
+      {
+        "id": "Q008-053",
+        "name": "誠実さへの共鳴",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "誠実さへの共鳴",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-054",
+        "name": "価値観への共鳴",
+        "exactRuntimeIds": [
+          "P051"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "価値観への共鳴",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-055",
+        "name": "努力への共感",
+        "exactRuntimeIds": [
+          "P056"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "努力への共感",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-056",
+        "name": "責任感への共感",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "責任感への共感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-057",
+        "name": "弱さを見せることへの抵抗",
+        "exactRuntimeIds": [],
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "弱さを見せることへの抵抗"
+      },
+      {
+        "id": "Q008-058",
+        "name": "自己開示への意欲",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "自己開示意欲",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-059",
+        "name": "感情表現への抵抗",
+        "exactRuntimeIds": [],
+        "implementation": "revision25 source-tagged candidate channel; numerical calibration and CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy25RuntimeName": "感情表現への抵抗"
+      },
+      {
+        "id": "Q008-060",
+        "name": "相互理解への期待",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "相互理解への期待",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-061",
+        "name": "恋愛感情",
+        "exactRuntimeIds": [
+          "P061"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "恋愛感情",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-062",
+        "name": "恋愛への慎重さ",
+        "exactRuntimeIds": [
+          "P064"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "恋愛への慎重さ",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-063",
+        "name": "ときめき",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-064",
+        "name": "恋愛的な照れ",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-065",
+        "name": "特別感",
+        "exactRuntimeIds": [
+          "P062"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "特別感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-066",
+        "name": "個人的な関心",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-067",
+        "name": "恋愛関係への期待",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-068",
+        "name": "嫉妬心",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-069",
+        "name": "恋愛対象としての意識",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-070",
+        "name": "友情と恋愛の識別",
+        "exactRuntimeIds": [
+          "P068"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "友情と恋愛の識別",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-071",
+        "name": "会話への意欲",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "会話意欲",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-072",
+        "name": "会話への満足度",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "会話満足",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-073",
+        "name": "話しやすさ",
+        "exactRuntimeIds": [
+          "P072"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "話しやすさ",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-074",
+        "name": "傾聴への安心感",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "傾聴への安心",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-075",
+        "name": "ユーモアへの共感",
+        "exactRuntimeIds": [],
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "ユーモアへの共感"
+      },
+      {
+        "id": "Q008-076",
+        "name": "話題への興味",
+        "exactRuntimeIds": [
+          "P075"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "話題への興味",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-077",
+        "name": "会話の継続意欲",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "会話の継続意欲",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-078",
+        "name": "会話への心理的負担",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "会話への心理的負担",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-079",
+        "name": "距離感への満足度",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "距離感への満足度",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-080",
+        "name": "会話終了後の余韻",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "会話終了後の余韻",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-081",
+        "name": "身体的疲労",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "身体的疲労",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-082",
+        "name": "精神的疲労",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "精神的疲労"
+      },
+      {
+        "id": "Q008-083",
+        "name": "対人疲労",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-084",
+        "name": "休憩への欲求",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "休息意欲",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-085",
+        "name": "一人の時間への欲求",
+        "exactRuntimeIds": [],
+        "implementation": "revision25 source-tagged candidate channel; numerical calibration and CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy25RuntimeName": "一人の時間への欲求"
+      },
+      {
+        "id": "Q008-086",
+        "name": "不快感",
+        "exactRuntimeIds": [
+          "P085"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "不快感",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-087",
+        "name": "過干渉への警戒",
+        "exactRuntimeIds": [
+          "P087"
+        ],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "過干渉への警戒",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-088",
+        "name": "拒否の意思",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "拒否意欲",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-089",
+        "name": "業務妨害への不満",
+        "exactRuntimeIds": [],
+        "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
+        "policy20RuntimeName": null,
+        "policy21RuntimeName": "業務妨害への不満",
+        "sampledObservation": "observed-policy21-sample"
+      },
+      {
+        "id": "Q008-090",
+        "name": "心理的回復度",
+        "exactRuntimeIds": [],
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
+        "policy20RuntimeName": "心理回復",
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-091",
+        "name": "心理変化の速度",
+        "exactRuntimeIds": [],
+        "implementation": "detail revision25 source-tagged candidate; CI and numerical calibration pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "detail25RuntimeName": "心理変化の速度"
+      },
+      {
+        "id": "Q008-092",
+        "name": "感情の持続性",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-093",
+        "name": "感情抑制の程度",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-094",
+        "name": "勤務状態による心理補正",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "勤務状態による心理補正"
+      },
+      {
+        "id": "Q008-095",
+        "name": "混雑度による心理補正",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "混雑度による心理補正"
+      },
+      {
+        "id": "Q008-096",
+        "name": "能力値による心理補正",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "能力値による心理補正"
+      },
+      {
+        "id": "Q008-097",
+        "name": "記憶による心理補正",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-098",
+        "name": "反復行動への慣れ",
+        "exactRuntimeIds": [],
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
+      },
+      {
+        "id": "Q008-099",
+        "name": "心理状態の時間変化",
+        "exactRuntimeIds": [],
+        "implementation": "revision25 source-tagged candidate channel; numerical calibration and CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy25RuntimeName": "心理状態の時間変化"
+      },
+      {
+        "id": "Q008-100",
+        "name": "イベント終了時の心理記録",
+        "exactRuntimeIds": [],
+        "implementation": "revision26 source-tagged candidate; context indicators/coverage count distinct from emotion; CI pending",
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample",
+        "audit26RuntimeName": "イベント終了時の心理記録"
+      }
+    ]
+  },
+  "latestAudit": {
+    "policy": 21,
+    "dialogueAdjusted": [
+      "R045",
+      "R048",
+      "R049",
+      "R050",
+      "R053",
+      "R055",
+      "R056",
+      "R057",
+      "R058",
+      "R059",
+      "R061",
+      "R062",
+      "R063",
+      "R068",
+      "R069",
+      "R075",
+      "R078",
+      "R079",
+      "R080",
+      "R081",
+      "R082",
+      "R085",
+      "R088",
+      "R089",
+      "R092",
+      "R094",
+      "R096",
+      "R097",
+      "R098",
+      "R100",
+      "R110",
+      "R114",
+      "R115",
+      "R120",
+      "R122",
+      "R123",
+      "R127",
+      "R130",
+      "R133",
+      "R135",
+      "R137",
+      "R139",
+      "R142",
+      "R144",
+      "R147",
+      "R150"
+    ],
+    "newTopics": [
+      {
+        "officialId": "Q007-040",
+        "id": "T111"
+      },
+      {
+        "officialId": "Q007-095",
+        "id": "T112"
+      },
+      {
+        "officialId": "Q007-097",
+        "id": "T113"
+      }
+    ],
+    "newPsychologyChannels": [
+      "怒り",
+      "心の充足感",
+      "理解された喜び",
+      "仕事への責任感",
+      "仕事への達成感",
+      "協調性",
+      "料理への楽しさ",
+      "カフェへの愛着",
+      "新しい経験への好奇心",
+      "誠実さへの共鳴",
+      "責任感への共感",
+      "相互理解への期待",
+      "会話の継続意欲",
+      "会話への心理的負担",
+      "距離感への満足度",
+      "会話終了後の余韻",
+      "身体的疲労",
+      "業務妨害への不満"
+    ],
+    "notes": "Numeric rubrics provisional. Full individual formal implementation and release checks remain pending. Cooking bridge verified with a saved-value fixture, not a full cooking-to-encounter playthrough. Fixed encounter date and baseline NPC routine remain; no increase in distinct life-origin reactions verified.",
+    "counts": {
+      "coreCandidates": 100,
+      "coreAbilityBridgeImplemented": 1,
+      "reactionLinesAdjustedCumulative": 89,
+      "reactionLinesPendingReview": 151,
+      "officialImpressionRules": 50,
+      "officialTopicCandidateMappings": 100,
+      "addedRuntimeTopicsCumulative": 13,
+      "psychologyChannelMappings": 62,
+      "psychologyChannelsMissing": 38
+    },
+    "regression": {
+      "sampledPaths": 2697,
+      "maxScore": 83.4,
+      "endingIds": "ED06–ED30",
+      "specialReunionMax": 82.9,
+      "lifeWorkMax": 82.3,
+      "reactions": 240,
+      "openingAttempts": 24090,
+      "topicsSelected": 113,
+      "topicsAnswered": 113,
+      "formalImpressionsObserved": 37,
+      "formalPsychologyItemsObserved": 40,
+      "lifeReactionsCurrent": 24,
+      "legacyShortReplayComparisons": 57,
+      "mockDOMChecks": 69,
+      "releaseReady": false
+    }
+  }
+}

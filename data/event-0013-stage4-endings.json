@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ED01",
+    "title": "心を満たす一杯",
+    "condition": "思いやりと価値観に深く共鳴する",
+    "line": "こんなに気持ちを分かち合えるなんて、嬉しいです。今日の会話、心に残りそうです。",
+    "rule": "careValues",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED02",
+    "title": "優しさが織りなす時間",
+    "condition": "お互いの優しさを理解する",
+    "line": "お互いに無理をさせないって、素敵ですね。優しい時間をありがとうございました。",
+    "rule": "mutualCare",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED03",
+    "title": "二人で紡ぐ温かな日常",
+    "condition": "生活や仕事への考え方が強く一致する",
+    "line": "暮らしや仕事で大切にしたいことが似ているんですね。また自然に話せたら嬉しいです。",
+    "rule": "lifeWork",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED04",
+    "title": "心に灯るカフェの明かり",
+    "condition": "深い安心感と信頼が生まれる",
+    "line": "落ち着いて話せる時間でした。安心してお話しできてよかったです。",
+    "rule": "deepTrust",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED05",
+    "title": "微笑みの向こうにある絆",
+    "condition": "特別な印象と自然な再会への期待が残る",
+    "line": "今日のお話、きっと思い出します。次に会える機会があったら嬉しいです。",
+    "rule": "specialReunion",
+    "rankBand": "S",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED06",
+    "title": "午後のカフェラテ",
+    "condition": "料理やカフェの趣味を共有する",
+    "line": "料理やカフェの話って楽しいですね。また話せる機会があるといいな。",
+    "rule": "foodHobby",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED07",
+    "title": "心ほどけるひととき",
+    "condition": "心地よい日常会話を楽しむ",
+    "line": "何気ない話でも、こんなに気持ちが和むんですね。ありがとうございました。",
+    "rule": "easyTalk",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED08",
+    "title": "笑顔に込めたありがとう",
+    "condition": "気遣いに対して深い感謝を抱く",
+    "line": "気にかけてくださって、本当にありがとうございます。助かりました。",
+    "rule": "gratitude",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED09",
+    "title": "香りに残る思い出",
+    "condition": "印象的な趣味交流が記憶に残る",
+    "line": "今日の趣味のお話、面白かったです。ふと思い出しそうですね。",
+    "rule": "hobbyMemory",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED10",
+    "title": "また会いたくなる午後",
+    "condition": "再会への期待が自然に高まる",
+    "line": "また偶然お会いできたら、嬉しいです。今日はありがとうございました。",
+    "rule": "reunion",
+    "rankBand": "A",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED11",
+    "title": "温かな自己紹介",
+    "condition": "誠実な自己紹介が好印象につながる",
+    "line": "丁寧に名乗ってくださってありがとう。これからもよろしくお願いしますね。",
+    "rule": "introduction",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED12",
+    "title": "カップ越しの会話",
+    "condition": "カフェで自然な会話を交わす",
+    "line": "飲み物を囲んでお話しできてよかったです。ごゆっくりどうぞ。",
+    "rule": "cafeTalk",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED13",
+    "title": "小さな協力、大きな笑顔",
+    "condition": "適切な業務協力から信頼が生まれる",
+    "line": "担当を確認して協力してくださってありがとう。次も店のルールに沿って頑張りましょう。",
+    "rule": "workHelp",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED14",
+    "title": "いつもの場所、新しい出会い",
+    "condition": "新しい友人候補として認識する",
+    "line": "こうして知り合えてよかったです。少しずつお互いを知っていけたらいいですね。",
+    "rule": "friend",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED15",
+    "title": "優しい午後の始まり",
+    "condition": "穏やかな親近感が形成される",
+    "line": "穏やかにお話しできてよかったです。今日はいい午後になりました。",
+    "rule": "warm",
+    "rankBand": "B",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED16",
+    "title": "木漏れ日のテーブル",
+    "condition": "短いながらも心地よい交流",
+    "line": "短い時間でしたけど、お話しできて嬉しかったです。",
+    "rule": "shortWarm",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED17",
+    "title": "一杯のコーヒーと挨拶",
+    "condition": "基本的な注文と会話を交わす",
+    "line": "ご注文ありがとうございました。お飲み物、ゆっくりお楽しみくださいね。",
+    "rule": "order",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED18",
+    "title": "午後二時の出会い",
+    "condition": "自然な初対面として記憶する",
+    "line": "こんにちは、そしてありがとうございました。また機会があれば。",
+    "rule": "ordinary",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED19",
+    "title": "忙しさの合間に",
+    "condition": "業務を尊重して交流する",
+    "line": "忙しいところを気遣ってくださって助かりました。ありがとうございます。",
+    "rule": "busyCare",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED20",
+    "title": "ささやかなありがとう",
+    "condition": "感謝を伝え自然に別れる",
+    "line": "お礼を伝えてくださってありがとう。お気をつけてお帰りくださいね。",
+    "rule": "thanks",
+    "rankBand": "C",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED21",
+    "title": "通りすがりのカフェ",
+    "condition": "短い来店と接客で終了する",
+    "line": "ご来店ありがとうございました。どうぞお気をつけて。",
+    "rule": "shortVisit",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED22",
+    "title": "まだ知らない君のこと",
+    "condition": "人物像を判断するには情報が少ない",
+    "line": "まだあまりお話ししていませんね。また機会があれば。",
+    "rule": "unknown",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED23",
+    "title": "小さな会釈",
+    "condition": "挨拶だけで交流を終える",
+    "line": "こんにちは。どうぞ、よい一日を。",
+    "rule": "greeting",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED24",
+    "title": "仕事に戻る背中",
+    "condition": "真白が業務へ戻るため終了する",
+    "line": "すみません、仕事に戻りますね。ごゆっくりお過ごしください。",
+    "rule": "workEnd",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED25",
+    "title": "次の一杯はいつか",
+    "condition": "次の交流は自然な機会に委ねる",
+    "line": "また機会があったら。今日はここまでにしましょうね。",
+    "rule": "futureOpen",
+    "rankBand": "D",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED26",
+    "title": "冷めてしまったコーヒー",
+    "condition": "交流の強要により不快感が残る",
+    "line": "無理に話を続けるのは控えていただけると嬉しいです。今日は失礼します。",
+    "rule": "pressure",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED27",
+    "title": "届かなかった気遣い",
+    "condition": "仕事への配慮不足で信頼が低下する",
+    "line": "今は仕事を優先させてください。ご理解いただけると助かります。",
+    "rule": "workDisruption",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED28",
+    "title": "噛み合わない言葉",
+    "condition": "価値観の押し付けによりすれ違う",
+    "line": "考え方は人それぞれだと思います。ここでお話を終わりにしますね。",
+    "rule": "imposed",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED29",
+    "title": "曇った微笑み",
+    "condition": "不適切な接近に警戒する",
+    "line": "まだ初対面ですから、距離を保っていただけると安心します。",
+    "rule": "guard",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  },
+  {
+    "id": "ED30",
+    "title": "閉じられた心の扉",
+    "condition": "明確な拒否を無視され交流を終了する",
+    "line": "これ以上はお話しできません。失礼します。",
+    "rule": "ignored",
+    "rankBand": "E",
+    "status": "approved-title-and-condition; draft-dialogue-and-numeric-gates"
+  }
+]
