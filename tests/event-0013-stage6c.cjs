@@ -433,3 +433,11 @@ console.log('stage6n: contextual R223, boundary, recorded line, replay, specific
  const q=E.load(E.save(w));q.state.history=q.state.history.filter(h=>h.source!=='T021:statement');q.state.observations=q.state.observations.filter(h=>h.source!=='T021:statement');q.state.evidence=q.state.evidence.filter(h=>h.source!=='T021:statement');A.equal(E.laterRecall(q,'hobby'),null);
 }
 console.log('stage6p supplemental: persisted recall gate, actual source, and replay passed.');
+
+
+{
+ const v18={...init,policy:18,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},18)};
+ const w=E.make(v18),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});op({type:'talk',id:'T024'});const before=w.state.relationship.信頼度;op({type:'express'});A.equal(w.state.relationship.信頼度,before+2);op({type:'talk',id:'T038'});op({type:'express'});op({type:'finish'});const f=E.finalize(w);A.ok(E.facts(w).lifeWork);A.equal(f.result.items[45].source,'confirmed-shared-life-and-work-values');A.ok(!w.state.evidence.some(e=>e.kind==='verifiedLifeSkill'));A.deepEqual(E.load(E.save(w)),w);
+ const q=E.make(v18);for(const o of [{type:'open',action:1},{type:'talk',id:'T038'},{type:'express'},{type:'finish'}])A.equal(E.step(q,o),true,JSON.stringify(o));E.finalize(q);A.equal(E.laterRecall(q,'memory').source,'T038:statement');
+}
+console.log('stage6q: explicit reciprocity, life/work evidence, and source-specific recall passed.');
