@@ -638,7 +638,8 @@
         "name": "柔らかな笑顔で挨拶",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "こんにちは！ お会いできて嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（柔らかく微笑んで）こんにちは。いらっしゃいませ。"
       },
       {
         "id": "R002",
@@ -647,7 +648,8 @@
         "name": "礼儀正しさに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "丁寧に声をかけてくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "丁寧にご挨拶くださると、こちらも安心します。こんにちは。"
       },
       {
         "id": "R003",
@@ -656,7 +658,8 @@
         "name": "来店目的に関心",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "今日はどんな飲み物をお探しですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは。今日はどんなご用件でいらしたんですか？"
       },
       {
         "id": "R004",
@@ -675,7 +678,8 @@
         "name": "落ち着いた挨拶を返す",
         "runtimeCategory": "協調・共感",
         "draftLine": "ゆっくり過ごせるようにご案内しますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（落ち着いた声で）こんにちは。どうぞごゆっくり。"
       },
       {
         "id": "R006",
@@ -684,7 +688,8 @@
         "name": "改まった挨拶に少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あっ、こちらこそ、こんにちは。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あっ、そんなに改まって……こちらこそ、こんにちは。"
       },
       {
         "id": "R007",
@@ -702,7 +707,8 @@
         "name": "予想以上に丁寧で驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "あ、気づくのが遅くなってすみません。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "まあ、そんなに丁寧にご挨拶くださるなんて。こんにちは。"
       },
       {
         "id": "R009",
@@ -711,7 +717,8 @@
         "name": "短く挨拶して業務へ",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "こんにちは。少々お待ちくださいね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは。すみません、先にこちらの注文を済ませますね。"
       },
       {
         "id": "R010",
@@ -720,7 +727,8 @@
         "name": "適切な距離で応対",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "こんにちは。ご用件だけ伺ってもよろしいですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは。こちらからご用件を伺いますね。"
       },
       {
         "id": "R011",
@@ -729,7 +737,8 @@
         "name": "明るく笑顔を返す",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "こんにちは！ 明るい声ですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（明るく微笑んで）こんにちは！"
       },
       {
         "id": "R012",
@@ -738,7 +747,8 @@
         "name": "親しみやすさに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "元気な挨拶って気持ちがいいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "明るく声をかけてくださると、こちらも話しやすいですね。"
       },
       {
         "id": "R013",
@@ -747,7 +757,8 @@
         "name": "元気な理由に興味",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "何かいいことがあったんですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "元気ですね。今日は何かいいことがあったんですか？"
       },
       {
         "id": "R014",
@@ -756,7 +767,8 @@
         "name": "店内を明るくする態度を評価",
         "runtimeCategory": "感謝・好感",
         "draftLine": "明るく声をかけてくれてありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "明るい挨拶だと、お店の雰囲気も明るくなりますね。"
       },
       {
         "id": "R015",
@@ -765,7 +777,8 @@
         "name": "同じ明るさで応じる",
         "runtimeCategory": "協調・共感",
         "draftLine": "店内でも心地よく過ごせるといいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは！ こちらも元気にお迎えしますね。"
       },
       {
         "id": "R016",
@@ -774,7 +787,8 @@
         "name": "勢いに少し戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "ふふっ、ちょっとびっくりしちゃいました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "わっ、元気ですね。ちょっとびっくりしました。"
       },
       {
         "id": "R017",
@@ -792,7 +806,8 @@
         "name": "元気な声に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "わっ、元気ですね！",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "わっ、元気な声ですね！"
       },
       {
         "id": "R019",
@@ -801,7 +816,8 @@
         "name": "手短に返事をする",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "お待たせしないよう注文を確認しますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは！ すみません、すぐ業務に戻りますね。"
       },
       {
         "id": "R020",
@@ -810,7 +826,8 @@
         "name": "声量や距離に配慮を求める",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "すみません、店内では少し声を落としていただけると助かります。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "店内なので、少し声を落としていただけると助かります。"
       },
       {
         "id": "R021",
@@ -819,7 +836,8 @@
         "name": "明るく名乗り返す",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "私は橘真白です。お話しできて嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こんにちは！ 私は橘真白です。よろしくお願いします。"
       },
       {
         "id": "R022",
@@ -828,7 +846,8 @@
         "name": "誠実な自己紹介に安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "橘真白と申します。丁寧に名乗ってくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "誠実に名乗ってくださって安心しました。橘真白です。"
       },
       {
         "id": "R023",
@@ -837,7 +856,8 @@
         "name": "名前や所属に興味",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "私は橘真白です。今日はどうしてこちらへ？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "お名前を教えてくださってありがとう。学生さんですか？ 私は橘真白です。"
       },
       {
         "id": "R024",
@@ -856,7 +876,8 @@
         "name": "状況に応じて自己紹介",
         "runtimeCategory": "協調・共感",
         "draftLine": "橘真白です。無理のない範囲でお話ししましょうね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "今は接客中なので簡単に。橘真白です。"
       },
       {
         "id": "R026",
@@ -865,7 +886,8 @@
         "name": "初対面の緊張を見せる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "えへへ、改まると少し照れますね。私は橘真白です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あ、えっと……橘真白です。初対面だと少し緊張しますね。"
       },
       {
         "id": "R027",
@@ -874,7 +896,8 @@
         "name": "必要な情報だけ伝える",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "橘真白です。よろしくお願いします。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "橘真白です。よろしくお願いします。"
       },
       {
         "id": "R028",
@@ -883,7 +906,8 @@
         "name": "突然の自己紹介に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "あ、自己紹介ですね。橘真白です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あっ、突然の自己紹介で驚きました。橘真白です。"
       },
       {
         "id": "R029",
@@ -892,7 +916,8 @@
         "name": "名前だけ伝えて業務へ",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "今は仕事中なので短く失礼します。橘真白です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "橘真白です。すみません、仕事に戻りますね。"
       },
       {
         "id": "R030",
@@ -901,7 +926,8 @@
         "name": "個人情報の詳細は控える",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "私は橘真白です。個人的なことはまだ少しずつでお願いしますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "橘真白です。詳しい個人情報は今は控えますね。"
       },
       {
         "id": "R031",
@@ -910,7 +936,8 @@
         "name": "笑顔で感謝を受け取る",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "こちらこそ！ 喜んでもらえて嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "（笑顔で）ありがとうございます。嬉しいです。"
       },
       {
         "id": "R032",
@@ -919,7 +946,8 @@
         "name": "接客が伝わったことに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "そう言っていただけると安心します。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "お役に立てたと分かって安心しました。"
       },
       {
         "id": "R033",
@@ -928,7 +956,8 @@
         "name": "何が良かったか尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "何かお役に立てましたか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "ありがとうございます。どんなところが良かったですか？"
       },
       {
         "id": "R034",
@@ -937,7 +966,8 @@
         "name": "仕事への感謝を喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "ありがとうございます。その言葉が励みになります。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "仕事への感謝の言葉、嬉しいです。ありがとうございます。"
       },
       {
         "id": "R035",
@@ -946,7 +976,8 @@
         "name": "互いに礼儀を交わす",
         "runtimeCategory": "協調・共感",
         "draftLine": "気持ちよく過ごせるようにしたいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "こちらこそ、丁寧に接してくださってありがとうございます。"
       },
       {
         "id": "R036",
@@ -955,7 +986,8 @@
         "name": "褒められて少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "えへへ、そんなに丁寧にお礼を言われると照れます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "えへへ、直接そう言われると少し照れますね。"
       },
       {
         "id": "R037",
@@ -973,7 +1005,8 @@
         "name": "直接の感謝に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "あ、ありがとうございます。そんなふうに言ってもらえるんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "あっ、わざわざお礼を伝えてくださるなんて。ありがとうございます。"
       },
       {
         "id": "R039",
@@ -982,7 +1015,8 @@
         "name": "短いお礼を伝える",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "ありがとうございます。次の注文を確認してきますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "ありがとうございます。では、業務に戻りますね。"
       },
       {
         "id": "R040",
@@ -991,7 +1025,8 @@
         "name": "接客上の親切として受け止める",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "お気遣いは嬉しいです。仕事の一環なのでどうぞお気になさらず。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "ありがとうございます。接客としてお役に立てたなら嬉しいです。"
       },
       {
         "id": "R041",
@@ -1172,7 +1207,8 @@
         "name": "分からない情報は断定しない",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "分からないことは確認してからお答えしますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "分からない豆や焙煎の情報は、確認してからお伝えしますね。"
       },
       {
         "id": "R061",
@@ -1262,7 +1298,8 @@
         "name": "アレルギー情報は確認して対応",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "食材の確認が必要なら遠慮なく言ってくださいね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy20; full behavioral audit pending",
+        "policy20Line": "アレルギーのことでしたら、材料を確認してからお答えしますね。"
       },
       {
         "id": "R071",
@@ -2806,7 +2843,8 @@
           "I01"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I01"
       },
       {
         "id": "Q006-002",
@@ -2815,7 +2853,8 @@
           "I02"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I02"
       },
       {
         "id": "Q006-003",
@@ -2824,7 +2863,8 @@
           "I03"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I03"
       },
       {
         "id": "Q006-004",
@@ -2833,7 +2873,8 @@
           "I04"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I04"
       },
       {
         "id": "Q006-005",
@@ -2842,7 +2883,8 @@
           "I05"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I05"
       },
       {
         "id": "Q006-006",
@@ -2851,7 +2893,8 @@
           "I06"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I06"
       },
       {
         "id": "Q006-007",
@@ -2860,7 +2903,8 @@
           "I07"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I07"
       },
       {
         "id": "Q006-008",
@@ -2869,7 +2913,8 @@
           "I08"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I08"
       },
       {
         "id": "Q006-009",
@@ -2878,7 +2923,8 @@
           "I09"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I09"
       },
       {
         "id": "Q006-010",
@@ -2887,7 +2933,8 @@
           "I10"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I10"
       },
       {
         "id": "Q006-011",
@@ -2896,7 +2943,8 @@
           "I11"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I11"
       },
       {
         "id": "Q006-012",
@@ -2905,7 +2953,8 @@
           "I12"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I12"
       },
       {
         "id": "Q006-013",
@@ -2914,7 +2963,8 @@
           "I13"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I13"
       },
       {
         "id": "Q006-014",
@@ -2923,7 +2973,8 @@
           "I14"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I14"
       },
       {
         "id": "Q006-015",
@@ -2932,7 +2983,8 @@
           "I15"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I15"
       },
       {
         "id": "Q006-016",
@@ -2941,7 +2993,8 @@
           "I16"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I16"
       },
       {
         "id": "Q006-017",
@@ -2950,7 +3003,8 @@
           "I17"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I17"
       },
       {
         "id": "Q006-018",
@@ -2959,7 +3013,8 @@
           "I18"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I18"
       },
       {
         "id": "Q006-019",
@@ -2968,7 +3023,8 @@
           "I19"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I19"
       },
       {
         "id": "Q006-020",
@@ -2977,7 +3033,8 @@
           "I20"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I20"
       },
       {
         "id": "Q006-021",
@@ -2986,7 +3043,8 @@
           "I21"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I21"
       },
       {
         "id": "Q006-022",
@@ -2995,7 +3053,8 @@
           "I22"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I22"
       },
       {
         "id": "Q006-023",
@@ -3004,7 +3063,8 @@
           "I23"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I23"
       },
       {
         "id": "Q006-024",
@@ -3013,7 +3073,8 @@
           "I24"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I24"
       },
       {
         "id": "Q006-025",
@@ -3022,7 +3083,8 @@
           "I25"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I25"
       },
       {
         "id": "Q006-026",
@@ -3031,7 +3093,8 @@
           "I26"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I26"
       },
       {
         "id": "Q006-027",
@@ -3040,7 +3103,8 @@
           "I27"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I27"
       },
       {
         "id": "Q006-028",
@@ -3049,7 +3113,8 @@
           "I28"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I28"
       },
       {
         "id": "Q006-029",
@@ -3058,147 +3123,168 @@
           "I29"
         ],
         "priorExact": true,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I29"
       },
       {
         "id": "Q006-030",
         "name": "一緒に話題を楽しめる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I30"
       },
       {
         "id": "Q006-031",
         "name": "聞き上手な人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I31"
       },
       {
         "id": "Q006-032",
         "name": "話していて安心できる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I32"
       },
       {
         "id": "Q006-033",
         "name": "緊張せずに話せる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I33"
       },
       {
         "id": "Q006-034",
         "name": "適切な距離感を保てる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I34"
       },
       {
         "id": "Q006-035",
         "name": "気持ちを理解してくれる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I35"
       },
       {
         "id": "Q006-036",
         "name": "友達になりたい人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I36"
       },
       {
         "id": "Q006-037",
         "name": "もう少し知りたい人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I37"
       },
       {
         "id": "Q006-038",
         "name": "また会えたら嬉しい人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I38"
       },
       {
         "id": "Q006-039",
         "name": "少し特別に感じる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I39"
       },
       {
         "id": "Q006-040",
         "name": "淡い恋愛的関心を抱く人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I40"
       },
       {
         "id": "Q006-041",
         "name": "一般的なお客様",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I41"
       },
       {
         "id": "Q006-042",
         "name": "仕事上の知り合い",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I42"
       },
       {
         "id": "Q006-043",
         "name": "まだよく分からない人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I43"
       },
       {
         "id": "Q006-044",
         "name": "初対面で緊張している人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I44"
       },
       {
         "id": "Q006-045",
         "name": "今後の交流で判断したい人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I45"
       },
       {
         "id": "Q006-046",
         "name": "仕事への配慮が不足している人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I46"
       },
       {
         "id": "Q006-047",
         "name": "価値観が合わない人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I47"
       },
       {
         "id": "Q006-048",
         "name": "距離を縮めるのが早すぎる人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I48"
       },
       {
         "id": "Q006-049",
         "name": "相手の希望を尊重しない人",
         "exactRuntimeIds": [],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I49"
       },
       {
         "id": "Q006-050",
@@ -3207,7 +3293,8 @@
           "I50"
         ],
         "priorExact": false,
-        "implementation": "pending-impression-signal-audit"
+        "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
+        "policy20Id": "I50"
       }
     ],
     "Q007": [
@@ -3825,19 +3912,22 @@
         "exactRuntimeIds": [
           "P001"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "喜び"
       },
       {
         "id": "Q008-002",
         "name": "悲しみ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "悲しさ"
       },
       {
         "id": "Q008-003",
         "name": "怒り",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "怒り"
       },
       {
         "id": "Q008-004",
@@ -3845,7 +3935,8 @@
         "exactRuntimeIds": [
           "P006"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "驚き"
       },
       {
         "id": "Q008-005",
@@ -3853,7 +3944,8 @@
         "exactRuntimeIds": [
           "P002"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "楽しさ"
       },
       {
         "id": "Q008-006",
@@ -3861,7 +3953,8 @@
         "exactRuntimeIds": [
           "P009"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "不安"
       },
       {
         "id": "Q008-007",
@@ -3869,109 +3962,127 @@
         "exactRuntimeIds": [
           "P005"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "緊張"
       },
       {
         "id": "Q008-008",
         "name": "恥ずかしさ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "照れ"
       },
       {
         "id": "Q008-009",
         "name": "安心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "安心"
       },
       {
         "id": "Q008-010",
         "name": "心の充足感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "心の充足感"
       },
       {
         "id": "Q008-011",
         "name": "共感性",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "共感性"
       },
       {
         "id": "Q008-012",
         "name": "思いやり",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "思いやり"
       },
       {
         "id": "Q008-013",
         "name": "他者への関心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "他者への関心"
       },
       {
         "id": "Q008-014",
         "name": "相手への気遣い",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "相手への配慮"
       },
       {
         "id": "Q008-015",
         "name": "感謝の気持ち",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "感謝"
       },
       {
         "id": "Q008-016",
         "name": "相手の負担への敏感さ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "相手の負担への敏感さ"
       },
       {
         "id": "Q008-017",
         "name": "助けたい気持ち",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "助けたい気持ち"
       },
       {
         "id": "Q008-018",
         "name": "優しさへの共鳴",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "優しさへの共鳴"
       },
       {
         "id": "Q008-019",
         "name": "理解された喜び",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "理解された喜び"
       },
       {
         "id": "Q008-020",
         "name": "相互尊重意識",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "相互尊重"
       },
       {
         "id": "Q008-021",
         "name": "仕事への責任感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "仕事への責任感"
       },
       {
         "id": "Q008-022",
         "name": "接客への意欲",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "接客への意欲"
       },
       {
         "id": "Q008-023",
         "name": "業務への集中力",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "仕事への集中"
       },
       {
         "id": "Q008-024",
         "name": "仕事への達成感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "仕事への達成感"
       },
       {
         "id": "Q008-025",
@@ -3979,37 +4090,43 @@
         "exactRuntimeIds": [
           "P024"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "業務上の信頼"
       },
       {
         "id": "Q008-026",
         "name": "協調性",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "協調性"
       },
       {
         "id": "Q008-027",
         "name": "仕事上の緊張",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "仕事上の緊張"
       },
       {
         "id": "Q008-028",
         "name": "混雑による心理的負担",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "混雑時の負担"
       },
       {
         "id": "Q008-029",
         "name": "失敗への不安",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "失敗への不安"
       },
       {
         "id": "Q008-030",
         "name": "仕事への充実感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "仕事への充実感"
       },
       {
         "id": "Q008-031",
@@ -4017,37 +4134,43 @@
         "exactRuntimeIds": [
           "P031"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "料理への関心"
       },
       {
         "id": "Q008-032",
         "name": "料理への楽しさ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "料理への楽しさ"
       },
       {
         "id": "Q008-033",
         "name": "食文化への共感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "食文化への共感"
       },
       {
         "id": "Q008-034",
         "name": "カフェへの愛着",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "カフェへの愛着"
       },
       {
         "id": "Q008-035",
         "name": "主人公の料理経験への関心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "料理経験への興味"
       },
       {
         "id": "Q008-036",
         "name": "生活能力への関心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "生活能力への関心"
       },
       {
         "id": "Q008-037",
@@ -4055,25 +4178,29 @@
         "exactRuntimeIds": [
           "P035"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "共通の趣味への喜び"
       },
       {
         "id": "Q008-038",
         "name": "料理を通じた親近感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "料理を通じた親近感"
       },
       {
         "id": "Q008-039",
         "name": "趣味を共有する意欲",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "趣味の共有意欲"
       },
       {
         "id": "Q008-040",
         "name": "新しい経験への好奇心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "新しい経験への好奇心"
       },
       {
         "id": "Q008-041",
@@ -4081,7 +4208,8 @@
         "exactRuntimeIds": [
           "P041"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "好感度"
       },
       {
         "id": "Q008-042",
@@ -4089,7 +4217,8 @@
         "exactRuntimeIds": [
           "P042"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "信頼度"
       },
       {
         "id": "Q008-043",
@@ -4097,7 +4226,8 @@
         "exactRuntimeIds": [
           "P043"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "親密度"
       },
       {
         "id": "Q008-044",
@@ -4105,7 +4235,8 @@
         "exactRuntimeIds": [
           "P044"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "友情度"
       },
       {
         "id": "Q008-045",
@@ -4113,7 +4244,8 @@
         "exactRuntimeIds": [
           "P010"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "安心感"
       },
       {
         "id": "Q008-046",
@@ -4121,7 +4253,8 @@
         "exactRuntimeIds": [
           "P082"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "警戒心"
       },
       {
         "id": "Q008-047",
@@ -4129,13 +4262,15 @@
         "exactRuntimeIds": [
           "P045"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "主人公への興味"
       },
       {
         "id": "Q008-048",
         "name": "心理的距離感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "心理的距離"
       },
       {
         "id": "Q008-049",
@@ -4143,7 +4278,8 @@
         "exactRuntimeIds": [
           "P023"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "協力への意欲"
       },
       {
         "id": "Q008-050",
@@ -4151,25 +4287,29 @@
         "exactRuntimeIds": [
           "P091"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "再会への期待"
       },
       {
         "id": "Q008-051",
         "name": "自立心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "自立心"
       },
       {
         "id": "Q008-052",
         "name": "自己肯定感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "自己肯定感"
       },
       {
         "id": "Q008-053",
         "name": "誠実さへの共鳴",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "誠実さへの共鳴"
       },
       {
         "id": "Q008-054",
@@ -4177,7 +4317,8 @@
         "exactRuntimeIds": [
           "P051"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "価値観への共鳴"
       },
       {
         "id": "Q008-055",
@@ -4185,37 +4326,43 @@
         "exactRuntimeIds": [
           "P056"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "努力への共感"
       },
       {
         "id": "Q008-056",
         "name": "責任感への共感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "責任感への共感"
       },
       {
         "id": "Q008-057",
         "name": "弱さを見せることへの抵抗",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "弱さを見せることへの抵抗"
       },
       {
         "id": "Q008-058",
         "name": "自己開示への意欲",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "自己開示意欲"
       },
       {
         "id": "Q008-059",
         "name": "感情表現への抵抗",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "感情表現への抵抗"
       },
       {
         "id": "Q008-060",
         "name": "相互理解への期待",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "相互理解への期待"
       },
       {
         "id": "Q008-061",
@@ -4223,7 +4370,8 @@
         "exactRuntimeIds": [
           "P061"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "恋愛感情"
       },
       {
         "id": "Q008-062",
@@ -4231,19 +4379,22 @@
         "exactRuntimeIds": [
           "P064"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "恋愛への慎重さ"
       },
       {
         "id": "Q008-063",
         "name": "ときめき",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "ときめき"
       },
       {
         "id": "Q008-064",
         "name": "恋愛的な照れ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "恋愛的な照れ"
       },
       {
         "id": "Q008-065",
@@ -4251,31 +4402,36 @@
         "exactRuntimeIds": [
           "P062"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "特別感"
       },
       {
         "id": "Q008-066",
         "name": "個人的な関心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "個人的な関心"
       },
       {
         "id": "Q008-067",
         "name": "恋愛関係への期待",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "恋愛関係への期待"
       },
       {
         "id": "Q008-068",
         "name": "嫉妬心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "嫉妬心"
       },
       {
         "id": "Q008-069",
         "name": "恋愛対象としての意識",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "恋愛対象としての意識"
       },
       {
         "id": "Q008-070",
@@ -4283,19 +4439,22 @@
         "exactRuntimeIds": [
           "P068"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "友情と恋愛の識別"
       },
       {
         "id": "Q008-071",
         "name": "会話への意欲",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "会話意欲"
       },
       {
         "id": "Q008-072",
         "name": "会話への満足度",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "会話満足"
       },
       {
         "id": "Q008-073",
@@ -4303,19 +4462,22 @@
         "exactRuntimeIds": [
           "P072"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "話しやすさ"
       },
       {
         "id": "Q008-074",
         "name": "傾聴への安心感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "傾聴への安心"
       },
       {
         "id": "Q008-075",
         "name": "ユーモアへの共感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "ユーモアへの共感"
       },
       {
         "id": "Q008-076",
@@ -4323,61 +4485,71 @@
         "exactRuntimeIds": [
           "P075"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "話題への興味"
       },
       {
         "id": "Q008-077",
         "name": "会話の継続意欲",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "会話の継続意欲"
       },
       {
         "id": "Q008-078",
         "name": "会話への心理的負担",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "会話への心理的負担"
       },
       {
         "id": "Q008-079",
         "name": "距離感への満足度",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "距離感への満足度"
       },
       {
         "id": "Q008-080",
         "name": "会話終了後の余韻",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "会話終了後の余韻"
       },
       {
         "id": "Q008-081",
         "name": "身体的疲労",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "身体的疲労"
       },
       {
         "id": "Q008-082",
         "name": "精神的疲労",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "精神的疲労"
       },
       {
         "id": "Q008-083",
         "name": "対人疲労",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "対人疲労"
       },
       {
         "id": "Q008-084",
         "name": "休憩への欲求",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "休息意欲"
       },
       {
         "id": "Q008-085",
         "name": "一人の時間への欲求",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "一人の時間への欲求"
       },
       {
         "id": "Q008-086",
@@ -4385,7 +4557,8 @@
         "exactRuntimeIds": [
           "P085"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "不快感"
       },
       {
         "id": "Q008-087",
@@ -4393,115 +4566,145 @@
         "exactRuntimeIds": [
           "P087"
         ],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "過干渉への警戒"
       },
       {
         "id": "Q008-088",
         "name": "拒否の意思",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "拒否意欲"
       },
       {
         "id": "Q008-089",
         "name": "業務妨害への不満",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "業務妨害への不満"
       },
       {
         "id": "Q008-090",
         "name": "心理的回復度",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "心理回復"
       },
       {
         "id": "Q008-091",
         "name": "心理変化の速度",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "心理変化の速度"
       },
       {
         "id": "Q008-092",
         "name": "感情の持続性",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "感情の持続性"
       },
       {
         "id": "Q008-093",
         "name": "感情抑制の程度",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "感情抑制の程度"
       },
       {
         "id": "Q008-094",
         "name": "勤務状態による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "勤務状態による心理補正"
       },
       {
         "id": "Q008-095",
         "name": "混雑度による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "混雑度による心理補正"
       },
       {
         "id": "Q008-096",
         "name": "能力値による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "能力値による心理補正"
       },
       {
         "id": "Q008-097",
         "name": "記憶による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "記憶による心理補正"
       },
       {
         "id": "Q008-098",
         "name": "反復行動への慣れ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "反復行動への慣れ"
       },
       {
         "id": "Q008-099",
         "name": "心理状態の時間変化",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "心理状態の時間変化"
       },
       {
         "id": "Q008-100",
         "name": "イベント終了時の心理記録",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-psychology-audit"
+        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "policy20RuntimeName": "イベント終了時の心理記録"
       }
     ]
   },
   "latestAudit": {
-    "policy": 19,
+    "policy": 20,
     "dialogueAdjusted": [
-      "R004",
-      "R024",
-      "R044",
-      "R104",
-      "R124",
-      "R223"
+      "R001",
+      "R002",
+      "R003",
+      "R005",
+      "R006",
+      "R008",
+      "R009",
+      "R010",
+      "R011",
+      "R012",
+      "R013",
+      "R014",
+      "R015",
+      "R016",
+      "R018",
+      "R019",
+      "R020",
+      "R021",
+      "R022",
+      "R023",
+      "R025",
+      "R026",
+      "R027",
+      "R028",
+      "R029",
+      "R030",
+      "R031",
+      "R032",
+      "R033",
+      "R034",
+      "R035",
+      "R036",
+      "R038",
+      "R039",
+      "R040",
+      "R060",
+      "R070"
     ],
-    "topicValueExchanges": [
-      "T027",
-      "T029"
-    ],
-    "regression": {
-      "sampledPaths": 2535,
-      "maximumScore": 83.4,
-      "endingIds": "ED06–ED30",
-      "reactionIds": 240,
-      "openingAttempts": 24090,
-      "topicSelections": 100,
-      "topicReplies": 100,
-      "legacyShortReplays": 51,
-      "mockDOMChecks": 67,
-      "specialReunionMax": 82.9,
-      "lifeWorkMax": 82.3
-    },
-    "note": "Recovered source entries do not imply complete implementation. S endings remain unobserved."
+    "impressions": 50,
+    "psychologySnapshot": 100,
+    "note": "No claim of completed behaviors or all impressions reachable. Source-aware snapshots separate names from measured values."
   }
 }
