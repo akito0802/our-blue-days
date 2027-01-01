@@ -2944,7 +2944,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I01"
+        "policy20Id": "I01",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-002",
@@ -2954,7 +2955,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I02"
+        "policy20Id": "I02",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-003",
@@ -2964,7 +2966,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I03"
+        "policy20Id": "I03",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-004",
@@ -2974,7 +2977,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I04"
+        "policy20Id": "I04",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-005",
@@ -2984,7 +2988,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I05"
+        "policy20Id": "I05",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-006",
@@ -2994,7 +2999,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I06"
+        "policy20Id": "I06",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-007",
@@ -3004,7 +3010,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I07"
+        "policy20Id": "I07",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-008",
@@ -3014,7 +3021,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I08"
+        "policy20Id": "I08",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-009",
@@ -3024,7 +3032,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I09"
+        "policy20Id": "I09",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-010",
@@ -3034,7 +3043,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I10"
+        "policy20Id": "I10",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-011",
@@ -3044,7 +3054,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I11"
+        "policy20Id": "I11",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-012",
@@ -3054,7 +3065,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I12"
+        "policy20Id": "I12",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-013",
@@ -3064,7 +3076,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I13"
+        "policy20Id": "I13",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-014",
@@ -3074,7 +3087,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I14"
+        "policy20Id": "I14",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-015",
@@ -3084,7 +3098,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I15"
+        "policy20Id": "I15",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-016",
@@ -3094,7 +3109,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I16"
+        "policy20Id": "I16",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-017",
@@ -3104,7 +3120,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I17"
+        "policy20Id": "I17",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-018",
@@ -3114,7 +3131,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I18"
+        "policy20Id": "I18",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-019",
@@ -3124,7 +3142,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I19"
+        "policy20Id": "I19",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-020",
@@ -3134,7 +3153,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I20"
+        "policy20Id": "I20",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-021",
@@ -3144,7 +3164,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I21"
+        "policy20Id": "I21",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-022",
@@ -3154,7 +3175,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I22"
+        "policy20Id": "I22",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-023",
@@ -3164,7 +3186,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I23"
+        "policy20Id": "I23",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-024",
@@ -3174,7 +3197,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I24"
+        "policy20Id": "I24",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-025",
@@ -3184,7 +3208,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I25"
+        "policy20Id": "I25",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-026",
@@ -3194,7 +3219,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I26"
+        "policy20Id": "I26",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-027",
@@ -3204,7 +3230,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I27"
+        "policy20Id": "I27",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-028",
@@ -3214,7 +3241,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I28"
+        "policy20Id": "I28",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-029",
@@ -3224,7 +3252,8 @@
         ],
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I29"
+        "policy20Id": "I29",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-030",
@@ -3232,7 +3261,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I30"
+        "policy20Id": "I30",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-031",
@@ -3240,7 +3270,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I31"
+        "policy20Id": "I31",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-032",
@@ -3248,7 +3279,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I32"
+        "policy20Id": "I32",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-033",
@@ -3256,7 +3288,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I33"
+        "policy20Id": "I33",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-034",
@@ -3264,7 +3297,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I34"
+        "policy20Id": "I34",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-035",
@@ -3272,7 +3306,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I35"
+        "policy20Id": "I35",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-036",
@@ -3280,7 +3315,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I36"
+        "policy20Id": "I36",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-037",
@@ -3288,7 +3324,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I37"
+        "policy20Id": "I37",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-038",
@@ -3296,7 +3333,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I38"
+        "policy20Id": "I38",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-039",
@@ -3304,7 +3342,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I39"
+        "policy20Id": "I39",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-040",
@@ -3312,7 +3351,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I40"
+        "policy20Id": "I40",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-041",
@@ -3320,7 +3360,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I41"
+        "policy20Id": "I41",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-042",
@@ -3328,7 +3369,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I42"
+        "policy20Id": "I42",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-043",
@@ -3336,7 +3378,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I43"
+        "policy20Id": "I43",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-044",
@@ -3344,7 +3387,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I44"
+        "policy20Id": "I44",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-045",
@@ -3352,7 +3396,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I45"
+        "policy20Id": "I45",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-046",
@@ -3360,7 +3405,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I46"
+        "policy20Id": "I46",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-047",
@@ -3368,7 +3414,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I47"
+        "policy20Id": "I47",
+        "sampledReachability": "not-observed-policy20-sample"
       },
       {
         "id": "Q006-048",
@@ -3376,7 +3423,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I48"
+        "policy20Id": "I48",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-049",
@@ -3384,7 +3432,8 @@
         "exactRuntimeIds": [],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I49"
+        "policy20Id": "I49",
+        "sampledReachability": "observed-policy20-sample"
       },
       {
         "id": "Q006-050",
@@ -3394,7 +3443,8 @@
         ],
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
-        "policy20Id": "I50"
+        "policy20Id": "I50",
+        "sampledReachability": "observed-policy20-sample"
       }
     ],
     "Q007": [
@@ -4968,6 +5018,23 @@
       "Q008Unmapped": 56,
       "Q005Policy20Lines": 37,
       "Q005Policy19Or20Lines": 43
+    },
+    "regression": {
+      "sampledPaths": 2643,
+      "maxScore": 83.4,
+      "endingIds": "ED06–ED30",
+      "specialReunionMax": 82.9,
+      "lifeWorkMax": 82.3,
+      "reactions": 240,
+      "openingAttempts": 24090,
+      "topicsSelected": 110,
+      "topicsAnswered": 110,
+      "formalImpressionsObserved": 34,
+      "formalPsychologyItemsObserved": 23,
+      "lifeReactionsCurrent": 24,
+      "legacyShortReplayComparisons": 54,
+      "mockDOMChecks": 67,
+      "releaseReady": false
     }
   }
 }
