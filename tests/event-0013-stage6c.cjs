@@ -466,3 +466,13 @@ console.log('stage6r: official reaction R223 and food-values evidence/recall pas
  const r=E.make(v20);A.equal(E.step(r,{type:'open',action:23}),true);A.equal(E.step(r,{type:'boundary',respect:false}),true);A.equal(E.finalize(r).ending.id,'ED30');A.ok(r.state.impressions.some(x=>x.id==='I49'&&x.name==='相手の希望を尊重しない人'));A.deepEqual(E.load(E.save(r)),r);
 }
 console.log('stage6s: official impression IDs, source-aware psychology snapshot, and food safety contextual response passed.');
+
+
+{
+ const v20={...init,policy:20,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},20)};
+ for(let n=101;n<=110;n++){
+ const id='T'+n,w=E.make(v20),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));op({type:'open',action:3});if(!E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id))){for(const k of ['T001','T004','T005','T006','T007','T008','T009','T010','T011','T014','T015']){op({type:'talk',id:k});op({type:'respond',kind:'respect'})}op({type:'break'});}
+ A.ok(E.engine.groups(w.state).some(g=>E.engine.choices(w.state,g).some(t=>t.id===id)),id);op({type:'talk',id});if(n===108){op({type:'express'});}else op({type:'respond',kind:'listen'});op({type:'finish'});const f=E.finalize(w);A.ok(w.state.history.filter(h=>h.topicId===id&&h.speaker==='mashiro').length>=2);if(n===108){A.equal(f.result.items[49].source,'explicit-mutual-life-principle');A.equal(E.laterRecall(w,'memory').source,'T108:statement');}A.deepEqual(E.load(E.save(w)),w);
+ }const old=E.make({...v20,policy:19});A.equal(E.step(old,{type:'open',action:3}),true);A.equal(E.step(old,{type:'talk',id:'T101'}),false);
+}
+console.log('stage6s supplemental: ten official topic additions visible and replayable.');
