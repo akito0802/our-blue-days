@@ -33,601 +33,701 @@
         "id": "Q003-001",
         "name": "自然な初対面の挨拶",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:1/2"
       },
       {
         "id": "Q003-002",
         "name": "主人公の自己紹介",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:3,T002:statement"
       },
       {
         "id": "Q003-003",
         "name": "真白の自己紹介",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:3,T002:statement"
       },
       {
         "id": "Q003-004",
         "name": "お互いの名前の認識",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "knownName/knownHerName"
       },
       {
         "id": "Q003-005",
         "name": "呼び方の確認",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "addressOptions"
       },
       {
         "id": "Q003-006",
         "name": "学年についての交流",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T003"
       },
       {
         "id": "Q003-007",
         "name": "初対面の緊張感",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:21"
       },
       {
         "id": "Q003-008",
         "name": "来店目的の確認",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T001"
       },
       {
         "id": "Q003-009",
         "name": "主人公の勤務状況の認識",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T031,initialWork"
       },
       {
         "id": "Q003-010",
         "name": "お互いの第一印象",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "impressions"
       },
       {
         "id": "Q003-011",
         "name": "店内の雰囲気についての交流",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T006"
       },
       {
         "id": "Q003-012",
         "name": "メニューの紹介",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T011"
       },
       {
         "id": "Q003-013",
         "name": "おすすめ商品の紹介",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T011"
       },
       {
         "id": "Q003-014",
         "name": "飲み物の好み",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T012/T013/T015"
       },
       {
         "id": "Q003-015",
         "name": "コーヒーについての交流",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T012/T102"
       },
       {
         "id": "Q003-016",
         "name": "紅茶についての交流",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T013"
       },
       {
         "id": "Q003-017",
         "name": "スイーツについての交流",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T016"
       },
       {
         "id": "Q003-018",
         "name": "注文時の会話",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T008"
       },
       {
         "id": "Q003-019",
         "name": "接客への感謝",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "open:4,T009"
       },
       {
         "id": "Q003-020",
         "name": "カフェ文化への関心",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T019/T103"
       },
       {
         "id": "Q003-021",
         "name": "得意料理",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T021"
       },
       {
         "id": "Q003-022",
         "name": "好きな料理",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T022"
       },
       {
         "id": "Q003-023",
         "name": "苦手な食べ物",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T023"
       },
       {
         "id": "Q003-024",
         "name": "家庭料理への関心",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T024"
       },
       {
         "id": "Q003-025",
         "name": "お菓子作り",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T025"
       },
       {
         "id": "Q003-026",
         "name": "料理の経験",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T104"
       },
       {
         "id": "Q003-027",
         "name": "食材へのこだわり",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T027"
       },
       {
         "id": "Q003-028",
         "name": "料理の失敗談",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T028"
       },
       {
         "id": "Q003-029",
         "name": "料理を通じた気遣い",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T029"
       },
       {
         "id": "Q003-030",
         "name": "食事に対する価値観",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T030"
       },
       {
         "id": "Q003-031",
         "name": "アルバイト経験",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T031"
       },
       {
         "id": "Q003-032",
         "name": "仕事を始めた理由",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T032"
       },
       {
         "id": "Q003-033",
         "name": "接客業務への理解",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T033"
       },
       {
         "id": "Q003-034",
         "name": "新人スタッフへの配慮",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T034/T105"
       },
       {
         "id": "Q003-035",
         "name": "業務上の協力",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "cooperate:check"
       },
       {
         "id": "Q003-036",
         "name": "清掃・片付けへの姿勢",
         "priorExact": true,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T036"
       },
       {
         "id": "Q003-037",
         "name": "混雑時の状況判断",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T037"
       },
       {
         "id": "Q003-038",
         "name": "仕事への責任感",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T038"
       },
       {
         "id": "Q003-039",
         "name": "失敗から学ぶ姿勢",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T028/T067"
       },
       {
         "id": "Q003-040",
         "name": "働くことへの価値観",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T038"
       },
       {
         "id": "Q003-041",
         "name": "休日の過ごし方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T041"
       },
       {
         "id": "Q003-042",
         "name": "カフェ巡りの趣味",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T019"
       },
       {
         "id": "Q003-043",
         "name": "買い物についての交流",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T044"
       },
       {
         "id": "Q003-044",
         "name": "好きな音楽",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T045"
       },
       {
         "id": "Q003-045",
         "name": "読書への関心",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T046"
       },
       {
         "id": "Q003-046",
         "name": "日常の楽しみ",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T041/T050"
       },
       {
         "id": "Q003-047",
         "name": "生活習慣",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T048"
       },
       {
         "id": "Q003-048",
         "name": "家庭での過ごし方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T049"
       },
       {
         "id": "Q003-049",
         "name": "最近興味を持ったこと",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T010"
       },
       {
         "id": "Q003-050",
         "name": "理想的な休日",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T041"
       },
       {
         "id": "Q003-051",
         "name": "学校生活についての交流",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T051"
       },
       {
         "id": "Q003-052",
         "name": "得意科目",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T052"
       },
       {
         "id": "Q003-053",
         "name": "苦手科目",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T053"
       },
       {
         "id": "Q003-054",
         "name": "学校行事",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T055"
       },
       {
         "id": "Q003-055",
         "name": "部活動への関心",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T057"
       },
       {
         "id": "Q003-056",
         "name": "友人関係",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T056"
       },
       {
         "id": "Q003-057",
         "name": "仕事と学業の両立",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T058"
       },
       {
         "id": "Q003-058",
         "name": "人との接し方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T101/T056"
       },
       {
         "id": "Q003-059",
         "name": "集団生活への考え方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T055/T070"
       },
       {
         "id": "Q003-060",
         "name": "学校生活で大切にすること",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T060"
       },
       {
         "id": "Q003-061",
         "name": "思いやりへの価値観",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T062"
       },
       {
         "id": "Q003-062",
         "name": "誠実さへの価値観",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T061"
       },
       {
         "id": "Q003-063",
         "name": "努力に対する考え方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T067"
       },
       {
         "id": "Q003-064",
         "name": "責任感への理解",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T063"
       },
       {
         "id": "Q003-065",
         "name": "他人への気遣い",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T062/T029"
       },
       {
         "id": "Q003-066",
         "name": "協調性への理解",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T070"
       },
       {
         "id": "Q003-067",
         "name": "自立心への理解",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T066"
       },
       {
         "id": "Q003-068",
         "name": "相手を尊重する姿勢",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T065/T080"
       },
       {
         "id": "Q003-069",
         "name": "約束への考え方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T064"
       },
       {
         "id": "Q003-070",
         "name": "人生で大切にしたいこと",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T108"
       },
       {
         "id": "Q003-071",
         "name": "初対面時の安心感",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "openingReaction,psychology:安心感"
       },
       {
         "id": "Q003-072",
         "name": "緊張の緩和",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:緊張"
       },
       {
         "id": "Q003-073",
         "name": "楽しい会話による喜び",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:喜び/楽しさ"
       },
       {
         "id": "Q003-074",
         "name": "気遣いへの感謝",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:感謝"
       },
       {
         "id": "Q003-075",
         "name": "理解されることへの喜び",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "mutualTrustFeedback"
       },
       {
         "id": "Q003-076",
         "name": "仕事中の心理的負担",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:混雑時の負担"
       },
       {
         "id": "Q003-077",
         "name": "悩みへの共感",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T073/T076"
       },
       {
         "id": "Q003-078",
         "name": "失敗への不安",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T075"
       },
       {
         "id": "Q003-079",
         "name": "信頼感の形成",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "relationship:信頼度"
       },
       {
         "id": "Q003-080",
         "name": "心理的距離の変化",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:心理的距離"
       },
       {
         "id": "Q003-081",
         "name": "理想的な友人関係",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T081"
       },
       {
         "id": "Q003-082",
         "name": "信頼できる相手",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T082"
       },
       {
         "id": "Q003-083",
         "name": "親しみやすさへの評価",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "impressions:I01/I04"
       },
       {
         "id": "Q003-084",
         "name": "優しさへの好感",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "psychology:優しさへの反応"
       },
       {
         "id": "Q003-085",
         "name": "恋愛に対する考え方",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T086"
       },
       {
         "id": "Q003-086",
         "name": "理想的な恋愛関係",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T086"
       },
       {
         "id": "Q003-087",
         "name": "友情と恋愛の区別",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T083"
       },
       {
         "id": "Q003-088",
         "name": "仕事上の親切と個人的好意の区別",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "T093"
       },
       {
         "id": "Q003-089",
         "name": "自然な親密度の変化",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "relationship:親密度"
       },
       {
         "id": "Q003-090",
         "name": "再会への期待",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "promise/concrete"
       },
       {
         "id": "Q003-091",
         "name": "料理能力との連動",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "missing-browser-ability-bridge",
+        "candidateRuntimeReference": "abilities:cooking (not browser-wired)"
       },
       {
         "id": "Q003-092",
         "name": "対人能力との連動",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "abilities:social (browser input; effect audit pending)"
       },
       {
         "id": "Q003-093",
         "name": "生活能力との連動",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "missing-browser-ability-bridge",
+        "candidateRuntimeReference": "abilities:life (not browser-wired)"
       },
       {
         "id": "Q003-094",
         "name": "アルバイト経験との連動",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "initial.workExperience"
       },
       {
         "id": "Q003-095",
         "name": "店内混雑状況との連動",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "initialWork.crowded"
       },
       {
         "id": "Q003-096",
         "name": "仕事中と休憩中の会話分離",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "takeBreak/updateWork"
       },
       {
         "id": "Q003-097",
         "name": "初対面時の行動記録",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "ops/history"
       },
       {
         "id": "Q003-098",
         "name": "会話内容と第一印象の保存",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "memory:12/13/20/41/42/43"
       },
       {
         "id": "Q003-099",
         "name": "後続イベントへの記憶連携",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "laterRecall"
       },
       {
         "id": "Q003-100",
         "name": "自然なイベント終了",
         "priorExact": false,
-        "implementation": "pending-behavior-audit"
+        "implementation": "candidate-mapping; behavior verification pending",
+        "candidateRuntimeReference": "finish"
       }
     ],
     "Q005": [
@@ -3302,254 +3402,295 @@
         "id": "Q007-001",
         "name": "名前と呼び方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T002"
       },
       {
         "id": "Q007-002",
         "name": "お互いの学年",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T003"
       },
       {
         "id": "Q007-003",
         "name": "主人公の第一印象",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T005"
       },
       {
         "id": "Q007-004",
         "name": "真白の自己紹介",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T002"
       },
       {
         "id": "Q007-005",
         "name": "カフェを訪れた理由",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T001"
       },
       {
         "id": "Q007-006",
         "name": "入学後の学校生活",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T051"
       },
       {
         "id": "Q007-007",
         "name": "主人公の勤務状況",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T031"
       },
       {
         "id": "Q007-008",
         "name": "お互いの性格",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T101"
+        "policy20RuntimeId": "T101",
+        "candidateRuntimeReference": "T101"
       },
       {
         "id": "Q007-009",
         "name": "普段の過ごし方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T041/T048"
       },
       {
         "id": "Q007-010",
         "name": "初対面で感じたこと",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T005"
       },
       {
         "id": "Q007-011",
         "name": "お気に入りのカフェメニュー",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T011"
       },
       {
         "id": "Q007-012",
         "name": "好きなコーヒー",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T012"
       },
       {
         "id": "Q007-013",
         "name": "コーヒー豆と焙煎",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T102"
+        "policy20RuntimeId": "T102",
+        "candidateRuntimeReference": "T102"
       },
       {
         "id": "Q007-014",
         "name": "紅茶の好み",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T013"
       },
       {
         "id": "Q007-015",
         "name": "カフェラテとミルク",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T014"
       },
       {
         "id": "Q007-016",
         "name": "季節限定ドリンク",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T020"
       },
       {
         "id": "Q007-017",
         "name": "好きなスイーツ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T016"
       },
       {
         "id": "Q007-018",
         "name": "飲み物とスイーツの組み合わせ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T017"
       },
       {
         "id": "Q007-019",
         "name": "カフェの内装と雰囲気",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T006"
       },
       {
         "id": "Q007-020",
         "name": "理想のカフェ",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T103"
+        "policy20RuntimeId": "T103",
+        "candidateRuntimeReference": "T103"
       },
       {
         "id": "Q007-021",
         "name": "真白の得意料理",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T021"
       },
       {
         "id": "Q007-022",
         "name": "主人公の料理経験",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T104"
+        "policy20RuntimeId": "T104",
+        "candidateRuntimeReference": "T104"
       },
       {
         "id": "Q007-023",
         "name": "好きな家庭料理",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T024"
       },
       {
         "id": "Q007-024",
         "name": "苦手な食べ物",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T023"
       },
       {
         "id": "Q007-025",
         "name": "お菓子作りの経験",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T025"
       },
       {
         "id": "Q007-026",
         "name": "料理を始めたきっかけ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T026"
       },
       {
         "id": "Q007-027",
         "name": "食材選びのこだわり",
         "exactRuntimeIds": [],
-        "implementation": "explicit value exchange added in policy19; full behavioral audit pending",
-        "reviewedRuntimeId": "T027"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "reviewedRuntimeId": "T027",
+        "candidateRuntimeReference": "T027"
       },
       {
         "id": "Q007-028",
         "name": "料理で失敗した経験",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T028"
       },
       {
         "id": "Q007-029",
         "name": "誰かのために作る料理",
         "exactRuntimeIds": [],
-        "implementation": "explicit value exchange added in policy19; full behavioral audit pending",
-        "reviewedRuntimeId": "T029"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "reviewedRuntimeId": "T029",
+        "candidateRuntimeReference": "T029"
       },
       {
         "id": "Q007-030",
         "name": "食事を大切にする理由",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T030"
       },
       {
         "id": "Q007-031",
         "name": "アルバイトを始めた理由",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T032"
       },
       {
         "id": "Q007-032",
         "name": "初めて働いたときの思い出",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T105"
+        "policy20RuntimeId": "T105",
+        "candidateRuntimeReference": "T105"
       },
       {
         "id": "Q007-033",
         "name": "接客の楽しさ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T033"
       },
       {
         "id": "Q007-034",
         "name": "仕事で難しいと感じること",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T033/T037"
       },
       {
         "id": "Q007-035",
         "name": "新人スタッフへの接し方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T034"
       },
       {
         "id": "Q007-036",
         "name": "仕事仲間との協力",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T035"
       },
       {
         "id": "Q007-037",
         "name": "忙しいときの心構え",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T037"
       },
       {
         "id": "Q007-038",
         "name": "仕事への責任感",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T038"
       },
       {
         "id": "Q007-039",
         "name": "仕事で嬉しかったこと",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T040"
       },
       {
         "id": "Q007-040",
         "name": "将来の仕事に対する考え方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "no adequate candidate identified",
+        "candidateRuntimeReference": null
       },
       {
         "id": "Q007-041",
         "name": "休日の過ごし方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T041"
       },
       {
         "id": "Q007-042",
@@ -3557,33 +3698,38 @@
         "exactRuntimeIds": [
           "T019"
         ],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T019"
       },
       {
         "id": "Q007-043",
         "name": "好きな音楽",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T045"
       },
       {
         "id": "Q007-044",
         "name": "好きな映画や作品",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T106"
+        "policy20RuntimeId": "T106",
+        "candidateRuntimeReference": "T106"
       },
       {
         "id": "Q007-045",
         "name": "買い物の楽しみ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T044"
       },
       {
         "id": "Q007-046",
         "name": "お気に入りの服装",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T107"
+        "policy20RuntimeId": "T107",
+        "candidateRuntimeReference": "T107"
       },
       {
         "id": "Q007-047",
@@ -3591,328 +3737,382 @@
         "exactRuntimeIds": [
           "T042"
         ],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T042"
       },
       {
         "id": "Q007-048",
         "name": "家でのリラックス方法",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T050"
       },
       {
         "id": "Q007-049",
         "name": "最近興味を持ったこと",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T010"
       },
       {
         "id": "Q007-050",
         "name": "理想的な休日",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T041"
       },
       {
         "id": "Q007-051",
         "name": "真白の学校生活",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T051"
       },
       {
         "id": "Q007-052",
         "name": "得意科目",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T052"
       },
       {
         "id": "Q007-053",
         "name": "苦手科目",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T053"
       },
       {
         "id": "Q007-054",
         "name": "学校行事の思い出",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T055"
       },
       {
         "id": "Q007-055",
         "name": "部活動への関心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T057"
       },
       {
         "id": "Q007-056",
         "name": "友達との過ごし方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T056"
       },
       {
         "id": "Q007-057",
         "name": "学業とアルバイトの両立",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T058"
       },
       {
         "id": "Q007-058",
         "name": "人見知りへの接し方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T056"
       },
       {
         "id": "Q007-059",
         "name": "集団生活で大切なこと",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T070"
       },
       {
         "id": "Q007-060",
         "name": "高校生活での目標",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T060"
       },
       {
         "id": "Q007-061",
         "name": "思いやりとは何か",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T062"
       },
       {
         "id": "Q007-062",
         "name": "誠実であること",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T061"
       },
       {
         "id": "Q007-063",
         "name": "努力することの意味",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T067"
       },
       {
         "id": "Q007-064",
         "name": "責任を持つということ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T063"
       },
       {
         "id": "Q007-065",
         "name": "さりげない気遣い",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T062/T029"
       },
       {
         "id": "Q007-066",
         "name": "人と協力すること",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T070"
       },
       {
         "id": "Q007-067",
         "name": "自立することの大切さ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T066"
       },
       {
         "id": "Q007-068",
         "name": "異なる考え方への理解",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T065"
       },
       {
         "id": "Q007-069",
         "name": "約束を守ること",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T064"
       },
       {
         "id": "Q007-070",
         "name": "人生で大切にしたいこと",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T108"
+        "policy20RuntimeId": "T108",
+        "candidateRuntimeReference": "T108"
       },
       {
         "id": "Q007-071",
         "name": "安心できる瞬間",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T074"
       },
       {
         "id": "Q007-072",
         "name": "緊張したときの気持ち",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T071"
       },
       {
         "id": "Q007-073",
         "name": "人に感謝するとき",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T069"
       },
       {
         "id": "Q007-074",
         "name": "理解してもらえる喜び",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T074"
       },
       {
         "id": "Q007-075",
         "name": "疲れたときの過ごし方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T072"
       },
       {
         "id": "Q007-076",
         "name": "仕事で感じるプレッシャー",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T109"
+        "policy20RuntimeId": "T109",
+        "candidateRuntimeReference": "T109"
       },
       {
         "id": "Q007-077",
         "name": "悩みとの向き合い方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T073"
       },
       {
         "id": "Q007-078",
         "name": "失敗したときの気持ち",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T075"
       },
       {
         "id": "Q007-079",
         "name": "人を信頼するきっかけ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T082"
       },
       {
         "id": "Q007-080",
         "name": "自分の弱さを見せられる相手",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T078"
       },
       {
         "id": "Q007-081",
         "name": "理想の友達関係",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T081"
       },
       {
         "id": "Q007-082",
         "name": "信頼できる人の特徴",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T082"
       },
       {
         "id": "Q007-083",
         "name": "優しい人への印象",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T062/T084"
       },
       {
         "id": "Q007-084",
         "name": "親しくなるまでの時間",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T090"
       },
       {
         "id": "Q007-085",
         "name": "恋愛に対する考え方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T086"
       },
       {
         "id": "Q007-086",
         "name": "理想的な恋人関係",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T086"
       },
       {
         "id": "Q007-087",
         "name": "友情と恋愛の違い",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T083"
       },
       {
         "id": "Q007-088",
         "name": "接客上の親切と個人的な好意",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T093"
       },
       {
         "id": "Q007-089",
         "name": "好きな人と過ごしたい時間",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T088"
       },
       {
         "id": "Q007-090",
         "name": "自然な距離の縮め方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T079/T090"
       },
       {
         "id": "Q007-091",
         "name": "将来の夢",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T091"
       },
       {
         "id": "Q007-092",
         "name": "進学に対する考え方",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T060"
       },
       {
         "id": "Q007-093",
         "name": "料理に関わる将来",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T091/T092"
       },
       {
         "id": "Q007-094",
         "name": "自分のカフェを持つことへの関心",
         "exactRuntimeIds": [],
         "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
-        "policy20RuntimeId": "T110"
+        "policy20RuntimeId": "T110",
+        "candidateRuntimeReference": "T110"
       },
       {
         "id": "Q007-095",
         "name": "将来身につけたい能力",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "no adequate candidate identified",
+        "candidateRuntimeReference": null
       },
       {
         "id": "Q007-096",
         "name": "主人公の将来の目標",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T091"
       },
       {
         "id": "Q007-097",
         "name": "未来の自分への期待",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "no adequate candidate identified",
+        "candidateRuntimeReference": null
       },
       {
         "id": "Q007-098",
         "name": "今日の出会いについて",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T100"
       },
       {
         "id": "Q007-099",
         "name": "また偶然会えたときの交流",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T097"
       },
       {
         "id": "Q007-100",
         "name": "初対面の思い出",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
+        "candidateRuntimeReference": "T100"
       }
     ],
     "Q008": [
@@ -3922,22 +4122,22 @@
         "exactRuntimeIds": [
           "P001"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "喜び"
       },
       {
         "id": "Q008-002",
         "name": "悲しみ",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "悲しさ"
       },
       {
         "id": "Q008-003",
         "name": "怒り",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "怒り"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-004",
@@ -3945,7 +4145,7 @@
         "exactRuntimeIds": [
           "P006"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "驚き"
       },
       {
@@ -3954,7 +4154,7 @@
         "exactRuntimeIds": [
           "P002"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "楽しさ"
       },
       {
@@ -3963,7 +4163,7 @@
         "exactRuntimeIds": [
           "P009"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "不安"
       },
       {
@@ -3972,127 +4172,127 @@
         "exactRuntimeIds": [
           "P005"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "緊張"
       },
       {
         "id": "Q008-008",
         "name": "恥ずかしさ",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "照れ"
       },
       {
         "id": "Q008-009",
         "name": "安心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "安心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-010",
         "name": "心の充足感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "心の充足感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-011",
         "name": "共感性",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "共感性"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-012",
         "name": "思いやり",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "思いやり"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-013",
         "name": "他者への関心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "他者への関心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-014",
         "name": "相手への気遣い",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "相手への配慮"
       },
       {
         "id": "Q008-015",
         "name": "感謝の気持ち",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "感謝"
       },
       {
         "id": "Q008-016",
         "name": "相手の負担への敏感さ",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "相手の負担への敏感さ"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-017",
         "name": "助けたい気持ち",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "助けたい気持ち"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-018",
         "name": "優しさへの共鳴",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "優しさへの共鳴"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-019",
         "name": "理解された喜び",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "理解された喜び"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-020",
         "name": "相互尊重意識",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "相互尊重"
       },
       {
         "id": "Q008-021",
         "name": "仕事への責任感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "仕事への責任感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-022",
         "name": "接客への意欲",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "接客への意欲"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-023",
         "name": "業務への集中力",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "仕事への集中"
       },
       {
         "id": "Q008-024",
         "name": "仕事への達成感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "仕事への達成感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-025",
@@ -4100,43 +4300,43 @@
         "exactRuntimeIds": [
           "P024"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "業務上の信頼"
       },
       {
         "id": "Q008-026",
         "name": "協調性",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "協調性"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-027",
         "name": "仕事上の緊張",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "仕事上の緊張"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-028",
         "name": "混雑による心理的負担",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "混雑時の負担"
       },
       {
         "id": "Q008-029",
         "name": "失敗への不安",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "失敗への不安"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-030",
         "name": "仕事への充実感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "仕事への充実感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-031",
@@ -4144,43 +4344,43 @@
         "exactRuntimeIds": [
           "P031"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "料理への関心"
       },
       {
         "id": "Q008-032",
         "name": "料理への楽しさ",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "料理への楽しさ"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-033",
         "name": "食文化への共感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "食文化への共感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-034",
         "name": "カフェへの愛着",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "カフェへの愛着"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-035",
         "name": "主人公の料理経験への関心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "料理経験への興味"
       },
       {
         "id": "Q008-036",
         "name": "生活能力への関心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "生活能力への関心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-037",
@@ -4188,29 +4388,29 @@
         "exactRuntimeIds": [
           "P035"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "共通の趣味への喜び"
       },
       {
         "id": "Q008-038",
         "name": "料理を通じた親近感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "料理を通じた親近感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-039",
         "name": "趣味を共有する意欲",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "趣味の共有意欲"
       },
       {
         "id": "Q008-040",
         "name": "新しい経験への好奇心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "新しい経験への好奇心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-041",
@@ -4218,7 +4418,7 @@
         "exactRuntimeIds": [
           "P041"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "好感度"
       },
       {
@@ -4227,7 +4427,7 @@
         "exactRuntimeIds": [
           "P042"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "信頼度"
       },
       {
@@ -4236,7 +4436,7 @@
         "exactRuntimeIds": [
           "P043"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "親密度"
       },
       {
@@ -4245,7 +4445,7 @@
         "exactRuntimeIds": [
           "P044"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "友情度"
       },
       {
@@ -4254,7 +4454,7 @@
         "exactRuntimeIds": [
           "P010"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "安心感"
       },
       {
@@ -4263,7 +4463,7 @@
         "exactRuntimeIds": [
           "P082"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "警戒心"
       },
       {
@@ -4272,14 +4472,14 @@
         "exactRuntimeIds": [
           "P045"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "主人公への興味"
       },
       {
         "id": "Q008-048",
         "name": "心理的距離感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "心理的距離"
       },
       {
@@ -4288,7 +4488,7 @@
         "exactRuntimeIds": [
           "P023"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "協力への意欲"
       },
       {
@@ -4297,29 +4497,29 @@
         "exactRuntimeIds": [
           "P091"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "再会への期待"
       },
       {
         "id": "Q008-051",
         "name": "自立心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "自立心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-052",
         "name": "自己肯定感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "自己肯定感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-053",
         "name": "誠実さへの共鳴",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "誠実さへの共鳴"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-054",
@@ -4327,7 +4527,7 @@
         "exactRuntimeIds": [
           "P051"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "価値観への共鳴"
       },
       {
@@ -4336,43 +4536,43 @@
         "exactRuntimeIds": [
           "P056"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "努力への共感"
       },
       {
         "id": "Q008-056",
         "name": "責任感への共感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "責任感への共感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-057",
         "name": "弱さを見せることへの抵抗",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "弱さを見せることへの抵抗"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-058",
         "name": "自己開示への意欲",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "自己開示意欲"
       },
       {
         "id": "Q008-059",
         "name": "感情表現への抵抗",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "感情表現への抵抗"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-060",
         "name": "相互理解への期待",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "相互理解への期待"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-061",
@@ -4380,7 +4580,7 @@
         "exactRuntimeIds": [
           "P061"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "恋愛感情"
       },
       {
@@ -4389,22 +4589,22 @@
         "exactRuntimeIds": [
           "P064"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "恋愛への慎重さ"
       },
       {
         "id": "Q008-063",
         "name": "ときめき",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "ときめき"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-064",
         "name": "恋愛的な照れ",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "恋愛的な照れ"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-065",
@@ -4412,36 +4612,36 @@
         "exactRuntimeIds": [
           "P062"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "特別感"
       },
       {
         "id": "Q008-066",
         "name": "個人的な関心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "個人的な関心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-067",
         "name": "恋愛関係への期待",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "恋愛関係への期待"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-068",
         "name": "嫉妬心",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "嫉妬心"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-069",
         "name": "恋愛対象としての意識",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "恋愛対象としての意識"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-070",
@@ -4449,21 +4649,21 @@
         "exactRuntimeIds": [
           "P068"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "友情と恋愛の識別"
       },
       {
         "id": "Q008-071",
         "name": "会話への意欲",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "会話意欲"
       },
       {
         "id": "Q008-072",
         "name": "会話への満足度",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "会話満足"
       },
       {
@@ -4472,22 +4672,22 @@
         "exactRuntimeIds": [
           "P072"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "話しやすさ"
       },
       {
         "id": "Q008-074",
         "name": "傾聴への安心感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "傾聴への安心"
       },
       {
         "id": "Q008-075",
         "name": "ユーモアへの共感",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "ユーモアへの共感"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-076",
@@ -4495,71 +4695,71 @@
         "exactRuntimeIds": [
           "P075"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "話題への興味"
       },
       {
         "id": "Q008-077",
         "name": "会話の継続意欲",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "会話の継続意欲"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-078",
         "name": "会話への心理的負担",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "会話への心理的負担"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-079",
         "name": "距離感への満足度",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "距離感への満足度"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-080",
         "name": "会話終了後の余韻",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "会話終了後の余韻"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-081",
         "name": "身体的疲労",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "身体的疲労"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-082",
         "name": "精神的疲労",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "精神的疲労"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-083",
         "name": "対人疲労",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "対人疲労"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-084",
         "name": "休憩への欲求",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "休息意欲"
       },
       {
         "id": "Q008-085",
         "name": "一人の時間への欲求",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "一人の時間への欲求"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-086",
@@ -4567,7 +4767,7 @@
         "exactRuntimeIds": [
           "P085"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "不快感"
       },
       {
@@ -4576,99 +4776,99 @@
         "exactRuntimeIds": [
           "P087"
         ],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "過干渉への警戒"
       },
       {
         "id": "Q008-088",
         "name": "拒否の意思",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "拒否意欲"
       },
       {
         "id": "Q008-089",
         "name": "業務妨害への不満",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "業務妨害への不満"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-090",
         "name": "心理的回復度",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
+        "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
         "policy20RuntimeName": "心理回復"
       },
       {
         "id": "Q008-091",
         "name": "心理変化の速度",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "心理変化の速度"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-092",
         "name": "感情の持続性",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "感情の持続性"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-093",
         "name": "感情抑制の程度",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "感情抑制の程度"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-094",
         "name": "勤務状態による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "勤務状態による心理補正"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-095",
         "name": "混雑度による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "混雑度による心理補正"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-096",
         "name": "能力値による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "能力値による心理補正"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-097",
         "name": "記憶による心理補正",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "記憶による心理補正"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-098",
         "name": "反復行動への慣れ",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "反復行動への慣れ"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-099",
         "name": "心理状態の時間変化",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "心理状態の時間変化"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       },
       {
         "id": "Q008-100",
         "name": "イベント終了時の心理記録",
         "exactRuntimeIds": [],
-        "implementation": "official-name snapshot registered; unmapped or unobserved values remain null; individual dynamics audit pending",
-        "policy20RuntimeName": "イベント終了時の心理記録"
+        "implementation": "no equivalent measured channel yet; unobserved",
+        "policy20RuntimeName": null
       }
     ]
   },
@@ -4757,6 +4957,17 @@
         "officialId": "Q007-094",
         "id": "T110"
       }
-    ]
+    ],
+    "counts": {
+      "Q003Candidates": 100,
+      "Q003BrowserAbilityGaps": 2,
+      "Q007Candidates": 97,
+      "Q007MissingCandidate": 3,
+      "Q007NewTopics": 10,
+      "Q008Mapped": 44,
+      "Q008Unmapped": 56,
+      "Q005Policy20Lines": 37,
+      "Q005Policy19Or20Lines": 43
+    }
   }
 }
