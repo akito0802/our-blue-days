@@ -3344,7 +3344,8 @@
         "id": "Q007-008",
         "name": "お互いの性格",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T101"
       },
       {
         "id": "Q007-009",
@@ -3374,7 +3375,8 @@
         "id": "Q007-013",
         "name": "コーヒー豆と焙煎",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T102"
       },
       {
         "id": "Q007-014",
@@ -3416,7 +3418,8 @@
         "id": "Q007-020",
         "name": "理想のカフェ",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T103"
       },
       {
         "id": "Q007-021",
@@ -3428,7 +3431,8 @@
         "id": "Q007-022",
         "name": "主人公の料理経験",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T104"
       },
       {
         "id": "Q007-023",
@@ -3490,7 +3494,8 @@
         "id": "Q007-032",
         "name": "初めて働いたときの思い出",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T105"
       },
       {
         "id": "Q007-033",
@@ -3564,7 +3569,8 @@
         "id": "Q007-044",
         "name": "好きな映画や作品",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T106"
       },
       {
         "id": "Q007-045",
@@ -3576,7 +3582,8 @@
         "id": "Q007-046",
         "name": "お気に入りの服装",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T107"
       },
       {
         "id": "Q007-047",
@@ -3722,7 +3729,8 @@
         "id": "Q007-070",
         "name": "人生で大切にしたいこと",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T108"
       },
       {
         "id": "Q007-071",
@@ -3758,7 +3766,8 @@
         "id": "Q007-076",
         "name": "仕事で感じるプレッシャー",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T109"
       },
       {
         "id": "Q007-077",
@@ -3866,7 +3875,8 @@
         "id": "Q007-094",
         "name": "自分のカフェを持つことへの関心",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "official topic added; individual visible selection/reply/save test passed; complete behavior audit pending",
+        "policy20RuntimeId": "T110"
       },
       {
         "id": "Q007-095",
@@ -4705,6 +4715,48 @@
     ],
     "impressions": 50,
     "psychologySnapshot": 100,
-    "note": "No claim of completed behaviors or all impressions reachable. Source-aware snapshots separate names from measured values."
+    "note": "No claim of completed behaviors or all impressions reachable. Source-aware snapshots separate names from measured values.",
+    "topicExtensions": [
+      {
+        "officialId": "Q007-008",
+        "id": "T101"
+      },
+      {
+        "officialId": "Q007-013",
+        "id": "T102"
+      },
+      {
+        "officialId": "Q007-020",
+        "id": "T103"
+      },
+      {
+        "officialId": "Q007-022",
+        "id": "T104"
+      },
+      {
+        "officialId": "Q007-032",
+        "id": "T105"
+      },
+      {
+        "officialId": "Q007-044",
+        "id": "T106"
+      },
+      {
+        "officialId": "Q007-046",
+        "id": "T107"
+      },
+      {
+        "officialId": "Q007-070",
+        "id": "T108"
+      },
+      {
+        "officialId": "Q007-076",
+        "id": "T109"
+      },
+      {
+        "officialId": "Q007-094",
+        "id": "T110"
+      }
+    ]
   }
 }
