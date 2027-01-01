@@ -485,3 +485,35 @@ console.log('stage6s supplemental: ten official topic additions visible and repl
  const q=E.make({...v21,role:'staff',authorized:true,availableMinutes:15});for(const o of [{type:'open',action:16},{type:'talk',id:'T035'},{type:'express'},{type:'cooperate',value:'check'},...['T001','T004','T005','T006'].flatMap(id=>[{type:'talk',id},{type:'respond',kind:'respect'}]),{type:'finish'}])A.equal(E.step(q,o),true,JSON.stringify(o));const f=E.finalize(q);A.equal(f.ending.id,'ED13');A.equal(f.memory[61].value[23].value,80);A.ok(q.state.impressions.some(x=>x.id==='I13'));A.ok(q.state.impressions.some(x=>x.id==='I15'));A.deepEqual(E.load(E.save(q)),q);
 }
 console.log('stage6t: three formal topics, measured baseline, cooking report, work impressions and psychology passed.');
+
+
+// Stage 6, round 21: exact source-to-ledger audit, not behavior/release certification.
+{
+ const fs=require('node:fs'),path=require('node:path');
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+ const audit=(src,d,engineText,A)=>{
+ const sections={Q003:"採用項目",Q006:"採用第一印象",Q007:"採用会話話題",Q008:"採用心理項目"};
+ A.equal(d.releaseReady,false);
+ let count=0;
+ for(const [q,label] of Object.entries(sections)){
+  const line=src.split("\n").find(x=>x.startsWith("Our Blue Days EVENT 0013 "+q+"："));
+  A.ok(line,q);const names=line.split(label+"：")[1].split("。追加設定：")[0].split("、");
+  A.deepEqual(d.rows[q].map(r=>r.name),names,q+" exact adopted wording and order");
+  A.equal(new Set(d.rows[q].map(r=>r.id)).size,names.length,q+" unique IDs");count+=names.length;
+ }
+ const line=src.split("\n").find(x=>x.startsWith("Our Blue Days EVENT 0013 Q005："));
+ const cats=line.split("採用反応分類：")[1].split("。採用個別反応：")[0].split("、");
+ A.deepEqual(d.reactionCategories,cats);
+ const groups=line.split("採用個別反応：")[1].split("。追加設定：")[0].split("；");
+ A.equal(groups.length,24);let i=0;
+ for(const group of groups){const [action,body]=group.split("：");const names=body.split("／");A.equal(names.length,10);
+ for(const [j,name] of names.entries()){const r=d.rows.Q005[i++];A.equal(r.id,"R"+String(i).padStart(3,"0"));A.equal(r.action,action);A.equal(r.name,name);A.equal(r.category,cats[j]);A.equal(r.runtimeCategory,cats[j]);}
+ }
+ A.equal(i,240);A.equal(d.rows.Q005.length,240);count+=i;A.equal(count,590);A.equal(d.sourceRecovered,count);
+ let adjusted=0;
+ for(const r of d.rows.Q005){const key=["policy21Line","policy20Line","policy19Line"].find(k=>typeof r[k]==="string");if(!key)continue;adjusted++;A.ok(engineText.includes(JSON.stringify(r.id)+":"+JSON.stringify(r[key])),r.id+" documented revised dialogue must occur in stage3");}
+ A.equal(adjusted,89,"policy21 audit baseline; update only with new audited dialogue");
+};
+ audit(read('docs/event-0013-recovered-official-source.md'),JSON.parse(read('data/event-0013-official-traceability.json')),read('data/event-0013-stage3.cjs'),A);
+ console.log('stage6u: 590 exact source rows, 240 reaction identities/categories and 89 documented dialogue mappings checked; behavioral audit remains open.');
+}
