@@ -2991,7 +2991,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I01",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-002",
@@ -3002,7 +3002,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I02",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-003",
@@ -3013,7 +3013,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I03",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-004",
@@ -3024,7 +3024,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I04",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-005",
@@ -3035,7 +3035,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I05",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-006",
@@ -3046,7 +3046,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I06",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-007",
@@ -3057,7 +3057,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I07",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-008",
@@ -3068,7 +3068,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I08",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-009",
@@ -3079,7 +3079,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I09",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-010",
@@ -3090,7 +3090,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I10",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-011",
@@ -3101,7 +3101,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I11",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-012",
@@ -3112,7 +3112,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I12",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-013",
@@ -3123,7 +3123,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I13",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-014",
@@ -3134,7 +3134,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I14",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-015",
@@ -3145,7 +3145,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I15",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-016",
@@ -3156,7 +3156,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I16",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-017",
@@ -3167,7 +3167,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I17",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-018",
@@ -3178,7 +3178,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I18",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-019",
@@ -3189,7 +3189,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I19",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-020",
@@ -3200,7 +3200,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I20",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-021",
@@ -3211,7 +3211,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I21",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-022",
@@ -3222,7 +3222,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I22",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-023",
@@ -3233,7 +3233,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I23",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-024",
@@ -3244,7 +3244,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I24",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-025",
@@ -3255,7 +3255,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I25",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-026",
@@ -3266,7 +3266,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I26",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-027",
@@ -3277,7 +3277,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I27",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-028",
@@ -3288,7 +3288,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I28",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-029",
@@ -3299,7 +3299,7 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I29",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-030",
@@ -3308,7 +3308,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I30",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-031",
@@ -3317,7 +3317,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I31",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-032",
@@ -3326,7 +3326,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I32",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-033",
@@ -3335,7 +3335,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I33",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-034",
@@ -3344,7 +3344,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I34",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-035",
@@ -3353,7 +3353,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I35",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-036",
@@ -3362,7 +3362,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I36",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-037",
@@ -3371,7 +3371,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I37",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-038",
@@ -3380,7 +3380,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I38",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-039",
@@ -3389,7 +3389,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I39",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-040",
@@ -3398,7 +3398,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I40",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-041",
@@ -3407,7 +3407,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I41",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-042",
@@ -3416,7 +3416,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I42",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-043",
@@ -3425,7 +3425,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I43",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-044",
@@ -3434,7 +3434,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I44",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-045",
@@ -3443,7 +3443,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I45",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-046",
@@ -3452,7 +3452,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I46",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-047",
@@ -3461,7 +3461,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I47",
-        "sampledReachability": "not-observed-policy20-sample"
+        "sampledReachability": "not-observed-policy21-sample"
       },
       {
         "id": "Q006-048",
@@ -3470,7 +3470,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I48",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-049",
@@ -3479,7 +3479,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I49",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       },
       {
         "id": "Q006-050",
@@ -3490,7 +3490,7 @@
         "priorExact": false,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I50",
-        "sampledReachability": "observed-policy20-sample"
+        "sampledReachability": "observed-policy21-sample"
       }
     ],
     "Q007": [
@@ -4222,14 +4222,16 @@
           "P001"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "喜び"
+        "policy20RuntimeName": "喜び",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-002",
         "name": "悲しみ",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "悲しさ"
+        "policy20RuntimeName": "悲しさ",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-003",
@@ -4237,7 +4239,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "怒り"
+        "policy21RuntimeName": "怒り",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-004",
@@ -4246,7 +4249,8 @@
           "P006"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "驚き"
+        "policy20RuntimeName": "驚き",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-005",
@@ -4255,7 +4259,8 @@
           "P002"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "楽しさ"
+        "policy20RuntimeName": "楽しさ",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-006",
@@ -4264,7 +4269,8 @@
           "P009"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "不安"
+        "policy20RuntimeName": "不安",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-007",
@@ -4273,21 +4279,24 @@
           "P005"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "緊張"
+        "policy20RuntimeName": "緊張",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-008",
         "name": "恥ずかしさ",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "照れ"
+        "policy20RuntimeName": "照れ",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-009",
         "name": "安心",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-010",
@@ -4295,63 +4304,72 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "心の充足感"
+        "policy21RuntimeName": "心の充足感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-011",
         "name": "共感性",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-012",
         "name": "思いやり",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-013",
         "name": "他者への関心",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-014",
         "name": "相手への気遣い",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "相手への配慮"
+        "policy20RuntimeName": "相手への配慮",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-015",
         "name": "感謝の気持ち",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "感謝"
+        "policy20RuntimeName": "感謝",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-016",
         "name": "相手の負担への敏感さ",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-017",
         "name": "助けたい気持ち",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-018",
         "name": "優しさへの共鳴",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-019",
@@ -4359,14 +4377,16 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "理解された喜び"
+        "policy21RuntimeName": "理解された喜び",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-020",
         "name": "相互尊重意識",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "相互尊重"
+        "policy20RuntimeName": "相互尊重",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-021",
@@ -4374,21 +4394,24 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "仕事への責任感"
+        "policy21RuntimeName": "仕事への責任感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-022",
         "name": "接客への意欲",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-023",
         "name": "業務への集中力",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "仕事への集中"
+        "policy20RuntimeName": "仕事への集中",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-024",
@@ -4396,7 +4419,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "仕事への達成感"
+        "policy21RuntimeName": "仕事への達成感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-025",
@@ -4405,7 +4429,8 @@
           "P024"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "業務上の信頼"
+        "policy20RuntimeName": "業務上の信頼",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-026",
@@ -4413,35 +4438,40 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "協調性"
+        "policy21RuntimeName": "協調性",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-027",
         "name": "仕事上の緊張",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-028",
         "name": "混雑による心理的負担",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "混雑時の負担"
+        "policy20RuntimeName": "混雑時の負担",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-029",
         "name": "失敗への不安",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-030",
         "name": "仕事への充実感",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-031",
@@ -4450,7 +4480,8 @@
           "P031"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "料理への関心"
+        "policy20RuntimeName": "料理への関心",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-032",
@@ -4458,14 +4489,16 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "料理への楽しさ"
+        "policy21RuntimeName": "料理への楽しさ",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-033",
         "name": "食文化への共感",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-034",
@@ -4473,21 +4506,24 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "カフェへの愛着"
+        "policy21RuntimeName": "カフェへの愛着",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-035",
         "name": "主人公の料理経験への関心",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "料理経験への興味"
+        "policy20RuntimeName": "料理経験への興味",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-036",
         "name": "生活能力への関心",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-037",
@@ -4496,21 +4532,24 @@
           "P035"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "共通の趣味への喜び"
+        "policy20RuntimeName": "共通の趣味への喜び",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-038",
         "name": "料理を通じた親近感",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-039",
         "name": "趣味を共有する意欲",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "趣味の共有意欲"
+        "policy20RuntimeName": "趣味の共有意欲",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-040",
@@ -4518,7 +4557,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "新しい経験への好奇心"
+        "policy21RuntimeName": "新しい経験への好奇心",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-041",
@@ -4527,7 +4567,8 @@
           "P041"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "好感度"
+        "policy20RuntimeName": "好感度",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-042",
@@ -4536,7 +4577,8 @@
           "P042"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "信頼度"
+        "policy20RuntimeName": "信頼度",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-043",
@@ -4545,7 +4587,8 @@
           "P043"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "親密度"
+        "policy20RuntimeName": "親密度",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-044",
@@ -4554,7 +4597,8 @@
           "P044"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "友情度"
+        "policy20RuntimeName": "友情度",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-045",
@@ -4563,7 +4607,8 @@
           "P010"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "安心感"
+        "policy20RuntimeName": "安心感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-046",
@@ -4572,7 +4617,8 @@
           "P082"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "警戒心"
+        "policy20RuntimeName": "警戒心",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-047",
@@ -4581,14 +4627,16 @@
           "P045"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "主人公への興味"
+        "policy20RuntimeName": "主人公への興味",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-048",
         "name": "心理的距離感",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "心理的距離"
+        "policy20RuntimeName": "心理的距離",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-049",
@@ -4597,7 +4645,8 @@
           "P023"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "協力への意欲"
+        "policy20RuntimeName": "協力への意欲",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-050",
@@ -4606,21 +4655,24 @@
           "P091"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "再会への期待"
+        "policy20RuntimeName": "再会への期待",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-051",
         "name": "自立心",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-052",
         "name": "自己肯定感",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-053",
@@ -4628,7 +4680,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "誠実さへの共鳴"
+        "policy21RuntimeName": "誠実さへの共鳴",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-054",
@@ -4637,7 +4690,8 @@
           "P051"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "価値観への共鳴"
+        "policy20RuntimeName": "価値観への共鳴",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-055",
@@ -4646,7 +4700,8 @@
           "P056"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "努力への共感"
+        "policy20RuntimeName": "努力への共感",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-056",
@@ -4654,28 +4709,32 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "責任感への共感"
+        "policy21RuntimeName": "責任感への共感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-057",
         "name": "弱さを見せることへの抵抗",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-058",
         "name": "自己開示への意欲",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "自己開示意欲"
+        "policy20RuntimeName": "自己開示意欲",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-059",
         "name": "感情表現への抵抗",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-060",
@@ -4683,7 +4742,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "相互理解への期待"
+        "policy21RuntimeName": "相互理解への期待",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-061",
@@ -4692,7 +4752,8 @@
           "P061"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "恋愛感情"
+        "policy20RuntimeName": "恋愛感情",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-062",
@@ -4701,21 +4762,24 @@
           "P064"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "恋愛への慎重さ"
+        "policy20RuntimeName": "恋愛への慎重さ",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-063",
         "name": "ときめき",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-064",
         "name": "恋愛的な照れ",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-065",
@@ -4724,35 +4788,40 @@
           "P062"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "特別感"
+        "policy20RuntimeName": "特別感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-066",
         "name": "個人的な関心",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-067",
         "name": "恋愛関係への期待",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-068",
         "name": "嫉妬心",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-069",
         "name": "恋愛対象としての意識",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-070",
@@ -4761,21 +4830,24 @@
           "P068"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "友情と恋愛の識別"
+        "policy20RuntimeName": "友情と恋愛の識別",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-071",
         "name": "会話への意欲",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "会話意欲"
+        "policy20RuntimeName": "会話意欲",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-072",
         "name": "会話への満足度",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "会話満足"
+        "policy20RuntimeName": "会話満足",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-073",
@@ -4784,21 +4856,24 @@
           "P072"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "話しやすさ"
+        "policy20RuntimeName": "話しやすさ",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-074",
         "name": "傾聴への安心感",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "傾聴への安心"
+        "policy20RuntimeName": "傾聴への安心",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-075",
         "name": "ユーモアへの共感",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-076",
@@ -4807,7 +4882,8 @@
           "P075"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "話題への興味"
+        "policy20RuntimeName": "話題への興味",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-077",
@@ -4815,7 +4891,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "会話の継続意欲"
+        "policy21RuntimeName": "会話の継続意欲",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-078",
@@ -4823,7 +4900,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "会話への心理的負担"
+        "policy21RuntimeName": "会話への心理的負担",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-079",
@@ -4831,7 +4909,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "距離感への満足度"
+        "policy21RuntimeName": "距離感への満足度",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-080",
@@ -4839,7 +4918,8 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "会話終了後の余韻"
+        "policy21RuntimeName": "会話終了後の余韻",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-081",
@@ -4847,35 +4927,40 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "身体的疲労"
+        "policy21RuntimeName": "身体的疲労",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-082",
         "name": "精神的疲労",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-083",
         "name": "対人疲労",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-084",
         "name": "休憩への欲求",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "休息意欲"
+        "policy20RuntimeName": "休息意欲",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-085",
         "name": "一人の時間への欲求",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-086",
@@ -4884,7 +4969,8 @@
           "P085"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "不快感"
+        "policy20RuntimeName": "不快感",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-087",
@@ -4893,14 +4979,16 @@
           "P087"
         ],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "過干渉への警戒"
+        "policy20RuntimeName": "過干渉への警戒",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-088",
         "name": "拒否の意思",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "拒否意欲"
+        "policy20RuntimeName": "拒否意欲",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-089",
@@ -4908,84 +4996,96 @@
         "exactRuntimeIds": [],
         "implementation": "policy21 individual source-tagged channel added; exhaustive behavior audit pending",
         "policy20RuntimeName": null,
-        "policy21RuntimeName": "業務妨害への不満"
+        "policy21RuntimeName": "業務妨害への不満",
+        "sampledObservation": "observed-policy21-sample"
       },
       {
         "id": "Q008-090",
         "name": "心理的回復度",
         "exactRuntimeIds": [],
         "implementation": "official snapshot channel mapped; individual dynamics and semantics audit pending",
-        "policy20RuntimeName": "心理回復"
+        "policy20RuntimeName": "心理回復",
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-091",
         "name": "心理変化の速度",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-092",
         "name": "感情の持続性",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-093",
         "name": "感情抑制の程度",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-094",
         "name": "勤務状態による心理補正",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-095",
         "name": "混雑度による心理補正",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-096",
         "name": "能力値による心理補正",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-097",
         "name": "記憶による心理補正",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-098",
         "name": "反復行動への慣れ",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-099",
         "name": "心理状態の時間変化",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       },
       {
         "id": "Q008-100",
         "name": "イベント終了時の心理記録",
         "exactRuntimeIds": [],
         "implementation": "no equivalent measured channel yet; unobserved",
-        "policy20RuntimeName": null
+        "policy20RuntimeName": null,
+        "sampledObservation": "not-observed-policy21-sample"
       }
     ]
   },
@@ -5073,6 +5173,34 @@
       "身体的疲労",
       "業務妨害への不満"
     ],
-    "notes": "Numeric rubrics provisional. Full individual formal implementation and release checks remain pending."
+    "notes": "Numeric rubrics provisional. Full individual formal implementation and release checks remain pending. Cooking bridge verified with a saved-value fixture, not a full cooking-to-encounter playthrough. Fixed encounter date and baseline NPC routine remain; no increase in distinct life-origin reactions verified.",
+    "counts": {
+      "coreCandidates": 100,
+      "coreAbilityBridgeImplemented": 1,
+      "reactionLinesAdjustedCumulative": 89,
+      "reactionLinesPendingReview": 151,
+      "officialImpressionRules": 50,
+      "officialTopicCandidateMappings": 100,
+      "addedRuntimeTopicsCumulative": 13,
+      "psychologyChannelMappings": 62,
+      "psychologyChannelsMissing": 38
+    },
+    "regression": {
+      "sampledPaths": 2697,
+      "maxScore": 83.4,
+      "endingIds": "ED06–ED30",
+      "specialReunionMax": 82.9,
+      "lifeWorkMax": 82.3,
+      "reactions": 240,
+      "openingAttempts": 24090,
+      "topicsSelected": 113,
+      "topicsAnswered": 113,
+      "formalImpressionsObserved": 37,
+      "formalPsychologyItemsObserved": 40,
+      "lifeReactionsCurrent": 24,
+      "legacyShortReplayComparisons": 57,
+      "mockDOMChecks": 69,
+      "releaseReady": false
+    }
   }
 }
