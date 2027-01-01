@@ -3252,7 +3252,8 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I11",
-        "sampledReachability": "not-observed-policy21-sample"
+        "sampledReachability": "not-observed-policy21-sample",
+        "revision23Evidence": "explicit honest-value exchange or completed authorized teamwork; CI pending"
       },
       {
         "id": "Q006-012",
@@ -3351,7 +3352,8 @@
         "priorExact": true,
         "implementation": "official-name and policy20 evidence rule registered; individual reachability pending",
         "policy20Id": "I20",
-        "sampledReachability": "not-observed-policy21-sample"
+        "sampledReachability": "not-observed-policy21-sample",
+        "revision23Evidence": "explicit honest-value exchange or completed authorized teamwork; CI pending"
       },
       {
         "id": "Q006-021",
@@ -4445,9 +4447,10 @@
         "id": "Q008-009",
         "name": "安心",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "安心"
       },
       {
         "id": "Q008-010",
@@ -4462,25 +4465,28 @@
         "id": "Q008-011",
         "name": "共感性",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "共感性"
       },
       {
         "id": "Q008-012",
         "name": "思いやり",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "思いやり"
       },
       {
         "id": "Q008-013",
         "name": "他者への関心",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "他者への関心"
       },
       {
         "id": "Q008-014",
@@ -4502,25 +4508,28 @@
         "id": "Q008-016",
         "name": "相手の負担への敏感さ",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "相手の負担への敏感さ"
       },
       {
         "id": "Q008-017",
         "name": "助けたい気持ち",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "助けたい気持ち"
       },
       {
         "id": "Q008-018",
         "name": "優しさへの共鳴",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "優しさへの共鳴"
       },
       {
         "id": "Q008-019",
@@ -4552,9 +4561,10 @@
         "id": "Q008-022",
         "name": "接客への意欲",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "接客への意欲"
       },
       {
         "id": "Q008-023",
@@ -5022,9 +5032,10 @@
         "id": "Q008-075",
         "name": "ユーモアへの共感",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision23 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy23RuntimeName": "ユーモアへの共感"
       },
       {
         "id": "Q008-076",

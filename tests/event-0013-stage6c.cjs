@@ -536,3 +536,34 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
  A.ok(witnesses.size>100,'synthetic category witness coverage');
  console.log('stage6v revision22: '+witnesses.size+'/151 new lines observed in synthetic category fixtures; phase/ID and replay preserved; not life-route coverage.');
 }
+
+// Stage6w: compare all 240 selected reaction IDs and lines; artificial profiles are not ordinary life routes.
+{
+ const rows=require('../data/event-0013-official-traceability.json').rows.Q005;
+ const cats=['joy','safety','curiosity','gratitude','cooperation','shyness','neutral','surprise','busy','guard'];
+ const ids=new Set();
+ for(const role of ['customer','staff'])for(const [category,key] of cats.entries())for(let action=1;action<=24;action++){
+  const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,role,authorized:role==='staff',working:true,crowded:category===8,profile:Object.fromEntries(cats.map(k=>[k,k===key?100:0]))};
+  const w=E.make(ctx);if(!E.engine.canOpen(w.state,action))continue;
+  A.equal(E.step(w,{type:'open',action}),true);
+  const id=w.state.openingReaction,row=rows.find(r=>r.id===id);
+  A.equal(id,'R'+String((action-1)*10+category+1).padStart(3,'0'));
+  A.equal(w.state.history.find(h=>h.reactionId===id).line,row.policy22Line||row.policy21Line||row.policy20Line||row.policy19Line);
+  ids.add(id);if(w.state.phase==='boundary')A.equal(E.step(w,{type:'boundary',respect:true}),true);else if(w.state.phase!=='ended')A.equal(E.step(w,{type:'finish'}),true);
+  const final=E.finalize(w);A.equal(final.memory[11].value.line,w.state.history.find(h=>h.reactionId===id).line);
+  A.deepEqual(E.load(E.save(w)),w);
+ }
+ A.equal(ids.size,240);
+ console.log('stage6w: 240/240 synthetic reaction IDs, exact lines, final memory and save replay.');
+}
+{
+ const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21)};
+ const old=E.make({...ctx,psychologyRevision:undefined});A.ok(!Object.hasOwn(old.state.psychology,'共感性'));
+ const w=E.make(ctx);A.equal(w.state.psychology['共感性'],null);A.equal(w.state.psychology['嫉妬心'],undefined);
+ for(const op of [{type:'open',action:3},{type:'talk',id:'T029'},{type:'express'},{type:'finish'}])A.equal(E.step(w,op),true,JSON.stringify(op));
+ const f=E.finalize(w);A.equal(f.memory[61].value[10].value,75);A.equal(f.memory[61].value[10].source,'T029:statement');A.equal(f.memory[61].value[11].value,80);A.equal(f.memory[60].value[10].observed,false);A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
+ const staff=E.make({...ctx,role:'staff',authorized:true,availableMinutes:15});
+ for(const op of [{type:'open',action:16},{type:'talk',id:'T035'},{type:'express'},{type:'cooperate',value:'check'},...['T001','T004','T005','T006'].flatMap(id=>[{type:'talk',id},{type:'respond',kind:'respect'}]),{type:'finish'}])A.equal(E.step(staff,op),true,JSON.stringify(op));
+ A.ok(staff.state.impressions.some(x=>x.id==='I20'));A.equal(E.finalize(staff).ending.id,'ED13');A.deepEqual(E.load(E.save(staff)),staff);
+ console.log('stage6w: source-tagged psychological channels, authorized teamwork impression, old revision separation.');
+}
