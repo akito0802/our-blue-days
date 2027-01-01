@@ -572,7 +572,7 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
 {
  const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,lifeRevision:24,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21)};
  const w=E.make(ctx),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
- op({type:'open',action:3});op({type:'talk',id:'T028'});A.ok(w.state.history.find(h=>h.topicId==='T028'&&h.speaker==='mashiro').line.includes('焦がして'));op({type:'respond',kind:'listen'});op({type:'talk',id:'T021'});op({type:'express'});op({type:'finish'});let f=E.finalize(w);A.equal(f.memory[61].value[37].source,'T021:statement');A.equal(f.memory[61].value[37].value,70);A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
+ op({type:'open',action:3});op({type:'talk',id:'T028'});A.ok(w.state.history.find(h=>h.topicId==='T028'&&h.speaker==='mashiro').line.includes('焦がして'));op({type:'respond',kind:'listen'});A.ok(w.state.history.at(-1).line.includes('火加減や時間'));op({type:'talk',id:'T021'});op({type:'express'});op({type:'finish'});let f=E.finalize(w);A.equal(f.memory[61].value[37].source,'T021:statement');A.equal(f.memory[61].value[37].value,70);A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
  for(const life of [0,15]){
   const q=E.make({...ctx,abilities:{life}}),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:3});
   for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){act({type:'talk',id});act({type:'respond',kind:'respect'});}

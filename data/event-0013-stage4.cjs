@@ -89,7 +89,7 @@ function statementFor(w){
  if([19,20,21].includes(w.initial.policy)&&id==='T029')return {line:'誰かに料理を作るなら、苦手なものや食べられないものを先に聞きたいです。',reply:'そうですね。相手の希望を確かめてから作るのは大切だと思います。',slot:58,value:'料理を作る前に相手の好みや食べられないものを確認する',kind:'confirmedValueCommonality',foodCare:true};
  if([20,21].includes(w.initial.policy)&&id==='T108')return {line:'僕も人を思いやりながら、自分の生活や目標も大切にしていきたいです。',reply:'私も、お互いが無理をしないで大切なことを守れるといいと思います。',slot:58,value:'周囲への思いやりと自分の生活や目標を両立する',kind:'confirmedValueCommonality',lifePrinciple:true};
  if(w.initial.policy===21&&id==='T104'&&w.state.ctx.abilities.cooking>0)return {line:'僕も家で料理を作った経験があります。まだ少しずつ覚えているところです。',reply:'実際に作った経験があるんですね。どんな工夫をしたか、また聞かせてください。',slot:27,value:'自宅で料理を作った経験があると本人が話した',cookingReport:true};
- if(w.initial.policy===21&&w.initial.lifeRevision===24&&id==='T049'&&w.state.ctx.abilities.life>0)return {line:'僕も家で掃除や洗濯など、身の回りのことを少しずつやっています。',reply:'日頃から生活のことを自分でやっているんですね。どんな工夫をしているのか聞いてみたいです。',slot:47,value:'自宅で生活に関する作業を行っていると本人が話した'};
+ if(w.initial.policy===21&&w.initial.lifeRevision===24&&id==='T049'&&w.state.ctx.abilities.life>0)return {line:'僕も家で身の回りのことを少しずつ自分でやっています。',reply:'日頃から生活のことを自分でやっているんですね。どんな工夫をしているのか聞いてみたいです。',slot:47,value:'自宅で生活に関する作業を行っていると本人が話した'};
  if(w.initial.policy===21&&id==='T112')return {line:'僕も料理や人に伝える力を少しずつ伸ばしたいです。',reply:'お互いに、自分のペースで身につけていけるといいですね。',slot:48,value:'料理と人に伝える力を伸ばしたい',growthPlan:true};
  return statements[id]||([3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].includes(w.initial.policy)?extraStatements[id]:null)||null;
 }
