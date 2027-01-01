@@ -1,8 +1,16 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.45.31
+学園恋愛・人生シミュレーション / v0.45.32
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
+
+## v0.45.32　皇麗奏（CHARACTER 023）
+
+[冬制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.32#uniform/reika) ／ [夏制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.32#summer/reika) ／ [私服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.32#casual/reika) ／ [演奏会](https://akito0802.github.io/our-blue-days/index.html?v=0.45.32#concert/reika)
+
+- 高校2年、クラシック音楽部のコンサートマスター兼ヴァイオリンパートリーダー。図鑑で4衣装と40表情を切り替えられます。各衣装に6種類の仕草を用意し、イベント用イラスト2枚を収録しました。
+- 月・水・木・土は合奏、火曜は文化委員会と個人練習、金曜は自主練習、日曜は休息。時刻はゲーム用に設定し、土曜は通常授業週の10時から1時間です。
+- 基礎能力120項目、初期感情20項目、初対面前の個別関係値20項目を登録。初対面「黄金のオーヴェルチュール」（仮題）の本編、専用BGM、個別ルートは未収録です。
 
 ## v0.45.31　天羽音夢（CHARACTER 022）
 
