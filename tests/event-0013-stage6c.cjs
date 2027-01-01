@@ -567,3 +567,17 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
  A.ok(staff.state.impressions.some(x=>x.id==='I20'));A.equal(E.finalize(staff).ending.id,'ED13');A.deepEqual(E.load(E.save(staff)),staff);
  console.log('stage6w: source-tagged psychological channels, authorized teamwork impression, old revision separation.');
 }
+
+// Stage6x: actual topic lines, recorded psychology and independently reported household experience.
+{
+ const ctx={...init,policy:21,dialogueRevision:22,psychologyRevision:23,lifeRevision:24,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},21)};
+ const w=E.make(ctx),op=o=>A.equal(E.step(w,o),true,JSON.stringify(o));
+ op({type:'open',action:3});op({type:'talk',id:'T028'});A.ok(w.state.history.find(h=>h.topicId==='T028'&&h.speaker==='mashiro').line.includes('焦がして'));op({type:'respond',kind:'listen'});op({type:'talk',id:'T021'});op({type:'express'});op({type:'finish'});let f=E.finalize(w);A.equal(f.memory[61].value[37].source,'T021:statement');A.equal(f.memory[61].value[37].value,70);A.equal(f.memory[61].value[67].observed,false);A.deepEqual(E.load(E.save(w)),w);
+ for(const life of [0,15]){
+  const q=E.make({...ctx,abilities:{life}}),act=o=>A.equal(E.step(q,o),true,JSON.stringify(o));act({type:'open',action:3});
+  for(const id of ['T001','T004','T005','T006','T007','T008','T009','T010']){act({type:'talk',id});act({type:'respond',kind:'respect'});}
+  act({type:'break'});act({type:'talk',id:'T049'});A.equal(!!E.statementFor(q),life>0);act(life>0?{type:'express'}:{type:'respond',kind:'listen'});act({type:'finish'});const f=E.finalize(q);A.equal(f.memory[61].value[35].observed,life>0);if(life>0)A.equal(f.memory[61].value[35].source,'T049:statement');A.ok(!q.state.evidence.some(e=>e.kind==='verifiedLifeSkill'));A.deepEqual(E.load(E.save(q)),q);
+ }
+ const old=E.make({...ctx,lifeRevision:undefined});A.ok(!Object.hasOwn(old.state.psychology,'生活能力への関心'));A.equal(E.step(old,{type:'open',action:3}),true);A.equal(E.step(old,{type:'talk',id:'T028'}),true);A.ok(!old.state.history.some(h=>h.line.includes('焦がして')));A.deepEqual(E.load(E.save(old)),old);
+ console.log('stage6x: formal topic, source-tagged cooking rapport, household experience report and legacy replay.');
+}

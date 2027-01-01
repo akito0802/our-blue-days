@@ -677,8 +677,8 @@
         "id": "Q003-093",
         "name": "生活能力との連動",
         "priorExact": false,
-        "implementation": "missing-browser-ability-bridge",
-        "candidateRuntimeReference": "abilities:life (not browser-wired)"
+        "implementation": "revision24 separate household experience proxy connected; actual action-to-event route and skill calibration pending",
+        "candidateRuntimeReference": "e13LifeExperience/homeLife.counts -> abilities.life -> T049:statement"
       },
       {
         "id": "Q003-094",
@@ -3845,8 +3845,9 @@
         "id": "Q007-028",
         "name": "料理で失敗した経験",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T028"
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T028",
+        "policy24RuntimeId": "T028"
       },
       {
         "id": "Q007-029",
@@ -3924,8 +3925,9 @@
         "id": "Q007-039",
         "name": "仕事で嬉しかったこと",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T040"
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T040",
+        "policy24RuntimeId": "T040"
       },
       {
         "id": "Q007-040",
@@ -4127,8 +4129,9 @@
         "id": "Q007-067",
         "name": "自立することの大切さ",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T066"
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T066",
+        "policy24RuntimeId": "T066"
       },
       {
         "id": "Q007-068",
@@ -4206,8 +4209,9 @@
         "id": "Q007-078",
         "name": "失敗したときの気持ち",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T075"
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T075",
+        "policy24RuntimeId": "T075"
       },
       {
         "id": "Q007-079",
@@ -4220,8 +4224,9 @@
         "id": "Q007-080",
         "name": "自分の弱さを見せられる相手",
         "exactRuntimeIds": [],
-        "implementation": "candidate-semantic-mapping; exact dialogue and behavior audit pending",
-        "candidateRuntimeReference": "T078"
+        "implementation": "revision24 exact topic name and individual question/reply drafted; CI and full behavior audit pending",
+        "candidateRuntimeReference": "T078",
+        "policy24RuntimeId": "T078"
       },
       {
         "id": "Q007-081",
@@ -4622,17 +4627,19 @@
         "id": "Q008-029",
         "name": "失敗への不安",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "失敗への不安"
       },
       {
         "id": "Q008-030",
         "name": "仕事への充実感",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "仕事への充実感"
       },
       {
         "id": "Q008-031",
@@ -4682,9 +4689,10 @@
         "id": "Q008-036",
         "name": "生活能力への関心",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "生活能力への関心"
       },
       {
         "id": "Q008-037",
@@ -4700,9 +4708,10 @@
         "id": "Q008-038",
         "name": "料理を通じた親近感",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "料理を通じた親近感"
       },
       {
         "id": "Q008-039",
@@ -4823,9 +4832,10 @@
         "id": "Q008-051",
         "name": "自立心",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "自立心"
       },
       {
         "id": "Q008-052",
@@ -4877,9 +4887,10 @@
         "id": "Q008-057",
         "name": "弱さを見せることへの抵抗",
         "exactRuntimeIds": [],
-        "implementation": "no equivalent measured channel yet; unobserved",
+        "implementation": "revision24 individual source-tagged channel added; CI and natural route audit pending",
         "policy20RuntimeName": null,
-        "sampledObservation": "not-observed-policy21-sample"
+        "sampledObservation": "not-observed-policy21-sample",
+        "policy24RuntimeName": "弱さを見せることへの抵抗"
       },
       {
         "id": "Q008-058",
