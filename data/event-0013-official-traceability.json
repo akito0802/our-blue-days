@@ -665,7 +665,8 @@
         "name": "丁寧な態度に好印象",
         "runtimeCategory": "感謝・好感",
         "draftLine": "ご挨拶ありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "丁寧にご挨拶くださって、ありがとうございます。感じのいい方ですね。"
       },
       {
         "id": "R005",
@@ -845,7 +846,8 @@
         "name": "自発的な挨拶を喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "名乗ってくださってありがとう。私は橘真白です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "自分から名乗ってくださって嬉しいです。私は橘真白です。よろしくお願いします。"
       },
       {
         "id": "R025",
@@ -1025,7 +1027,8 @@
         "name": "相談されたことを喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "聞いてくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "おすすめを相談してくださって嬉しいです。どんな味がお好みですか？"
       },
       {
         "id": "R045",
@@ -1565,7 +1568,8 @@
         "name": "趣味を共有できて喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "好きなことを話してくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "カフェ巡りのお話ができて嬉しいです。お店ごとの違いって楽しいですよね。"
       },
       {
         "id": "R105",
@@ -1745,7 +1749,8 @@
         "name": "働く姿への関心を喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "仕事に関心を持ってくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "働いている姿に関心を持ってくださって嬉しいです。仕事の話なら少しできますよ。"
       },
       {
         "id": "R125",
@@ -2636,7 +2641,8 @@
         "name": "親しくなりたい理由を尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "何についてお話ししたいですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-policy19; full behavioral audit pending",
+        "policy19Line": "どうして、もう少し親しくなりたいと思ったんですか？ 今は少し距離を保ってくださいね。"
       },
       {
         "id": "R224",
@@ -3365,7 +3371,8 @@
         "id": "Q007-027",
         "name": "食材選びのこだわり",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "explicit value exchange added in policy19; full behavioral audit pending",
+        "reviewedRuntimeId": "T027"
       },
       {
         "id": "Q007-028",
@@ -3377,7 +3384,8 @@
         "id": "Q007-029",
         "name": "誰かのために作る料理",
         "exactRuntimeIds": [],
-        "implementation": "pending-semantic-topic-audit"
+        "implementation": "explicit value exchange added in policy19; full behavioral audit pending",
+        "reviewedRuntimeId": "T029"
       },
       {
         "id": "Q007-030",
@@ -4466,5 +4474,34 @@
         "implementation": "pending-semantic-psychology-audit"
       }
     ]
+  },
+  "latestAudit": {
+    "policy": 19,
+    "dialogueAdjusted": [
+      "R004",
+      "R024",
+      "R044",
+      "R104",
+      "R124",
+      "R223"
+    ],
+    "topicValueExchanges": [
+      "T027",
+      "T029"
+    ],
+    "regression": {
+      "sampledPaths": 2535,
+      "maximumScore": 83.4,
+      "endingIds": "ED06–ED30",
+      "reactionIds": 240,
+      "openingAttempts": 24090,
+      "topicSelections": 100,
+      "topicReplies": 100,
+      "legacyShortReplays": 51,
+      "mockDOMChecks": 67,
+      "specialReunionMax": 82.9,
+      "lifeWorkMax": 82.3
+    },
+    "note": "Recovered source entries do not imply complete implementation. S endings remain unobserved."
   }
 }
