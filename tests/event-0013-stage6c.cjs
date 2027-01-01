@@ -424,3 +424,12 @@ console.log('stage6n: contextual R223, boundary, recorded line, replay, specific
  const q=E.make(v17);for(const o of [{type:'open',action:1},{type:'talk',id:'T008'},{type:'respond',kind:'listen'},{type:'finish'}])A.equal(E.step(q,o),true);A.equal(E.finalize(q).result.items[53].source,'observed-listening-choices');
  console.log('stage6p: independent scoring, no invented listening/refusal/hobby, staff consistency ED13 '+completed.result.score+' passed.');
 }
+
+
+{
+ const v17={...init,policy:17,profile:E.engine.profileFromNPC({emotions:{happiness:65,stress:15,sadness:8,anger:5,loneliness:15},energy:85},17)};
+ const w=E.make(v17);for(const o of [{type:'open',action:1},{type:'talk',id:'T021'},{type:'express'},{type:'finish'}])A.equal(E.step(w,o),true,JSON.stringify(o));const f=E.finalize(w);
+ A.ok(f.memory[93].value.observedFactIds.includes('029'));A.equal(f.memory[93].value.requiresSource,true);A.equal(f.memory[97].value.policy,17);A.equal(E.laterRecall(w,'hobby').source,'T021:statement');A.deepEqual(E.load(E.save(w)),w);
+ const q=E.load(E.save(w));q.state.history=q.state.history.filter(h=>h.source!=='T021:statement');q.state.observations=q.state.observations.filter(h=>h.source!=='T021:statement');q.state.evidence=q.state.evidence.filter(h=>h.source!=='T021:statement');A.equal(E.laterRecall(q,'hobby'),null);
+}
+console.log('stage6p supplemental: persisted recall gate, actual source, and replay passed.');
