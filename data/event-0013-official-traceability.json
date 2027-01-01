@@ -798,7 +798,8 @@
         "name": "通常の接客挨拶",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "いらっしゃいませ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "こんにちは。いらっしゃいませ。"
       },
       {
         "id": "R008",
@@ -897,7 +898,8 @@
         "name": "通常の挨拶を返す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "こんにちは、どうぞ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "こんにちは。ご注文が決まりましたらお声掛けくださいね。"
       },
       {
         "id": "R018",
@@ -1096,7 +1098,8 @@
         "name": "通常のお礼を返す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "どういたしまして。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。どうぞごゆっくり。"
       },
       {
         "id": "R038",
@@ -1135,7 +1138,8 @@
         "name": "楽しそうにおすすめを紹介",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "おすすめをご案内するの、好きなんです！",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "おすすめなら、飲み物に合わせて選ぶのも楽しいですよ。ご案内しますね！"
       },
       {
         "id": "R042",
@@ -1144,7 +1148,8 @@
         "name": "好みを確認して提案",
         "runtimeCategory": "安心・信頼",
         "draftLine": "お好みに合うものを一緒に探しましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "苦みや甘さはどのくらいがお好みですか？ それに合わせてご提案しますね。"
       },
       {
         "id": "R043",
@@ -1153,7 +1158,8 @@
         "name": "味の好みに興味",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "甘いものと苦みのあるもの、どちらが好きですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんな味がお好きなのか、よかったら教えてください。"
       },
       {
         "id": "R044",
@@ -1182,7 +1188,8 @@
         "name": "選択肢が多く少し迷う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あ、少し迷いますね。どれも良さがありますから。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "おすすめがいくつかあって迷いますね……お好みから一緒に絞りましょうか。"
       },
       {
         "id": "R047",
@@ -1191,7 +1198,8 @@
         "name": "通常の商品説明",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "本日のメニューからご案内します。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "こちらがメニューです。気になる商品があればご説明しますね。"
       },
       {
         "id": "R048",
@@ -1230,7 +1238,8 @@
         "name": "コーヒーの魅力を楽しそうに語る",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "コーヒーの香りって落ち着きますよね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "コーヒーって香りも味も奥が深いんです。豆の違いを知るのも楽しいですよ！"
       },
       {
         "id": "R052",
@@ -1239,7 +1248,8 @@
         "name": "飲みやすい種類を案内",
         "runtimeCategory": "安心・信頼",
         "draftLine": "苦みが苦手でも無理しなくて大丈夫ですよ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "苦みが苦手でしたら、ミルク入りなど飲みやすいものから選べますよ。"
       },
       {
         "id": "R053",
@@ -1258,7 +1268,8 @@
         "name": "興味を持ってくれて喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "コーヒーに興味を持ってくださって嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "コーヒーに興味を持ってくださって嬉しいです。"
       },
       {
         "id": "R055",
@@ -1357,7 +1368,8 @@
         "name": "スイーツへの関心を喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "スイーツに興味を持ってくださって嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "スイーツのお話、嬉しいです。気になるものはありますか？"
       },
       {
         "id": "R065",
@@ -1366,7 +1378,8 @@
         "name": "好みの組み合わせを提案",
         "runtimeCategory": "協調・共感",
         "draftLine": "飲み物との組み合わせも考えてみましょうか。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お好みの甘さに合わせて、飲み物との組み合わせを考えましょう。"
       },
       {
         "id": "R066",
@@ -1375,7 +1388,8 @@
         "name": "好物を語って少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "ふふっ、話していると食べたくなっちゃいますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "焼き菓子が好きで……つい自分の好みを話しすぎちゃいましたね。"
       },
       {
         "id": "R067",
@@ -1384,7 +1398,8 @@
         "name": "通常のメニュー説明",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "スイーツはこちらの欄です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "スイーツの一覧はこちらです。材料などは必要に応じて確認しますね。"
       },
       {
         "id": "R068",
@@ -1423,7 +1438,8 @@
         "name": "店の雰囲気を褒められ喜ぶ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "この雰囲気、私も好きなんです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます！ この雰囲気を気に入っていただけて嬉しいです。"
       },
       {
         "id": "R072",
@@ -1432,7 +1448,8 @@
         "name": "落ち着いて過ごせることに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "落ち着けるって言ってもらえると安心します。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "落ち着いて過ごせると聞けて、私も安心しました。"
       },
       {
         "id": "R073",
@@ -1441,7 +1458,8 @@
         "name": "好きな内装について尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "どんな雰囲気のお店が好きですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんな内装がお好きなんですか？ 色合いや照明でしょうか。"
       },
       {
         "id": "R074",
@@ -1450,7 +1468,8 @@
         "name": "店への好意的な感想に感謝",
         "runtimeCategory": "感謝・好感",
         "draftLine": "お店を褒めてくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お店に好意的な感想をくださって、ありがとうございます。"
       },
       {
         "id": "R075",
@@ -1469,7 +1488,8 @@
         "name": "褒め言葉に少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "えへへ、私まで嬉しくなっちゃいます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そこまで褒めてくださると、なんだか照れますね。"
       },
       {
         "id": "R077",
@@ -1478,7 +1498,8 @@
         "name": "一般的なお礼を返す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "ありがとうございます。ごゆっくりどうぞ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。ゆっくりお過ごしください。"
       },
       {
         "id": "R078",
@@ -1537,7 +1558,8 @@
         "name": "主人公の得意料理を尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "どんな料理を作るのが好きですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "私は家庭料理が好きです。よかったら、得意な料理を教えてください。"
       },
       {
         "id": "R084",
@@ -1546,7 +1568,8 @@
         "name": "趣味への関心を喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "料理に興味を持ってくれてありがとう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理の趣味に興味を持ってくださって嬉しいです。"
       },
       {
         "id": "R085",
@@ -1565,7 +1588,8 @@
         "name": "得意と言うことに少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "得意って言えるほどかは分かりませんけど、料理は好きです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "得意と言うほどかは分かりませんけど……家庭料理を工夫するのは好きです。"
       },
       {
         "id": "R087",
@@ -1574,7 +1598,8 @@
         "name": "簡潔に料理の好みを答える",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "料理は趣味の一つです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "普段は家庭料理やお菓子作りが好きです。"
       },
       {
         "id": "R088",
@@ -1603,7 +1628,8 @@
         "name": "私生活の詳細は控える",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "家での詳しいことは、もう少し知り合ってからでお願いします。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理の話ならできますが、家での詳しい生活については今は控えますね。"
       },
       {
         "id": "R091",
@@ -1612,7 +1638,8 @@
         "name": "料理経験を楽しそうに聞く",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "料理するんですね！ いいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理をされたことがあるんですね。どんな経験だったのか聞くのが楽しみです。"
       },
       {
         "id": "R092",
@@ -1631,7 +1658,8 @@
         "name": "得意料理や経験を尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "どんな料理を作ったことがありますか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "よく作る料理や、印象に残った調理の経験はありますか？"
       },
       {
         "id": "R094",
@@ -1650,7 +1678,8 @@
         "name": "調理の工夫を共有する",
         "runtimeCategory": "協調・共感",
         "draftLine": "お互いに工夫を教え合えたら楽しそうですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "材料を無駄にしない工夫や、味付けの工夫を話し合えたら楽しそうですね。"
       },
       {
         "id": "R096",
@@ -1689,7 +1718,8 @@
         "name": "短い相づちを返す",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "続きは手が空いたときに聞きたいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そうなんですね。料理のお話、ありがとうございます。"
       },
       {
         "id": "R100",
@@ -1708,7 +1738,8 @@
         "name": "カフェ巡りの話を楽しむ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "カフェ巡り、私も好きです！",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "カフェ巡り、楽しいですよね。お店ごとに雰囲気が違うのも好きです。"
       },
       {
         "id": "R102",
@@ -1717,7 +1748,8 @@
         "name": "共通の趣味に安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "お気に入りのお店があるとほっとしますよね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "カフェ巡りがお好きなら、共通の話題があって話しやすいですね。"
       },
       {
         "id": "R103",
@@ -1726,7 +1758,8 @@
         "name": "好きな店の特徴を尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "静かなお店と賑やかなお店、どちらが好きですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんな雰囲気のお店がお好きなんですか？"
       },
       {
         "id": "R104",
@@ -1745,7 +1778,8 @@
         "name": "店ごとの魅力を語り合う",
         "runtimeCategory": "協調・共感",
         "draftLine": "雰囲気やメニューを比べるのも楽しいですよね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "飲み物や照明、居心地のよさなど、お店ごとの魅力を話したいですね。"
       },
       {
         "id": "R106",
@@ -1754,7 +1788,8 @@
         "name": "熱心な話に少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "ふふ、話し始めると長くなっちゃいそう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなに熱心に話されると、私までちょっと照れますね。"
       },
       {
         "id": "R107",
@@ -1763,7 +1798,8 @@
         "name": "一般的な趣味の会話",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "カフェ巡りをするんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "私もカフェに行くのは好きです。"
       },
       {
         "id": "R108",
@@ -1772,7 +1808,8 @@
         "name": "独特な店選びに驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "共通の趣味があるとは思いませんでした。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そういう基準でお店を選ぶんですね。意外で面白いです。"
       },
       {
         "id": "R109",
@@ -1781,7 +1818,8 @@
         "name": "趣味の話を手短にする",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "今は接客中なので、また落ち着いたときに。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "カフェのお話、いいですね。続きは手が空いてからにしましょう。"
       },
       {
         "id": "R110",
@@ -1800,7 +1838,8 @@
         "name": "食事を大切にする考えに喜ぶ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "食事を大切にする考え方、素敵ですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "食事を大切にする考え方、素敵ですね。"
       },
       {
         "id": "R112",
@@ -1809,7 +1848,8 @@
         "name": "思いやりのある価値観に安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "無理せず続けられるのがいいと思います。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "食べる人を思いやる考え方を聞くと、安心してお話しできます。"
       },
       {
         "id": "R113",
@@ -1818,7 +1858,8 @@
         "name": "料理をする理由に興味",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "料理するとき、何を大切にしていますか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "料理をする理由について、どんなことを大事にしていますか？"
       },
       {
         "id": "R114",
@@ -1847,7 +1888,8 @@
         "name": "深い話題に考え込む",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "少し真面目な話になりましたね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "深いお話ですね……私も少し考えてみたいです。"
       },
       {
         "id": "R117",
@@ -1856,7 +1898,8 @@
         "name": "異なる考え方も受け止める",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "そういう考え方もありますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "食事については、違う考え方があってもいいと思います。"
       },
       {
         "id": "R118",
@@ -1865,7 +1908,8 @@
         "name": "独自の価値観に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "料理から価値観の話になるんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そういう視点もあるんですね。自分にはなかった考えです。"
       },
       {
         "id": "R119",
@@ -1874,7 +1918,8 @@
         "name": "話を区切って仕事へ",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "続きは時間に余裕があるときにしましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お話ありがとうございます。そろそろ業務に戻りますね。"
       },
       {
         "id": "R120",
@@ -1893,7 +1938,8 @@
         "name": "仕事の話題に親しみを示す",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "仕事に興味があるんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "アルバイトの話なら、私も少しお話しできますよ。"
       },
       {
         "id": "R122",
@@ -1932,7 +1978,8 @@
         "name": "仕事の大切さを共有",
         "runtimeCategory": "協調・共感",
         "draftLine": "担当や決まりを確認しながら働くのが大切ですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "引き受けた仕事を丁寧にすることは大切ですよね。"
       },
       {
         "id": "R126",
@@ -1941,7 +1988,8 @@
         "name": "仕事への質問に少し戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "仕事の話って少し緊張しますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "仕事についてですか……何からお話ししたらいいでしょう。"
       },
       {
         "id": "R127",
@@ -1960,7 +2008,8 @@
         "name": "具体的な関心に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "仕事について聞かれるとは思いませんでした。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そこまで具体的に仕事に関心があるんですね。"
       },
       {
         "id": "R129",
@@ -1969,7 +2018,8 @@
         "name": "仕事中なので短く答える",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "すみません、今は勤務中なので詳しくは話せません。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今は勤務中なので、担当していることだけ簡単にお伝えしますね。"
       },
       {
         "id": "R130",
@@ -1988,7 +2038,8 @@
         "name": "責任感を認められて喜ぶ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "そう言っていただけると嬉しいです！",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "責任を持って取り組んでいるところを見てくださって嬉しいです。"
       },
       {
         "id": "R132",
@@ -1997,7 +2048,8 @@
         "name": "努力を理解されて安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "丁寧に仕事をしたいと思っています。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "努力していることを理解してくださると、ほっとします。"
       },
       {
         "id": "R133",
@@ -2016,7 +2068,8 @@
         "name": "仕事ぶりへの評価に感謝",
         "runtimeCategory": "感謝・好感",
         "draftLine": "頑張っているところを見てくださってありがとう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "仕事ぶりを評価してくださって、ありがとうございます。"
       },
       {
         "id": "R135",
@@ -2035,7 +2088,8 @@
         "name": "直接褒められて照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "えへへ、ちょっと照れますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなふうに直接褒められると、少し照れますね。"
       },
       {
         "id": "R137",
@@ -2054,7 +2108,8 @@
         "name": "細かい観察に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "そんなところまで見ていたんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "細かなところまで見ていらしたんですね。驚きました。"
       },
       {
         "id": "R139",
@@ -2073,7 +2128,8 @@
         "name": "個人的な評価と接客を分ける",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "仕事ぶりを褒めてくださるのは嬉しいですが、個人的な評価とは別ですよ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。ただ、丁寧に接するのは私の仕事でもありますからね。"
       },
       {
         "id": "R141",
@@ -2082,7 +2138,8 @@
         "name": "仕事経験の話を楽しむ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "経験があるんですね！",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "アルバイトの経験談を聞くのは楽しいです。どんなお仕事でしたか？"
       },
       {
         "id": "R142",
@@ -2101,7 +2158,8 @@
         "name": "担当した業務を尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "差し支えなければどんな経験か聞いてもいいですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "以前はどんな業務を担当されていたんですか？"
       },
       {
         "id": "R144",
@@ -2120,7 +2178,8 @@
         "name": "実際の経験から共感する",
         "runtimeCategory": "協調・共感",
         "draftLine": "経験を生かすにも、お店ごとのルールが大切ですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "経験したことを聞かせてください。共感できるところがあるかもしれませんね。"
       },
       {
         "id": "R146",
@@ -2129,7 +2188,8 @@
         "name": "経験の多さに少し戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "私もまだ学ぶことはたくさんあります。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "経験が多いと聞くと少し圧倒されますね。無理なく話せる範囲で大丈夫です。"
       },
       {
         "id": "R147",
@@ -2148,7 +2208,8 @@
         "name": "異なる職種の経験に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "アルバイト経験のお話ですか。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "違う職種を経験されたんですね。どんなところが違いましたか？"
       },
       {
         "id": "R149",
@@ -2157,7 +2218,8 @@
         "name": "短く経験を聞く",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "詳しい話はまた手が空いたときにお願いします。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんなお仕事だったんですか？ 短くなら伺えますよ。"
       },
       {
         "id": "R150",
@@ -2176,7 +2238,8 @@
         "name": "協力の申し出を喜ぶ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "助かります！ 担当を確認して一緒に進めましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "協力しようとしてくださって嬉しいです。まず担当を確認しましょうね。"
       },
       {
         "id": "R152",
@@ -2185,7 +2248,8 @@
         "name": "周囲への配慮に安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "声をかけてくれて安心しました。まず担当を確認しようね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "周りのことを気にかけてくださると安心します。作業は担当者に確認しますね。"
       },
       {
         "id": "R153",
@@ -2194,7 +2258,8 @@
         "name": "協力できる範囲を確認",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "どの作業なら担当できそうですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どの範囲なら協力できるか、担当と権限を確認してからにしましょう。"
       },
       {
         "id": "R154",
@@ -2203,7 +2268,8 @@
         "name": "助けようとする姿勢に感謝",
         "runtimeCategory": "感謝・好感",
         "draftLine": "協力の申し出、ありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "助けようとしてくださる気持ち、ありがとうございます。"
       },
       {
         "id": "R155",
@@ -2212,7 +2278,8 @@
         "name": "権限に応じて業務を分担",
         "runtimeCategory": "協調・共感",
         "draftLine": "担当の範囲で連携しましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "担当者として許可された作業があるか確認して、必要なら分担しましょう。"
       },
       {
         "id": "R156",
@@ -2221,7 +2288,8 @@
         "name": "突然の申し出に戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あっ、ありがとう。でも先に確認しないとね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、ありがとうございます。急なことなので、まず状況を確認しますね。"
       },
       {
         "id": "R157",
@@ -2230,7 +2298,8 @@
         "name": "必要性を判断して返答",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "責任者に確認してからお願いします。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今の作業に手伝いが必要か、担当者と確認しておきますね。"
       },
       {
         "id": "R158",
@@ -2239,7 +2308,8 @@
         "name": "自発的な協力に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "手伝ってくれるんですね。まず役割を確認しましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自分から協力を申し出てくださるなんて。ありがとうございます、まず確認しますね。"
       },
       {
         "id": "R159",
@@ -2248,7 +2318,8 @@
         "name": "必要な業務だけ簡潔に連携",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "今は忙しいので指示が出るまで待ってください。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今必要なことだけ、担当と権限を確認してからお伝えしますね。"
       },
       {
         "id": "R160",
@@ -2257,7 +2328,8 @@
         "name": "一般客の無断業務参加を断る",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "許可されていない作業はしないでくださいね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お気持ちはありがたいですが、お客様は業務に入らずお席でお待ちくださいね。"
       },
       {
         "id": "R161",
@@ -2266,7 +2338,8 @@
         "name": "気遣いに笑顔を見せる",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "気にかけてくださって嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（微笑んで）お気遣いありがとうございます。"
       },
       {
         "id": "R162",
@@ -2275,7 +2348,8 @@
         "name": "無理を求めない姿勢に安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "そう言ってもらえると少しほっとします。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "無理に話さなくていいと言ってくださると、安心します。"
       },
       {
         "id": "R163",
@@ -2284,7 +2358,8 @@
         "name": "周囲を見る力に興味",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "お待ちいただけるということですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "周囲の様子をよく見ていらっしゃるんですね。何か気づいたことがありましたか？"
       },
       {
         "id": "R164",
@@ -2293,7 +2368,8 @@
         "name": "優しい声掛けに感謝",
         "runtimeCategory": "感謝・好感",
         "draftLine": "ありがとうございます。助かります。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "優しく声をかけてくださってありがとうございます。"
       },
       {
         "id": "R165",
@@ -2302,7 +2378,8 @@
         "name": "仕事の都合を理解してもらう",
         "runtimeCategory": "協調・共感",
         "draftLine": "周りにも気を配ってくださっているんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "仕事の都合を分かってくださって助かります。手が空いたときにお話ししましょう。"
       },
       {
         "id": "R166",
@@ -2311,7 +2388,8 @@
         "name": "心配されて少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "えへへ、忙しそうに見えましたか。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "心配してくださったんですね……少し照れますけど、ありがとうございます。"
       },
       {
         "id": "R167",
@@ -2320,7 +2398,8 @@
         "name": "大丈夫だと返す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "お気遣いありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。大丈夫ですので、どうぞごゆっくり。"
       },
       {
         "id": "R168",
@@ -2329,7 +2408,8 @@
         "name": "忙しさへの理解に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "気づいてくださったんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "忙しさまで気づいてくださったんですね。ありがとうございます。"
       },
       {
         "id": "R169",
@@ -2338,7 +2418,8 @@
         "name": "感謝して接客に戻る",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "では先に注文を確認してきますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お気遣いありがとうございます。それでは接客に戻りますね。"
       },
       {
         "id": "R170",
@@ -2347,7 +2428,8 @@
         "name": "過度な心配や干渉は控えてもらう",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "大丈夫です。無理に手伝わなくていいですからね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "心配してくださる気持ちはありがたいですが、仕事は私たちに任せてくださいね。"
       },
       {
         "id": "R171",
@@ -2356,7 +2438,8 @@
         "name": "優しさを褒められて喜ぶ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "そんなふうに思ってもらえると嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "優しいと言っていただけて嬉しいです。"
       },
       {
         "id": "R172",
@@ -2365,7 +2448,8 @@
         "name": "自然体を受け入れられて安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "安心して過ごしてもらえたならよかったです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自然な対応を受け入れてくださると、ほっとします。"
       },
       {
         "id": "R173",
@@ -2374,7 +2458,8 @@
         "name": "どんな点を感じたか尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "どんなところでそう感じたんですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "どんなところを優しいと感じてくださったんですか？"
       },
       {
         "id": "R174",
@@ -2383,7 +2468,8 @@
         "name": "言葉を素直に受け取る",
         "runtimeCategory": "感謝・好感",
         "draftLine": "優しい言葉をありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そう言ってくださってありがとうございます。嬉しい言葉です。"
       },
       {
         "id": "R175",
@@ -2392,7 +2478,8 @@
         "name": "気遣いへの価値観を共有",
         "runtimeCategory": "協調・共感",
         "draftLine": "お互いに気遣えるといいですよね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "相手の負担にならない気遣いを大事にしたいですね。"
       },
       {
         "id": "R176",
@@ -2401,7 +2488,8 @@
         "name": "直接的な褒め言葉に照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "えへへ、照れちゃいますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "直接そう言われると、ちょっと照れちゃいますね。"
       },
       {
         "id": "R177",
@@ -2410,7 +2498,8 @@
         "name": "接客として丁寧に返す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "ありがとうございます。お気になさらず。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。接客として丁寧な対応を心掛けています。"
       },
       {
         "id": "R178",
@@ -2419,7 +2508,8 @@
         "name": "予想外の褒め言葉に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "あ、急に褒められてびっくりしました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、そんなふうに言ってくださるなんて、少し驚きました。"
       },
       {
         "id": "R179",
@@ -2428,7 +2518,8 @@
         "name": "短くお礼を述べる",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "ありがとうございます。仕事に戻りますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。では、仕事に戻りますね。"
       },
       {
         "id": "R180",
@@ -2437,7 +2528,8 @@
         "name": "恋愛的な意味と決めつけない",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "親切にするのは仕事でも大切なことなので、気にしないでくださいね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "嬉しい言葉ですが、今は接客として受け取らせてくださいね。"
       },
       {
         "id": "R181",
@@ -2446,7 +2538,8 @@
         "name": "話を聞いてもらえて喜ぶ",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "ゆっくり聞いてくださって嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "最後まで聞いてくださると嬉しいです。"
       },
       {
         "id": "R182",
@@ -2455,7 +2548,8 @@
         "name": "話しやすさに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "無理に話さなくていいと感じます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ゆっくり聞いてくださるので、安心して話せます。"
       },
       {
         "id": "R183",
@@ -2464,7 +2558,8 @@
         "name": "主人公の考えも尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "どんなところが気になりましたか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "私の話ばかりになりましたね。あなたはどう思いますか？"
       },
       {
         "id": "R184",
@@ -2473,7 +2568,8 @@
         "name": "傾聴への感謝を示す",
         "runtimeCategory": "感謝・好感",
         "draftLine": "最後まで聞いてくださってありがとう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "話に耳を傾けてくださってありがとうございます。"
       },
       {
         "id": "R185",
@@ -2482,7 +2578,8 @@
         "name": "互いに意見を尊重する",
         "runtimeCategory": "協調・共感",
         "draftLine": "お互いに話を聞けるといいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お互いの考えを大切にしながらお話しできるといいですね。"
       },
       {
         "id": "R186",
@@ -2491,7 +2588,8 @@
         "name": "注目されて少し照れる",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あ、私ばかり話していませんでしたか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなに丁寧に聞いてくださると、ちょっと照れますね。"
       },
       {
         "id": "R187",
@@ -2500,7 +2598,8 @@
         "name": "自然な会話を続ける",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "最後まで耳を傾けてくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そうですね。では、もう少しこの話をしましょうか。"
       },
       {
         "id": "R188",
@@ -2509,7 +2608,8 @@
         "name": "丁寧な聞き方に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "静かに聞いてくださるんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "一つずつ丁寧に聞いてくださるなんて、驚きました。"
       },
       {
         "id": "R189",
@@ -2518,7 +2618,8 @@
         "name": "必要な内容だけ伝える",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "そろそろ仕事に戻りますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "必要なことだけお伝えして、仕事に戻りますね。"
       },
       {
         "id": "R190",
@@ -2527,7 +2628,8 @@
         "name": "話したくない内容は控える",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "詳しいことは話せる範囲だけにしますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "聞いてくださってありがとうございます。でも話したくないことは控えさせてくださいね。"
       },
       {
         "id": "R191",
@@ -2536,7 +2638,8 @@
         "name": "気遣いに微笑む",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "気を遣ってくださって嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（穏やかに微笑む）お気遣い、ありがとうございます。"
       },
       {
         "id": "R192",
@@ -2545,7 +2648,8 @@
         "name": "業務を尊重されて安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "待ってもらえると安心して仕事に戻れます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "業務を優先させてくださると安心します。"
       },
       {
         "id": "R193",
@@ -2554,7 +2658,8 @@
         "name": "状況判断力に関心を示す",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "お時間は大丈夫ですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "店内の状況にも気づいていらしたんですね。周りを見るのがお上手ですね。"
       },
       {
         "id": "R194",
@@ -2563,7 +2668,8 @@
         "name": "待ってくれる姿勢に感謝",
         "runtimeCategory": "感謝・好感",
         "draftLine": "ご協力ありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "待ってくださるお気持ちに感謝します。"
       },
       {
         "id": "R195",
@@ -2572,7 +2678,8 @@
         "name": "仕事を優先する判断に共感",
         "runtimeCategory": "協調・共感",
         "draftLine": "他のお客様への配慮も助かります。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今は業務を優先するという判断、ありがたいです。"
       },
       {
         "id": "R196",
@@ -2581,7 +2688,8 @@
         "name": "気を遣わせて少し恐縮",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "すみません、少し慌ただしくて。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "気を遣わせてしまいましたね……ありがとうございます。"
       },
       {
         "id": "R197",
@@ -2590,7 +2698,8 @@
         "name": "通常の接客に戻る",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "少々お待ちください。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "承知しました。それでは接客に戻りますね。"
       },
       {
         "id": "R198",
@@ -2599,7 +2708,8 @@
         "name": "自発的な配慮に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "混雑に気づいてくださったんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自分から配慮してくださるなんて、ありがとうございます。"
       },
       {
         "id": "R199",
@@ -2608,7 +2718,8 @@
         "name": "短く礼を述べ業務へ",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "ありがとうございます。順番に対応しますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "助かります。では業務に戻りますね。"
       },
       {
         "id": "R200",
@@ -2617,7 +2728,8 @@
         "name": "交流終了の希望を尊重する",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "無理に待たなくても大丈夫ですよ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "分かりました。ここでお話を終えましょうね。"
       },
       {
         "id": "R201",
@@ -2626,7 +2738,8 @@
         "name": "緊張をほぐす笑顔",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "ふふっ、ゆっくりで大丈夫ですよ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（柔らかく微笑む）こんにちは。慌てなくて大丈夫ですよ。"
       },
       {
         "id": "R202",
@@ -2635,7 +2748,8 @@
         "name": "無理に話さなくていいと伝える",
         "runtimeCategory": "安心・信頼",
         "draftLine": "急がなくても大丈夫です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "無理に言葉にしなくても大丈夫ですよ。"
       },
       {
         "id": "R203",
@@ -2644,7 +2758,8 @@
         "name": "何を伝えたいか穏やかに尋ねる",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "何か伝えたいことがあるんですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ゆっくりでいいですよ。何か伝えたいことがありますか？"
       },
       {
         "id": "R204",
@@ -2653,7 +2768,8 @@
         "name": "挨拶しようとした努力を評価",
         "runtimeCategory": "感謝・好感",
         "draftLine": "声をかけてくださってありがとうございます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "緊張しながらも挨拶してくださって、ありがとうございます。"
       },
       {
         "id": "R205",
@@ -2662,7 +2778,8 @@
         "name": "主人公のペースに合わせる",
         "runtimeCategory": "協調・共感",
         "draftLine": "言葉が出ないときは無理しなくていいですよ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "急がなくていいですよ。ご自分のペースでどうぞ。"
       },
       {
         "id": "R206",
@@ -2671,7 +2788,8 @@
         "name": "自分も少し戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "私も最初は緊張することがあります。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、私も少し緊張しちゃいました。落ち着いてからで大丈夫です。"
       },
       {
         "id": "R207",
@@ -2680,7 +2798,8 @@
         "name": "注文や挨拶を待つ",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "お決まりになったらお声掛けください。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご注文やご挨拶は、準備ができてからで大丈夫ですよ。"
       },
       {
         "id": "R208",
@@ -2689,7 +2808,8 @@
         "name": "突然言葉が止まって驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "あ、大丈夫ですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あれ……大丈夫ですか？ 言葉を急がなくていいですよ。"
       },
       {
         "id": "R209",
@@ -2698,7 +2818,8 @@
         "name": "簡潔に選択肢を案内",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "少し時間を置いてから伺いますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご注文ならメニューから選べますよ。ゆっくりご覧ください。"
       },
       {
         "id": "R210",
@@ -2707,7 +2828,8 @@
         "name": "話すことを強制しない",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "話したくなければ無理に話さなくて大丈夫です。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "無理に話さなくて大丈夫です。ここで会話を終えても構いませんよ。"
       },
       {
         "id": "R211",
@@ -2716,7 +2838,8 @@
         "name": "自然な冗談に笑う",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "ふふっ、ちょっと笑っちゃいました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ふふっ、注文を忘れる前にメニューをお渡ししますね。"
       },
       {
         "id": "R212",
@@ -2725,7 +2848,8 @@
         "name": "穏やかなユーモアに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "気楽に話してもらえるといいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "穏やかな冗談だと、少し緊張がほぐれますね。"
       },
       {
         "id": "R213",
@@ -2734,7 +2858,8 @@
         "name": "冗談の内容に興味",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "普段から冗談を言うのが好きなんですか？",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "面白い言い方ですね。どんな注文を考えていたんですか？"
       },
       {
         "id": "R214",
@@ -2743,7 +2868,8 @@
         "name": "場を和ませたことを喜ぶ",
         "runtimeCategory": "感謝・好感",
         "draftLine": "和ませようとしてくださったんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ふふ、場の雰囲気が和らぎましたね。"
       },
       {
         "id": "R215",
@@ -2752,7 +2878,8 @@
         "name": "軽い冗談を返す",
         "runtimeCategory": "協調・共感",
         "draftLine": "みんなが笑える冗談っていいですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "じゃあ、忘れないうちにメニューをお渡ししますね。"
       },
       {
         "id": "R216",
@@ -2761,7 +2888,8 @@
         "name": "意外な冗談に戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あはは、少し返事に迷っちゃいました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、冗談だったんですね。少し戸惑いました。"
       },
       {
         "id": "R217",
@@ -2770,7 +2898,8 @@
         "name": "軽く相づちを返す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "そんな冗談もあるんですね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ふふ、そうなんですね。"
       },
       {
         "id": "R218",
@@ -2779,7 +2908,8 @@
         "name": "予想外の発言に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "急な冗談でびっくりしました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "予想していなかった言葉で、ちょっと驚きました。"
       },
       {
         "id": "R219",
@@ -2788,7 +2918,8 @@
         "name": "笑顔だけ返して仕事へ",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "ごめんなさい、今は注文を確認しますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（軽く微笑んで）それでは仕事に戻りますね。"
       },
       {
         "id": "R220",
@@ -2797,7 +2928,8 @@
         "name": "失礼な冗談には不快感を伝える",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "人を傷つける冗談は控えてもらえると嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "冗談でも、相手が不快になる言い方は控えてくださいね。"
       },
       {
         "id": "R221",
@@ -2806,7 +2938,8 @@
         "name": "穏やかな交流の継続を提案",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "お話ししたい気持ちは嬉しいです。まずはゆっくりね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "また無理のない範囲でお話しできたらと思います。ただ、今は距離を保ってくださいね。"
       },
       {
         "id": "R222",
@@ -2815,7 +2948,8 @@
         "name": "適切な距離を保って応じる",
         "runtimeCategory": "安心・信頼",
         "draftLine": "安心できる距離で話しましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございます。今は適切な距離で接していただけると安心します。"
       },
       {
         "id": "R223",
@@ -2834,7 +2968,8 @@
         "name": "礼儀ある好意に感謝",
         "runtimeCategory": "感謝・好感",
         "draftLine": "関心を持ってくださってありがとう。でも急がなくていいですよ。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "丁寧に伝えてくださってありがとうございます。今すぐ親しくなるのは控えたいです。"
       },
       {
         "id": "R225",
@@ -2843,7 +2978,8 @@
         "name": "少しずつ知り合うことを希望",
         "runtimeCategory": "協調・共感",
         "draftLine": "お互いに無理のない距離を大切にしましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お互いのことは少しずつ知れたらいいですね。今は距離を保ちましょう。"
       },
       {
         "id": "R226",
@@ -2852,7 +2988,8 @@
         "name": "急な接近に戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あっ、少し近いかもしれません。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "急にそう言われると戸惑ってしまいます。少し距離を取ってくださいね。"
       },
       {
         "id": "R227",
@@ -2861,7 +2998,8 @@
         "name": "通常の接客に戻す",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "まだ初対面なので、普通にお話ししましょう。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "今はお客様として、通常の接客に戻らせてください。"
       },
       {
         "id": "R228",
@@ -2870,7 +3008,8 @@
         "name": "予想外の積極性に驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "わっ、急に距離を縮められると驚きます。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "そんなに積極的に言われると思わなくて……今は距離を保ってくださいね。"
       },
       {
         "id": "R229",
@@ -2879,7 +3018,8 @@
         "name": "仕事中のため交流を区切る",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "今は仕事中なので個人的なお話はできません。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "勤務中ですから、ここでお話を区切らせてください。"
       },
       {
         "id": "R230",
@@ -2888,7 +3028,8 @@
         "name": "望まない接近には明確に断る",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "ごめんなさい。これ以上距離を詰めないでください。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "申し訳ありませんが、これ以上の接近は望んでいません。"
       },
       {
         "id": "R231",
@@ -2897,7 +3038,8 @@
         "name": "笑顔で見送る",
         "runtimeCategory": "親しみ・喜び",
         "draftLine": "ありがとうございました！ また機会があれば。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "（笑顔で）ご挨拶ありがとうございます。お気をつけて。"
       },
       {
         "id": "R232",
@@ -2906,7 +3048,8 @@
         "name": "自然な別れに安心",
         "runtimeCategory": "安心・信頼",
         "draftLine": "お気をつけてお帰りくださいね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "自然に挨拶を交わせてよかったです。お気をつけて。"
       },
       {
         "id": "R233",
@@ -2915,7 +3058,8 @@
         "name": "次の来店は本人の自由とする",
         "runtimeCategory": "興味・好奇心",
         "draftLine": "またお店に来られる機会があれば嬉しいです。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "また来るかどうかはご自由ですからね。今日はありがとうございました。"
       },
       {
         "id": "R234",
@@ -2924,7 +3068,8 @@
         "name": "挨拶への感謝を返す",
         "runtimeCategory": "感謝・好感",
         "draftLine": "ご挨拶ありがとうございました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご挨拶してくださってありがとうございます。"
       },
       {
         "id": "R235",
@@ -2933,7 +3078,8 @@
         "name": "互いの時間を尊重して別れる",
         "runtimeCategory": "協調・共感",
         "draftLine": "お互いにいい一日になりますように。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "お互いの時間を大切にしましょうね。それでは。"
       },
       {
         "id": "R236",
@@ -2942,7 +3088,8 @@
         "name": "短い別れに少し戸惑う",
         "runtimeCategory": "照れ・戸惑い",
         "draftLine": "あ、もうお帰りなんですね。お気をつけて。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "あっ、もうお帰りなんですね。ご挨拶ありがとうございます。"
       },
       {
         "id": "R237",
@@ -2951,7 +3098,8 @@
         "name": "通常の見送り",
         "runtimeCategory": "中立・通常対応",
         "draftLine": "ありがとうございました。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ありがとうございました。お気をつけて。"
       },
       {
         "id": "R238",
@@ -2960,7 +3108,8 @@
         "name": "交流が短いことに驚く",
         "runtimeCategory": "驚き・意外性",
         "draftLine": "あ、失礼しますね。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "短いご挨拶だったんですね。お気をつけてお帰りください。"
       },
       {
         "id": "R239",
@@ -2969,7 +3118,8 @@
         "name": "業務へ戻る",
         "runtimeCategory": "多忙・業務優先",
         "draftLine": "またのご来店をお待ちしています。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご挨拶ありがとうございます。それでは業務に戻りますね。"
       },
       {
         "id": "R240",
@@ -2978,7 +3128,8 @@
         "name": "引き止めず交流を終了する",
         "runtimeCategory": "警戒・境界尊重",
         "draftLine": "ご挨拶だけで大丈夫ですよ。お気をつけて。",
-        "implementation": "pending-line-and-behavior-audit"
+        "implementation": "dialogue-adjusted-revision22; full behavioral audit pending",
+        "policy22Line": "ご挨拶だけで大丈夫です。引き止めませんので、お気をつけて。"
       }
     ],
     "Q006": [

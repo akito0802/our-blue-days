@@ -511,9 +511,28 @@ console.log('stage6t: three formal topics, measured baseline, cooking report, wo
  }
  A.equal(i,240);A.equal(d.rows.Q005.length,240);count+=i;A.equal(count,590);A.equal(d.sourceRecovered,count);
  let adjusted=0;
- for(const r of d.rows.Q005){const key=["policy21Line","policy20Line","policy19Line"].find(k=>typeof r[k]==="string");if(!key)continue;adjusted++;A.ok(engineText.includes(JSON.stringify(r.id)+":"+JSON.stringify(r[key])),r.id+" documented revised dialogue must occur in stage3");}
- A.equal(adjusted,89,"policy21 audit baseline; update only with new audited dialogue");
+ for(const r of d.rows.Q005){const key=["policy22Line","policy21Line","policy20Line","policy19Line"].find(k=>typeof r[k]==="string");if(!key)continue;adjusted++;A.ok(engineText.includes(JSON.stringify(r.id)+":"+JSON.stringify(r[key])),r.id+" documented revised dialogue must occur in stage3");}
+ A.equal(adjusted,240,"all reaction dialogue references; behavioral audit remains open");
 };
  audit(read('docs/event-0013-recovered-official-source.md'),JSON.parse(read('data/event-0013-official-traceability.json')),read('data/event-0013-stage3.cjs'),A);
- console.log('stage6u: 590 exact source rows, 240 reaction identities/categories and 89 documented dialogue mappings checked; behavioral audit remains open.');
+ console.log('stage6u: 590 exact source rows, 240 reaction identities/categories and 240 documented dialogue mappings checked; behavioral audit remains open.');
+}
+
+// Revision 22: new encounter text only; old policy21 saves replay without the flag.
+{
+ const rows=require('../data/event-0013-official-traceability.json').rows.Q005;
+ const categories=['joy','safety','curiosity','gratitude','cooperation','shyness','neutral','surprise','busy','guard'];
+ const witnesses=new Set();
+ for(const role of ['customer','new','staff'])for(const [category,key] of categories.entries())for(let action=1;action<=24;action++){
+  const ctx={...init,policy:21,role,authorized:role!=='customer',crowded:category===8,profile:Object.fromEntries(categories.map(k=>[k,k===key?100:0]))};
+  const old=E.make(ctx),w=E.make({...ctx,dialogueRevision:22});
+  const op={type:'open',action};const a=E.step(old,op),b=E.step(w,op);A.equal(a,b);if(!b)continue;
+  A.equal(w.state.openingReaction,old.state.openingReaction);A.equal(w.state.phase,old.state.phase);
+  const row=rows.find(r=>r.id===w.state.openingReaction);const shown=w.state.history.find(h=>h.reactionId===row.id).line;
+  if(row.policy22Line){A.equal(shown,row.policy22Line);witnesses.add(row.id);}
+  else A.equal(shown,old.state.history.find(h=>h.reactionId===row.id).line);
+  A.deepEqual(E.load(E.save(old)),old);A.deepEqual(E.load(E.save(w)),w);
+ }
+ A.ok(witnesses.size>100,'synthetic category witness coverage');
+ console.log('stage6v revision22: '+witnesses.size+'/151 new lines observed in synthetic category fixtures; phase/ID and replay preserved; not life-route coverage.');
 }
