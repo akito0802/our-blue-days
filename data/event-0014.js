@@ -10,7 +10,7 @@ const labels=D.psychology.map(x=>x.label);
 function blank(ctx={}){
  const clean={name:String(ctx.name||"主人公").slice(0,80),energy:clamp(Number.isFinite(ctx.energy)?ctx.energy:70),social:clamp(Number.isFinite(ctx.social)?ctx.social:50),crowd:clamp(Number.isFinite(ctx.crowd)?ctx.crowd:60),availableMinutes:Math.max(1,Math.min(30,Number.isInteger(ctx.availableMinutes)?ctx.availableMinutes:10)),seed:Math.max(0,Math.min(9,Number.isInteger(ctx.seed)?ctx.seed:0)),surname:String(ctx.surname||ctx.name?.split(/\s+/)[0]||"主人公").slice(0,40),given:String(ctx.given||ctx.name?.split(/\s+/).at(-1)||"主人公").slice(0,40),appointmentCandidate:ctx.appointmentCandidate&&Number.isSafeInteger(ctx.appointmentCandidate.start)&&typeof ctx.appointmentCandidate.label==="string"?{start:ctx.appointmentCandidate.start,label:ctx.appointmentCandidate.label.slice(0,80),place:"library"}:null};
  const psy=Object.fromEntries(labels.map(k=>[k,Object.hasOwn(initial,k)?initial[k]:null]));
- psy.身体的疲労=100-clean.energy;psy.対人疲労=clamp(clean.crowd/3);psy.周囲の視線への敏感さ=clean.crowd;psy.緊張=clamp(55+clean.crowd/5);psy.主人公の能力値による心理補正=0;
+ psy.身体的疲労=100-clean.energy;psy.精神的疲労=clamp(15+(100-clean.energy)*.55+clean.crowd*.12);psy.対人疲労=clamp(clean.crowd/3);psy.周囲の視線への敏感さ=clean.crowd;psy.緊張=clamp(55+clean.crowd/5);psy.主人公の能力値による心理補正=0;
  return {schema:1,ctx:clean,stage:"opening",ops:[],history:[{speaker:"narrator",line:"朝のホームルーム。担任が転校生を紹介した。"} ,{speaker:"mio",line:"月城澪です。……よろしくお願いします。"}],psy,initial:{...psy},opening:null,reaction:null,turn:0,elapsed:0,observed:[],evidence:{},answers:{},boundary:false,ignored:false,call:"surname",mioCall:"surname",named:false,addressAsked:false,contactAsked:false,promiseAsked:false,appointment:null,contact:false,ending:null,score:null,reason:null,impressions:[],evaluation:[],memory:[],timeline:[],pauseCount:0};
 }
 function add(s,k,n){if(!labels.includes(k))throw Error(k);s.psy[k]=clamp((s.psy[k]??50)+n)}
@@ -64,14 +64,14 @@ function enrich(s,op,before){
 }
 function finish(s,reason){
  s.stage="result";s.reason=reason;const e=s.evidence,p=s.psy,g=k=>e[k]||0,positive=["greet","school","daily","sky","view","quiet","values","inner","friend","future","respect"].reduce((a,k)=>a+Math.min(5,g(k)),0),neg=g("push")+g("cold")+g("pry")+g("dismiss");let score=clamp(60+Math.min(36,positive*4)+Math.round((p.安心感-20)/8)-neg*13);
- if(!neg&&s.turn<=1)score=Math.max(60,Math.min(69,score));if(g("cold")&&!positive)score=35;if(g("pry")&&!g("respect"))score=35;if(g("push")>=2||g("dismiss"))score=Math.min(38,score);if(s.ignored)score=Math.min(35,score);if(!neg&&s.turn>1&&p.精神的疲労>=65&&positive<4)score=Math.min(59,score);
+ if(!neg&&s.turn<=1)score=Math.max(60,Math.min(69,score));if(g("cold")&&!positive)score=35;if(g("pry")&&!g("respect"))score=35;if(g("push")>=2||g("dismiss"))score=Math.min(38,score);if(s.ignored)score=Math.min(35,score);if(!neg&&s.turn>=3&&positive<4&&(p.精神的疲労>=65||p.緊張>=65&&p.安心感<35))score=Math.min(59,score);
  let rank=score>=90?0:score>=80?1:score>=70?2:score>=60?3:score>=40?4:5;
  const strength=[g("quiet"),g("sky")+g("view"),g("school"),g("values")+g("inner"),g("future")],best=a=>a.indexOf(Math.max(...a));let j;
  if(rank===0){j=best(strength);if(strength[j]<2){score=89;rank=1}}
  if(rank===1)j=best([g("greet")+g("daily"),g("view"),g("respect")+g("school"),g("values")+g("inner"),g("future")]);
  if(rank===2)j=best([g("greet")+g("daily"),g("friend")+g("future"),g("sky")+g("view"),g("quiet")+g("respect"),g("school")]);
  if(rank===3)j=reason==="schedule"&&s.turn<=2?3:s.opening===23||s.opening===20||g("quiet")?4:s.opening===0||s.opening===1||s.opening===2?0:g("school")?1:2;
- if(rank===4)j=g("push")&&g("different")?1:g("push")?2:p.精神的疲労>=45?3:g("pry")||g("cold")?4:0;
+ if(rank===4)j=g("push")&&g("different")?1:g("push")?2:g("pry")||g("cold")?4:p.精神的疲労>=65?3:0;
  if(rank===5)j=s.ignored?3:g("dismiss")?4:g("pry")?0:g("cold")?1:2;
  s.score=score;s.ending=D.endings[rank*5+j].id;log(s,"mio",closing[rank*5+j]);return true;
 }
@@ -82,10 +82,10 @@ function coreStep(s,op){
   if(type!=="open"||!Number.isInteger(op.id)||op.id<0||op.id>=24)return false;
   const i=op.id;s.opening=i;const c=reactionCategory(s);s.reaction=i*10+c;const reaction=D.reactions[s.reaction];
   log(s,"player",opening[i][0]);log(s,"mio",reactionLines[i][c]);s.observed.push({id:reaction.id,label:reaction.label});
-  if([21,22].includes(i)){mark(s,i===22?"pry":"cold");support(s,-8);if(i===22){s.boundary=true;add(s,"不快感",15)}}
+  if([21,22].includes(i)){mark(s,i===22?"pry":"cold");support(s,-8);if(i===22){s.boundary=true;add(s,"不快感",15);if(c!==9)log(s,"mio","……その話は、ここまでにしてほしい。")}}
   else if(i===23||i===20){mark(s,"departure")}
   else{support(s,[9,11,19].includes(i)?8:5);mark(s,i>=4&&i<=7||i===17?"school":i===12||i===14?"sky":[9,11,15,19].includes(i)?"quiet":i===16?"future":"greet")}
-  s.stage="talk";s.turn=i===23?0:1;s.elapsed=1;s.ops.push({type,id:i});
+  if(c===9&&[0,1,3,4,5,6,7,8,10,13,16,17,20,21].includes(i))s.boundary=true;s.stage="talk";s.turn=i===23?0:1;s.elapsed=1;s.ops.push({type,id:i});
   if(i===23||s.elapsed>=s.ctx.availableMinutes)finish(s,i===23?"departure":"schedule");return true;
  }
  if(type==="finish"){s.ops.push({type});return finish(s,"player")}
