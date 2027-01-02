@@ -1,3 +1,3 @@
 # EVENT 0015 陽だまりのアレグレット
 
-正式設定 Q001–Q021、列挙744項目を保存。初期行動24、反応240、印象50、会話100、心理100、結末30、評価100、記憶100。2028-04-07 15:30 校門、小日向結衣。Q003の100項目は分類案で、個別原文は確定されていない。初期公開はEVENT 0012以前と同等の基準。現在は仕様登録段階。既存機能・セーブ互換を維持し、必須CI合格後に公開。追加ヒロインは公開後一時保留、中間イベントへ移行。
+744 approved IDs and all 21 decisions preserved. Independent event engine, 24 opening lines, 240 individually authored short reactions, 100 topic response drafts (follow-up lines shared), 30 closing lines, evidence-based state, deterministic replay, consent handling and 112-bar original synth composition. Core isolated checks: 240 reaction combinations, 100 topics, replay. Remaining: game adapter, full route coverage, actual browser QA, release. Q003 individual 100 labels were never enumerated, only categories. Further individual psychology/evaluation/memory audit and dedicated visual assets remain. Do not merge until mandatory CI passes and functional readiness verified.
