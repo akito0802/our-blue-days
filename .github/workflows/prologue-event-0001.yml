@@ -46,6 +46,8 @@ jobs:
       - run: node tests/event-0013-stage6c.cjs
       - run: node tests/event-0013-stage6c-integration.cjs
       - run: node tests/event-0013-stage6-integration.cjs
+      - run: node tests/event-0014.cjs
+      - run: node tests/event-0014-integration.cjs
       - run: node tests/dialogue-continuity.cjs
       - run: node tests/prologue-event-0001-integration.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
@@ -57,3 +59,4 @@ jobs:
           node tests/event-0012-browser.cjs
           node tests/event-0013-stage5-browser.cjs
           node tests/event-0013-stage6-browser.cjs
+          node tests/event-0014-browser.cjs

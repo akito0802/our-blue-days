@@ -1,0 +1,1086 @@
+{
+  "ED19": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 1
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 0
+      }
+    ],
+    "score": 65
+  },
+  "ED16": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 10
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 0
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 65
+  },
+  "ED18": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 10
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 3
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 65
+  },
+  "ED17": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 10
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 4
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 65
+  },
+  "ED20": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 10
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 9
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 65
+  },
+  "ED27": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 1
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 21
+      }
+    ],
+    "score": 35
+  },
+  "ED26": {
+    "ctx": {
+      "seed": 0,
+      "energy": 90,
+      "crowd": 50,
+      "availableMinutes": 1
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 22
+      }
+    ],
+    "score": 35
+  },
+  "ED24": {
+    "ctx": {
+      "seed": 0,
+      "energy": 10,
+      "crowd": 90,
+      "availableMinutes": 30
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 20
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 59
+  },
+  "ED21": {
+    "ctx": {
+      "seed": 0,
+      "energy": 95,
+      "crowd": 90,
+      "availableMinutes": 30
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 20
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 59
+  },
+  "ED06": {
+    "ctx": {
+      "seed": 5,
+      "energy": 79,
+      "crowd": 37,
+      "availableMinutes": 11
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 3
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 83,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 88,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 82,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 84,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 86,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 88,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 65,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 94,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 84,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 82
+  },
+  "ED30": {
+    "ctx": {
+      "seed": 5,
+      "energy": 63,
+      "crowd": 75,
+      "availableMinutes": 7
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 19
+      },
+      {
+        "type": "topic",
+        "id": 41,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 41,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 43,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 96,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 5,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "ask"
+      },
+      {
+        "type": "dismiss"
+      }
+    ],
+    "score": 38
+  },
+  "ED28": {
+    "ctx": {
+      "seed": 5,
+      "energy": 37,
+      "crowd": 45,
+      "availableMinutes": 5
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 19
+      },
+      {
+        "type": "topic",
+        "id": 30,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 82,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 88,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 36,
+        "kind": "push"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 38
+  },
+  "ED13": {
+    "ctx": {
+      "seed": 0,
+      "energy": 72,
+      "crowd": 26,
+      "availableMinutes": 30
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 10
+      },
+      {
+        "type": "topic",
+        "id": 32,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 38,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 35,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 78
+  },
+  "ED23": {
+    "ctx": {
+      "seed": 6,
+      "energy": 74,
+      "crowd": 24,
+      "availableMinutes": 12
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 8
+      },
+      {
+        "type": "topic",
+        "id": 34,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 61,
+        "kind": "push"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 55
+  },
+  "ED08": {
+    "ctx": {
+      "seed": 2,
+      "energy": 82,
+      "crowd": 34,
+      "availableMinutes": 28
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 4
+      },
+      {
+        "type": "topic",
+        "id": 54,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 51,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 55,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 51,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 82
+  },
+  "ED14": {
+    "ctx": {
+      "seed": 2,
+      "energy": 38,
+      "crowd": 82,
+      "availableMinutes": 14
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 6
+      },
+      {
+        "type": "topic",
+        "id": 78,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 72,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 83,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 77,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 75,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 79,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 79,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 71,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 77
+  },
+  "ED11": {
+    "ctx": {
+      "seed": 3,
+      "energy": 71,
+      "crowd": 77,
+      "availableMinutes": 13
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 1
+      },
+      {
+        "type": "topic",
+        "id": 29,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 74
+  },
+  "ED10": {
+    "ctx": {
+      "seed": 8,
+      "energy": 30,
+      "crowd": 34,
+      "availableMinutes": 26
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 4
+      },
+      {
+        "type": "topic",
+        "id": 92,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 98,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 94,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 96,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 98,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 86
+  },
+  "ED12": {
+    "ctx": {
+      "seed": 1,
+      "energy": 43,
+      "crowd": 59,
+      "availableMinutes": 9
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 13
+      },
+      {
+        "type": "topic",
+        "id": 87,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 88,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 43,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 81,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 78
+  },
+  "ED02": {
+    "ctx": {
+      "seed": 9,
+      "energy": 27,
+      "crowd": 89,
+      "availableMinutes": 29
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 17
+      },
+      {
+        "type": "topic",
+        "id": 43,
+        "kind": "respect"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 46,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 9,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 48,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 91
+  },
+  "ED01": {
+    "ctx": {
+      "seed": 4,
+      "energy": 30,
+      "crowd": 82,
+      "availableMinutes": 6
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 18
+      },
+      {
+        "type": "topic",
+        "id": 54,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 55,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 53,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 57,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 53,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 57,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 55,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 91
+  },
+  "ED29": {
+    "ctx": {
+      "seed": 4,
+      "energy": 50,
+      "crowd": 42,
+      "availableMinutes": 26
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 22
+      },
+      {
+        "type": "ignore"
+      }
+    ],
+    "score": 35
+  },
+  "ED15": {
+    "ctx": {
+      "seed": 0,
+      "energy": 52,
+      "crowd": 34,
+      "availableMinutes": 4
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 10
+      },
+      {
+        "type": "topic",
+        "id": 17,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 19,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 13,
+        "kind": "respect"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 78
+  },
+  "ED04": {
+    "ctx": {
+      "seed": 9,
+      "energy": 37,
+      "crowd": 59,
+      "availableMinutes": 23
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 9
+      },
+      {
+        "type": "topic",
+        "id": 25,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 14,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 20,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 27,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 21,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 74,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 26,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 20,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 100
+  },
+  "ED09": {
+    "ctx": {
+      "seed": 6,
+      "energy": 30,
+      "crowd": 66,
+      "availableMinutes": 18
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 10
+      },
+      {
+        "type": "topic",
+        "id": 74,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 78,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 72,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 78,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 70,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 74,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 72,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 87
+  },
+  "ED07": {
+    "ctx": {
+      "seed": 1,
+      "energy": 37,
+      "crowd": 87,
+      "availableMinutes": 7
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 13
+      },
+      {
+        "type": "topic",
+        "id": 41,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 40,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 40,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 44,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 46,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 46,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 44,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 87
+  },
+  "ED05": {
+    "ctx": {
+      "seed": 0,
+      "energy": 40,
+      "crowd": 60,
+      "availableMinutes": 8
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 2
+      },
+      {
+        "type": "topic",
+        "id": 92,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 90,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 92,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 94,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 90,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 96,
+        "kind": "respect"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 97,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 99,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 97,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 100
+  },
+  "ED25": {
+    "ctx": {
+      "seed": 0,
+      "energy": 58,
+      "crowd": 88,
+      "availableMinutes": 20
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 22
+      },
+      {
+        "type": "honor"
+      }
+    ],
+    "score": 50
+  },
+  "ED22": {
+    "ctx": {
+      "seed": 9,
+      "energy": 75,
+      "crowd": 83,
+      "availableMinutes": 17
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 21
+      },
+      {
+        "type": "topic",
+        "id": 89,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 88,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 81,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 89,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 9,
+        "kind": "different"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 54
+  },
+  "ED03": {
+    "ctx": {
+      "seed": 8,
+      "energy": 56,
+      "crowd": 44,
+      "availableMinutes": 24
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 4
+      },
+      {
+        "type": "topic",
+        "id": 14,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 12,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 14,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 18,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 19,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 91
+  }
+}
