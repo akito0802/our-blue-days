@@ -969,6 +969,10 @@ body.low-motion #game.obd-event0008 #scenePerson .cast-image{transition:none;tra
 <script src="data/event-0013-runtime.js?v=1"></script>
 <script src="data/event-0013-audio.js?v=1"></script>
 <script src="data/event-0013-presentation.js?v=1"></script>
+<script src="data/event-0014.js?v=1"></script>
+<script src="data/event-0014-audio.js?v=1"></script>
+<style>#game.obd-event0014 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#game.obd-event0014 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}#game.obd-event0014 .e14-boundary{background:linear-gradient(145deg,#10192c,#34445e)!important;color:#edf1f8!important;text-align:center;border:1px solid #a6bbd3}#game.obd-event0014 .e14-boundary *{color:inherit}#game.obd-event0014 .e14-player-line{overflow-wrap:anywhere}</style>
+
 <link rel="stylesheet" href="data/event-0013-presentation.css?v=1">
 <style>#game.obd-event0013{display:block!important}#game.obd-event0013[hidden]{display:none!important}#game.obd-event0013>.story{display:none!important}#game.obd-event0013>#panel{width:min(100%,760px);max-width:760px;margin:auto;overflow-wrap:anywhere;min-width:0;height:auto;max-height:none;overflow:auto;padding:10px}#game.obd-event0013 .e13-shell{max-width:100%}#game.obd-event0013 .e13-preview{border-radius:12px}</style>
 <style>#game.obd-event0012 .dialogue{border-color:#829ec5!important}#game.obd-event0012 .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#game.obd-event0012 .choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}#game.obd-event0012 .e12-boundary{background:linear-gradient(145deg,#182238,#344567)!important;color:#e4eaf5!important;text-align:center;border:1px solid #829ec5;padding:14px!important}#game.obd-event0012 .e12-boundary small{color:#dce7f8!important}#game.obd-event0012 .e12-boundary .e12-player-line{background:#263650!important;color:#e4eaf5!important;text-align:left}#game.obd-event0012 .e12-player-line{border-left:3px solid #829ec5}</style>
@@ -7179,6 +7183,89 @@ updateAudio=function(){
  if(!e13Music){const p=E13A.createPlayer(audioCtx,audioCtx.destination,{volume:settings.volume/100});e13Music=p;e13MusicCtx=audioCtx;p.start().then(ok=>{if(!ok||e13Music!==p){p.dispose();if(e13Music===p){e13Music=null;e13MusicCtx=null}}}).catch(()=>{p.dispose();if(e13Music===p){e13Music=null;e13MusicCtx=null}})}else e13Music.setVolume(settings.volume/100);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)e13StopMusic()});
+
+
+/* EVENT 0014 — Mio draft game adapter. Preserve prior intro wrappers. */
+const E14=globalThis.OBDEvent14,E14A=globalThis.OBDEvent14Audio,E14_AT=40*DAY+480;
+const e14Active=s=>s?.event0014?.status==='active';
+let e14Rendered=false,e14Group=-1,e14Topic=-1,e14ArtKey='',e14SpriteKey='';
+function e14Reset(){e14Group=e14Topic=-1}
+function e14Begin(s){
+ if(!E14||!introEnabled(s)||s.event0014||s.elapsed!==E14_AT||introPending(s)?.id!=='0014'||s.event0013?.status!=='completed')return false;
+ const energy=Math.round(clamp(s.energy||0)),social=Math.round(clamp(s.stats.social||0)),weather=environment(E14_AT).weather;
+ const seed=(Math.floor(social/10)+Math.floor((s.mood||0)/20)+Math.max(0,Object.keys(WEATHER).indexOf(weather)))%10;
+ s.event0014={schema:1,status:'active',phase:'title',engine:E14.blank({name:s.name,energy,social,crowd:65,availableMinutes:10,seed})};
+ s.location='classroom';s.visited=[...new Set([...s.visited,'classroom'])];tab='action';return true;
+}
+function e14Finish(s){
+ const w=s.event0014,a=w.engine;if(!e14Active(s)||w.phase!=='result'||a.stage!=='result'||s.elapsed!==E14_AT)return false;
+ w.status='completed';
+ if(a.opening!==null&&![20,23].includes(a.opening)){
+  const r=s.relations.mio.player,rev=s.relations.player.mio;r.met=rev.met=true;
+  r.trust=clamp(r.trust+(a.ignored?-2:Math.min(3,Math.floor(a.psy.信頼度/10))));
+  r.friendship=clamp(r.friendship+Math.min(2,Math.floor(a.psy.好感度/10)));
+ }
+ introSync(s);tick(s,Math.max(1,a.elapsed));s.speaker='ナレーション';s.dialogue='転校初日の交流が終わった。';return true;
+}
+function e14Advance(s,op){
+ const w=s.event0014;if(!e14Active(s)||s.elapsed!==E14_AT||!op)return false;
+ if(w.phase==='title'){if(op.type!=='start')return false;w.phase='interaction';return true}
+ if(w.phase==='result')return op.type==='finish'&&e14Finish(s);
+ if(!E14.step(w.engine,op))return false;
+ if(w.engine.stage==='result')w.phase='result';return true;
+}
+const e14ValidateBase=validate;
+validate=function(s){
+ const raw=s.event0014,v=e14ValidateBase(s);if(!raw)return v;
+ const c=raw.engine?.ctx,ops=raw.engine?.ops;
+ if(!E14||!introEnabled(v)||v.event0013?.status!=='completed'||raw.schema!==1||!['active','completed'].includes(raw.status)||!['title','interaction','result'].includes(raw.phase)||!c||c.name!==v.name||!Array.isArray(ops)||ops.length>240||!['energy','social','crowd'].every(k=>Number.isInteger(c[k])&&c[k]>=0&&c[k]<=100)||!Number.isInteger(c.seed)||c.seed<0||c.seed>9||!Number.isInteger(c.availableMinutes)||c.availableMinutes<1||c.availableMinutes>30)throw Error('澪イベントの保存内容が不正です');
+ const a=E14.replay(c,ops);
+ if((raw.phase==='result')!==(a.stage==='result')||raw.phase==='title'&&ops.length||raw.status==='completed'&&(raw.phase!=='result'||v.elapsed<E14_AT+Math.max(1,a.elapsed))||raw.status==='active'&&(v.elapsed!==E14_AT||v.location!=='classroom'))throw Error('澪イベントの進行状態が不正です');
+ v.event0014={schema:1,status:raw.status,phase:raw.phase,engine:a,reunited:raw.reunited===true};introSync(v);return v;
+};
+const E14_GROUPS=['基本交流','転校・学校生活','日常生活','星空・天体','風景・感性','静寂・距離感','価値観・人生観','内面・心理','友情・恋愛観','未来・再会'];
+function e14Draw(){
+ const s=state,w=s.event0014,a=w.engine,p=$('panel'),game=$('game'),art=$('sceneArt'),sprite=$('scenePerson');
+ cancelCut();showGame();tab='action';e14Rendered=true;$('nav').hidden=true;game.classList.add('obd-event0001','obd-event0014');game.dataset.panel='action';game.dataset.e14Phase=w.phase;
+ const m=480+a.elapsed;$('clock').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('date').textContent=dateText(s);$('grade').textContent='高校1年';$('place').textContent='教室';
+ const env=environment(E14_AT+a.elapsed),url=roomArt('classroom',E14_AT+a.elapsed),artKey=[url,env.weather,env.light,s.settings.effects].join(':');
+ document.body.classList.toggle('low-motion',s.settings.lowMotion);document.body.classList.toggle('large',s.settings.largeText);$('weatherIcon').replaceChildren();$('weatherInfo').textContent=WEATHER[env.weather]||'';
+ if(e14ArtKey!==artKey){paintScene(art,'classroom',E14_AT+a.elapsed,s.settings.effects,url);e14ArtKey=artKey}
+ const person=PEOPLE.find(x=>x.id==='mio'),faces=faceChoices('mio'),faceKey=a.boundary?'sad':a.psy.安心感>=60?'calm':a.psy.緊張>=65?'shy':'neutral',face=Math.max(0,faces.findIndex(x=>x.key===faceKey)),sk=[face,w.phase,a.opening===23].join(':');
+ if(sk!==e14SpriteKey){sprite.replaceChildren();if(a.opening!==23)sprite.append(castImage(person,face,false,false,'uniform',true));e14SpriteKey=sk}
+ p.replaceChildren();head(p,E14.D.title,'EVENT 0014｜月城澪');
+ const latest=a.history.at(-1);$('speaker').textContent=latest?.speaker==='mio'?'月城 澪':latest?.speaker==='player'?s.name:'ナレーション';$('dialogue').textContent=latest?.line||'';$('dialogue').onclick=null;
+ const cursor=a.ops.length,phase=w.phase,controls=node('div',undefined,'choices');
+ const valid=()=>state===s&&s.event0014===w&&w.phase===phase&&a.ops.length===cursor&&p.contains(controls)&&!storageBusy&&!pendingCut;
+ const act=op=>{if(valid()&&e14Advance(s,op)){e14Reset();playSfx();save(true);render()}};
+ const menu=fn=>{if(valid()){fn();e14Draw()}};
+ const add=(label,fn,cls='choice')=>controls.append(btn(label,fn,cls));
+ if(w.phase==='title'||w.phase==='result'){
+  const card=node('div',undefined,'card e14-boundary event-boundary-marker');card.append(node('small','OUR BLUE DAYS / EVENT 0014'),node('h2',E14.D.title));
+  if(w.phase==='title')card.append(node('p','転校初日の朝 — 教室'),node('p','担任が、一人の転校生を紹介した。'));
+  else{const ed=E14.D.endings.find(x=>x.id===a.ending);card.append(node('h3',ed?.title||''),node('p',ed?.description||''),node('small','評価 '+ed?.rank+'｜'+a.score+'点｜会話 '+a.turn+'往復'),node('small','安心 '+a.psy.安心感+'｜信頼 '+a.psy.信頼度))}
+  p.append(card);add(w.phase==='title'?'物語を始める':'日常生活へ戻る',()=>act({type:w.phase==='title'?'start':'finish'}),'primary');
+ }else if(a.stage==='opening'){
+  if(e14Group<0)['基本交流','学校生活の支援','気持ちへの配慮','趣味・感性','継続交流','距離・その他'].forEach((x,i)=>add(x,()=>menu(()=>{e14Group=i})));
+  else{E14.D.actions.slice(e14Group*4,e14Group*4+4).forEach((x,i)=>add(x.label,()=>act({type:'open',id:e14Group*4+i})));add('分類に戻る',()=>menu(()=>{e14Group=-1}))}
+ }else if(a.boundary){add('澪の意思を尊重する',()=>act({type:'honor'}));add('それでも話を続ける',()=>act({type:'ignore'}));add('会話を終了する',()=>act({type:'finish'}))}
+ else if(e14Topic>=0){const i=e14Topic;add(a.answers[i]?'もう少し聞いてもいい？':E14.dialogue[i][0].replaceAll('{playerName}',s.name),()=>act({type:'topic',id:i,kind:'ask'}));add('話せる範囲で大丈夫だよ',()=>act({type:'topic',id:i,kind:'respect'}));add('違う考え方も尊重する',()=>act({type:'topic',id:i,kind:'different'}));add('自分の考えを押しつける',()=>act({type:'topic',id:i,kind:'push'}));add('話題一覧に戻る',()=>menu(()=>{e14Topic=-1}))}
+ else if(e14Group>=0){E14.D.topics.slice(e14Group*10,e14Group*10+10).forEach((x,j)=>{const i=e14Group*10+j;if(E14.available(a,i))add(x.label+(a.answers[i]?'（続き）':''),()=>menu(()=>{e14Topic=i}))});add('分類に戻る',()=>menu(()=>{e14Group=-1}))}
+ else{E14_GROUPS.forEach((x,i)=>{if(Array.from({length:10},(_,j)=>i*10+j).some(id=>E14.available(a,id)))add(x,()=>menu(()=>{e14Group=i}))});if((a.evidence.quiet||0)<3)add('静かに過ごす',()=>act({type:'quiet'}));add('そろそろ会話を終える',()=>act({type:'finish'}))}
+ if(w.phase==='interaction'){
+  p.append(node('small','会話 '+a.turn+'往復｜'+$('clock').textContent));
+  const prior=a.history.at(-2);if(prior?.speaker==='player'){const d=node('div',undefined,'card e14-player-line');d.append(node('small',s.name),node('p',prior.line));p.append(d)}
+ }
+ p.append(controls);const h=node('details',undefined,'card');h.append(node('summary','会話履歴（直近20件）'));for(const row of a.history.slice(-20))h.append(node('p',(row.speaker==='mio'?'澪：':row.speaker==='player'?s.name+'：':'')+row.line));p.append(h,btn('途中セーブ',()=>save(true)),btn('タイトルへ（保存）',async()=>{await save(true);show('title')}));p.scrollTop=0;updateAudio();
+}
+const e14RenderBase=render;
+render=function(){if(state&&e14Begin(state)){e14Reset();save(true)}if(e14Active(state)){e14Draw();return}if(e14Rendered){e14Rendered=false;e14Reset();e14ArtKey=e14SpriteKey='';const g=$('game');g.classList.remove('obd-event0001','obd-event0014');delete g.dataset.e14Phase;$('sceneArt').dataset.key='';$('sceneArt').dataset.mobKey='';$('scenePerson').dataset.key='';$('dialogue').onclick=null;$('nav').hidden=false}return e14RenderBase()};
+const e14PanelBase=renderPanel;renderPanel=function(){if(e14Active(state)){e14Draw();return}return e14PanelBase()};
+const e14CollectionBase=renderCollection;renderCollection=function(p){e14CollectionBase(p);const w=state.event0014;if(w?.status!=='completed'||!E14)return;const a=w.engine,d=node('details',undefined,'card'),ed=E14.D.endings.find(x=>x.id===a.ending);d.append(node('summary','EVENT 0014｜'+E14.D.title),node('p',ed?.title||''),node('small','評価 '+ed?.rank+'｜'+a.score+'点'));for(const h of a.history)d.append(node('p',(h.speaker==='mio'?'澪：':h.speaker==='player'?state.name+'：':'')+h.line));p.append(d)};
+const e14ReplyBase=personalReply;personalReply=function(s,id,topic,out,rec){out=e14ReplyBase(s,id,topic,out,rec);const w=s.event0014;if(id==='mio'&&w?.status==='completed'&&out?.result==='positive'&&topic==='greet'&&!w.reunited&&![20,23].includes(w.engine.opening)){w.reunited=true;out.reply='……転校してきた日に、話したよね。おはよう。'}return out};
+if(E14A)THEMES.mio0014={name:E14A.title,bpm:E14A.bpm,notes:E14A.score.flatMap(b=>b.notes),bass:E14A.score.map(b=>b.bass)};
+const e14ThemeBase=themeFor;themeFor=function(s){return E14A&&e14Active(s)?'mio0014':e14ThemeBase(s)};
+const e14BeatBase=audioBeat;audioBeat=function(){if(audioTheme!=='mio0014')return e14BeatBase();if(!audioCtx||audioCtx.state!=='running'||!state?.settings.bgm||document.hidden)return;E14A.schedule(audioCtx,musicGain,audioIndex++,audioCtx.currentTime+.025,e11Instrument,o=>{audioNodes.push(o);return ()=>{audioNodes=audioNodes.filter(x=>x!==o)}})};
 
 let startupReady=false;
 (async()=>{try{const data=await readSave();cached=data?checkSaveVersion(data):null;if(screen==='title')show('title')}catch(e){$('titleStatus').textContent='保存領域を利用できません：'+e.message;}finally{startupReady=true}})();
