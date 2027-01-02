@@ -1,8 +1,16 @@
 # Our Blue Days
-学園恋愛・人生シミュレーション / v0.45.32
+学園恋愛・人生シミュレーション / v0.45.33
 
 星海市・星ヶ丘高等学校を舞台に、高校入学から30歳までの人生を描く無料Webゲーム。
 初期版は基盤実装。全30回の開発会議で決定した採用機能を段階的に追加する。
+
+## v0.45.33　花咲奏愛（CHARACTER 024）
+
+[冬制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.33#uniform/kaname) ／ [夏制服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.33#summer/kaname) ／ [私服](https://akito0802.github.io/our-blue-days/index.html?v=0.45.33#casual/kaname) ／ [舞台衣装](https://akito0802.github.io/our-blue-days/index.html?v=0.45.33#stage/kaname)
+
+- 高校1年、演劇部・放送委員会。図鑑で4衣装と40表情を選べます。代表セリフ20種類を表情に合わせて表示します。各衣装に6種類の仕草を用意し、イベント用イラスト2枚を収録しました。
+- 月・水・木・土は演劇部、火曜は放送委員と個人練習、金曜は歌唱・演技練習、日曜は休息。時刻はゲーム用に設定し、土曜は通常授業週の10時から1時間です。
+- 初期能力120項目、感情20項目、初対面前の関係値20項目を登録。楽器の演奏能力は全て初期値0。初対面「桃色のスケルツォ」（仮題）の本編、専用BGM、個別ルートは未収録です。
 
 ## v0.45.32　皇麗奏（CHARACTER 023）
 
