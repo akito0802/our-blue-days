@@ -59,3 +59,4 @@ jobs:
           node tests/event-0012-browser.cjs
           node tests/event-0013-stage5-browser.cjs
           node tests/event-0013-stage6-browser.cjs
+          node tests/event-0014-browser.cjs
