@@ -1,0 +1,1615 @@
+{
+  "ED030": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 10,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 17
+      },
+      {
+        "type": "topic",
+        "id": 53,
+        "kind": "respect"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "topic",
+        "id": 26,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 21,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 21,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 22,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 22,
+        "kind": "ask"
+      },
+      {
+        "type": "dismiss"
+      }
+    ],
+    "score": 25
+  },
+  "ED024": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 30,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 5
+      },
+      {
+        "type": "topic",
+        "id": 83,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 58
+  },
+  "ED026": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 10,
+      "seed": 9,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 23
+      }
+    ],
+    "score": 25
+  },
+  "ED020": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 1,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 10
+      }
+    ],
+    "score": 65
+  },
+  "ED019": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 3,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 9
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 65
+  },
+  "ED013": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 3,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 0
+      },
+      {
+        "type": "topic",
+        "id": 57,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 61,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 69,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 74
+  },
+  "ED015": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 10,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 17
+      },
+      {
+        "type": "topic",
+        "id": 89,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 37,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 80,
+        "kind": "respect"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 74
+  },
+  "ED029": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 30,
+      "seed": 3,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 8
+      },
+      {
+        "type": "topic",
+        "id": 30,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 93,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 37,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 30,
+        "kind": "ask"
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "topic",
+        "id": 4,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 39,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 64,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 32,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 39,
+        "kind": "push"
+      },
+      {
+        "type": "ignore"
+      }
+    ],
+    "score": 25
+  },
+  "ED007": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 30,
+      "seed": 2,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 16
+      },
+      {
+        "type": "topic",
+        "id": 62,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 61,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 63,
+        "kind": "respect"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 63,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 66,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 99,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 83
+  },
+  "ED011": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 3,
+      "seed": 2,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 19
+      },
+      {
+        "type": "topic",
+        "id": 29,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 26,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 28,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 21,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 21,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 20,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 72
+  },
+  "ED023": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 3,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 18
+      },
+      {
+        "type": "topic",
+        "id": 44,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 61,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 44,
+        "kind": "push"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 54
+  },
+  "ED028": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 3,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 17
+      },
+      {
+        "type": "topic",
+        "id": 17,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 17,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 18,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 71,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 64,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 15,
+        "kind": "push"
+      },
+      {
+        "type": "honor"
+      }
+    ],
+    "score": 38
+  },
+  "ED027": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 1,
+      "seed": 6,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 22
+      }
+    ],
+    "score": 35
+  },
+  "ED004": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 10,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 21
+      },
+      {
+        "type": "topic",
+        "id": 31,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 3,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 62,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 61,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 20,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 62,
+        "kind": "different"
+      },
+      {
+        "type": "promise",
+        "value": "accept"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 63,
+        "kind": "ask"
+      },
+      {
+        "type": "pause"
+      },
+      {
+        "type": "topic",
+        "id": 39,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 69,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 66,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 96
+  },
+  "ED008": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 10,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 7
+      },
+      {
+        "type": "topic",
+        "id": 80,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 20,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 87,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 84,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 87,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 62,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 89
+  },
+  "ED009": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 3,
+      "seed": 9,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 13
+      },
+      {
+        "type": "topic",
+        "id": 84,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "respect"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 82
+  },
+  "ED005": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 3,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 3
+      },
+      {
+        "type": "topic",
+        "id": 0,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 80,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 83,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 85,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 35,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 89,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 87,
+        "kind": "ask"
+      },
+      {
+        "type": "promise",
+        "value": "accept"
+      }
+    ],
+    "score": 91
+  },
+  "ED017": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 30,
+      "seed": 8,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 21
+      },
+      {
+        "type": "topic",
+        "id": 86,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 85,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 52,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 81,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 62
+  },
+  "ED010": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 10,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 19
+      },
+      {
+        "type": "topic",
+        "id": 11,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 65,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 63,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 93,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 64,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 96,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 20,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 65,
+        "kind": "different"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 87
+  },
+  "ED002": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 10,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 20
+      },
+      {
+        "type": "topic",
+        "id": 71,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 73,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 77,
+        "kind": "ask"
+      },
+      {
+        "type": "promise",
+        "value": "accept"
+      },
+      {
+        "type": "topic",
+        "id": 50,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 25,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 73,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 87,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 78,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 78,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 96
+  },
+  "ED012": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 30,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 1
+      },
+      {
+        "type": "topic",
+        "id": 55,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 57,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 54,
+        "kind": "respect"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 78
+  },
+  "ED001": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 30,
+      "seed": 3,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 8
+      },
+      {
+        "type": "topic",
+        "id": 35,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 81,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 43,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 46,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 48,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 45,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 98,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 49,
+        "kind": "ask"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 100
+  },
+  "ED018": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 3,
+      "seed": 4,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 7
+      },
+      {
+        "type": "topic",
+        "id": 79,
+        "kind": "different"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 65
+  },
+  "ED025": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 3,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 22
+      },
+      {
+        "type": "topic",
+        "id": 53,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 53,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 82,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 64,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 55,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 59
+  },
+  "ED016": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 10,
+      "seed": 9,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 1
+      },
+      {
+        "type": "honor"
+      }
+    ],
+    "score": 69
+  },
+  "ED003": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 30,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 3
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 42,
+        "kind": "different"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 99,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 44,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 92,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 58,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 11,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 49,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 48,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 47,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 40,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 52,
+        "kind": "ask"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 100
+  },
+  "ED006": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 25,
+      "availableMinutes": 3,
+      "seed": 3,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 13
+      },
+      {
+        "type": "topic",
+        "id": 31,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 34,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 59,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 35,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 54,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 57,
+        "kind": "different"
+      },
+      {
+        "type": "quiet"
+      },
+      {
+        "type": "topic",
+        "id": 38,
+        "kind": "ask"
+      }
+    ],
+    "score": 80
+  },
+  "ED014": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 90,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 3,
+      "seed": 2,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 6
+      },
+      {
+        "type": "topic",
+        "id": 35,
+        "kind": "push"
+      },
+      {
+        "type": "topic",
+        "id": 75,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 79,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 95,
+        "kind": "ask"
+      },
+      {
+        "type": "promise",
+        "value": "accept"
+      },
+      {
+        "type": "topic",
+        "id": 77,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 73,
+        "kind": "respect"
+      },
+      {
+        "type": "topic",
+        "id": 73,
+        "kind": "ask"
+      }
+    ],
+    "score": 76
+  },
+  "ED022": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 20,
+      "social": 50,
+      "crowd": 90,
+      "availableMinutes": 3,
+      "seed": 9,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 21
+      },
+      {
+        "type": "topic",
+        "id": 60,
+        "kind": "ask"
+      },
+      {
+        "type": "topic",
+        "id": 61,
+        "kind": "different"
+      },
+      {
+        "type": "topic",
+        "id": 36,
+        "kind": "different"
+      },
+      {
+        "type": "pause"
+      }
+    ],
+    "score": 56
+  },
+  "ED021": {
+    "ctx": {
+      "name": "青山 悠真",
+      "surname": "青山",
+      "given": "悠真",
+      "energy": 50,
+      "social": 50,
+      "crowd": 50,
+      "availableMinutes": 3,
+      "seed": 1,
+      "weather": "",
+      "appointmentCandidate": {
+        "start": 600000,
+        "label": "4/9 11:00",
+        "place": "park"
+      }
+    },
+    "ops": [
+      {
+        "type": "open",
+        "id": 3
+      },
+      {
+        "type": "topic",
+        "id": 66,
+        "kind": "different"
+      },
+      {
+        "type": "finish"
+      }
+    ],
+    "score": 58
+  }
+}
