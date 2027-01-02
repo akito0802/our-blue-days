@@ -8,17 +8,17 @@ const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
 const initial={不安:65,緊張:65,安心:20,新しい環境への不安:75,一人の時間への欲求:80,静寂への安心感:85,星空への愛着:95,恋愛への慎重さ:90,感情抑制の程度:80,自己開示への意欲:15,孤独感:55,警戒心:65,安心感:20,好感度:0,信頼度:0,親密度:0,友情度:0,恋愛感情:0,主人公への興味:10,心理的距離感:90,会話への意欲:40,精神的疲労:20,身体的疲労:20,再会への期待:0};
 const labels=D.psychology.map(x=>x.label);
 function blank(ctx={}){
- const clean={name:String(ctx.name||"主人公").slice(0,80),energy:clamp(Number.isFinite(ctx.energy)?ctx.energy:70),social:clamp(Number.isFinite(ctx.social)?ctx.social:50),crowd:clamp(Number.isFinite(ctx.crowd)?ctx.crowd:60),availableMinutes:Math.max(1,Math.min(30,Number.isInteger(ctx.availableMinutes)?ctx.availableMinutes:10)),seed:Math.max(0,Math.min(9,Number.isInteger(ctx.seed)?ctx.seed:0))};
+ const clean={name:String(ctx.name||"主人公").slice(0,80),energy:clamp(Number.isFinite(ctx.energy)?ctx.energy:70),social:clamp(Number.isFinite(ctx.social)?ctx.social:50),crowd:clamp(Number.isFinite(ctx.crowd)?ctx.crowd:60),availableMinutes:Math.max(1,Math.min(30,Number.isInteger(ctx.availableMinutes)?ctx.availableMinutes:10)),seed:Math.max(0,Math.min(9,Number.isInteger(ctx.seed)?ctx.seed:0)),surname:String(ctx.surname||ctx.name?.split(/\s+/)[0]||"主人公").slice(0,40),given:String(ctx.given||ctx.name?.split(/\s+/).at(-1)||"主人公").slice(0,40),appointmentCandidate:ctx.appointmentCandidate&&Number.isSafeInteger(ctx.appointmentCandidate.start)&&typeof ctx.appointmentCandidate.label==="string"?{start:ctx.appointmentCandidate.start,label:ctx.appointmentCandidate.label.slice(0,80),place:"library"}:null};
  const psy=Object.fromEntries(labels.map(k=>[k,Object.hasOwn(initial,k)?initial[k]:null]));
  psy.身体的疲労=100-clean.energy;psy.対人疲労=clamp(clean.crowd/3);psy.周囲の視線への敏感さ=clean.crowd;psy.緊張=clamp(55+clean.crowd/5);psy.主人公の能力値による心理補正=0;
- return {schema:1,ctx:clean,stage:"opening",ops:[],history:[{speaker:"narrator",line:"朝のホームルーム。担任が転校生を紹介した。"} ,{speaker:"mio",line:"月城澪です。……よろしくお願いします。"}],psy,initial:{...psy},opening:null,reaction:null,turn:0,elapsed:0,observed:[],evidence:{},answers:{},boundary:false,ignored:false,call:"surname",appointment:null,contact:false,ending:null,score:null,reason:null};
+ return {schema:1,ctx:clean,stage:"opening",ops:[],history:[{speaker:"narrator",line:"朝のホームルーム。担任が転校生を紹介した。"} ,{speaker:"mio",line:"月城澪です。……よろしくお願いします。"}],psy,initial:{...psy},opening:null,reaction:null,turn:0,elapsed:0,observed:[],evidence:{},answers:{},boundary:false,ignored:false,call:"surname",mioCall:"surname",named:false,addressAsked:false,contactAsked:false,promiseAsked:false,appointment:null,contact:false,ending:null,score:null,reason:null,impressions:[],evaluation:[],memory:[],timeline:[],pauseCount:0};
 }
 function add(s,k,n){if(!labels.includes(k))throw Error(k);s.psy[k]=clamp((s.psy[k]??50)+n)}
 function log(s,speaker,line){s.history.push({speaker,line:line.replaceAll("{playerName}",s.ctx.name)})}
 function mark(s,k){s.evidence[k]=(s.evidence[k]||0)+1}
-function support(s,amount){add(s,"安心感",amount);add(s,"信頼度",Math.round(amount*.65));add(s,"好感度",Math.round(amount*.45));add(s,"警戒心",-amount);add(s,"心理的距離感",-Math.round(amount*.6));add(s,"緊張",-Math.round(amount*.5))}
+function support(s,amount){add(s,"安心感",amount);add(s,"信頼度",Math.round(amount*.65));add(s,"好感度",Math.round(amount*.45));add(s,"警戒心",-amount);add(s,"心理的距離感",-Math.round(amount*.6));add(s,"緊張",-Math.round(amount*.5));add(s,"安心",amount);add(s,"親密度",Math.round(amount*.3));add(s,"友情度",Math.round(amount*.4));add(s,"会話への意欲",Math.round(amount*.6));add(s,"自己開示への意欲",Math.round(amount*.3));}
 function reactionCategory(s){
- if(s.opening===22)return 9;
+ // Intrusive action still triggers refusal regardless of context.
  if(s.ctx.availableMinutes<=2)return 7;
  if(s.ctx.energy<35)return 5;
  if(s.ctx.crowd>=80)return 6;
@@ -28,27 +28,54 @@ function reactionCategory(s){
  return s.ctx.seed;
 }
 function available(s,i){return Number.isInteger(i)&&i>=0&&i<100&&(s.answers[i]||0)<2}
-function finish(s,reason){
- s.stage="result";s.reason=reason;const e=s.evidence;
- const positive=(e.respect||0)+(e.school||0)+(e.sky||0)+(e.quiet||0)+(e.values||0)+(e.future||0)+(e.greet||0);
- const negative=(e.push||0)+(e.cold||0)+(e.pry||0)+(e.ignored||0);
- s.score=clamp(60+Math.min(35,positive*4)+Math.round((s.psy.安心感-20)/8)-negative*11);
- if(s.ignored)s.score=Math.min(s.score,39);
- const rank=s.score>=90?0:s.score>=80?1:s.score>=70?2:s.score>=60?3:s.score>=40?4:5;
- const candidates=[
- [e.quiet||0,e.sky||0,e.school||0,e.values||0,e.future||0],
- [e.greet||0,e.sky||0,e.respect||0,e.values||0,e.future||0],
- [e.greet||0,e.future||0,e.sky||0,e.quiet||0,e.school||0],
- [e.greet||0,e.school||0,1,s.turn<=2?2:0,e.quiet||0],
- [s.psy.緊張/50,e.different||0,e.push||0,s.psy.精神的疲労/45,s.psy.警戒心/60],
- [e.pry||0,e.cold||0,e.push||0,s.ignored?100:0,1]
- ][rank];
- const j=candidates.indexOf(Math.max(...candidates));s.ending=D.endings[rank*5+j].id;
- if(s.boundary)log(s,"mio","……今日は、ここまでにしたい。");
- else if(s.turn>0)log(s,"mio","……それじゃ、また教室で。");
- return true;
+
+const groupKeys=["greet","school","daily","sky","view","quiet","values","inner","friend","future"];
+const closing=["……言葉がなくても、落ち着くんだね。","同じ空の話ができて、嬉しかった。","ここでも安心できる場所を見つけられそう。","私の話、丁寧に聞いてくれてありがとう。","また、都合のいいときに話そうね。","……穏やかな時間だったね。","窓の景色、また見てみたいな。","その気遣い、覚えておくね。","少しずつ、信じられそうな気がする。","次の休み時間、時間が合うといいね。","……話しやすかったよ。","同じクラスだし、またよろしくね。","星の話、楽しかった。","その距離感なら落ち着ける。","教えてくれて助かったよ。","よろしくお願いします。","少し、教室のことが分かったよ。","まだ分からないことが多いね。","……そろそろ準備しないと。","（澪は静かに自分の時間へ戻る。）","……まだ緊張しているみたい。","考え方は違うみたいだね。","うまく伝わらなかったかもしれない。","少し休ませてね。","今は、少し距離を置きたい。","そのことは、もう聞かないでほしい。","……今日は話さないでおくね。","静かに過ごしたいの。","私の意思も、尊重してほしい。","（澪は距離を置き、自分の準備に戻った。）"];
+function P(s,i,n){add(s,labels[i-1],n)}
+function impressionRows(s){
+ const e=s.evidence,p=s.psy,g=k=>e[k]||0,known=s.opening!==null&&s.opening!==23;
+ const signals=[g("greet"),g("quiet"),g("quiet")+g("respect"),g("greet")+g("daily"),g("friend")+g("greet"),g("respect")+g("school"),g("respect"),g("school")+g("quiet"),g("inner")+g("respect"),g("school"),g("values"),p.信頼度/8,g("values"),g("school"),g("values"),g("school"),g("school"),g("school"),g("school"),g("respect"),g("quiet"),g("quiet"),g("respect")+g("quiet"),g("respect"),p.安心感>35?(p.安心感-35)/8:0,g("sky"),g("view"),g("quiet"),g("sky")+g("view"),g("values"),g("daily")+g("friend"),g("sky")+g("quiet"),g("greet")+g("view"),g("future"),g("inner"),known?1:0,known&&s.turn<3?2:0,known&&p.警戒心>55?1:0,g("different"),g("future"),g("cold")+g("push"),g("push"),g("cold"),g("push")+(p.精神的疲労>50?2:0),g("school")&&s.ctx.crowd>=80?2:0,g("cold"),g("push"),g("pry"),g("ignored"),g("ignored")+g("pry")];
+ return D.impressions.map((x,i)=>({...x,strength:known&&signals[i]>0?clamp(signals[i]*14):null,reason:known&&signals[i]>0?D.actions[s.opening].label+"／観測交流 "+s.turn+"往復":null}));
 }
-function step(s,op){
+function evaluationRows(s){
+ const p=s.psy,e=s.evidence,g=k=>e[k]||0,q=k=>g(k)>0?clamp(55+g(k)*8):null,seen=s.turn>0;
+ const v=[p.好感度,p.信頼度,p.親密度,p.友情度,p.安心感,100-p.警戒心,100-p.心理的距離感,p.主人公への興味,q("inner"),s.score,q("respect"),q("respect"),q("school"),q("quiet"),q("greet"),q("future"),s.boundary?(s.ignored?0:95):q("respect"),q("school"),q("values"),q("respect"),q("school"),q("school"),q("school"),s.opening===4?80:null,s.opening===5?80:null,s.opening===6?80:null,s.opening===7?80:null,s.opening===17?80:null,s.reason==="schedule"?85:q("school"),q("school"),q("sky"),q("sky"),q("sky"),q("view"),q("view"),q("view"),q("inner"),q("view"),q("sky"),q("sky"),q("greet"),q("values"),q("values"),q("values"),q("quiet"),q("values"),q("different"),s.promiseAsked?(s.appointment?90:70):null,q("inner"),q("values"),seen?clamp(60+Math.min(s.turn,10)*2):null,seen?clamp(Object.keys(s.answers).length*8):null,g("push")?25:q("greet"),q("respect"),Object.keys(s.answers).length>1?75:null,Object.values(s.answers).some(n=>n>1)?75:null,s.named?85:null,q("quiet"),seen?clamp(60+s.turn):null,s.ignored?15:85,p.安心感,100-p.緊張,q("quiet"),s.boundary?(s.ignored?0:100):null,q("quiet"),100-p.心理的距離感,g("push")||g("pry")?25:90,p.会話への心理的負担===null?null:100-p.会話への心理的負担,q("inner"),q("quiet"),q("quiet"),q("inner"),q("sky"),q("inner"),q("respect"),q("values"),q("respect"),p.心の充足感,q("sky")??q("view"),q("inner"),p.友情度,p.好感度,p.恋愛感情,p.特別感,seen?85:null,seen?85:null,p.再会への期待,q("future"),p.信頼度,s.ignored?0:seen?90:null,s.score,D.endings.find(x=>x.id===s.ending)?.rank??null,s.ending,s.impressions.filter(x=>x.strength!==null).map(x=>x.id),{...p},p[labels[95]],s.reason==="schedule"?100:85,s.turn<3&&!s.ignored?100:null,null,null];
+ if(v.length!==100)throw Error("eval "+v.length);
+ return D.evaluation.map((x,i)=>({...x,value:v[i]}));
+}
+function memoryRows(s){
+ const p=s.psy,e=s.evidence,h=s.history,obs=s.observed,has=id=>obs.some(x=>x.id===id),topic=n=>has("T"+String(n).padStart(3,"0"))?D.topics[n-1].label:null,op=i=>s.opening===i?D.actions[i].label:null,imp=s.impressions.filter(x=>x.strength!==null),tr=s.timeline,ed=D.endings.find(x=>x.id===s.ending);
+ const v=["2027-05-17","08:00","教室","担任による転校生紹介",s.named?s.ctx.surname:null,s.named?s.ctx.given:null,s.named?s.ctx.name:null,op(0),s.opening!==null?D.actions[s.opening].label:null,s.reason,s.opening!==null?[D.actions[s.opening].id]:[],s.reaction!==null?[D.reactions[s.reaction].id]:[],e.school||e.respect?"配慮・協力の交流":null,op(4),op(5),op(6),op(7),op(17),op(18),s.opening!==null?D.actions[s.opening].label:null,imp.map(x=>x.id),imp.map(x=>x.reason),imp.map(x=>x.strength),null,null,e.values?"価値観の交流":null,e.respect?"意思の尊重":null,e.values?"価値観の話題":null,e.pry||e.push?"詮索・押し付け":null,e.respect||e.quiet?"距離と意思の尊重":null,obs.filter(x=>x.id.startsWith("T")).map(x=>x.id),s.turn,h.filter(x=>x.speaker==="player").slice(-3).map(x=>x.line),h.filter(x=>x.speaker==="mio").slice(-3).map(x=>x.line),null,null,null,topic(77),s.boundary?"回答を控えた話題":null,s.appointment?.label??null,e.sky?obs.filter(x=>/^T03|^T040/.test(x.id)).map(x=>x.id):null,topic(32),topic(33),topic(34),topic(36),topic(40),op(12)??topic(41),e.view?"風景の話題を共有":null,e.view?"風景への関心":null,e.sky||e.view?"空や景色の会話":null,e.quiet?"静かな交流":null,op(9),op(19),op(11),e.quiet?"緊張の緩和":null,p.安心感>30?"安心した交流":null,topic(71),e.respect?"無理に話さなくてよい":null,e.push||e.pry?"不快な交流":null,e.respect||s.boundary&&!s.ignored?"意思の尊重":null,s.initial,{...p},tr,tr.map(x=>x.affection),tr.map(x=>x.trust),tr.map(x=>x.closeness),tr.map(x=>x.friendship),tr.map(x=>x.love),tr.map(x=>x.distance),Object.keys(e),s.mioCall,s.call,s.addressAsked?{player:s.mioCall,mio:s.call}:null,s.addressAsked?s.ops.filter(x=>x.type==="address"):null,s.promiseAsked?s.ops.filter(x=>x.type==="promise"):null,s.appointment?.label??null,s.appointment?{start:s.appointment.start,place:s.appointment.place}:null,null,s.contact,p.再会への期待,s.evaluation,s.score,ed?.rank??null,s.ending,ed?.description??null,Object.keys(e).filter(k=>!["push","pry","cold","ignored","dismiss"].includes(k)),Object.keys(e).filter(k=>["push","pry","cold","ignored","dismiss"].includes(k)),s.ignored?"意思を尊重する":null,p.安心感,ed?.title??null,clamp(s.score),clamp(Math.abs(p.安心感-20)),s.elapsed,"再会・関連話題",null,null,null,null,"ID単位で統合","操作履歴の再生"];
+ if(v.length!==100)throw Error("mem "+v.length);
+ return D.memory.map((x,i)=>({...x,value:v[i]}));
+}
+function enrich(s,op,before){
+ const e=s.evidence,p=s.psy,kind=op.kind,i=op.id,group=op.type==="topic"?Math.floor(i/10):-1,observed=s.observed.length>before;
+ if(op.type==="open"){s.named=i===1;P(s,4,i===3?3:0);P(s,19,s.ctx.crowd>=70?4:-2);if(i>=4&&i<=7||i===17){P(s,13,4);P(s,14,3);P(s,16,3);P(s,49,5)}if([9,11,19].includes(i)){P(s,25,6);P(s,30,5);P(s,79,5)}if(i===14){P(s,32,4);P(s,38,5)}if(i===12){P(s,34,4);P(s,36,4);mark(s,"view")}}
+ if(op.type==="topic"&&observed){const maps=[[47,71,73,76],[12,13,14,15,16,18,49],[21,22,23,51,52],[31,32,33,36,38,39,40],[34,35,36,37,38,40],[24,25,26,27,28,29,30,79],[53,54,55,56,60],[52,57,58,59,60,74,90],[44,62,66,70,89],[50,66,77,80]];const a=maps[group];P(s,a[i%a.length],4);P(s,72,2);P(s,75,2);P(s,76,3);if(i===1)s.named=true;if(i>=80&&i<90&&p.信頼度>=30){P(s,65,2);P(s,66,2)}if(s.ctx.social>=60&&group<=1){P(s,96,1);P(s,42,1)}}
+ if(op.type==="quiet"){P(s,25,6);P(s,30,4);P(s,83,-4);P(s,84,-3);P(s,90,4)}
+ if(kind==="respect"||op.type==="honor"){P(s,56,4);P(s,74,4);P(s,79,4);P(s,87,-3)}
+ if(kind==="push"||op.type==="ignore"){P(s,3,4);P(s,86,7);P(s,87,5);P(s,89,5);P(s,78,5)}
+ if(op.type==="pause"){P(s,81,-3);P(s,82,-5);P(s,83,-5);P(s,90,5)}
+ if(["address","contact","promise"].includes(op.type)){P(s,50,op.value==="accept"?4:0);P(s,56,2)}
+ p[labels[90]]=s.timeline.length?Math.min(100,Math.abs(p.安心感-(s.timeline.at(-1).comfort||0))*10):null;p[labels[91]]=Math.min(100,s.turn*2);p[labels[93]]=clamp(s.ctx.availableMinutes*3);p[labels[94]]=s.ctx.crowd;p[labels[97]]=Math.min(100,s.turn*2);p[labels[98]]=Math.min(100,s.elapsed*3);
+ s.timeline.push({op:op.type,minute:s.elapsed,comfort:p.安心感,trust:p.信頼度,warning:p.警戒心,affection:p.好感度,friendship:p.友情度,closeness:p.親密度,love:p.恋愛感情,distance:p.心理的距離感});s.impressions=impressionRows(s);
+ if(s.stage==="result"){p[labels[99]]=clamp(p.安心感);s.evaluation=evaluationRows(s);s.memory=memoryRows(s)}
+}
+function finish(s,reason){
+ s.stage="result";s.reason=reason;const e=s.evidence,p=s.psy,g=k=>e[k]||0,positive=["greet","school","daily","sky","view","quiet","values","inner","friend","future","respect"].reduce((a,k)=>a+Math.min(5,g(k)),0),neg=g("push")+g("cold")+g("pry")+g("dismiss");let score=clamp(60+Math.min(36,positive*4)+Math.round((p.安心感-20)/8)-neg*13);
+ if(!neg&&s.turn<=1)score=Math.max(60,Math.min(69,score));if(g("cold")&&!positive)score=35;if(g("pry")&&!g("respect"))score=35;if(g("push")>=2||g("dismiss"))score=Math.min(38,score);if(s.ignored)score=Math.min(35,score);if(!neg&&s.turn>1&&p.精神的疲労>=65&&positive<4)score=Math.min(59,score);
+ let rank=score>=90?0:score>=80?1:score>=70?2:score>=60?3:score>=40?4:5;
+ const strength=[g("quiet"),g("sky")+g("view"),g("school"),g("values")+g("inner"),g("future")],best=a=>a.indexOf(Math.max(...a));let j;
+ if(rank===0){j=best(strength);if(strength[j]<2){score=89;rank=1}}
+ if(rank===1)j=best([g("greet")+g("daily"),g("view"),g("respect")+g("school"),g("values")+g("inner"),g("future")]);
+ if(rank===2)j=best([g("greet")+g("daily"),g("friend")+g("future"),g("sky")+g("view"),g("quiet")+g("respect"),g("school")]);
+ if(rank===3)j=reason==="schedule"&&s.turn<=2?3:s.opening===23||s.opening===20||g("quiet")?4:s.opening===0||s.opening===1||s.opening===2?0:g("school")?1:2;
+ if(rank===4)j=g("push")&&g("different")?1:g("push")?2:p.精神的疲労>=45?3:g("pry")||g("cold")?4:0;
+ if(rank===5)j=s.ignored?3:g("dismiss")?4:g("pry")?0:g("cold")?1:2;
+ s.score=score;s.ending=D.endings[rank*5+j].id;log(s,"mio",closing[rank*5+j]);return true;
+}
+function coreStep(s,op){
  if(!op||typeof op!=="object"||s.stage==="result"||s.ops.length>=240)return false;
  const type=op.type;
  if(s.stage==="opening"){
@@ -67,7 +94,15 @@ function step(s,op){
   s.ops.push({type});if(type==="ignore"){s.ignored=true;mark(s,"ignored");support(s,-12);log(s,"player","それでも話してほしい。");log(s,"mio","……やめてほしい。")}else{log(s,"player","分かった。無理に聞かないよ。");mark(s,"respect");support(s,3)}
   return finish(s,"boundary");
  }
- if(type==="quiet"){
+ if(["address","contact","promise"].includes(type)){
+  const key=type==="address"?"addressAsked":type==="contact"?"contactAsked":"promiseAsked";if(s[key]||!["accept","decline","hold"].includes(op.value)||s.psy.信頼度<8||s.opening===23)return false;s[key]=true;
+  const yes=op.value==="accept"&&s.psy.信頼度>=(type==="address"?12:20)&&s.psy.警戒心<55&&(type!=="promise"||s.ctx.appointmentCandidate);
+  if(type==="address"){log(s,"player",op.value==="accept"?"名前で呼び合ってもいい？":"今までの呼び方にしよう。");if(yes){s.call="given";s.mioCall="given";s.named=true;log(s,"mio","……うん。"+s.ctx.given+"くん、と呼んでいいなら。")}else log(s,"mio","今は苗字のままがいいかな。")}
+  if(type==="contact"){log(s,"player",op.value==="accept"?"連絡先を交換してもいい？":"連絡先はまた今度でいいよ。");s.contact=!!yes;log(s,"mio",yes?"うん。お互いの時間も大切にしながらね。":"……今は交換しないでおこう。")}
+  if(type==="promise"){log(s,"player",op.value==="accept"?"今度、図書室で話さない？":"約束はまた今度にしよう。");if(yes){s.appointment={...s.ctx.appointmentCandidate};mark(s,"future");log(s,"mio","うん。"+s.appointment.label+"、図書室でね。")}else log(s,"mio","今は予定を決めないでおきたいな。")}
+ }else if(type==="pause"){if(s.pauseCount>=2)return false;s.pauseCount++;log(s,"player","（少し休憩する。）");log(s,"mio","……少し休めると助かる。");s.elapsed+=2;
+ }else if(type==="dismiss"){if(!s.evidence.cold&&!s.evidence.push)return false;mark(s,"dismiss");support(s,-8);log(s,"player","もう君の話は聞かない。");s.ops.push({type});return finish(s,"dismiss");
+ }else if(type==="quiet"){
   if(s.evidence.quiet>=3)return false;
   mark(s,"quiet");support(s,5);log(s,"player","（無理に話さず静かに過ごす。）");log(s,"mio","（澪は窓へ視線を戻し、小さく息をつく。）");
  }else if(type==="topic"){
@@ -78,13 +113,14 @@ function step(s,op){
   else if(op.kind==="different"){mark(s,"different");mark(s,"values");support(s,3);log(s,"player","違う考え方でも大切にしたいな。");log(s,"mio","うん。そういう話し方なら安心できる。")}
   else if((i===12||i===76||i===81)&&s.psy.信頼度<25){log(s,"player",dialogue[i][0]);log(s,"mio","……その話は、今は控えたいな。");s.boundary=true}
   else{
-   mark(s,i<10?"greet":i<20?"school":i>=30&&i<50?"sky":i>=50&&i<60?"quiet":i>=60&&i<80?"values":i>=90?"future":"respect");
+   mark(s,groupKeys[Math.floor(i/10)]);
    support(s,n===0?3:1);log(s,"player",n===0?dialogue[i][0]:"もう少し聞いてもいい？");log(s,"mio",dialogue[i][n===0?1:2]);s.observed.push({id:D.topics[i].id,label:D.topics[i].label});
   }
  }else return false;
- s.ops.push(type==="topic"?{type,id:op.id,kind:op.kind}:{type});s.turn++;s.elapsed=Math.max(1,Math.ceil(s.turn/4));
+ s.ops.push(type==="topic"?{type,id:op.id,kind:op.kind}:["address","contact","promise"].includes(type)?{type,value:op.value}:{type});s.turn++;s.elapsed=Math.max(s.elapsed,1,Math.ceil(s.turn/4)+s.pauseCount*2);
  add(s,"精神的疲労",s.turn%4===0?2:0);if(s.turn>=100||s.elapsed>=s.ctx.availableMinutes)finish(s,"schedule");return true;
 }
+function step(s,op){const n=s.observed.length;if(!coreStep(s,op))return false;enrich(s,op,n);return true}
 function replay(ctx,ops){if(!Array.isArray(ops)||ops.length>240)throw Error("invalid operations");const s=blank(ctx);for(const op of ops)if(!step(s,op))throw Error("invalid operation");return s}
-return {D,dialogue,opening,reactionLines,blank,step,replay,available};
+return {D,dialogue,opening,reactionLines,closing,blank,step,replay,available,impressionRows,evaluationRows,memoryRows};
 })(D,dialogue,opening,[["……おはよう。","あ……おはよう。","（澪は短く会釈した。）","おはよう。少し落ち着いたよ。","（澪は君の顔を静かに見る。）","……おはよう。少し眠くて。","（周囲を見てから小声で挨拶する。）","おはよう、また後でね。","（小さな微笑みを返す。）","……今は準備していたいな。"],["月城澪です。よろしく。","つ、月城……澪です。","もう一度、名前を聞いていい？","私は月城澪。よろしくね。","その名前、どう読むの？","月城です。よろしく。","（教室を見回してから名乗る。）","名前は覚えておくね。また後で。","……忘れないようにするね。","名前だけでいいかな。詳しいことはまだ。"],["……歓迎してくれてありがとう。","あ……ありがとう。","私に言ってくれているの？","少し安心した。ありがとう。","この学校って、どんなところ？","……ありがとう、嬉しいよ。","（注目されて少し俯く。）","ありがとう。授業の準備をするね。","温かい言葉だね。","そんなに気を遣わなくても大丈夫だよ。"],["（静かに会釈を返す。）","（視線を窓へ移す。）","（君の表情を慎重に見ている。）","（柔らかい微笑みを返す。）","……何かいいことがあったの？","（少し疲れた様子で目を伏せる。）","（周囲の生徒を気にして目をそらす。）","（軽く頷いて教材を取り出す。）","（親しみを込めた小さな微笑み。）","（無言で半歩距離を取る。）"],["うん、聞かせて。","……どこから使えばいい？","必要なところだけ教えてもらえる？","あの棚は何に使うの？","掲示物もここで確認するんだね。","要点だけで助かるよ。","（ほかの生徒が設備を使う様子を見る。）","後でゆっくり聞いてもいい？","丁寧に教えてくれるんだね。","ありがとう。ここからは自分で確認するね。"],["時間割を見てみるね。","前と違うから、少し迷うな。","配られた表と照らし合わせてもいい？","これなら次の授業も分かりそう。","この授業はどんな内容なの？","今日の分だけ先に確認したいな。","先生にも確認してみるね。","次の授業の準備をしなくちゃ。","気づいてくれてありがとう。","大丈夫、自分で調べてみるね。"],["教科書、これで合っているかな。","……少しだけ手伝ってくれる？","確認だけお願いしてもいい？","じゃあ、一緒に見てみよう。","前の教材とは少し違うんだね。","必要な一冊だけ見てほしいな。","ほかの人の邪魔になってない？","次の科目の教科書から確認するね。","一冊ずつ見てくれてありがとう。","残りは自分で整理するよ。"],["案内……考えておくね。","うん、でも少し迷っていて。","どの辺りを案内してくれるの？","お願いしてもいいかな。","静かな場所もある？","今日は少し疲れたから、別の日がいいな。","人の多いところは避けたいかも。","休み時間に行ける範囲なら。","申し出てくれて、嬉しいよ。","今日は一人で見て回りたい。"],["少しだけ、緊張しているかな。","……うまく言えない。","どうして気になったの？","知らない人ばかりで少し不安だった。","君も初日は緊張した？","……少しね。","みんなの前では話しづらいかな。","後でなら、少し話せるかも。","気づいてくれてありがとう。","ごめん、今は気持ちを説明したくない。"],["（澪は静かに机に向かう。）","（ゆっくり息をつき、肩の力を抜く。）","（君との距離を確かめる。）","（安心したように窓を眺める。）","（君が何をしているかちらりと見る。）","（目を閉じて少し休む。）","（注目されずに済み、安堵する。）","（次の授業の準備を始める。）","（気遣いに気づいて軽く会釈する。）","（一人の時間を保つ。）"],["……少しずつ話すね。","言葉を選んでもいい？","（君の反応を確かめながら話す。）","聞いてくれるなら、もう少し話そうかな。","君はどう感じるの？","今日は短い話だけでいいかな。","（周囲に聞こえないよう声を落とす。）","続きはまた今度ね。","ちゃんと聞いてくれるんだね。","その話題は、今は避けたいな。"],["（静かに頷く。）","……そう言われると少し楽だね。","本当に、話さなくていいの？","（安心して沈黙を受け入れる。）","君はそういう時間も好きなの？","（息を整えて気持ちを休ませる。）","みんなに注目されなくて助かる。","また落ち着いたときに話そう。","……分かってくれてありがとう。","今日は話さずにいたい。ありがとう。"],["（窓から見える空を眺める。）","……明るい空だね。","景色の話なら、少しできそう。","ここから見える空、穏やかだね。","君はどんな景色が好き？","（疲れた目を休めるように窓を見る。）","（静かな声で景色の感想を返す。）","綺麗だね。そろそろ準備しようかな。","同じところに気づいたんだね。","今は一人で眺めていたいな。"],["空を見ることが好きかな。","……何から話そう。","まだ詳しい趣味は話しづらいな。","星空や静かな場所が好きだよ。","君は何が好きなの？","星を見ること、かな。","みんなの前では少し照れるね。","また時間があるときに話そう。","興味を持ってくれるんだね。","ごめん、今は答えを控えたい。"],["……星空、好きだよ。","うん、夜空を眺めるのは好き。","君は星をよく見るの？","明るい星を目印に探すのが楽しいよ。","どんな星座が好き？","（静かな夜空を思い浮かべる。）","（周囲を忘れ、少し声が弾む。）","続きは次の休み時間にでも。","同じ空を好きな人なんだね。","星の話は好きだけど、昔のことはまだ話したくない。"],["静かなところは好き。","……ここにも、そういう場所がある？","具体的な居場所はまだ言わないでおくね。","落ち着いて考えられる場所がいいな。","図書室は静かなのかな？","少し静かなところで休みたい。","人が多いと、疲れることがあるんだ。","休み時間なら探せるかもね。","同じように考える人がいるんだね。","自分だけの場所も大切にしたいな。"],["……少し考えてもいい？","どうしよう、まだ予定が分からなくて。","どんな話をするつもり？","うん、都合が合えば。","何について話したい？","次は少し休みたいな。","みんなの前で約束するのは少し照れる。","時間割を確認してからね。","また誘ってくれるの、嬉しいよ。","ごめん、今回は遠慮するね。"],["月城です。よろしくお願いします。","（緊張しながら小さく挨拶する。）","（紹介された生徒を慎重に見る。）","一人ずつ名前を覚えたいな。","みんな、普段はどんな感じ？","少人数なら話せると思う。","（集まった視線に戸惑う。）","よろしくね。続きはまた後で。","紹介してくれてありがとう。","大勢とは、今日はまだ話せそうにないな。"],["……ありがとう。","頼っていいのか、少し迷うな。","どういうときに頼っていい？","そう言ってもらえると安心する。","授業で困ったら聞いてもいい？","ありがとう。覚えておくね。","自分でもできることはしたいから。","必要になったら聞くね。","言葉が誠実に聞こえたよ。","まずは自分でやってみたいな。"],["（自然な距離を受け入れる。）","（緊張が少し緩む。）","（距離を保ちつつ君を観察する。）","（心地よさそうに姿勢を緩める。）","……君はいつも、そうやって待つの？","（静かに休む。）","（教室に自然に溶け込む。）","（授業の準備に集中する。）","（尊重されたことに小さく頷く。）","（自分の空間を保つ。）"],["（そのまま教材を整理する。）","（緊張したまま周囲を見回す。）","（視線に気づいて慎重になる。）","（干渉されず少し安心する。）","（君の存在をちらりと意識する。）","（静かに休む。）","（クラスの様子を観察する。）","（授業の準備に戻る。）","（控えめな態度に会釈する。）","……あまり見つめないでほしいな。"],["……うん。","（少し気まずそうに俯く。）","（君の態度を警戒する。）","悪い意味じゃないなら、いいけど。","……何かあったの？","（話を続ける気力をなくす。）","（周囲を気にして黙る。）","じゃあ、ここまでにするね。","（誤解かもしれないと考える。）","少し距離を置きたいな。"],["その理由は話さないでおくね。","……困るよ。","（澪は表情を固くする。）","そう聞かれると落ち着かない。","どうしてそこまで知りたいの？","（疲れた様子で言葉を止める。）","みんなの前で聞かないでほしい。","その話は終わりにして。","……さっきまでの印象とは違うね。","ごめん、その話はしたくない。"],["（澪は君を見送る。）","（少し不安そうに机へ戻る。）","（これ以上は関わらずにいる。）","（一人になり、静かに息をつく。）","（君が去った理由を考える。）","（自分の時間を取り戻す。）","（周囲の生徒へ目を向ける。）","（次の授業の準備を進める。）","（少し残念そうに視線を落とす。）","（交流を求めず、自分の席に戻る。）"]]);})(globalThis);
