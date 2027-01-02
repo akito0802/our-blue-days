@@ -1,3 +1,5 @@
 # EVENT 0015 陽だまりのアレグレット
 
 744 approved IDs and 21 decisions. Dedicated reactions (240), initial action lines (24), topic responses (100, shared follow-ups), endings (30), 100 psychology/evaluation/memory entries, evidence-based state, deterministic replay, consent-based address/contact/park outing, original 112-bar 240s synthesized score. Gate-to-entrance escort when agreed; dedicated spring gate SVG and existing fallback assets. Main adapter and core/WebKit/Chromium regression tests added. Detailed individual signal and natural ending-route verification, expanded appointments and backgrounds, long-duration continuation, and Q003 unenumerated items remain. Release gated on latest mandatory CI and functional readiness. Additional heroine development paused after release.
+
+Engine route calibration: all 30 endings have deterministic replay fixtures, all 240 reaction variants reachable under synthetic contexts. This does not establish normal-play reachability or full individual specification completeness. Local isolated unit and game integration pass (25 checks).

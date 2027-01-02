@@ -43,7 +43,7 @@ function evaluationRows(s){
 }
 function memoryRows(s){
  const topic=n=>s.observed.some(x=>x.id===D.topics[n-1].id)?D.topics[n-1].label:null,ev=k=>g(s,k)?k:null,h=s.history,ed=D.endings.find(x=>x.id===s.ending);
- const v=["2028-04-07","15:30","校門",s.ctx.weather||null,"道に迷った新入生",s.opening===null?null:D.actions[s.opening].label,s.reaction===null?null:D.reactions[s.reaction].label,s.named?s.ctx.surname:null,s.named?s.ctx.given:null,s.named?"高校2年":null,"昇降口","校内で道に迷った",s.guided?"同行":s.opening===6?"地図":s.opening===20?"口頭":null,s.guided?["gate","entrance"]:null,s.visited,s.opening===6?true:null,topic(20),topic(19),s.guided?"昇降口に到着":null,s.guided?true:null,topic(21),topic(71),topic(72),topic(23),topic(73),topic(25),topic(29),topic(41),topic(45),topic(30),topic(31),topic(32),s.opening===11?opening[11]:null,ev("guide"),ev("senior"),ev("senior"),ev("guide"),ev("inner"),ev("respect"),topic(39),topic(51),topic(52),ev("photo"),topic(54),s.opening===15||topic(55)?true:null,topic(56),topic(61),topic(65),ev("sweet")??ev("photo"),ev("photo"),s.observed.filter(x=>x.id.startsWith("T")),h.filter(x=>x.speaker==="player"),h.filter(x=>x.speaker==="player"),h.filter(x=>x.speaker==="yui"&&x.line.includes("？")),ev("friend"),h.at(-1)?.line,s.impressions,s.impressions.map(x=>x.reason),s.timeline,s.impressions.filter(x=>x.strength!==null),s.initial,s.timeline,ev("guide")??ev("inner"),ev("respect")??ev("senior"),ev("greet"),val(s,52),[val(s,41),val(s,42)],val(s,62),s.ignored?"意思の侵害":ev("cold"),{trust:val(s,31),friendship:val(s,52),respect:val(s,41),love:val(s,62)},s.call==="given"?"結衣さん":"小日向さん",s.yuiCall==="given"?s.ctx.given+"先輩":"先輩",s.addressAsked?true:null,s.addressAsked?s.call==="given":null,s.call==="given"?"結衣さん":null,s.addressAsked&&s.call!=="given"?"名前呼び":null,ev("future"),s.boundary?true:null,s.ignored?"無視":s.boundary?"尊重":null,ev("respect"),ev("future"),s.promiseAsked?true:null,null,s.promiseAsked?!!s.appointment:null,s.appointment?.start??null,s.appointment?.place??null,s.appointment?"公園で写真・散歩":null,s.appointment?[{status:"accepted",start:s.appointment.start}]:null,s.contactAsked?true:null,s.contactAsked?s.contact:null,s.score,s.evaluation,ed?.rank,s.ending,ed?.description,val(s,92),["greet","school","hobby","memory"],null,null,[{day:366,minute:930+s.elapsed}]];
+ const v=["2028-04-07","15:30","校門",s.ctx.weather||null,"道に迷った新入生",s.opening===null?null:D.actions[s.opening].label,s.reaction===null?null:D.reactions[s.reaction].label,s.named?s.ctx.surname:null,s.named?s.ctx.given:null,s.named?"高校2年":null,"昇降口","校内で道に迷った",s.guided?"同行":s.opening===6?"地図":s.opening===20?"口頭":null,s.guided?["gate","entrance"]:null,s.visited,s.opening===6?true:null,topic(20),topic(19),s.guided?"昇降口に到着":null,s.guided?true:null,topic(21),topic(71),topic(72),topic(23),topic(73),topic(25),topic(29),topic(41),topic(45),topic(30),topic(31),topic(32),s.opening===11?opening[11]:null,ev("guide"),ev("senior"),ev("senior"),ev("guide"),ev("inner"),ev("respect"),topic(39),topic(51),topic(52),ev("photo"),topic(54),s.opening===15?true:null,topic(56),topic(61),topic(65),ev("sweet")??ev("photo"),ev("photo"),s.observed.filter(x=>x.id.startsWith("T")),h.filter(x=>x.speaker==="player"),h.filter(x=>x.speaker==="player"),h.filter(x=>x.speaker==="yui"&&x.line.includes("？")),ev("friend"),h.at(-1)?.line,s.impressions,s.impressions.map(x=>x.reason),s.timeline,s.impressions.filter(x=>x.strength!==null),s.initial,s.timeline,ev("guide")??ev("inner"),ev("respect")??ev("senior"),ev("greet"),val(s,52),[val(s,41),val(s,42)],val(s,62),s.ignored?"意思の侵害":ev("cold"),{trust:val(s,31),friendship:val(s,52),respect:val(s,41),love:val(s,62)},s.call==="given"?"結衣さん":"小日向さん",s.yuiCall==="given"?s.ctx.given+"先輩":"先輩",s.addressAsked?true:null,s.addressAsked?s.call==="given":null,s.call==="given"?"結衣さん":null,s.addressAsked&&s.call!=="given"?"名前呼び":null,ev("future"),s.boundary?true:null,s.ignored?"無視":s.boundary?"尊重":null,ev("respect"),ev("future"),s.promiseAsked?true:null,null,s.promiseAsked?!!s.appointment:null,s.appointment?.start??null,s.appointment?.place??null,s.appointment?"公園で写真・散歩":null,s.appointment?[{status:"accepted",start:s.appointment.start}]:null,s.contactAsked?true:null,s.contactAsked?s.contact:null,s.score,s.evaluation,ed?.rank,s.ending,ed?.description,val(s,92),["greet","school","hobby","memory"],null,null,[{day:366,minute:930+s.elapsed}]];
  if(v.length!==100)throw Error("memory "+v.length);
  return D.memory.map((x,i)=>({...x,value:v[i]??null}));
 }
@@ -56,13 +56,15 @@ function finish(s,reason){
  if(s.opening===23||s.ignored||g(s,"dismiss"))score=25;
  else if(s.opening===22&&pos<2)score=35;
  else if(g(s,"push")>=2)score=Math.min(38,score);
+ else if(s.opening===21&&[1,2,5].includes(s.reaction%10)&&pos<=2)score=Math.min(score,56);
+ else if(s.reaction%10===1&&val(s,22)>=60&&s.turn<=2&&pos<=2&&g(s,"different"))score=Math.min(score,58);
  else if(val(s,29)>=65&&pos<3&&s.turn>1)score=Math.min(score,58);
  let rank=score>=90?0:score>=80?1:score>=70?2:score>=60?3:score>=40?4:5,j=0;
  if(rank===0){const a=[g(s,"senior"),g(s,"guide")+g(s,"inner"),g(s,"photo"),g(s,"respect"),s.appointment?Math.max(3,g(s,"future")):0];j=best(a);if(a[j]<2){rank=1;score=89}}
  if(rank===1)j=best([g(s,"guide")+g(s,"senior"),g(s,"respect")+g(s,"inner"),g(s,"greet")+g(s,"friend"),g(s,"school")+g(s,"club"),g(s,"future")]);
  if(rank===2)j=best([g(s,"guide"),g(s,"greet"),g(s,"photo")+g(s,"sweet"),g(s,"inner"),g(s,"friend")+g(s,"senior")]);
  if(rank===3)j=reason==="schedule"?4:s.opening===1||s.opening===0?0:g(s,"guide")?1:g(s,"school")?2:3;
- if(rank===4)j=g(s,"push")&&g(s,"different")?2:g(s,"cold")?4:g(s,"push")?2:s.ctx.energy<35?3:s.opening===21?1:0;
+ if(rank===4)j=g(s,"push")&&g(s,"different")?2:g(s,"cold")?4:g(s,"push")?2:s.opening===21?1:s.ctx.energy<35?3:0;
  if(rank===5)j=s.ignored?3:s.opening===23?0:g(s,"dismiss")?4:g(s,"cold")?1:2;
  if(s.ignored){s.contact=false;s.appointment=null;s.call="surname";s.yuiCall="senpai"}
  s.score=score;s.ending=D.endings[rank*5+j].id;log(s,"yui",closing[rank*5+j]);return true;
@@ -73,6 +75,7 @@ function step(s,op){
  if(s.stage==="opening"){
   if(type!=="open"||!Number.isInteger(op.id)||op.id<0||op.id>=24)return false;
   const i=op.id,c=category(s);s.opening=i;s.reaction=i*10+c;s.observed.push(D.reactions[s.reaction]);log(s,"player",opening[i]);log(s,"yui",reactionLines[i][c]);s.ops.push({type,id:i});s.turn=i===23?0:1;s.elapsed=1;s.stage="talk";
+  if(c===1)change(s,22,25);if(c===2)change(s,23,20);if(c===3)change(s,21,8);if(c===8&&i<22){change(s,41,5);change(s,42,5)}
   if(i===1){s.named=c!==9;change(s,93,s.named?70:0)}
   if(i===22){mark(s,"cold");support(s,-12);change(s,9,20);if(c===9){s.boundary=true;change(s,79,50)}}
   else if(i===23){mark(s,"departure");finish(s,"departure")}
